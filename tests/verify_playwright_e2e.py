@@ -13,7 +13,7 @@ import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 from playwright.sync_api import sync_playwright
 
@@ -107,12 +107,18 @@ def start_server():
 def assert_static_release_surface():
     html_files = list(DIST.rglob("*.html"))
     assert html_files, "No HTML files found in dist/"
+    allowed_public_emails = {"info@an-thai.com", "name@company.com"}
+    expected_mailto = {"mailto:info@an-thai.com"}
     for html_file in html_files:
         html = html_file.read_text(encoding="utf-8")
         assert "window.ANTHAI_FEATURES" in html, f"Missing feature flag in {html_file}"
         assert '"aiCustomerService":false' in html, f"AI customer service must be disabled in {html_file}"
         for marker in AI_ASSET_MARKERS:
             assert marker not in html, f"Disabled AI asset still referenced in {html_file}: {marker}"
+        public_emails = set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", html))
+        assert public_emails <= allowed_public_emails, f"Unexpected public email in {html_file}: {public_emails}"
+        mailto_links = set(re.findall(r"mailto:[^\"'<>\s]+", html))
+        assert mailto_links <= expected_mailto, f"Unexpected mailto target in {html_file}: {mailto_links}"
     print(f"PASS: {len(html_files)} HTML pages contain the release flag and no AI bridge script tags.")
 
 
@@ -188,7 +194,11 @@ def check_contact_email(page, base_url):
         assert failure_text.strip()
         assert "is-err" in (page.locator("#contactFeedback").get_attribute("class") or "")
         assert "ANTHAI-E2E-20261129" not in failure_text
-        assert page.locator('#contactFeedback a[href^="mailto:"]').is_visible()
+        mailto_link = page.locator('#contactFeedback a[href^="mailto:"]')
+        assert mailto_link.is_visible()
+        mailto_href = mailto_link.get_attribute("href")
+        assert urlparse(mailto_href).scheme == "mailto"
+        assert unquote(urlparse(mailto_href).path) == "info@an-thai.com"
 
         page.reload(wait_until="networkidle")
         email_state["mode"] = "rate_limit"
@@ -205,6 +215,8 @@ def check_contact_email(page, base_url):
     assert len(email_state["posts"]) == len(CONTACT_PAGES) * 3
     assert all(urlparse(post["url"]).path == "/api/enquiry" for post in email_state["posts"])
     assert all(post["body"].get("mode") == "email" for post in email_state["posts"])
+    forbidden_recipient_keys = {"to", "from", "recipient", "recipients", "toEmails", "fromEmail"}
+    assert all(not (forbidden_recipient_keys & set(post["body"])) for post in email_state["posts"])
     assert not bridge_requests, f"Disabled AI bridge was requested: {bridge_requests}"
     print(
         "PASS: Mocked /api/enquiry success, delivery failure and 429 rate-limit states "

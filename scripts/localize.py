@@ -32,7 +32,7 @@ if i18n_js_path.is_file():
         except Exception as e:
             print(f'Warning: failed to parse i18n-data.js: {e}')
 
-IDENTITY = {'AT', 'AN-THAI', 'AN-THAI ENGINEERING', 'AN-THAI ENGINEERING COMPANY LIMITED', 'AN-THAI Engineering Company Limited', 'info@an-thai.com', 'anthaicheng@gmail.com', '+66 90 292 1749', '+66-90-292-1749', 'Bangkok, Thailand'}
+IDENTITY = {'AT', 'AN-THAI', 'AN-THAI ENGINEERING', 'AN-THAI ENGINEERING COMPANY LIMITED', 'AN-THAI Engineering Company Limited', 'info@an-thai.com', '+66 90 292 1749', '+66-90-292-1749', 'Bangkok, Thailand'}
 LABELS = {'en': ['Language', 'Close menu', 'Open menu'], 'zh': ['语言', '关闭菜单', '打开菜单'], 'th': ['ภาษา', 'ปิดเมนู', 'เปิดเมนู']}
 
 def url(lang, page):

@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
+const features = JSON.parse(fs.readFileSync(path.join(root, 'config/features.json'), 'utf8'));
 const files = [
   'index.html', 'about.html', 'contact.html', 'testing.html',
   'steel-procurement.html', 'cement-mining-equipment.html', 'powder-equipment.html', 'testing-instruments.html',
@@ -50,6 +51,34 @@ require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/
 
 // Run V1.0 cases compiler (compiles verified reference cases + AI similarity index into dist/cases/, /zh/cases/, /th/cases/)
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/build-cases.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
+
+// One release switch controls optional customer-facing product surfaces.
+// Keep the implementation and backend intact so the AI desk can be re-enabled later.
+function applyReleaseFeatures(dir) {
+  const featureScript = `<script>window.ANTHAI_FEATURES=Object.freeze(${JSON.stringify(features)});</script>`;
+  const aiScriptTags = [
+    /<script\b[^>]*\bsrc=["'][^"']*\/sr-bridge-mock\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>\s*/gi,
+    /<script\b[^>]*\bsrc=["'][^"']*\/sourcerating-embed-adapter\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>\s*/gi
+  ];
+  for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      applyReleaseFeatures(file);
+      continue;
+    }
+    if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+    let html = fs.readFileSync(file, 'utf8');
+    if (!/<\/head>/i.test(html)) throw new Error(`Missing head in ${file}`);
+    if (!html.includes('window.ANTHAI_FEATURES')) {
+      html = html.replace(/<\/head>/i, `${featureScript}\n</head>`);
+    }
+    if (features.aiCustomerService !== true) {
+      for (const pattern of aiScriptTags) html = html.replace(pattern, '');
+    }
+    fs.writeFileSync(file, html);
+  }
+}
+applyReleaseFeatures(output);
 
 require('./inject-analytics.cjs')(output);
 require('./check-themes.cjs');

@@ -547,6 +547,46 @@ async function testEnquiryHandler() {
     assert.strictEqual(res.statusCode, 502);
     assert.strictEqual(res.body.delivered, false);
 
+    // 3c. Honeypot is silently filtered and the per-IP limit returns 429 on request 11.
+    fn(mod.exports, mod, process, async () => { throw new Error('honeypot must not call Resend'); }, AbortSignal);
+    handler = mod.exports;
+    res = createMockRes();
+    await handler({
+      method: 'POST',
+      headers: { 'x-forwarded-for': '203.0.113.20' },
+      body: { route: '01 Testing', contact: 'bot@example.invalid', notes: 'spam', website_url: 'https://spam.invalid' }
+    }, res);
+    assert.strictEqual(res.statusCode, 200);
+    assert.strictEqual(res.body.delivered, false);
+    assert.strictEqual(res.body.status, 'filtered');
+
+    let rateFetchCalls = 0;
+    fn(mod.exports, mod, process, async () => {
+      rateFetchCalls += 1;
+      return { ok: true, status: 200, json: async () => ({ id: `re_rate_${rateFetchCalls}` }) };
+    }, AbortSignal);
+    handler = mod.exports;
+    for (let i = 0; i < 10; i += 1) {
+      res = createMockRes();
+      await handler({
+        method: 'POST',
+        headers: { 'x-forwarded-for': '203.0.113.21' },
+        body: { route: '01 Testing', contact: 'qa@example.invalid', notes: `rate test ${i}` }
+      }, res);
+      assert.strictEqual(res.statusCode, 200);
+      assert.strictEqual(res.body.delivered, true);
+    }
+    res = createMockRes();
+    await handler({
+      method: 'POST',
+      headers: { 'x-forwarded-for': '203.0.113.21' },
+      body: { route: '01 Testing', contact: 'qa@example.invalid', notes: 'rate limit 11' }
+    }, res);
+    assert.strictEqual(res.statusCode, 429);
+    assert.strictEqual(res.body.delivered, false);
+    assert.strictEqual(res.body.error, 'RATE_LIMITED');
+    assert.strictEqual(rateFetchCalls, 10);
+
     // 4. Upstream Resend error returns 502 delivered: false
     fn(mod.exports, mod, process, async () => ({ ok: false, status: 500, json: async () => ({}) }), AbortSignal);
     handler = mod.exports;

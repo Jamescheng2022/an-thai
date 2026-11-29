@@ -25,6 +25,11 @@
       mockFallback: false
     }
   };
+  window.ANTHAI_FEATURES = window.ANTHAI_FEATURES || { aiCustomerService: false };
+
+  function aiCustomerServiceEnabled() {
+    return window.ANTHAI_FEATURES.aiCustomerService === true;
+  }
 
   window.ANTHAI_TRACK = function (eventName, params) {
     try {
@@ -35,6 +40,16 @@
 
   var I18N = window.ANTHAI_I18N || { EN: {} };
   var state = { lang: 'EN', adapterMode: 'unconfigured', isMock: false, sessionStatus: '', assignedStaffLabel: '', requestId: '', inquiryApiConfigured: false, sessionId: '', lastFocused: null, pollTimer: null, pollGeneration: 0, transcriptRenderGen: 0, isPollingInFlight: false, uiGeneration: 0, lastPosts: [], postsIsMock: false, isLiveSending: false, isContactSubmitting: false, pendingLiveMsg: null, pendingContactFollowUp: null, drawerMenuOpen: false };
+
+  function removeAiCustomerServiceUi() {
+    if (aiCustomerServiceEnabled()) return;
+    ['#deskDrawer', '.bottom-bar', '.desk-btn', '#fieldUpdatesSection', '[data-open-desk]'].forEach(function (selector) {
+      document.querySelectorAll(selector).forEach(function (node) {
+        if (node.parentNode) node.parentNode.removeChild(node);
+      });
+    });
+  }
+  removeAiCustomerServiceUi();
 
   function makeClientUuid() {
     try {
@@ -349,6 +364,7 @@
   }
 
   async function initAdapter() {
+    if (!aiCustomerServiceEnabled()) return;
     if (typeof window.SourceRatingEmbedAdapter !== 'function') return;
     var srCfg = (window.ANTHAI_CONFIG && window.ANTHAI_CONFIG.sourceRating) || {};
     var srModeParam = '';
@@ -695,6 +711,7 @@
   }
 
   function openDrawer(prefillRoute) {
+    if (!aiCustomerServiceEnabled()) return;
     if (!drawer) return;
     state.lastFocused = document.activeElement;
     drawer.classList.add('is-open');
@@ -996,7 +1013,7 @@
       state.isContactSubmitting = true;
       syncContactSubmitMode();
       try {
-        if (adapter && (state.adapterMode === 'live' || state.adapterMode === 'mock')) {
+        if (aiCustomerServiceEnabled() && adapter && (state.adapterMode === 'live' || state.adapterMode === 'mock')) {
           try {
             var srRes;
             if (typeof adapter.submitStructuredInquiry === 'function') {
@@ -1060,7 +1077,7 @@
           }
         }
         if (myUiGen !== state.uiGeneration) return;
-        if (!state.isMock && window.ANTHAI_CONFIG.inquiryEndpoint) {
+        if (window.ANTHAI_CONFIG.inquiryEndpoint) {
           var bCtrl = typeof AbortController === 'function' ? new AbortController() : null;
           var bTimer = bCtrl ? setTimeout(function () { bCtrl.abort(); }, 10000) : null;
           try {
@@ -1070,7 +1087,7 @@
               body: JSON.stringify({
                 route: f.route, location: f.location, scale: f.scale,
                 contact: f.contact, notes: f.notes, website_url: f.website_url,
-                lang: state.lang, sourceUrl: window.location.href, mode: 'sr_failover_backup'
+                lang: state.lang, sourceUrl: window.location.href, mode: 'email'
               })
             }, bCtrl ? { signal: bCtrl.signal } : {}));
             if (res.ok) {
@@ -1160,7 +1177,7 @@
     var qSubmit = quoteForm.querySelector ? quoteForm.querySelector('button[type="submit"]') : null;
     if (qSubmit) qSubmit.disabled = false;
   }
-  initAdapter();
+  if (aiCustomerServiceEnabled()) initAdapter();
 
   // Services Dropdown + Mobile Accordion + Conditional Updates
   (function () {

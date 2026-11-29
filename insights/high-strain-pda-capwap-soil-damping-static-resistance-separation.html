@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>High-Strain Dynamic Pile Testing (PDA &amp; CAPWAP): Pile Toe Dynamic Soil Damping vs. Static Resistance Separation, Wave Equation Signal Matching Discrepancies, and Tension Stress Mitigation | AN-THAI Engineering</title>
+  
+  
+  
+  
+  
+  
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/images/brand-logo.png">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+    
+<link rel="canonical" href="https://an-thai.com/insights/high-strain-pda-capwap-soil-damping-static-resistance-separation.html"><meta name="description" content="High-strain PDA &amp; CAPWAP guide: dynamic soil damping vs static resistance, Case Jc tuning hazards, restrike setup, and tensile stress cracking mitigation."><meta property="og:site_name" content="AN-THAI Engineering"><meta property="og:locale" content="en_TH"><meta property="og:type" content="article"><meta property="og:title" content="High-Strain Dynamic Pile Testing (PDA &amp; CAPWAP): Pile Toe Dynamic Soil Damping vs. Static Resistance Separation, Wave Equation Signal Matching Discrepancies, and Tension Stress Mitigation"><meta property="og:description" content="High-strain PDA &amp; CAPWAP guide: dynamic soil damping vs static resistance, Case Jc tuning hazards, restrike setup, and tensile stress cracking mitigation."><meta property="og:url" content="https://an-thai.com/insights/high-strain-pda-capwap-soil-damping-static-resistance-separation.html"><meta property="og:image" content="https://an-thai.com/assets/images/insights/pda-capwap-soil-damping-separation-cover.webp"><meta property="og:image:alt" content="AN-THAI Engineering High-Strain Dynamic Pile Testing PDA and CAPWAP Numerical Wave Equation Soil Damping Separation Schematic Diagram"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="High-Strain Dynamic Pile Testing (PDA &amp; CAPWAP): Pile Toe Dynamic Soil Damping vs. Static Resistance Separation, Wave Equation Signal Matching Discrepancies, and Tension Stress Mitigation"><meta name="twitter:description" content="High-strain PDA &amp; CAPWAP guide: dynamic soil damping vs static resistance, Case Jc tuning hazards, restrike setup, and tensile stress cracking mitigation."><meta name="twitter:image" content="https://an-thai.com/assets/images/insights/pda-capwap-soil-damping-separation-cover.webp"><meta name="twitter:image:alt" content="AN-THAI Engineering High-Strain Dynamic Pile Testing PDA and CAPWAP Numerical Wave Equation Soil Damping Separation Schematic Diagram"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "High-Strain Dynamic Pile Testing (PDA & CAPWAP): Pile Toe Dynamic Soil Damping vs. Static Resistance Separation, Wave Equation Signal Matching Discrepancies, and Tension Stress Mitigation", "description": "High-strain PDA & CAPWAP guide: dynamic soil damping vs static resistance, Case Jc tuning hazards, restrike setup, and tensile stress cracking mitigation.", "image": "https://an-thai.com/assets/images/insights/pda-capwap-soil-damping-separation-cover.webp", "datePublished": "2026-11-29", "author": {"@type": "Organization", "name": "AN-THAI Engineering"}, "publisher": {"@type": "Organization", "name": "AN-THAI Engineering Company Limited"}, "mainEntityOfPage": "https://an-thai.com/insights/high-strain-pda-capwap-soil-damping-static-resistance-separation.html", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://an-thai.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://an-thai.com/insights.html"}, {"@type": "ListItem", "position": 3, "name": "High-Strain Dynamic Pile Testing (PDA & CAPWAP): Pile Toe Dynamic Soil Damping vs. Static Resistance Separation, Wave Equation Signal Matching Discrepancies, and Tension Stress Mitigation", "item": "https://an-thai.com/insights/high-strain-pda-capwap-soil-damping-static-resistance-separation.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does adjusting the Case damping factor Jc create major contractual disputes in high-strain PDA testing?", "acceptedAnswer": {"@type": "Answer", "text": "The Case Method calculates static capacity by subtracting a dynamic damping force proportional to Jc: R_static = RTL - Jc * [Z*v_toe + (F_toe - RTL)]. Because Jc is an empirical correlation factor rather than a measured soil constant, arbitrarily tuning Jc from 0.35 to 0.60 on-site alters computed static capacity by 30% to 50%. Under ASTM D4945 and ISO 22477-4, contractual capacity acceptance must be based on rigorous CAPWAP numerical signal matching or local static load test calibrations, not arbitrary Jc tuning."}}, {"@type": "Question", "name": "How does CAPWAP signal matching deconvolve shaft friction from toe resistance, and what is an acceptable Match Quality?", "acceptedAnswer": {"@type": "Answer", "text": "CAPWAP models the pile as discrete elastic segments embedded in non-linear spring-slider resistance elements and Smith viscous dashpots. By applying measured velocity as a kinematic boundary condition, it iteratively adjusts shaft friction, toe resistance, soil quakes, and damping parameters until the computed force wave matches the measured force wave. An acceptable solution requires Match Quality MQ \u003c= 2.5 (MQ \u003c= 3.0 for bored piles), verified across multiple consecutive blows with net pile set > 2.0 mm per blow."}}, {"@type": "Question", "name": "What is the difference between End-of-Drive (EOD) and Beginning-of-Restrike (BOR) testing in soft cohesive soils?", "acceptedAnswer": {"@type": "Answer", "text": "During active driving in saturated clays and silts, rapid soil displacement creates high excess pore water pressure (+Delta u), reducing effective stress and temporarily degrading shaft resistance. Testing at EOD captures this remolded, weakened state. Over 7 to 28 days, pore pressure dissipates and thixotropic soil regain occurs, producing a substantial capacity gain (setup factor 1.8 to 3.5). Final capacity acceptance in cohesive soils must be conducted during Restrike (BOR) to capture true service capacity."}}, {"@type": "Question", "name": "How do tensile stress waves damage concrete piles during dynamic testing, and how can they be mitigated?", "acceptedAnswer": {"@type": "Answer", "text": "When an impact wave travels through a pile embedded in soft upper soils with low resistance, the compressive wave reflects from the free or soft boundary as a severe upward tensile wave. If peak tension exceeds the concrete tensile strength plus effective prestress, transverse cracking occurs. Mitigation requires installing fresh 100mm-150mm plywood cushions to extend wave rise time (t_r > 2L/c), throttling ram drop height in soft layers, and configuring real-time PDA alarms at 90% of code stress limits."}}]}]}</script></head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" data-page-id="home" class="brand">
+        <span class="brand-mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="34" height="34" decoding="async"></span>
+        <span>
+          <span class="brand-name">AN-THAI ENGINEERING</span>
+          <span class="brand-sub" data-i18n="brandSub">THAILAND · SUBSTRUCTURE TO SUPERSTRUCTURE</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="/index.html" data-page-id="home" data-i18n="navHome">Home</a>
+        <div class="nav-dropdown" data-services-dropdown>
+          <button type="button" class="nav-drop-btn" id="desktopServicesBtn" aria-expanded="false" aria-controls="desktopServicesMenu" aria-haspopup="true">
+            <span data-i18n="navServices">Services</span>
+            <span class="nav-drop-caret" aria-hidden="true">▼</span>
+          </button>
+          <div id="desktopServicesMenu" class="nav-drop-menu" hidden role="menu">
+            <a href="/testing.html" role="menuitem" data-page-id="testing">
+              <span data-i18n="svcMenu1">Foundation Testing &amp; Geotechnical</span>
+              <span class="nav-drop-sub">/testing.html</span>
+            </a>
+            <a href="/steel-procurement.html" role="menuitem" data-page-id="steel">
+              <span data-i18n="svcMenu2">Buyer-Side Steel Procurement</span>
+              <span class="nav-drop-sub">/steel-procurement.html</span>
+            </a>
+            <a href="/powder-equipment.html" role="menuitem" data-page-id="powder">
+              <span data-i18n="svcMenu3">Powder-Process Equipment</span>
+              <span class="nav-drop-sub">/powder-equipment.html</span>
+            </a>
+            <a href="/testing-instruments.html" role="menuitem" data-page-id="instruments">
+              <span data-i18n="svcMenu4">Testing Instruments</span>
+              <span class="nav-drop-sub">/testing-instruments.html</span>
+            </a>
+          </div>
+        </div>
+        <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights" aria-current="page">Insights</a>
+        <a href="/about.html" data-page-id="about" data-i18n="navAbout">About</a>
+        <a href="/contact.html" data-page-id="contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <nav class="lang-switch" aria-label="Language"><a href="/insights/high-strain-pda-capwap-soil-damping-static-resistance-separation.html" class="lang-btn" data-language="en" data-lang="EN" lang="en" hreflang="en" aria-current="true" aria-pressed="true">EN</a><a href="/zh/insights/index.html" class="lang-btn" data-language="zh" data-lang="ZH" lang="zh-CN" hreflang="zh-CN" aria-pressed="false">中文</a><a href="/th/insights/index.html" class="lang-btn" data-language="th" data-lang="TH" lang="th" hreflang="th" aria-pressed="false">ไทย</a></nav>
+        <button type="button" class="desk-btn" data-open-desk="">
+          <span id="headerDeskLabel" data-i18n="deskBtnOffline">Inquiry Desk</span>
+        </button>
+        <button id="mobileMenuBtn" type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="/index.html" data-page-id="home" data-i18n="navHome">Home</a>
+      <button type="button" id="mobileServicesBtn" class="mobile-acc-btn" aria-expanded="false" aria-controls="mobileServicesPanel">
+        <span data-i18n="navServices">Services</span>
+        <span class="nav-drop-caret" aria-hidden="true">▼</span>
+      </button>
+      <div id="mobileServicesPanel" class="mobile-acc-panel" hidden>
+        <a href="/testing.html" data-page-id="testing" data-i18n="svcMenu1">Foundation Testing &amp; Geotechnical</a>
+        <a href="/steel-procurement.html" data-page-id="steel" data-i18n="svcMenu2">Buyer-Side Steel Procurement</a>
+        <a href="/powder-equipment.html" data-page-id="powder" data-i18n="svcMenu3">Powder-Process Equipment</a>
+        <a href="/testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">Testing Instruments</a>
+      </div>
+      <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights" aria-current="page">Insights</a>
+      <a href="/about.html" data-page-id="about" data-i18n="navAbout">About</a>
+      <a href="/contact.html" data-page-id="contact" data-i18n="navContact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+<article class="container insight-article">
+<nav aria-label="Breadcrumb" class="insight-breadcrumb"><a href="/index.html">Home</a> <span class="insight-breadcrumb__sep" aria-hidden="true">/</span> <a href="/insights.html">Insights</a> <span class="insight-breadcrumb__sep" aria-hidden="true">/</span> <span class="insight-breadcrumb__current" aria-current="page">High-Strain Dynamic Pile Testing (PDA &amp; CAPWAP): Pile Toe Dynamic Soil Damping vs. Static Resistance Separation, Wave Equation Signal Matching Discrepancies, and Tension Stress Mitigation</span></nav>
+<header class="insight-header">
+<div class="eyebrow">AN-THAI Engineering Insights</div>
+<h1 class="insight-title">High-Strain Dynamic Pile Testing (PDA &amp; CAPWAP): Pile Toe Dynamic Soil Damping vs. Static Resistance Separation, Wave Equation Signal Matching Discrepancies, and Tension Stress Mitigation</h1>
+<div class="insight-meta"><span class="insight-byline">By AN-THAI Engineering</span> <span class="insight-meta__sep" aria-hidden="true">·</span> <time class="insight-date" datetime="2026-11-29">2026-11-29</time></div>
+</header>
+<figure class="insight-lead-figure">
+<img class="insight-lead-image brochure-image" src="/assets/images/insights/pda-capwap-soil-damping-separation-cover.webp" width="1200" height="720" alt="AN-THAI Engineering High-Strain Dynamic Pile Testing PDA and CAPWAP Numerical Wave Equation Soil Damping Separation Schematic Diagram" loading="lazy" decoding="async">
+<figcaption class="insight-lead-caption">AN-THAI Engineering High-Strain Dynamic Pile Testing (PDA) and CAPWAP signal-matching schematic detailing dynamic soil damping separation (Jc), 1D wave equation numerical inversion, restrike setup/relaxation timelines, and tensile stress cracking mitigation under ASTM D4945-20 and ISO 22477-4:2018 standards. (Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.)</figcaption>
+</figure>
+<div class="insight-prose">
+<section class="insight-section"><h2>The high-strain testing dilemma: Wave mechanics versus dynamic soil resistance</h2><p>In deep foundation quality verification across international mega-projects—including industrial petrochemical facilities, offshore marine terminals, high-speed rail viaducts, and skyscraper foundations—High-Strain Dynamic Testing (PDA) is globally deployed as the primary, cost-effective alternative and complement to static load testing. Governed by ASTM D4945-20, ISO 22477-4:2018, and Eurocode 7 (EN 1997-1), high-strain testing utilizes heavy drop weights (typically 1.5% to 2.5% of the ultimate test capacity, ranging from 5 to 30 metric tons) to deliver high-energy impacts that mobilize full shaft skin friction and toe bearing resistance.</p><p>A pair of piezoelectric or piezoresistive accelerometers and a pair of bolt-on reusable strain transducers are mounted diametrically opposite on the pile shaft, at a minimum distance of 1.5 to 2.0 pile diameters below the pile top to allow three-dimensional impact stresses to uniformize into one-dimensional plane elastic waves. Upon ram impact, the sensors record axial force F(t) = E * A * epsilon(t) and particle velocity v(t) = integral(a(t) dt). In an elastic, uniform bar, the downward traveling wave satisfies proportionality: F(t) = Z * v(t), where Z = E * A / c is the characteristic acoustic impedance.</p><p>However, the fundamental challenge of dynamic testing lies in the unavoidable entanglement of dynamic soil resistance with static bearing capacity. When a pile penetrates the ground under dynamic impact, the total soil resistance mobilized against the pile comprises two distinct physical components: the static geotechnical resistance (R_static), which supports permanent building loads, and the velocity-dependent dynamic soil damping (R_dynamic), generated by viscous soil shear and radiating elastic-plastic stress waves into the surrounding soil mass. Disentangling these components under field conditions represents one of the most contentious technical disputes between developers, piling contractors, and testing agencies worldwide.</p><ul class="insight-source-links"><li><a href="https://store.astm.org/d4945_d4945m-20.html" rel="noopener noreferrer">ASTM D4945-20: Standard Test Method for High-Strain Dynamic Testing of Deep Foundations</a></li><li><a href="https://www.iso.org/standard/66332.html" rel="noopener noreferrer">ISO 22477-4:2018: Testing of Geotechnical Structures - Part 4: Dynamic Load Testing</a></li></ul></section><section class="insight-section"><h2>The Case method controversy: Case damping factor Jc tuning and capacity drift</h2><p>During live jobsite testing, the real-time PDA field monitor computes total dynamic capacity RTL using the closed-form Case Method equation: RTL = 0.5 * [F(t1) + F(t1 + 2L/c)] + 0.5 * Z * [v(t1) - v(t1 + 2L/c)], where t1 is the moment of peak impact force and 2L/c is the acoustic round-trip wave travel time from the pile head to the toe and back. To extract the static bearing capacity, the Case Method applies an empirical, dimensionless damping coefficient (Jc) to subtract the velocity-proportional damping force: R_static = RTL - Jc * [Z * v_toe + (F_toe - RTL)], or in its simplified formulation, Rd = Jc * [2 * F(t1) - RTL].</p><p>The critical vulnerability of the Case Method is that Jc is not a fundamental material property; it is an empirical, lumped-parameter correlation factor that varies wildly across geotechnical formations, pile types, and driving velocities. In clean coarse gravels and dense sands, Jc ranges from 0.05 to 0.15. In silty clays, Jc rises to 0.25 to 0.45. In highly plastic, soft marine clays (such as Bangkok soft clay or coastal alluvial deltas), Jc frequently exceeds 0.50 to 0.70 due to massive radiation damping and viscous pore fluid drag.</p><p>On global jobsites, inexperienced or commercial testing operators frequently engage in arbitrary &#x27;Jc tuning&#x27;—manually dialling the Jc knob from 0.30 to 0.60 on the testing console until the displayed static capacity matches the project&#x27;s specified design target. A shift of just 0.15 in the chosen Jc can swing the reported static capacity by 25% to 45% (thousands of kilonewtons on megaton piles). ASTM D4945 §6.2 and ISO 22477-4 strictly forbid accepting raw Case Method readouts for contractual pile acceptance unless Jc has been calibrated directly against full CAPWAP numerical signal matching or localized static load test benchmark data.</p><figure class="insight-body-figure"><img src="/assets/images/insights/pda-wave-mechanics-case-method-formulation.webp" alt="Engineering schematic diagram of High-Strain PDA Wave Mechanics, Force-Velocity Proportionality, and Case Damping Jc Sensitivity Analysis" width="1100" height="680" loading="lazy" decoding="async"><figcaption><span class="figure-caption">One-dimensional wave mechanics and the Case Method formulation: Real-time force F(t) and impedance-velocity Z*v(t) proportionality, skin friction divergence, toe response return, and parametric capacity sensitivity across soil-dependent Case damping factors Jc under ASTM D4945-20. (Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.)</span><span class="figure-declaration">Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.</span></figcaption></figure><ul class="insight-source-links"><li><a href="https://www.dfi.org/" rel="noopener noreferrer">Deep Foundations Institute (DFI) Dynamic Testing Quality Standards</a></li></ul></section><section class="insight-section"><h2>CAPWAP numerical signal matching: Soil model deconvolution and uniqueness verification</h2><p>To eliminate the arbitrary subjectivity of empirical Jc selection, the global engineering consensus mandates CAPWAP (Case Pile Wave Analysis Program) numerical signal matching. CAPWAP models the foundation pile as a system of discrete continuous bar elements (lumped masses m_i connected by elastic springs k_i) embedded in an interactive geotechnical continuum modeled by non-linear spring-slider resistance elements (static capacity R_ui and elastic quake q_i) coupled in parallel with Smith viscous dashpots (damping coefficient J_si).</p><p>The analysis enforces an inverse boundary value problem: the measured particle velocity time history v_m(t) is applied as an upward kinematic boundary excitation to the pile head model. The numerical wave equation is integrated over time, and the computed pile-head force time history F_c(t) is compared against the actual measured force F_m(t). The software systematically adjusts the skin friction distribution along each pile segment, the toe end-bearing capacity (R_toe), the Smith damping parameters, and the soil quakes until the computed curve converges onto the measured curve.</p><p>Quality acceptance is governed by the Match Quality (MQ) metric: MQ = sum(|F_m(t) - F_c(t)|) / sum(F_m(t)). In accordance with ASTM D4945-20 and ISO 22477-4:2018, an acceptable match requires MQ &lt;= 2.5 for precast concrete and steel piles, and MQ &lt;= 3.0 for large-diameter cast-in-place bored shafts. Furthermore, forensic auditors must verify mathematical uniqueness: because over 40 soil parameters are adjusted against a single impact record, analysts can erroneously match curves by substituting unrealistically high toe radiation damping for genuine static end bearing. An auditable CAPWAP report must prove signal convergence across at least three consecutive hammer blows with net pile set per blow exceeding 2.0 mm to confirm full geotechnical mobilization.</p><figure class="insight-body-figure"><img src="/assets/images/insights/pda-capwap-signal-matching-soil-model.webp" alt="Engineering schematic diagram of CAPWAP Discretized 1D Wave Model, Numerical Signal Matching Convergence, and Deconvoluted Resistance Profile" width="1100" height="680" loading="lazy" decoding="async"><figcaption><span class="figure-caption">CAPWAP numerical deconvolution framework: 1D lumped-mass pile-soil wave equation model, iterative force-matching convergence achieving Match Quality MQ &lt; 2.5, and deconvoluted shaft skin friction versus toe end-bearing capacity distribution under ASTM D4945 and ISO 22477-4. (Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.)</span><span class="figure-declaration">Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.</span></figcaption></figure><ul class="insight-source-links"><li><a href="https://www.piledrivers.org/" rel="noopener noreferrer">Pile Driving Contractors Association (PDCA) High Strain Dynamic Testing Guide</a></li></ul></section><section class="insight-section"><h2>Time-dependent soil behavior: End-of-drive (EOD) vs. restrike (BOR) setup and relaxation</h2><p>A major source of contractual litigation in foundation testing is the stark divergence between End-of-Drive (EOD) capacity and Beginning-of-Restrike (BOR) capacity. Foundation piles installed by driving or impact-assisted vibratory hammers fundamentally alter the state of surrounding subsoils. In saturated cohesive soils (marine clays, deltaic silts, and soft clay shales common across Bangkok, Rayong EEC, and the coastal Gulf of Thailand), the rapid volume displacement of pile installation creates intense excess pore water pressure (+Delta u).</p><p>This positive excess pore pressure reduces effective overburden and interface confining stresses (sigma&#x27; = sigma - u) to near-zero levels, causing severe remolding and reducing soil shear resistance during active driving. As a direct consequence, high-strain PDA testing performed immediately at EOD captures heavily degraded skin friction. Depending on the soil&#x27;s plasticity index, the long-term static capacity gain (soil setup factor F_setup = R_static(BOR) / R_static(EOD)) ranges from 1.8 to 3.5 over a 7 to 28-day pore pressure dissipation timeline. Accepting an EOD test as the final capacity assessment routinely leads to catastrophic over-design, unnecessary pile lengthening, or false contractor disputes.</p><p>Conversely, in dense saturated fine sands, inorganic silts, and weathered sedimentary rocks (such as calcarenite or weathered shale), the reverse phenomenon occurs: dilatancy. High-shear dynamic driving forces tightly interlocked sand grains to dilate, generating temporary negative pore water pressures (-Delta u) that artificially boost effective confining stress and friction during driving. Within hours to days, groundwater recharges the dilation zone, negative pore pressures dissipate, and the pile undergoes severe relaxation loss (up to 30% to 45% reduction in ultimate capacity). ISO 22477-4:2018 and ASTM D4945 mandate that in dilatant or cohesive formations, definitive dynamic capacity verification must be conducted during Restrike (BOR) after a minimum waiting period: 24 hours for coarse gravels, 3 to 7 days for silts/sands, and 14 to 28 days for plastic marine clays.</p><figure class="insight-body-figure"><img src="/assets/images/insights/pda-eod-vs-bor-setup-relaxation-mechanisms.webp" alt="Engineering schematic diagram of Time-Dependent Bearing Phenomena: Pore Water Pressure Dissipation, Soil Setup Factor, and Dilatant Relaxation Hazards" width="1100" height="680" loading="lazy" decoding="async"><figcaption><span class="figure-caption">Time-dependent soil mechanics in dynamic pile testing: Excess pore water pressure dissipation driving long-term positive setup (F_setup = 1.8 to 3.2) in marine clays versus catastrophic relaxation loss in dilatant dense silts across restrike timelines under ASTM D4945 §6.3 and ISO 22477-4:2018. (Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.)</span><span class="figure-declaration">Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.</span></figcaption></figure><ul class="insight-source-links"><li><a href="https://www.en-standard.eu/din-en-1997-1-eurocode-7-geotechnical-design-part-1-general-rules/" rel="noopener noreferrer">EN 1997-1:2004 Eurocode 7: Geotechnical Design - General Rules</a></li></ul></section><section class="insight-section"><h2>Dynamic tensile stress cracking in soft strata and hammer cushion engineering</h2><p>While foundation piles are designed primarily to carry axial compressive service loads, the installation and high-strain dynamic testing phase subjects the pile shaft to severe transient tensile stress waves. In layered strata where deep bearing piles must penetrate thick, soft upper deposits (such as the 12 m to 18 m Bangkok soft marine clay layer) before reaching dense bearing sand, the incident compressive stress wave travels downward with minimal skin resistance attenuation.</p><p>When this downward compressive stress wave encounters low shaft resistance or a free-boundary condition at the toe prior to seating in hardpan, boundary continuity dictates that the compressive wave reflects as an upward-traveling tensile stress wave: F_tens(x) = 0.5 * [F_down(x) - Z * v_down(x)]. As the upward tensile wave overlaps with the trailing tail of the downward compressive wave, peak net tensile stresses develop at mid-depth (typically between 0.3L and 0.6L along the shaft).</p><p>If dynamic tensile stresses exceed the structural tensile capacity of the pile—governed by concrete tensile strength (f_ct = 0.62 * sqrt(f&#x27;c)) plus effective precompression stress (sigma_pe) in prestressed spun piles (PHC)—transverse horizontal cracking, segment joint weld tearing, or catastrophic shaft snapping occurs during testing. In accordance with ASTM D4945 §7.2, ACI 543R-20, and AASHTO LRFD specifications, dynamic tension must be strictly limited to sigma_tens &lt;= sigma_pe + 0.25 * sqrt(f&#x27;c) (for prestressed concrete) and sigma_tens &lt;= 0.70 * f_y (for structural steel).</p><p>To mitigate dynamic tension cracking, AN-THAI enforces three mandatory jobsite control measures: First, optimize hammer cushion thickness and elasticity. Installing a 100 mm to 150 mm fresh plywood or composite Micarta cushion extends the impact rise time (t_r &gt; 2L/c), broadening the compressive wave and allowing incident and reflected waves to cancel out tension. Second, throttle ram drop height to 300 mm to 500 mm during early driving through soft layers, increasing to full operating stroke only when the toe reaches bearing strata. Third, configure real-time PDA console alarms set at 90% of permissible compressive (0.85 * f&#x27;c - sigma_pe) and tensile stress thresholds to mandate immediate ram throttle adjustment upon early warning.</p><figure class="insight-body-figure"><img src="/assets/images/insights/pda-tensile-stress-cracking-cushion-mitigation.webp" alt="Engineering schematic diagram of Dynamic Tensile Stress Wave Reflections, Mid-Depth Shaft Cracking, and Hammer Cushion Engineering Controls" width="1100" height="680" loading="lazy" decoding="async"><figcaption><span class="figure-caption">Dynamic tensile stress wave mechanics and mitigation framework: Free-boundary tension wave reflections in soft superficial soils, shaft tension crack formation, and hammer cushion thickness/drop-height throttling controls under ASTM D4945 §7.2 and ACI 543R-20. (Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.)</span><span class="figure-declaration">Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.</span></figcaption></figure><ul class="insight-source-links"><li><a href="https://www.concrete.org/store/productdetail.aspx?ItemID=543R20" rel="noopener noreferrer">ACI 543R-20: Guide to Design, Manufacture, and Installation of Concrete Piles</a></li><li><a href="https://www.iso.org/standard/66912.html" rel="noopener noreferrer">ISO/IEC 17025:2017: General Requirements for the Competence of Testing and Calibration Laboratories</a></li></ul></section>
+</div>
+<section class="insight-faq"><h2>Frequently asked questions</h2><div class="faq-list"><details open><summary>Why does adjusting the Case damping factor Jc create major contractual disputes in high-strain PDA testing?</summary><p>The Case Method calculates static capacity by subtracting a dynamic damping force proportional to Jc: R_static = RTL - Jc * [Z*v_toe + (F_toe - RTL)]. Because Jc is an empirical correlation factor rather than a measured soil constant, arbitrarily tuning Jc from 0.35 to 0.60 on-site alters computed static capacity by 30% to 50%. Under ASTM D4945 and ISO 22477-4, contractual capacity acceptance must be based on rigorous CAPWAP numerical signal matching or local static load test calibrations, not arbitrary Jc tuning.</p></details><details open><summary>How does CAPWAP signal matching deconvolve shaft friction from toe resistance, and what is an acceptable Match Quality?</summary><p>CAPWAP models the pile as discrete elastic segments embedded in non-linear spring-slider resistance elements and Smith viscous dashpots. By applying measured velocity as a kinematic boundary condition, it iteratively adjusts shaft friction, toe resistance, soil quakes, and damping parameters until the computed force wave matches the measured force wave. An acceptable solution requires Match Quality MQ &lt;= 2.5 (MQ &lt;= 3.0 for bored piles), verified across multiple consecutive blows with net pile set &gt; 2.0 mm per blow.</p></details><details open><summary>What is the difference between End-of-Drive (EOD) and Beginning-of-Restrike (BOR) testing in soft cohesive soils?</summary><p>During active driving in saturated clays and silts, rapid soil displacement creates high excess pore water pressure (+Delta u), reducing effective stress and temporarily degrading shaft resistance. Testing at EOD captures this remolded, weakened state. Over 7 to 28 days, pore pressure dissipates and thixotropic soil regain occurs, producing a substantial capacity gain (setup factor 1.8 to 3.5). Final capacity acceptance in cohesive soils must be conducted during Restrike (BOR) to capture true service capacity.</p></details><details open><summary>How do tensile stress waves damage concrete piles during dynamic testing, and how can they be mitigated?</summary><p>When an impact wave travels through a pile embedded in soft upper soils with low resistance, the compressive wave reflects from the free or soft boundary as a severe upward tensile wave. If peak tension exceeds the concrete tensile strength plus effective prestress, transverse cracking occurs. Mitigation requires installing fresh 100mm-150mm plywood cushions to extend wave rise time (t_r &gt; 2L/c), throttling ram drop height in soft layers, and configuring real-time PDA alarms at 90% of code stress limits.</p></details></div></section>
+<aside class="insight-related"><h2>Related articles</h2><ul class="insight-related-list"><li><a href="/insights/static-pile-load-test-slt-reaction-frame-anchor-pile-failure-reference-beam-distortion.html"><span>High-Capacity Static Pile Load Testing (SLT): Reaction Frames, Anchor Pull-Out, Reference Beam Thermal Deflection, and Clearance Geometry</span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/insights/global-foundation-full-spectrum-engineering-inspection.html"><span>Global Foundation &amp; Full-Spectrum Engineering Inspection: Technical Field Manual &amp; Global Practice Guide</span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/insights/bored-pile-csl-testing-tube-debonding-anomaly-thailand.html"><span>Why CSL Sonic Logging Shows False Defects in Bangkok Bored Piles: The Acoustic Tube Debonding Trap</span><span class="arrow" aria-hidden="true">→</span></a></li></ul></aside>
+<section class="insight-cta">
+<div class="insight-cta__eyebrow">Engineering Discussion</div>
+<h2>Discuss your project</h2>
+<p>Submit your driving records, blow counts, soil boring logs, and raw PDA force-velocity data. AN-THAI provides independent CAPWAP signal matching, Case Jc calibration, and ASTM D4945 / ISO 22477-4 compliance arbitration.</p>
+<p><a class="btn primary" href="/contact.html?type=engineering#enquiry-form">Consult on high-strain dynamic pile testing &amp; CAPWAP analysis</a></p><div class="insight-direct-actions"><a class="direct-link direct-link--whatsapp" href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer" aria-label="Contact AN-THAI on WhatsApp">WhatsApp +66 90 292 1749</a><a class="direct-link direct-link--line" href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow" aria-label="Contact AN-THAI on LINE">LINE Direct</a><a class="direct-link direct-link--wechat" href="/contact.html#direct-qr" aria-label="WeChat QR code for AN-THAI">WeChat (James2021)</a><a class="direct-link direct-link--email" href="mailto:info@an-thai.com">Email info@an-thai.com</a></div>
+</section>
+</article>
+</main>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <span class="footer-brand">
+            <span class="brand-mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="28" height="28" loading="lazy" decoding="async"></span>
+            <strong style="font-size:13px;">AN-THAI ENGINEERING COMPANY LIMITED</strong>
+          </span>
+        <div class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;">
+          <a href="/insights/index.html" data-i18n="navInsights">Insights</a>
+          <a href="tel:+66902921749">+66 90 292 1749</a>
+          <a href="mailto:info@an-thai.com">info@an-thai.com</a>
+          <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow">LINE</a>
+          <a href="/contact.html#direct-qr" data-i18n="navWeChatQr">WeChat</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footerCopy">© 2026 AN-THAI Engineering Company Limited · Substructure to Superstructure</span>
+        <span class="mono">Bangkok, Thailand</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="bottom-bar" role="region" aria-label="Direct inquiry bar">
+    <div class="container bottom-bar-inner">
+      <div class="bottom-bar-text">
+        <span id="bottomBarStatusText" data-i18n="bottomBarOffline">Direct Engineering Inquiry · info@an-thai.com · +66 90 292 1749</span>
+      </div>
+      <button id="bottomBarDeskBtn" type="button" class="btn btn-dark" style="padding:7px 14px;font-size:11px;flex-shrink:0;" data-open-desk="" data-i18n="bottomBarBtnOffline">Request a Quote / Inquiry →</button>
+    </div>
+  </div>
+
+  <div id="deskDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerHeading" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="drawerHeading" style="font-weight:800;font-size:14px;" data-i18n="drawerTitle">AN-THAI · Inquiry Desk</span>
+          </div>
+          <div id="drawerStatusText" class="mono" style="font-size:10px;color:#fcd34d;margin-top:4px;" data-i18n="drawerStatusOffline">Direct Structured Inquiry · Bangkok Engineering Team</div>
+        </div>
+        <button id="drawerCloseBtn" type="button" class="drawer-close" aria-label="Close drawer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <div class="drawer-body">
+        <div id="drawerOfflineView" class="drawer-stack">
+          <div class="notice-box is-neutral">
+            <strong style="display:block;margin-bottom:4px;" data-i18n="drawerOfflineTitle">Send a Structured Technical Brief</strong>
+            <span data-i18n="drawerOfflineBody">Complete this structured brief to open an email to info@an-thai.com, reach us via WhatsApp (+66 90 292 1749), or copy your specification brief.</span>
+          </div>
+          <div class="field">
+            <label for="drawerRoute" data-i18n="fRoute">Business Unit</label>
+            <select id="drawerRoute">
+              <option value="01 Foundation Testing &amp; Geotech" data-i18n="fRoute1">01 Foundation Testing &amp; Geotech</option>
+              <option value="02 Buyer-Side Steel Procurement Agency" data-i18n="fRoute2">02 Buyer-Side Steel Procurement Agency</option>
+              <option value="03 Powder-Process Equipment" data-i18n="fRoute3">03 Powder-Process Equipment</option>
+              <option value="04 Field Testing Instruments" data-i18n="fRoute4">04 Field Testing Instruments</option>
+            </select>
+          </div>
+          <div class="field"><label for="drawerLoc" data-i18n="fLoc">Project Location</label><input id="drawerLoc" type="text" data-i18n-ph="fLocPh" placeholder="Rayong EEC / Bangkok / Port"></div>
+          <div class="field"><label for="drawerContact" data-i18n="fContact">Email or Phone / WhatsApp *</label><input id="drawerContact" type="text" data-i18n-ph="fContactPh" placeholder="name@company.com / +66..."></div>
+          <div class="field"><label for="drawerNotes" data-i18n="fNotes">Technical Requirements &amp; Schedule *</label><textarea id="drawerNotes" rows="3" data-i18n-ph="fNotesPh" placeholder="Standards, drawing status, or target timeline..."></textarea></div>
+          <div id="drawerFeedback" class="notice-box" hidden role="status" aria-live="polite"></div>
+          <button id="drawerEmailBtn" type="button" class="btn btn-accent btn-full" data-i18n="drawerSendEmail">Open Email (info@an-thai.com) →</button>
+          <button id="drawerCopyBtn" type="button" class="btn btn-outline btn-full" data-i18n="drawerCopyBrief">Copy Structured Brief</button>
+          <div class="drawer-channels">
+            <div class="drawer-channels-label" data-i18n="drawerChannelsTitle">Direct Channels · Scan or Tap</div>
+            <div class="drawer-msg-links">
+              <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="padding:7px 10px;font-size:11px;">WhatsApp</a>
+              <a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-line" style="padding:7px 10px;font-size:11px;">LINE</a>
+            </div>
+            <div class="drawer-qr-grid">
+              <a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow" class="qr-mini-card">
+                <div class="qr-mini-frame"><img src="/assets/images/contact-line-qr.webp" alt="LINE QR code for AN-THAI Engineering" width="600" height="600" loading="lazy"></div>
+                <span class="qr-mini-title">LINE</span>
+                <span class="qr-mini-sub" data-i18n="lineActionLabel">Open LINE →</span>
+              </a>
+              <a href="/assets/images/contact-wechat-qr.webp" target="_blank" rel="noopener noreferrer" class="qr-mini-card">
+                <div class="qr-mini-frame"><img src="/assets/images/contact-wechat-qr.webp" alt="WeChat QR code for AN-THAI Engineering (James2021)" width="600" height="600" loading="lazy"></div>
+                <span class="qr-mini-title"><span data-i18n="wechatLabel">WeChat</span> · James2021</span>
+                <span class="qr-mini-sub" data-i18n="qrWechatHint">Scan QR in WeChat</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div id="drawerLiveView" class="drawer-stack" hidden>
+          <div id="liveMessagesMount" class="live-messages"></div>
+          <div id="liveFeedback" class="notice-box" hidden role="status" aria-live="polite"></div>
+          <div class="live-toolbar">
+            <button id="liveHandoffBtn" type="button" class="btn btn-dark" style="padding:7px 12px;font-size:11px;" data-i18n="liveHandoffBtn">Request Human Engineer</button>
+            <button id="liveRefreshBtn" type="button" class="btn btn-outline" style="padding:7px 12px;font-size:11px;" data-i18n="liveRefreshBtn">Refresh</button>
+            <button id="liveClearBtn" type="button" class="btn btn-outline" style="padding:7px 12px;font-size:11px;" data-i18n="liveClearBtn">New Session</button>
+          </div>
+          <form id="liveClaimForm" style="display:flex;gap:6px;">
+            <label for="liveClaimEmail" class="sr-only">Email</label>
+            <input id="liveClaimEmail" type="email" style="flex:1;padding:8px 10px;border:1px solid var(--line-soft);font-size:12px;background:#fff;" data-i18n-ph="liveClaimPh" placeholder="Email to save history (optional)">
+            <button type="submit" class="btn btn-outline" style="padding:8px 12px;font-size:11px;" data-i18n="liveClaimBtn">Save Thread</button>
+          </form>
+        </div>
+      </div>
+      <div id="drawerLiveFooter" class="drawer-footer" hidden>
+        <form id="liveMessageForm" style="display:flex;gap:8px;">
+          <label for="liveMsgInput" class="sr-only">Message</label>
+          <input id="liveMsgInput" type="text" style="flex:1;padding:9px 12px;border:1px solid var(--line-soft);font-size:13px;" data-i18n-ph="liveInputPh" placeholder="Write a message...">
+          <button type="submit" class="btn btn-dark" style="padding:9px 14px;" data-i18n="liveSendBtn">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/js/i18n-data.js"></script>
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>

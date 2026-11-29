@@ -7,7 +7,7 @@ import re
 import os
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ['index', 'testing', 'steel-procurement', 'powder-equipment', 'testing-instruments', 'about', 'contact', 'insights', 'services', 'equipment', 'portfolio', '404']
+PAGES = ['index', 'testing', 'steel-procurement', 'cement-mining-equipment', 'powder-equipment', 'testing-instruments', 'about', 'contact', 'insights', 'services', 'equipment', 'portfolio', '404']
 
 # Load legacy translations.txt if present
 MAP = {}
@@ -32,7 +32,7 @@ if i18n_js_path.is_file():
         except Exception as e:
             print(f'Warning: failed to parse i18n-data.js: {e}')
 
-IDENTITY = {'AT', 'AN-THAI', 'AN-THAI ENGINEERING', 'AN-THAI ENGINEERING COMPANY LIMITED', 'AN-THAI Engineering Company Limited', 'info@an-thai.com', 'anthaicheng@gmail.com', '+66 90 292 1749', '+66-90-292-1749', 'Bangkok, Thailand'}
+IDENTITY = {'AT', 'AN-THAI', 'AN-THAI ENGINEERING', 'AN-THAI ENGINEERING COMPANY LIMITED', 'AN-THAI Engineering Company Limited', 'info@an-thai.com', '+66 90 292 1749', '+66-90-292-1749', 'Bangkok, Thailand'}
 LABELS = {'en': ['Language', 'Close menu', 'Open menu'], 'zh': ['语言', '关闭菜单', '打开菜单'], 'th': ['ภาษา', 'ปิดเมนู', 'เปิดเมนู']}
 
 def url(lang, page):
@@ -145,6 +145,11 @@ class Localizer(HTMLParser):
                 attrs_dict['content'] = self.tr(attrs_dict['content'])
             if kind == 'og:url': attrs_dict['content'] = url(self.lang, self.page)
             if kind == 'og:locale': attrs_dict['content'] = {'en':'en_TH','zh':'zh_CN','th':'th_TH'}[self.lang]
+            if attrs_dict.get('http-equiv', '').lower() == 'refresh' and self.lang != 'en':
+                ref_val = attrs_dict.get('content', '')
+                m_ref = re.match(r'^(\d+\s*;\s*url=)/([^/].*)$', ref_val, re.I)
+                if m_ref:
+                    attrs_dict['content'] = f'{m_ref.group(1)}/{self.lang}/{m_ref.group(2)}'
 
         if tag == 'link' and attrs_dict.get('rel') == 'canonical':
             attrs_dict['href'] = url(self.lang, self.page)

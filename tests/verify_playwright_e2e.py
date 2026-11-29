@@ -50,6 +50,7 @@ PAGES = [
     "insights/pit-pretest-site-readiness-owner-checklist.html",
     "insights/static-load-vs-pda-thailand-pile-capacity.html",
     "insights/pile-integrity-test-report-review-checklist.html",
+    "insights/static-pile-load-test-slt-reaction-frame-anchor-pile-failure-reference-beam-distortion.html",
 ]
 VIEWPORTS = [390, 768, 1024, 1440]
 CONTACT_PAGES = ["contact.html", "zh/contact.html", "th/contact.html"]

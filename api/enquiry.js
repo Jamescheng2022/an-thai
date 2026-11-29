@@ -30,6 +30,31 @@ function stripHeaderBreaks(val) {
   return String(val || '').replace(/[\r\n]+/g, ' ').trim();
 }
 
+
+// Safe diagnostics: never log the key, headers, contact details or the request body.
+const SAFE_ERR_CODES = new Set([
+  'ENOTFOUND', 'EAI_AGAIN', 'ECONNREFUSED', 'ECONNRESET', 'ETIMEDOUT', 'EPIPE', 'EHOSTUNREACH', 'ENETUNREACH',
+  'CERT_HAS_EXPIRED', 'UNABLE_TO_VERIFY_LEAF_SIGNATURE', 'DEPTH_ZERO_SELF_SIGNED_CERT', 'ERR_TLS_CERT_ALTNAME_INVALID',
+  'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_SOCKET', 'UND_ERR_INVALID_ARG',
+  'ERR_INVALID_CHAR', 'ERR_INVALID_HTTP_TOKEN', 'ERR_INVALID_ARG_TYPE', 'ERR_INVALID_ARG_VALUE',
+]);
+function safeCode(c) { return typeof c === 'string' && SAFE_ERR_CODES.has(c) ? c : (c ? 'OTHER' : null); }
+function classify(err) {
+  const name = err && err.name;
+  const code = (err && (err.cause && err.cause.code)) || (err && err.code);
+  const msg = String((err && err.message) || '');
+  if (name === 'TimeoutError' || name === 'AbortError' || code === 'UND_ERR_CONNECT_TIMEOUT' || code === 'ETIMEDOUT') return 'timeout';
+  if (code === 'ENOTFOUND' || code === 'EAI_AGAIN') return 'dns';
+  if (/CERT|TLS|SSL/.test(String(code || ''))) return 'tls';
+  if (code === 'ECONNREFUSED' || code === 'ECONNRESET' || code === 'EHOSTUNREACH' || code === 'ENETUNREACH' || code === 'UND_ERR_SOCKET') return 'network';
+  if (code === 'ERR_INVALID_CHAR' || /header|ByteString|invalid character/i.test(msg)) return 'key_or_header_format';
+  return 'unknown';
+}
+function keyShape(k) {
+  // Shape only, no characters of the key: length, expected prefix, any non-printable-ASCII present.
+  return { len: k.length, prefixOk: k.startsWith('re_'), nonAscii: /[^!-~]/.test(k) };
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
@@ -134,6 +159,7 @@ export default async function handler(req, res) {
     ? `[SR Notification ${srRequestId}]`
     : `[Resend Backup ${requestId}]`;
 
+  const t0 = Date.now();
   try {
     const mailRes = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -167,6 +193,7 @@ export default async function handler(req, res) {
       }),
     });
     if (!mailRes.ok) {
+      console.error(JSON.stringify({ evt: 'enquiry_resend_http', requestId, status: mailRes.status, class: mailRes.status === 401 || mailRes.status === 403 ? 'auth' : 'resend_rejected', ms: Date.now() - t0 }));
       return res.status(502).json({
         ok: false,
         delivered: false,
@@ -201,6 +228,11 @@ export default async function handler(req, res) {
       providerMessageId,
     });
   } catch (err) {
+    console.error(JSON.stringify({
+      evt: 'enquiry_resend_transport', requestId, ms: Date.now() - t0,
+      errName: (err && err.name) || null, errCode: safeCode(err && err.code), causeName: (err && err.cause && err.cause.name) || null,
+      causeCode: safeCode(err && err.cause && err.cause.code), class: classify(err), key: keyShape(resendKey), node: process.version,
+    }));
     const isTimeout = err && (err.name === 'TimeoutError' || err.name === 'AbortError');
     return res.status(isTimeout ? 504 : 502).json({
       ok: false,

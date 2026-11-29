@@ -35,7 +35,7 @@ def draw_header(draw, width, title, subtitle, tag="AN-THAI GEOTECHNICAL & FOUNDA
     draw.text((30, 45), title, font=f_title, fill="#f8fafc")
     draw.text((330, 20), subtitle, font=f_sub, fill="#94a3b8")
 
-def draw_footer(draw, width, height, note="Standards: ASTM D5882-16 (2024) | ISO 22477-4:2018 | EN 1997-1 | ASTM D4945 | ISO/IEC 17025"):
+def draw_footer(draw, width, height, note="Standards: ASTM D5882-16 (2024) | EN 1997-1 / EN 1536 | ASTM D4945 | ISO/IEC 17025"):
     draw.rectangle([0, height - 38, width, height], fill="#0f172a")
     draw.rectangle([0, height - 39, width, height - 37], fill="#334155")
     f_foot = get_font(12, bold=False)
@@ -141,7 +141,7 @@ def generate_cover():
     make_card(draw, [480, 110, 1160, 280], fill="#1e293b", outline="#334155")
     draw.text((500, 125), "TRAP 1: THE SHALLOW BULBING IMPEDANCE PAIR MISINTERPRETATION", font=f_sub, fill="#f87171")
     draw_wrapped_text(draw,
-        "When an incident compressive stress wave enters an enlarged cross-section (Z2 > Z1, bulbing), it reflects a downward tensile wave (negative velocity peak). Upon exiting back to nominal diameter (Z3 < Z2), it reflects a sharp upward compressive wave (positive velocity peak). Inexperienced testing firms misclassify this second positive peak as an isolated structural necking or crack, triggering unjustified pile rejections or costly forensic coring.",
+        "When an incident compressive stress wave enters an enlarged cross-section (Z2 > Z1, bulbing), it reflects an upward-traveling compressive wave (negative velocity peak -Δv). Upon exiting back to nominal diameter (Z3 < Z2), it reflects an upward-traveling tensile wave (positive velocity peak +Δv). Inexperienced testing firms misclassify this second positive velocity peak as an isolated structural necking or crack, triggering unjustified pile rejections or costly forensic coring.",
         (500, 155), 630, get_font(12), "#cbd5e1", line_spacing=3)
     
     # Mini wave graphic inside Card 1
@@ -205,7 +205,7 @@ def generate_figure_1():
     
     draw_header(draw, w, "STRESS WAVE MECHANICS & ACOUSTIC IMPEDANCE BOUNDARY TRANSITIONS",
                 "Mathematical Principles of 1D Wave Equation, Reflection (R) and Transmission (T)",
-                tag="ASTM D5882 / ISO 22477-4 THEORY")
+                tag="ASTM D5882 / WAVE MECHANICS THEORY")
     
     # Formula bar across top (y: 105 to 165)
     make_card(draw, [30, 105, 1070, 165], fill="#131c2e", outline="#0284c7")
@@ -409,7 +409,7 @@ def generate_figure_3():
     
     draw_header(draw, w, "ACOUSTIC ENERGY SHADOWING: MULTI-REFLECTION TRAPPING & DEEP MASKING",
                 "How High Soil Damping and Shallow Discontinuities Conceal Catastrophic Defects",
-                tag="ASTM D5882 / ISO 22477-4 ATTENUATION LIMITS")
+                tag="ASTM D5882 ATTENUATION LIMITS")
     
     # Left: Physical Energy Budget Model (x: 30 to 480)
     make_card(draw, [30, 105, 480, 620], fill="#1e293b", outline="#334155")
@@ -487,7 +487,7 @@ def generate_figure_3():
     
     # Bottom Standard Mandate
     make_card(draw, [525, 525, 1055, 605], fill="#131c2e", outline="#0284c7")
-    draw.text((540, 535), "ISO 22477-4 & ASTM D5882 MANDATORY STANDARD CLAUSE:", font=get_font(10, bold=True), fill="#38bdf8")
+    draw.text((540, 535), "ASTM D5882 & AN-THAI QA MANDATORY STANDARD CLAUSE:", font=get_font(10, bold=True), fill="#38bdf8")
     draw_wrapped_text(draw,
         "'Where high surface resistance, impedance changes, or high length-to-diameter ratios (L/D > 30) preclude clear pile toe identification, the test is INCONCLUSIVE. Low-strain testing cannot confirm integrity beneath major impedance changes.'",
         (540, 555), 495, get_font(10, bold=False), "#f1f5f9", line_spacing=2)

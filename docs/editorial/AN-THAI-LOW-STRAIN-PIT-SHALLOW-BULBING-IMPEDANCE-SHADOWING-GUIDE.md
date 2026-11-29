@@ -4,13 +4,13 @@
 **Classification**: Geotechnical Engineering Field Manual & Forensic Practice Guide  
 **Author**: AN-THAI Engineering Technical Directorate  
 **Date of Release**: 2026-11-28  
-**Standards Compliance**: ASTM D5882-16 (Reapproved 2024) | ISO 22477-4:2018 | EN 1997-1 (Eurocode 7) | EN 1536:2010 | ASTM D4945-20 | ASTM D6760-19 | ASTM C42/C42M | ISO/IEC 17025:2017  
+**Standards Compliance**: ASTM D5882-16 (Reapproved 2024) | NF P94-160-2 | EN 1997-1 (Eurocode 7) | EN 1536:2010 | ASTM D4945-20 | ISO 22477-4:2018 (Dynamic Testing Escalation) | ASTM C42/C42M | ISO/IEC 17025:2017  
 
 ---
 
 ## 1. Executive Summary & The Global Integrity Testing Landscape
 
-Low-strain impact integrity testing (variously designated as the Sonic Echo [SE], Impulse Response [IR], or Pile Integrity Test [PIT]) is globally deployed as the primary, high-volume quality assurance screen for deep foundation elements. Governed internationally by **ASTM D5882-16 (Reapproved 2024)**, **ISO 22477-4:2018**, and **Eurocode 7 (EN 1997-1 / EN 1536)**, hundreds of thousands of bored cast-in-place shafts, continuous flight auger (CFA) piles, and driven precast concrete elements are evaluated annually across Southeast Asia, the Middle East, Europe, and the Americas.
+Low-strain impact integrity testing (variously designated as the Sonic Echo [SE], Impulse Response [IR], or Pile Integrity Test [PIT]) is globally deployed as the primary, high-volume quality assurance screen for deep foundation elements. Governed internationally by **ASTM D5882-16 (Reapproved 2024)**, **Eurocode 7 (EN 1997-1 / EN 1536)**, and French standard **NF P94-160-2** (with escalation to dynamic load testing under **ISO 22477-4** / **ASTM D4945**), hundreds of thousands of bored cast-in-place shafts, continuous flight auger (CFA) piles, and driven precast concrete elements are evaluated annually across Southeast Asia, the Middle East, Europe, and the Americas.
 
 The testing methodology is fundamentally elegant: a small hand-held impact device (typically an instrumented or non-instrumented hammer weighing 0.5 kg to 1.5 kg with an engineered nylon, polyurethane, or aluminum striking tip) delivers a light axial blow to the prepared, sound concrete pile head. The impact generates a low-strain elastic compression stress wave ($\epsilon < 10^{-5}$) that propagates downward along the pile shaft at bar wave velocity $c = \sqrt{E/\rho}$ (typically $3,500\text{ m/s}$ to $4,200\text{ m/s}$). High-sensitivity piezoelectric accelerometers or geophones temporarily bonded to the pile top record the particle velocity response $V(t) = \int a(t) dt$.
 
@@ -120,9 +120,9 @@ This signal amplitude is often smaller than ambient site vibrations (traffic, ne
 
 Unskilled operators routinely apply aggressive exponential amplification functions ($G(t) = \exp(k \cdot t)$) to artificially resurrect deep signals. However, exponential gain amplifies both noise and the tail-end reverberations of the shallow bulb, producing a chaotic, undulating baseline that conceals the true defect signature.
 
-### 4.3 ASTM D5882 & ISO 22477-4 Testing Limits Mandate
-ASTM D5882-16 §5.2 and ISO 22477-4:2018 explicitly recognize this fundamental limitation:
-> *"A low-strain integrity test does not provide definitive information regarding the pile cross-section or concrete quality below a major impedance change or below depths where the signal-to-noise ratio is insufficient. Where a clear pile toe reflection cannot be identified in a slender pile ($L/D > 30$) or beneath significant impedance variations, the test must be reported as INCONCLUSIVE (Category D), not as Intact (Category A)."*
+### 4.3 ASTM D5882 Standard Limitations & AN-THAI Inconclusive Classification Policy
+ASTM D5882-16 §5.2 explicitly recognizes this fundamental limitation:
+> *"A low-strain integrity test does not provide definitive information regarding the pile cross-section or concrete quality below a major impedance change or below depths where the signal-to-noise ratio is insufficient. Where a clear pile toe reflection cannot be identified in a slender pile ($L/D > 30$) or beneath significant impedance variations, the test must be reported as INCONCLUSIVE (Category D under AN-THAI QA policy), not as Intact (Category A)."*
 
 Certifying an inconclusive, shadowed test record as an unqualified "Pass" violates international standards and exposes the testing organization and developer to catastrophic geotechnical liability.
 

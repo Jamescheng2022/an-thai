@@ -227,7 +227,6 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
           </div>
         </div>
         <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
-        <a href="{prefix}/cases/index.html" data-page-id="cases" data-i18n="navCases">{tr("navCases", "Engineering Experience")}</a>
         <a href="{prefix}/about.html" data-page-id="about" data-i18n="navAbout">{tr("navAbout", "About")}</a>
         <a href="{prefix}/contact.html" data-page-id="contact" data-i18n="navContact">{tr("navContact", "Contact")}</a>
       </nav>
@@ -254,7 +253,6 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
         <a href="{prefix}/testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">{tr("svcMenu4", "Testing & Measurement Equipment")}</a>
       </div>
       <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
-      <a href="{prefix}/cases/index.html" data-page-id="cases" data-i18n="navCases">{tr("navCases", "Engineering Experience")}</a>
       <a href="{prefix}/about.html" data-page-id="about" data-i18n="navAbout">{tr("navAbout", "About")}</a>
       <a href="{prefix}/contact.html" data-page-id="contact" data-i18n="navContact">{tr("navContact", "Contact")}</a>
     </nav>

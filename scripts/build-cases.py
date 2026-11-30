@@ -175,7 +175,7 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
   <link rel="canonical" href="{canon}" />
   {alt_links}
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="{{"en":"en_TH","zh":"zh_CN","th":"th_TH"}}['{lang}']" />
+  <meta property="og:locale" content="{ {'en':'en_TH','zh':'zh_CN','th':'th_TH'}[lang] }" />
   <meta property="og:title" content="{e(title)}" />
   <meta property="og:description" content="{e(desc)}" />
   <meta property="og:url" content="{canon}" />

@@ -72,6 +72,9 @@ function applyReleaseFeatures(dir) {
     if (!html.includes('window.ANTHAI_FEATURES')) {
       html = html.replace(/<\/head>/i, `${featureScript}\n</head>`);
     }
+    // Projects are not ready for public navigation. Keep route and source intact.
+    // Remove legacy entry points from all generated/localized/article pages.
+    html = html.replace(/<a\b[^>]*\bdata-i18n=["']navCases["'][^>]*>[\s\S]*?<\/a>\s*/gi, '');
     if (features.aiCustomerService !== true) {
       for (const pattern of aiScriptTags) html = html.replace(pattern, '');
     }

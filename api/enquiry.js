@@ -38,6 +38,11 @@ const SAFE_ERR_CODES = new Set([
   'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_SOCKET', 'UND_ERR_INVALID_ARG',
   'ERR_INVALID_CHAR', 'ERR_INVALID_HTTP_TOKEN', 'ERR_INVALID_ARG_TYPE', 'ERR_INVALID_ARG_VALUE',
 ]);
+const SAFE_ERR_NAMES = new Set([
+  'Error', 'TypeError', 'AbortError', 'TimeoutError', 'SystemError', 'DOMException',
+  'ConnectTimeoutError', 'HeadersTimeoutError', 'SocketError', 'InvalidArgumentError', 'RequestAbortedError',
+]);
+function safeName(n) { return typeof n === 'string' && SAFE_ERR_NAMES.has(n) ? n : (n ? 'OTHER' : null); }
 function safeCode(c) { return typeof c === 'string' && SAFE_ERR_CODES.has(c) ? c : (c ? 'OTHER' : null); }
 function classify(err) {
   const name = err && err.name;
@@ -230,7 +235,7 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error(JSON.stringify({
       evt: 'enquiry_resend_transport', requestId, ms: Date.now() - t0,
-      errName: (err && err.name) || null, errCode: safeCode(err && err.code), causeName: (err && err.cause && err.cause.name) || null,
+      errName: safeName(err && err.name), errCode: safeCode(err && err.code), causeName: safeName(err && err.cause && err.cause.name),
       causeCode: safeCode(err && err.cause && err.cause.code), class: classify(err), key: keyShape(resendKey), node: process.version,
     }));
     const isTimeout = err && (err.name === 'TimeoutError' || err.name === 'AbortError');

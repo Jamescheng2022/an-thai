@@ -1,7 +1,7 @@
 {
   "slug": "pile-integrity-test-report-review-checklist",
   "title": "When a Pile Integrity Report Says “Pass” but the Waveform Looks Odd: Seven Questions",
-  "description": "Seven practical questions to assess a low-strain pile integrity report, trace source records, and choose an evidence-led next step.",
+  "description": "Seven practical questions for reviewing a low-strain pile integrity report, its source records and the evidence behind the conclusion.",
   "author": "AN-THAI Engineering",
   "date": "2026-10-28",
   "image": "assets/images/insights/pit-report-review-cover.svg",
@@ -152,6 +152,10 @@
     }
   ],
   "cta_route": "engineering",
-  "cta_label": "Discuss a pile-test report review",
-  "cta_note": "Please provide pile identifiers, drawings, the report, relevant field records and the question requiring engineering review. Scope and responsibilities are subject to project confirmation."
+  "cta_label": "Discuss a Pile-Test Report Review",
+  "cta_note": "Please provide pile identifiers, drawings, the report, relevant field records and the question requiring engineering review. Scope and responsibilities are subject to project confirmation.",
+  "title_zh": "桩身完整性报告写“合格”，但波形异常时：七个问题",
+  "title_th": "เมื่อรายงานความสมบูรณ์เสาเข็มระบุ “ผ่าน” แต่รูปคลื่นผิดปกติ: เจ็ดคำถาม",
+  "description_zh": "审查低应变完整性报告、原始记录及其结论依据的七个实用问题。",
+  "description_th": "เจ็ดคำถามสำหรับทบทวนรายงาน PIT บันทึกต้นทาง และหลักฐานที่สนับสนุนข้อสรุป"
 }

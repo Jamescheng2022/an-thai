@@ -11,6 +11,7 @@ import re
 import socketserver
 import threading
 from functools import partial
+from hashlib import sha256
 from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -120,6 +121,36 @@ def assert_static_release_surface():
         mailto_links = set(re.findall(r"mailto:[^\"'<>\s]+", html))
         assert mailto_links <= expected_mailto, f"Unexpected mailto target in {html_file}: {mailto_links}"
     print(f"PASS: {len(html_files)} HTML pages contain the release flag and no AI bridge script tags.")
+
+
+def check_credentials_locales(page, base_url):
+    page.goto(f"{base_url}/about.html", wait_until="networkidle")
+    fields = {
+        "en": ("en", "Juristic name"),
+        "zh": ("zh-CN", "法人名称"),
+        "th": ("th", "ชื่อนิติบุคคล"),
+    }
+    for lang, (html_lang, name_label) in fields.items():
+        page.locator(f'.lang-switch [data-language="{lang}"]').click()
+        assert page.locator("html").get_attribute("lang") == html_lang
+        dbd = page.locator(".credential-panel--dbd")
+        definitions = dbd.locator("dl").inner_text()
+        assert name_label in definitions and "??" not in definitions
+        assert dbd.locator("dl dt").count() == 7
+        assert all(value in definitions for value in ("0105568029775", "5,000,000.00", "71209"))
+        assert "DBD DataWarehouse+" in dbd.locator(".credential-source").inner_text()
+        assert dbd.locator(".credential-portal a").get_attribute("href") == "https://datawarehouse2.dbd.go.th/"
+        certificate = page.locator(".credential-preview")
+        assert certificate.locator("img").get_attribute("src") == certificate.get_attribute("href")
+        assert "3201/68" in certificate.locator("img").get_attribute("alt")
+
+    certificate_path = page.locator(".credential-preview").get_attribute("href")
+    response = page.request.get(f"{base_url}{certificate_path}")
+    assert response.ok
+    assert sha256(response.body()).hexdigest() == "5821c75b1aafdd74bf674fb6254ca52cfce667bbc940ca46fc771c692a7dd806"
+    page.locator('.lang-switch [data-language="en"]').click()
+    assert page.locator("html").get_attribute("lang") == "en"
+    print("PASS: About language controls, EN/ZH/TH DBD text and the original COE certificate bytes.")
 
 
 def check_contact_email(page, base_url):
@@ -329,6 +360,7 @@ def run_tests():
             assert page.locator("#mobileServicesPanel").is_visible()
             print("PASS: desktop services dropdown and mobile navigation remain functional.")
 
+            check_credentials_locales(page, base_url)
             page.unroute("**/api/sr-bridge*")
             check_contact_email(page, base_url)
             assert not console_errors, f"Console errors detected: {console_errors}"

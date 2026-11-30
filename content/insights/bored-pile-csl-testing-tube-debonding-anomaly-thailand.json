@@ -1,7 +1,7 @@
 {
   "slug": "bored-pile-csl-testing-tube-debonding-anomaly-thailand",
-  "title": "Why CSL Sonic Logging Shows False Defects in Bangkok Bored Piles: The Acoustic Tube Debonding Trap",
-  "description": "How thermal contraction causes CSL tube debonding anomalies in Bangkok bored piles, and how Thai engineers distinguish debonding from genuine defects.",
+  "title": "Why CSL Sonic Logging Can Show False Defects in Bangkok Bored Piles",
+  "description": "How thermal contraction can cause tube-debonding anomalies in CSL records, and how engineers distinguish them from genuine defects.",
   "author": "AN-THAI Engineering",
   "date": "2026-11-17",
   "image": "assets/images/insights/bored-pile-csl-debonding-cover.webp",
@@ -122,6 +122,10 @@
     }
   ],
   "cta_route": "engineering",
-  "cta_label": "Consult AN-THAI on CSL & bored pile testing",
-  "cta_note": "Submit your pile schedule, sonic logging waterfall logs, and borehole profiles to AN-THAI for independent acoustic diagnosis and defect verification."
+  "cta_label": "Discuss CSL and Bored Pile Testing",
+  "cta_note": "Submit your pile schedule, sonic logging waterfall logs, and borehole profiles to AN-THAI for independent acoustic diagnosis and defect verification.",
+  "title_zh": "为何曼谷钻孔灌注桩的 CSL 声波检测会出现伪缺陷",
+  "title_th": "เหตุใดการตรวจ CSL ในเสาเข็มเจาะกรุงเทพฯ อาจแสดงข้อบกพร่องเท็จ",
+  "description_zh": "热收缩如何造成 CSL 管壁脱空异常，以及工程师如何区分脱空与真实混凝土缺陷。",
+  "description_th": "การหดตัวจากความร้อนทำให้เกิดความผิดปกติจากการหลุดของท่อ CSL และวิธีที่วิศวกรแยกจากข้อบกพร่องคอนกรีตจริง"
 }

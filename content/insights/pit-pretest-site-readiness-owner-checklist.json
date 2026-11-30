@@ -1,7 +1,7 @@
 {
   "slug": "pit-pretest-site-readiness-owner-checklist",
-  "title": "Before Booking a Pile Integrity Test in Thailand: The Owner's Site-Readiness Pack",
-  "description": "A practical pre-test PIT checklist for Thai project owners: pile records, access, engineering scope and data handover before mobilization.",
+  "title": "Before Booking a Pile Integrity Test in Thailand: The Owner’s Site-Readiness Pack",
+  "description": "A practical pre-test checklist covering pile records, access, engineering scope and data handover before mobilization.",
   "author": "AN-THAI Engineering",
   "date": "2026-11-09",
   "image": "assets/images/insights/pit-team-cover.webp",
@@ -147,10 +147,14 @@
     }
   ],
   "cta_route": "engineering",
-  "cta_label": "Discuss a PIT site-readiness enquiry",
+  "cta_label": "Discuss a PIT Site-Readiness Enquiry",
   "cta_note": "Send your pile register, marked plan, as-built details, installation notes, available ground information and test objective; our team can clarify a suitable engineering-services enquiry scope.",
   "source_visual_ids": [
     "brochure-pit-field-documentation",
     "brochure-pit-field-team"
-  ]
+  ],
+  "title_zh": "在泰国预约桩身完整性检测前：业主现场准备清单",
+  "title_th": "ก่อนจองการทดสอบความสมบูรณ์เสาเข็มในประเทศไทย: ชุดเตรียมความพร้อมหน้างานสำหรับเจ้าของโครงการ",
+  "description_zh": "覆盖桩记录、现场可及性、工程范围和检测前资料移交的实用检查清单。",
+  "description_th": "รายการตรวจก่อนทดสอบ PIT ครอบคลุมทะเบียนเสาเข็ม การเข้าถึง ขอบเขตวิศวกรรม และการส่งข้อมูลก่อน mobilisation"
 }

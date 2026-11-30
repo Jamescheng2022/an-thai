@@ -653,21 +653,21 @@
     var s = String(val).toLowerCase();
     // Match explicit unit codes first so keywords like "Equipment" in "03 Powder-Process Equipment"
     // or "Testing" in "04 Field Testing Instruments" never cross-route.
-    if (/\b01\b/.test(s)) return '01 Foundation Testing & Geotech';
-    if (/\b02\b/.test(s)) return '02 Buyer-Side Steel Procurement Agency';
-    if (/\b03\b/.test(s)) return '03 Cement & Mining Equipment';
-    if (/\b04\b/.test(s)) return '04 Field Testing Instruments';
+    if (/\b01\b/.test(s)) return '01 Testing & Engineering Services';
+    if (/\b02\b/.test(s)) return '02 Steel Structures & Procurement';
+    if (/\b03\b/.test(s)) return '03 Cement & Mining Engineering';
+    if (/\b04\b/.test(s)) return '04 Testing & Measurement Equipment';
     if (s.indexOf('cement') !== -1 || s.indexOf('mining') !== -1 || s.indexOf('crush') !== -1 || s.indexOf('kiln') !== -1 || s.indexOf('pyro') !== -1 || s.indexOf('powder') !== -1 || s.indexOf('grind') !== -1 || s.indexOf('mill') !== -1) {
-      return '03 Cement & Mining Equipment';
+      return '03 Cement & Mining Engineering';
     }
     if (s.indexOf('instr') !== -1 || s.indexOf('equip') !== -1 || s.indexOf('sensor') !== -1) {
-      return '04 Field Testing Instruments';
+      return '04 Testing & Measurement Equipment';
     }
     if (s.indexOf('steel') !== -1 || s.indexOf('procurement') !== -1) {
-      return '02 Buyer-Side Steel Procurement Agency';
+      return '02 Steel Structures & Procurement';
     }
     if (s.indexOf('testing') !== -1 || s.indexOf('geotech') !== -1 || s.indexOf('pile') !== -1 || s.indexOf('engineering') !== -1 || s.indexOf('consult') !== -1 || s.indexOf('precast') !== -1) {
-      return '01 Foundation Testing & Geotech';
+      return '01 Testing & Engineering Services';
     }
     return '';
   }

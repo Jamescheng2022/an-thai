@@ -1,7 +1,7 @@
 {
   "slug": "global-foundation-full-spectrum-engineering-inspection",
   "title": "Global Foundation & Full-Spectrum Engineering Inspection: Technical Field Manual & Global Practice Guide",
-  "description": "Global engineering practice guide for deep foundations, superstructures, steel NDT, materials testing, geotechnics and forensic structural inspection.",
+  "description": "A global engineering practice guide covering deep foundations, superstructures, steel NDT, materials testing, geotechnics and forensic structural inspection.",
   "author": "AN-THAI Engineering",
   "date": "2026-11-24",
   "image": "assets/images/insights/global-inspection-dual-core-architecture.webp",
@@ -205,5 +205,9 @@
   ],
   "cta_route": "engineering",
   "cta_label": "Contact AN-THAI Engineering",
-  "cta_note": "Connect with AN-THAI Engineering specialists for foundation testing, advanced NDT and forensic structural inspection across Southeast Asia and global sites."
+  "cta_note": "Connect with AN-THAI Engineering specialists for foundation testing, advanced NDT and forensic structural inspection across Southeast Asia and global sites.",
+  "title_zh": "全球基础与全范围工程检测：技术现场手册与全球实践指南",
+  "title_th": "การตรวจสอบฐานรากและงานวิศวกรรมครบวงจรทั่วโลก: คู่มือภาคสนามและแนวปฏิบัติสากล",
+  "description_zh": "涵盖深基础、上部结构、钢结构 NDT、材料检测、岩土与结构事故鉴定的全球工程实践指南。",
+  "description_th": "คู่มือวิศวกรรมครอบคลุมฐานราก โครงสร้างส่วนบน NDT โครงสร้างเหล็ก วัสดุ ปฐพี และการตรวจสอบโครงสร้างหลังเหตุขัดข้อง"
 }

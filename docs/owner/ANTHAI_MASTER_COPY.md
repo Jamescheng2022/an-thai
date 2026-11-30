@@ -4,7 +4,7 @@
 
 English commercial copy revision for Owner review, based on the Owner baseline dated 2026-11-29 and the existing V1.1 site.
 
-This document is the proposed English source of truth for a later Chinese and Thai implementation. It is not publication approval. Credentials, project claims, technical articles and factual figures remain subject to the checks recorded in `ANTHAI_COPY_REVIEW.md`.
+Owner approved this copy and the five related decisions on 2026-11-30. It is the English source of truth for the phase-3 Chinese and Thai implementation. Credentials and factual figures follow the verification record in `ANTHAI_COPY_REVIEW.md`; technical article bodies remain on a separate factual-review track.
 
 ## Brand and editorial direction
 
@@ -468,7 +468,21 @@ Actions:
 
 The portal QR image must be labelled **“Official COE verification portal”** or a precise local-language equivalent. It is a link to the official portal, not a government-issued verification certificate.
 
-> **Implementation gate — not customer copy:** Do not render a DBD registration block unless the juristic-person number, registration date and registered capital have been confirmed in the official DBD platform. If verified, use only the confirmed fields and label the QR as **“Official DBD verification portal”**. If the direct record cannot be opened, use the official DBD portal and a copyable number. Otherwise omit the DBD block.
+**Corporate Registration**
+
+- Juristic name: **AN-THAI ENGINEERING CO., LTD.**
+- Registered No.: **0105568029775**
+- Type: **Company Limited**
+- Status: **Operating**
+- Registered date: **6 Feb 2025**
+- Registered capital: **THB 5,000,000.00**
+- Industry group: **71209 — Other technical testing and analysis, not elsewhere classified**
+
+Source: **DBD DataWarehouse+, Department of Business Development (data as of 29 Nov 2026).**
+
+Action: **Official DBD lookup portal** — https://datawarehouse2.dbd.go.th/
+
+The portal QR image must be labelled **“Official DBD lookup portal”** or a precise local-language equivalent. It is a link to the official portal, not a government certification.
 
 Office address shown everywhere:
 
@@ -690,13 +704,13 @@ Buttons:
 
 ## Public AI-readable summary
 
-The `llms.txt` description should be updated in the later implementation stage to reflect the four confirmed business lines:
+The public `llms.txt` summary reflects the four confirmed business lines:
 
 > AN-THAI Engineering is a Bangkok-based engineering company providing testing and engineering services, structural steel supply and procurement, cement and mining engineering, and testing and measurement equipment.
 
-## Owner decisions required before implementation
+## Owner-approved decisions
 
-1. Approve the revised naming of the four business lines and all customer-facing headlines.
-2. Approve the credential module copy and whether DBD fields remain hidden if official verification is still unavailable.
-3. Approve the new “Engineering Experience” label for `/cases/`.
-4. Confirm that technical article bodies will be handled as a separate evidence review rather than edited for marketing tone.
+1. Use the revised names and headlines for the four business lines.
+2. Publish the COE certificate from the original owner-supplied image and show the verified DBD information as native HTML.
+3. Use “Engineering Experience” as the public label for `/cases/`.
+4. Keep technical article bodies on a separate factual-review track.

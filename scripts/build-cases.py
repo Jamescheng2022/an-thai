@@ -17,20 +17,20 @@ LANGS = [
 
 LOCALE_UI = {
     'en': {
-        'title': 'Engineering Capabilities & Delivery Standards | AN-THAI Engineering',
-        'desc': 'AN-THAI Engineering technical capabilities across foundation testing, buyer-side steel procurement, cement and mining process equipment, and testing instruments in Thailand.',
-        'eyebrow': 'Technical Capabilities & Standards',
-        'h1': 'Engineering Scope & Field Delivery Standards',
-        'lead': 'From Bangkok and the Eastern Economic Corridor (EEC) to cross-border equipment supply, AN-THAI Engineering executes field testing, buyer-side fabrication QA/QC, and industrial process coordination under clear contractual scopes and traceable international codes.',
-        'disciplinesTitle': 'Core Engineering & Procurement Disciplines',
+        'title': 'Engineering Experience | AN-THAI Engineering',
+        'desc': 'AN-THAI engineering experience across foundation testing, structural steel supply and procurement, cement and mining projects, and testing equipment.',
+        'eyebrow': 'ENGINEERING EXPERIENCE',
+        'h1': 'Experience, Technology & Project Solutions',
+        'lead': 'Explore our engineering disciplines, field testing capabilities, industrial equipment solutions and technical resources. Contact our team to discuss relevant project experience, technical documentation and solutions for your specific requirements.',
+        'disciplinesTitle': 'Engineering Disciplines',
         'disciplines': [
-            ('/testing.html', '/assets/images/hero-field-clean.webp', 530, 318, '01 · Foundation Testing & Geotech', 'Static Load Testing (SLT), high-strain PDA/CAPWAP, low-strain PIT, Crosshole Sonic Logging (CSL), plate load tests, and soil boring per ASTM, TIS & EIT codes.', 'Explore Foundation Testing →', ''),
-            ('/steel-procurement.html', '/assets/images/steel/steel-hero.webp', 1200, 670, '02 · Buyer-Side Steel Procurement', 'Independent buyer representation for structural steel & space frames: RFQ leveling, China fabricator qualification, NDT & welding inspection, MTC traceability, and pre-shipment release.', 'Explore Steel Procurement →', ''),
-            ('/cement-mining-equipment.html', '/assets/images/cement-mining.webp', 1200, 670, '03 · Cement & Mining Process Equipment', 'Technical coordination and supply support for crushing, grinding (VRM/ball mill/roller press), pyro-processing peripherals, dust collection, conveying, electrical control, commissioning support, and spares.', 'Explore Cement & Mining Equipment →', ''),
-            ('/testing-instruments.html', '/assets/images/field-instruments.webp', 1200, 670, '04 · Field Testing Instruments', 'Supply and technical support for pile integrity testers, CSL ultrasonic analyzers, hydraulic load cells, displacement transducers, and data acquisition systems.', 'Explore Testing Instruments →', ''),
+            ('/testing.html', '/assets/images/hero-field-clean.webp', 530, 318, '01 · Testing & Engineering Services', 'Foundation testing, geotechnical investigation, structural and material inspection, monitoring, design adaptation and owner-side quality assurance.', 'Explore Testing Services →', ''),
+            ('/steel-procurement.html', '/assets/images/steel/steel-hero.webp', 1200, 670, '02 · Steel Structures & Procurement', 'Direct structural steel supply and independent procurement, including detailing, fabrication coordination, inspection, traceability and international delivery.', 'Explore Steel Solutions →', ''),
+            ('/cement-mining-equipment.html', '/assets/images/cement-mining.webp', 1200, 670, '03 · Cement & Mining Engineering', 'Equipment, complete production systems, EP/EPC delivery, installation, commissioning, modernization and process optimization.', 'Explore Industrial Projects →', ''),
+            ('/testing-instruments.html', '/assets/images/field-instruments.webp', 1200, 670, '04 · Testing & Measurement Equipment', 'Professional testing instruments, measurement systems, monitoring equipment and technical support.', 'Explore Equipment →', ''),
         ],
-        'credTitle': 'Project Credentials & Technical Documentation',
-        'credBody': 'Representative method statements, anonymized sample test report formats, and discipline-specific track references are shared directly with prospective clients and engineering consultants during project scoping.',
+        'credTitle': 'Technical Documentation',
+        'credBody': 'Project-specific method statements, technical documentation and scope information are available through direct discussion with the AN-THAI team.',
         'credBtn': 'Discuss Project Scope →',
         'credWa': 'WhatsApp +66 90 292 1749',
         'credWeChat': 'WeChat QR',
@@ -49,27 +49,27 @@ LOCALE_UI = {
         'detailSummaryH': '1. Summary',
         'detailScopeH': '2. Engineering Specifications',
         'detailDelivH': '3. Scope & Deliverables',
-        'extTitle': 'Need Field Testing or Independent Procurement Support in Thailand?',
-        'extBody': 'Reach our Bangkok bilingual engineering desk directly for test planning, fabricator audits, or instrument specifications.',
+        'extTitle': 'Let’s Discuss Your Next Project',
+        'extBody': 'Reach our Bangkok team for testing, structural steel, industrial equipment or engineering project requirements.',
         'extBtn': 'Request Scope Review / Quotation →',
-        'extTestBtn': '01 Foundation Testing Scope',
-        'extSteelBtn': '02 Steel Procurement Scope',
+        'extTestBtn': 'Testing & Engineering Services',
+        'extSteelBtn': 'Steel Structures & Procurement',
     },
     'zh': {
-        'title': '工程技术能力与交付标准 | 安泰工程 AN-THAI Engineering',
-        'desc': '安泰工程在泰国提供地基与桩基检测、买方立场钢结构采购代理、水泥与矿山工艺装备协调及工程检测仪器供应服务。',
-        'eyebrow': '工程交付能力与规范体系',
-        'h1': '工程技术能力与交付标准',
-        'lead': '立足曼谷与泰国东部经济走廊（EEC），安泰工程围绕国际工程规范（ASTM、BS、EN、ISO）与泰国本土标准（TIS、EIT、BMA），开展清晰的工程检测协调、买方钢构品控及工艺装备供应协调。',
-        'disciplinesTitle': '四大核心工程与采购业务',
+        'title': '工程经验 | 安泰工程 AN-THAI Engineering',
+        'desc': '安泰工程的工程经验覆盖桩基检测、钢结构供货与采购、水泥与矿山项目以及检测设备。',
+        'eyebrow': '工程经验',
+        'h1': '经验、技术与项目方案',
+        'lead': '了解我们的工程专业、现场检测能力、工业设备方案及技术资源。欢迎与我们的团队讨论相关项目经验、技术文件及项目需求。',
+        'disciplinesTitle': '工程专业领域',
         'disciplines': [
-            ('/zh/testing.html', '/assets/images/hero-field-clean.webp', 530, 318, '01 · 桩基检测与岩土工程', '严格遵循 ASTM、TIS 及 EIT 规范，协调执行静载试验（SLT）、高应变 PDA/CAPWAP、低应变 PIT、声波透射（CSL）、平板载荷试验及地质钻探取样。', '查看检测服务详情 →', ''),
-            ('/zh/steel-procurement.html', '/assets/images/steel/steel-hero.webp', 1200, 670, '02 · 买方立场钢结构采购代理', '代表采购方提供重钢与网架结构可比性核价、中国制造厂产能与焊缝/无损检测核查、材质单（MTC）追溯与装船前放行把关。', '查看钢构采购详情 →', ''),
-            ('/zh/cement-mining-equipment.html', '/assets/images/cement-mining.webp', 1200, 670, '03 · 水泥与矿山工艺装备', '面向水泥及矿山全流程产线提供设备技术协调与供货对接，覆盖破碎预均化、粉磨、烧成周边、选粉收尘、输送储运、矿山筛分、电控调试配合及备件。', '查看水泥矿山装备 →', ''),
-            ('/zh/testing-instruments.html', '/assets/images/field-instruments.webp', 1200, 670, '04 · 工程检测仪器系统', '提供基桩完整性测试仪、声波透射超声记录仪、高精度荷载传感器、位移传感器及数据采集系统的选型供应与技术支持。', '查看检测仪器详情 →', ''),
+            ('/zh/testing.html', '/assets/images/hero-field-clean.webp', 530, 318, '01 · 检测与工程技术服务', '提供桩基检测、岩土勘察、结构与材料检测、工程监测、设计转化及业主方质量保障。', '了解检测服务 →', ''),
+            ('/zh/steel-procurement.html', '/assets/images/steel/steel-hero.webp', 1200, 670, '02 · 钢结构与采购', '提供钢结构直接供货与独立采购，涵盖深化设计、制造协调、检验、追溯及国际交付。', '了解钢构方案 →', ''),
+            ('/zh/cement-mining-equipment.html', '/assets/images/cement-mining.webp', 1200, 670, '03 · 水泥与矿山工程', '提供设备、完整生产系统、EP/EPC 交付、安装、调试、现代化及工艺优化。', '了解工业项目 →', ''),
+            ('/zh/testing-instruments.html', '/assets/images/field-instruments.webp', 1200, 670, '04 · 检测与测量设备', '提供专业检测仪器、测量系统、监测设备与技术支持。', '了解设备 →', ''),
         ],
-        'credTitle': '代表性工程资料与技术范本',
-        'credBody': '如贵方处于招投标、施工方案审查或设备选型阶段，欢迎直接联系曼谷技术团队索取对应学科的方法说明、报告范本及交付能力文件。',
+        'credTitle': '技术文件',
+        'credBody': '项目专用的方法说明、技术文件及范围资料可通过与安泰团队直接沟通获取。',
         'credBtn': '提交项目需求沟通 →',
         'credWa': 'WhatsApp +66 90 292 1749',
         'credWeChat': '微信扫码',
@@ -88,27 +88,27 @@ LOCALE_UI = {
         'detailSummaryH': '一、工程概述',
         'detailScopeH': '二、技术参数',
         'detailDelivH': '三、交付范围',
-        'extTitle': '需要泰国本地桩基检测、钢构品控或检测仪器支持？',
-        'extBody': '欢迎直接联络安泰工程曼谷中英泰三语团队获取技术方案与报价评估。',
+        'extTitle': '让我们讨论您的下一个项目',
+        'extBody': '欢迎联系曼谷团队，讨论检测、钢结构、工业设备或工程项目需求。',
         'extBtn': '提交项目需求 →',
-        'extTestBtn': '01 基础检测与岩土工程',
-        'extSteelBtn': '02 买方钢结构采购代理',
+        'extTestBtn': '检测与工程技术服务',
+        'extSteelBtn': '钢结构与采购',
     },
     'th': {
-        'title': 'ขีดความสามารถทางวิศวกรรมและมาตรฐานการส่งมอบ | AN-THAI Engineering',
-        'desc': 'บริการทดสอบเสาเข็มและฐานราก จัดซื้อโครงสร้างเหล็กฝั่งผู้ซื้อ เครื่องจักรและระบบงานปูนซีเมนต์และเหมืองแร่ และเครื่องมือทดสอบภาคสนามในประเทศไทย',
-        'eyebrow': 'ขีดความสามารถและมาตรฐานวิศวกรรม',
-        'h1': 'ขีดความสามารถทางวิศวกรรมและมาตรฐานการส่งมอบ',
-        'lead': 'AN-THAI Engineering ให้บริการประสานงานด้านการทดสอบฐานราก การตรวจสอบคุณภาพการจัดหาเหล็กโครงสร้างฝั่งผู้ซื้อ และเครื่องมือทดสอบในกรุงเทพฯ และพื้นที่ EEC ภายใต้มาตรฐานสากล (ASTM, BS, EN, ISO) และมาตรฐานไทย (มอก., วสท.)',
-        'disciplinesTitle': '4 กลุ่มงานวิศวกรรมและการจัดหาหลัก',
+        'title': 'ประสบการณ์วิศวกรรม | AN-THAI Engineering',
+        'desc': 'ประสบการณ์วิศวกรรมของ AN-THAI ครอบคลุมการทดสอบฐานราก การจัดหาโครงสร้างเหล็ก โครงการปูนซีเมนต์และเหมืองแร่ และอุปกรณ์ทดสอบ',
+        'eyebrow': 'ประสบการณ์วิศวกรรม',
+        'h1': 'ประสบการณ์ เทคโนโลยี และโซลูชันโครงการ',
+        'lead': 'สำรวจสาขาวิศวกรรม ความสามารถในการทดสอบภาคสนาม โซลูชันอุปกรณ์อุตสาหกรรม และทรัพยากรทางเทคนิคของเรา ติดต่อทีมงานเพื่อหารือประสบการณ์ เอกสารเทคนิค และแนวทางที่เหมาะกับโครงการของคุณ',
+        'disciplinesTitle': 'สาขางานวิศวกรรม',
         'disciplines': [
-            ('/th/testing.html', '/assets/images/hero-field-clean.webp', 530, 318, '01 · งานทดสอบเสาเข็มและปฐพี', 'ประสานงานทดสอบรับน้ำหนักแบบสถิต (SLT), ทดสอบพลศาสตร์ (PDA/CAPWAP), ความสมบูรณ์เสาเข็ม (PIT/CSL), Plate Load และเจาะสำรวจดินตามมาตรฐาน ASTM และ วสท.', 'ดูรายละเอียดงานทดสอบ →', ''),
-            ('/th/steel-procurement.html', '/assets/images/steel/steel-hero.webp', 1200, 670, '02 · ตัวแทนจัดหาเหล็กโครงสร้างฝั่งผู้ซื้อ', 'เป็นตัวแทนฝ่ายผู้ซื้อเปรียบเทียบ RFQ ตรวจสอบโรงงานผลิต ตรวจสอบรอยเชื่อม/NDT ตรวจสอบใบรับรองวัสดุ (MTC) และตรวจปล่อยสินค้าก่อนส่งมอบ', 'ดูรายละเอียดจัดหาเหล็ก →', ''),
-            ('/th/cement-mining-equipment.html', '/assets/images/cement-mining.webp', 1200, 670, '03 · เครื่องจักรและระบบสำหรับอุตสาหกรรมปูนซีเมนต์และเหมืองแร่', 'ประสานงานเทคนิคและจัดหาเครื่องจักรระบบบดย่อย การบดละเอียด (VRM/Ball Mill/Roller Press) ระบบประกอบเตาเผา ลำเลียง ดักฝุ่น ควบคุมไฟฟ้าและเครื่องมือวัด (E&I) และอะไหล่', 'ดูรายละเอียดเครื่องจักรซีเมนต์และเหมือง →', ''),
-            ('/th/testing-instruments.html', '/assets/images/field-instruments.webp', 1200, 670, '04 · เครื่องมือทดสอบวิศวกรรมภาคสนาม', 'จัดหาและให้คำปรึกษาเครื่องทดสอบความสมบูรณ์เสาเข็ม เครื่องวิเคราะห์คลื่นเสียง CSL เซนเซอร์วัดแรง โหลดเซลล์ และระบบบันทึกข้อมูลสนาม', 'ดูรายละเอียดเครื่องมือทดสอบ →', ''),
+            ('/th/testing.html', '/assets/images/hero-field-clean.webp', 530, 318, '01 · บริการทดสอบและวิศวกรรม', 'ทดสอบฐานราก สำรวจปฐพี ตรวจสอบโครงสร้างและวัสดุ ติดตามงานวิศวกรรม ปรับแบบ และ QA ฝ่ายเจ้าของโครงการ', 'ดูบริการทดสอบ →', ''),
+            ('/th/steel-procurement.html', '/assets/images/steel/steel-hero.webp', 1200, 670, '02 · โครงสร้างเหล็กและการจัดหา', 'จัดหาโครงสร้างเหล็กโดยตรงและบริการจัดหาอิสระ รวม detailing ประสานการผลิต ตรวจสอบ การตรวจสอบย้อนกลับ และการส่งมอบระหว่างประเทศ', 'ดูโซลูชันโครงสร้างเหล็ก →', ''),
+            ('/th/cement-mining-equipment.html', '/assets/images/cement-mining.webp', 1200, 670, '03 · วิศวกรรมปูนซีเมนต์และเหมืองแร่', 'อุปกรณ์ ระบบการผลิตครบชุด การส่งมอบ EP/EPC การติดตั้ง ทดสอบระบบ ปรับปรุงโรงงาน และเพิ่มประสิทธิภาพกระบวนการ', 'ดูโครงการอุตสาหกรรม →', ''),
+            ('/th/testing-instruments.html', '/assets/images/field-instruments.webp', 1200, 670, '04 · เครื่องมือทดสอบและวัด', 'เครื่องมือทดสอบ ระบบวัด อุปกรณ์ติดตาม และการสนับสนุนทางเทคนิคสำหรับงานวิศวกรรม', 'ดูอุปกรณ์ →', ''),
         ],
-        'credTitle': 'เอกสารข้อมูลทางเทคนิคและตัวอย่างรายงาน',
-        'credBody': 'หากท่านกำลังเตรียมแผนการทดสอบฐานรากหรือคัดเลือกผู้ผลิตเหล็กโครงสร้าง สามารถติดต่อทีมวิศวกรประจำกรุงเทพฯ เพื่อขอรับตัวอย่างรูปแบบรายงานและรายละเอียดขอบเขตงานได้โดยตรง',
+        'credTitle': 'เอกสารทางเทคนิค',
+        'credBody': 'เอกสารวิธีทำงาน ข้อมูลทางเทคนิค และขอบเขตเฉพาะโครงการสามารถหารือโดยตรงกับทีม AN-THAI',
         'credBtn': 'ปรึกษาขอบเขตโครงการ →',
         'credWa': 'WhatsApp +66 90 292 1749',
         'credWeChat': 'WeChat QR',
@@ -127,11 +127,11 @@ LOCALE_UI = {
         'detailSummaryH': '1. สรุปข้อมูล',
         'detailScopeH': '2. ข้อมูลจำเพาะทางวิศวกรรม',
         'detailDelivH': '3. ขอบเขตการส่งมอบ',
-        'extTitle': 'ต้องการทีมประสานงานทดสอบฐานรากหรือตรวจสอบจัดซื้อในประเทศไทย?',
-        'extBody': 'ติดต่อทีมวิศวกรประสานงาน 3 ภาษาในกรุงเทพฯ เพื่อขอรับคำปรึกษาและใบเสนอราคาได้โดยตรง',
+        'extTitle': 'มาหารือโครงการถัดไปของคุณ',
+        'extBody': 'ติดต่อทีมกรุงเทพฯ สำหรับงานทดสอบ โครงสร้างเหล็ก อุปกรณ์อุตสาหกรรม หรือความต้องการด้านโครงการวิศวกรรม',
         'extBtn': 'ปรึกษาขอบเขตงานวิศวกรรม →',
-        'extTestBtn': '01 งานทดสอบฐานรากและปฐพี',
-        'extSteelBtn': '02 ตัวแทนจัดหาเหล็กโครงสร้าง',
+        'extTestBtn': 'บริการทดสอบและวิศวกรรม',
+        'extSteelBtn': 'โครงสร้างเหล็กและการจัดหา',
     },
 }
 
@@ -209,33 +209,34 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
           </button>
           <div id="desktopServicesMenu" class="nav-drop-menu" hidden role="menu">
             <a href="{prefix}/testing.html" role="menuitem" data-page-id="testing">
-              <span data-i18n="svcMenu1">{tr("svcMenu1", "Foundation Testing & Geotechnical")}</span>
+              <span data-i18n="svcMenu1">{tr("svcMenu1", "Testing & Engineering Services")}</span>
               <span class="nav-drop-sub">/testing.html</span>
             </a>
             <a href="{prefix}/steel-procurement.html" role="menuitem" data-page-id="steel">
-              <span data-i18n="svcMenu2">{tr("svcMenu2", "Buyer-Side Steel Procurement")}</span>
+              <span data-i18n="svcMenu2">{tr("svcMenu2", "Steel Structures & Procurement")}</span>
               <span class="nav-drop-sub">/steel-procurement.html</span>
             </a>
             <a href="{prefix}/cement-mining-equipment.html" role="menuitem" data-page-id="powder">
-              <span data-i18n="svcMenu3">{tr("svcMenu3", "Cement & Mining Equipment")}</span>
+              <span data-i18n="svcMenu3">{tr("svcMenu3", "Cement & Mining Engineering")}</span>
               <span class="nav-drop-sub">/cement-mining-equipment.html</span>
             </a>
             <a href="{prefix}/testing-instruments.html" role="menuitem" data-page-id="instruments">
-              <span data-i18n="svcMenu4">{tr("svcMenu4", "Testing Instruments")}</span>
+              <span data-i18n="svcMenu4">{tr("svcMenu4", "Testing & Measurement Equipment")}</span>
               <span class="nav-drop-sub">/testing-instruments.html</span>
             </a>
           </div>
         </div>
         <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
+        <a href="{prefix}/cases/index.html" data-page-id="cases" data-i18n="navCases">{tr("navCases", "Engineering Experience")}</a>
         <a href="{prefix}/about.html" data-page-id="about" data-i18n="navAbout">{tr("navAbout", "About")}</a>
         <a href="{prefix}/contact.html" data-page-id="contact" data-i18n="navContact">{tr("navContact", "Contact")}</a>
       </nav>
 
       <div class="header-controls">
         <nav class="lang-switch" aria-label="{lang_label}">{lang_btns}</nav>
-        <button type="button" class="desk-btn" data-open-desk="">
-          <span id="headerDeskLabel" data-i18n="deskBtnOffline">{tr("deskBtnOffline", "Inquiry Desk")}</span>
-        </button>
+        <a class="header-contact" href="{prefix}/contact.html#enquiry-form">
+          <span id="headerDeskLabel" data-i18n="deskBtnOffline">{tr("deskBtnOffline", "Contact Our Team")}</span>
+        </a>
         <button id="mobileMenuBtn" type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
       </div>
     </div>
@@ -247,12 +248,13 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
         <span class="nav-drop-caret" aria-hidden="true">▼</span>
       </button>
       <div id="mobileServicesPanel" class="mobile-acc-panel" hidden>
-        <a href="{prefix}/testing.html" data-page-id="testing" data-i18n="svcMenu1">{tr("svcMenu1", "Foundation Testing & Geotechnical")}</a>
-        <a href="{prefix}/steel-procurement.html" data-page-id="steel" data-i18n="svcMenu2">{tr("svcMenu2", "Buyer-Side Steel Procurement")}</a>
-        <a href="{prefix}/cement-mining-equipment.html" data-page-id="powder" data-i18n="svcMenu3">{tr("svcMenu3", "Cement & Mining Equipment")}</a>
-        <a href="{prefix}/testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">{tr("svcMenu4", "Testing Instruments")}</a>
+        <a href="{prefix}/testing.html" data-page-id="testing" data-i18n="svcMenu1">{tr("svcMenu1", "Testing & Engineering Services")}</a>
+        <a href="{prefix}/steel-procurement.html" data-page-id="steel" data-i18n="svcMenu2">{tr("svcMenu2", "Steel Structures & Procurement")}</a>
+        <a href="{prefix}/cement-mining-equipment.html" data-page-id="powder" data-i18n="svcMenu3">{tr("svcMenu3", "Cement & Mining Engineering")}</a>
+        <a href="{prefix}/testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">{tr("svcMenu4", "Testing & Measurement Equipment")}</a>
       </div>
       <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
+      <a href="{prefix}/cases/index.html" data-page-id="cases" data-i18n="navCases">{tr("navCases", "Engineering Experience")}</a>
       <a href="{prefix}/about.html" data-page-id="about" data-i18n="navAbout">{tr("navAbout", "About")}</a>
       <a href="{prefix}/contact.html" data-page-id="contact" data-i18n="navContact">{tr("navContact", "Contact")}</a>
     </nav>
@@ -277,8 +279,9 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
             <a href="{prefix}/contact.html#direct-qr" data-i18n="navWeChatQr">{tr("navWeChatQr", "WeChat")}</a>
           </div>
         </div>
+        <div class="footer-summary" data-i18n="footerBusinessSummary">{tr("footerBusinessSummary", "Engineering services, structural steel, industrial equipment and engineering project delivery.")}</div>
         <div class="footer-bottom">
-          <span data-i18n="footerCopy">{tr("footerCopy", "© 2026 AN-THAI Engineering Company Limited · Substructure to Superstructure")}</span>
+          <span data-i18n="footerCopy">{tr("footerCopy", "© 2026 AN-THAI Engineering Company Limited")}</span>
           <span class="mono">Bangkok, Thailand</span>
         </div>
       </div>
@@ -316,10 +319,10 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
           <div class="field">
             <label for="drawerRoute" data-i18n="fRoute">{tr("fRoute", "Business Unit")}</label>
             <select id="drawerRoute">
-              <option value="01 Foundation Testing & Geotech" data-i18n="fRoute1">{tr("fRoute1", "01 Foundation Testing & Geotech")}</option>
-              <option value="02 Buyer-Side Steel Procurement Agency" data-i18n="fRoute2">{tr("fRoute2", "02 Buyer-Side Steel Procurement Agency")}</option>
-              <option value="03 Cement & Mining Equipment" data-i18n="fRoute3">{tr("fRoute3", "03 Cement & Mining Equipment")}</option>
-              <option value="04 Field Testing Instruments" data-i18n="fRoute4">{tr("fRoute4", "04 Field Testing Instruments")}</option>
+              <option value="01 Testing & Engineering Services" data-i18n="fRoute1">{tr("fRoute1", "Testing & Engineering Services")}</option>
+              <option value="02 Steel Structures & Procurement" data-i18n="fRoute2">{tr("fRoute2", "Steel Structures & Procurement")}</option>
+              <option value="03 Cement & Mining Engineering" data-i18n="fRoute3">{tr("fRoute3", "Cement & Mining Engineering")}</option>
+              <option value="04 Testing & Measurement Equipment" data-i18n="fRoute4">{tr("fRoute4", "Testing & Measurement Equipment")}</option>
             </select>
           </div>
           <div class="field"><label for="drawerLoc" data-i18n="fLoc">{tr("fLoc", "Project Location")}</label><input id="drawerLoc" type="text" data-i18n-ph="fLocPh" placeholder="{tr("fLocPh", "Rayong EEC / Bangkok / Port")}" /></div>

@@ -32,7 +32,7 @@ if i18n_js_path.is_file():
         except Exception as e:
             print(f'Warning: failed to parse i18n-data.js: {e}')
 
-IDENTITY = {'AT', 'AN-THAI', 'AN-THAI ENGINEERING', 'AN-THAI ENGINEERING COMPANY LIMITED', 'AN-THAI Engineering Company Limited', 'info@an-thai.com', '+66 90 292 1749', '+66-90-292-1749', 'Bangkok, Thailand'}
+IDENTITY = {'AT', 'AN-THAI', 'AN-THAI ENGINEERING', 'AN-THAI ENGINEERING COMPANY LIMITED', 'AN-THAI ENGINEERING CO., LTD.', 'AN-THAI Engineering Company Limited', 'AN-THAI Engineering Company Limited · Bangkok', 'info@an-thai.com', '+66 90 292 1749', '+66-90-292-1749', 'Bangkok, Thailand', 'LINE', 'WhatsApp', 'James2021', ': James2021', '· James2021', 'LINE Direct', 'WhatsApp: +66 90 292 1749', '13 May 2025 – 12 May 2028', '6 Feb 2025', 'THB 5,000,000.00', 'coe.or.th', 'datawarehouse2.dbd.go.th', '© 2026 AN-THAI Engineering Company Limited'}
 LABELS = {'en': ['Language', 'Close menu', 'Open menu'], 'zh': ['语言', '关闭菜单', '打开菜单'], 'th': ['ภาษา', 'ปิดเมนู', 'เปิดเมนู']}
 
 def url(lang, page):
@@ -135,7 +135,10 @@ class Localizer(HTMLParser):
 
         for key in ['alt', 'placeholder', 'aria-label']:
             if key in attrs_dict:
-                if key == 'aria-label' and aria_translated:
+                if (
+                    (key == 'aria-label' and aria_translated)
+                    or (key == 'placeholder' and 'data-i18n-ph' in attrs_dict)
+                ):
                     continue
                 attrs_dict[key] = self.tr(attrs_dict[key])
 

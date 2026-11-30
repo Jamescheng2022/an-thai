@@ -1,7 +1,7 @@
 {
   "slug": "static-load-vs-pda-thailand-pile-capacity",
   "title": "Static Load Test vs PDA in Thailand: Building Trustworthy Pile Capacity Evidence",
-  "description": "How Thai engineers can combine static pile load tests, PDA/CAPWAP and auditable field records to make better pile acceptance decisions.",
+  "description": "How Thai engineering teams can combine static load testing, PDA/CAPWAP and auditable field records to support better pile acceptance decisions.",
   "author": "AN-THAI Engineering",
   "date": "2026-11-01",
   "image": "assets/images/insights/static-load-vs-pda-thailand-pile-capacity-static-field-photo.webp",
@@ -10,7 +10,7 @@
   "image_width": 575,
   "image_height": 350,
   "cta_route": "engineering",
-  "cta_label": "Discuss a project-specific pile testing plan",
+  "cta_label": "Discuss a Project-Specific Pile Testing Plan",
   "cta_note": "Share your pile schedule, design loads, available boreholes, project specification and intended test objective. AN-THAI can discuss an appropriate scoped proposal; the designated engineer must approve the final method and acceptance criteria.",
   "sections": [
     {
@@ -234,5 +234,9 @@
       "question": "Who should approve the Method Statement and final pile-test report?",
       "answer": "The responsible project parties and appropriately qualified licensed Thai engineering professionals, as required by the adopted contract, applicable law and scope of practice. The approved responsibilities should be documented before testing."
     }
-  ]
+  ],
+  "title_zh": "泰国静载试验与 PDA 对比：建立可信的桩承载证据",
+  "title_th": "การทดสอบน้ำหนักสถิตเทียบ PDA ในประเทศไทย: การสร้างหลักฐานกำลังรับน้ำหนักที่น่าเชื่อถือ",
+  "description_zh": "泰国工程团队如何结合静载、PDA/CAPWAP 与可审计现场记录支持桩验收决策。",
+  "description_th": "วิธีที่ทีมวิศวกรรมไทยผสานการทดสอบสถิต PDA/CAPWAP และบันทึกภาคสนามที่ตรวจสอบได้เพื่อสนับสนุนการตัดสินใจรับงานเสาเข็ม"
 }

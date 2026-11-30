@@ -4,13 +4,13 @@ Review date: 2026-11-29
 
 Reviewer: AN-THAI V1.1 Lead (R2)
 
-Status: Owner review draft; implementation and translation are not authorised by this document.
+Status: Owner approved on 2026-11-30. Phase 3 implements the approved English, Chinese and Thai site copy.
 
 ## Scope
 
 This review covers the public English copy shown on the V1.1 site, shared navigation and form content, generated pages, and source strings that can override page copy. The approved English revision is in `ANTHAI_MASTER_COPY.md`.
 
-Chinese and Thai pages are not retranslated in this phase. Their implementation must follow the approved English copy rather than older entries in `scripts/translations.txt`.
+The 2026-11-29 review covered English. The phase-3 Chinese and Thai translations follow the approved English copy.
 
 ## Page-by-page review
 
@@ -48,7 +48,7 @@ Chinese and Thai pages are not retranslated in this phase. Their implementation 
 | About — four-unit summary | “Buyer Steel Agency”; “Cement & Mining Equipment … (non-EPC)” | New four business names and revised descriptions from the Master Copy | Remove obsolete scope limits and buyer-only identity. |
 | About — credentials | No licenses module currently exists | Add “Licenses & Corporate Credentials” below the company introduction and above the four business lines; two-column desktop, one-column mobile | New required module. Use original assets without redrawing or compressing their content. |
 | About — COE license | No public copy | “Corporate Engineering Practice License No. 3201/68, Council of Engineers, Thailand; 13 May 2025–12 May 2028”; View / Download original; official COE portal link and QR | License number and dates are legible on the Owner-supplied original and match the Owner baseline. Official registry-level confirmation is still not available from the image alone. |
-| About — DBD | No public copy | Withhold registration number, 6 Feb 2025 date and THB 5,000,000 capital until official DBD verification; then show only confirmed fields and the official DBD portal/copyable number | DBD official portal timed out and the candidate profile returned HTTP 403 in Chromium. Do not rely on third-party listing for publication. |
+| About — DBD | No public copy | Publish the DBD information as native HTML: juristic name, registration number, type, status, date, capital, industry group and source line; include the official DBD portal/QR | **Owner real-browser verification 2026-11-30** against official DBD DataWarehouse+. Data as of 29 Nov 2026; screenshots are not committed. |
 | About — office address | Full address appears in “Who We Are”; the shorter `aboutOfficeAddr` value omits Wongsawang and District | Use the canonical office address in the Master Copy on About, Contact, footer, map and structured data | Current visible copy is inconsistent. No registered address may be added. |
 | About — team/partner claims | “certified Thai Professional Engineers”, “verified field execution teams”, “accredited specialist testing laboratories”, annual ISO/IEC 17025 calibration of all equipment | Replace with “Our engineering team and international technical and manufacturing partners”; describe capabilities and working approach | Current copy presents credential and laboratory claims not included in the Owner evidence package. |
 | About — project evidence | “Project Evidence & Delivery Track Record”; claims of Bangkok high-rise testing, EEC steel audits and mineral equipment coordination | Delete the claims; rename the page-level reference route to “Engineering Experience” and use capability/experience language only | No evidence pack was supplied for these completed-project claims. |
@@ -142,13 +142,23 @@ Browser check:
 - Candidate profile `https://datawarehouse.dbd.go.th/company/profile/50105568029775`: HTTP 403, blocked by the site’s security service.
 - Raw results: `docs/owner/evidence/credentials/verification-results.json`
 
+Owner real-browser verification 2026-11-30:
+
+- Juristic name: AN-THAI ENGINEERING CO., LTD.
+- Registered No: 0105568029775
+- Type: Company Limited
+- Status: Operating
+- Registered date: 6 Feb 2025
+- Registered capital: 5,000,000.00 Baht
+- Industry group: 71209 — Other technical testing and analysis, not elsewhere classified
+- Data as of: 29 Nov 2026
+
 Conclusion:
 
-- DBD registration fields remain **pending official verification**.
-- Do not publish the DBD number, date or capital in this phase.
-- Do not use the third-party DataForThai listing as final evidence.
-- If later verified, use the official DBD portal and copyable number if a stable direct profile URL cannot be confirmed.
-- The generated DBD portal image decodes to `https://datawarehouse2.dbd.go.th/`; label it only as “Official DBD verification portal”.
+- DBD registration fields are approved for publication from the official DBD DataWarehouse+ result.
+- Render the values as native HTML, not as a screenshot.
+- Cite “DBD DataWarehouse+, Department of Business Development (data as of 29 Nov 2026)”.
+- Use the official DBD portal and copyable registration number for lookup. The generated DBD portal image decodes to `https://datawarehouse2.dbd.go.th/`; label it only as “Official DBD lookup portal”.
 
 ## Address check
 
@@ -174,10 +184,10 @@ Current issues to fix during implementation:
 | COE screenshot | Chromium evidence that official portal loaded | `docs/owner/evidence/credentials/coe-official-portal.png` |
 | QR decode | Local decoding result for all supplied QR images | `docs/owner/evidence/credentials/qr-decode-results.json` |
 
-## Owner decisions before phase 3
+## Owner-approved decisions
 
-1. Approve the revised four business names and page headlines.
-2. Approve Engineering Experience as the public label for `/cases/`.
-3. Decide whether the COE certificate may be published from the owner-supplied image while registry-level verification remains unavailable.
-4. Decide whether to omit the DBD block entirely or keep a clearly labelled verification-pending placeholder in an internal drafting build; the public site must not show unverified fields.
-5. Approve treatment of technical article bodies as a separate factual review track.
+1. Use the four business names and headlines in `ANTHAI_MASTER_COPY.md`.
+2. Use Engineering Experience as the public label for `/cases/`.
+3. Publish the COE certificate from the original owner-supplied image.
+4. Use the Owner-verified DBD values above as native HTML and retain the source line/date.
+5. Keep technical article bodies on a separate factual review track.

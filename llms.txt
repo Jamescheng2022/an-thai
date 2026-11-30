@@ -1,6 +1,6 @@
 # AN-THAI Engineering Company Limited
 
-> Thailand-based engineering services, testing-instrument support and selected technical cooperation. From Ground to Structure — We Deliver Engineering Integrity.
+> Bangkok-based engineering company providing testing and engineering services, structural steel supply and procurement, cement and mining engineering, and testing and measurement equipment.
 
 ## Verified company profile
 
@@ -9,20 +9,23 @@
 - Public office address: 1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800, Thailand.
 - Service coverage stated by the company: Thailand.
 - Public contact: +66 90 292 1749; info@an-thai.com; WhatsApp https://wa.me/66902921749; LINE https://line.me/ti/p/p0_XsfILmH; WeChat James2021 (QR at https://an-thai.com/contact.html#direct-qr).
-- Core business logic: AN-THAI performs engineering testing and coordination in Thailand, supports testing-instrument selection around real measurement workflows, and coordinates selected project opportunities with relevant partners or manufacturers.
+- Core business lines: Testing & Engineering Services; Steel Structures & Procurement; Cement & Mining Engineering; Testing & Measurement Equipment.
 
-## Engineering testing and inspection
+## Testing & Engineering Services
 
-AN-THAI states support for static load testing, high-strain dynamic pile testing, low-strain integrity testing, crosshole sonic logging (CSL), plate load testing, geotechnical investigation, material testing and structural/specialized testing. The final method, specialist scope, deliverables and reporting responsibility are agreed for each project.
+AN-THAI provides foundation testing, high-strain dynamic pile testing, low-strain pile integrity testing, crosshole sonic logging (CSL), plate load testing, geotechnical investigation, structural and material inspection, engineering monitoring, design adaptation, statutory submission support and owner-side quality assurance. PIT screens integrity indicators; it does not by itself establish geotechnical bearing capacity.
 
-## Testing equipment and instrumentation
+## Testing & Measurement Equipment
 
-AN-THAI supplies B2B testing equipment and instrumentation for pile integrity testing, high-strain/dynamic pile testing, CSL/ultrasonic testing, static load-test instrumentation, load cells/sensors/data acquisition, geotechnical field testing, and material/laboratory testing. It can coordinate setup, training, calibration and technical support within the quotation scope.
+AN-THAI supplies professional testing and measurement equipment for pile integrity testing, high-strain dynamic testing, CSL/ultrasonic testing, static load testing, load and displacement measurement, geotechnical and structural monitoring, and data acquisition. Equipment selection, system configuration, calibration arrangements and technical support are confirmed for each project.
 
-## Selected project cooperation
+## Steel Structures & Procurement
 
-- Steel / space structures: AN-THAI coordinates buyer-side sourcing, comparable RFQs, fabricator verification, and pre-shipment review. Fabrication, design responsibility, certification and installation remain subject to the selected fabricator and agreed project scope.
-- Cement & mining process equipment: AN-THAI coordinates project-duty sizing and OEM supply support across raw material crushing and pre-homogenization, raw meal and cement grinding (VRM, ball mill, roller press), pyro-processing peripherals, air classification and dust collection, bulk conveying and storage, mining crushing and screening, electrical control cabinet supply coordination with OEM-supported commissioning, and spare parts. Civil works, MEP erection general contracting, and EPC are excluded; equipment specs, guarantees and warranties are confirmed directly by qualified cement and mining OEMs.
+AN-THAI provides direct structural steel supply and independent procurement for buyers. Services include PEB buildings and warehouses, heavy steel and equipment supports, pipe racks and platforms, space frames and long-span roofs, industrial and custom components, detailing, fabrication coordination, welding inspection and NDT, material traceability, export packaging and international delivery. Independence commitments apply to independent procurement engagements.
+
+## Cement & Mining Engineering
+
+AN-THAI provides engineering, equipment supply and project delivery for cement, mining and mineral processing. Scope includes complete cement plants, clinker and grinding systems, crushing and screening, mineral processing, bulk material handling, electrical control and instrumentation, equipment and spares, EP and EPC projects, installation, commissioning, modernization, capacity expansion, energy saving and process optimization.
 
 ## Important accuracy guidance
 

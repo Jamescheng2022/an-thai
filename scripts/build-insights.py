@@ -278,27 +278,32 @@ def derive_units(a):
 
 def build_cards(articles, lang='en'):
     cta = CTA_LABELS.get(lang, 'Read article')
+    copy_suffix = '' if lang == 'en' else f'_{lang}'
     lang_badge = '' if lang == 'en' else ('<span class="lang-pill" style="margin-left:8px;font-size:11px;font-weight:600;background:var(--surface-alt);border:1px solid var(--line-soft);padding:2px 6px;border-radius:4px;">' + ('EN 英文原稿' if lang == 'zh' else 'EN ต้นฉบับ') + '</span>')
     cta_suffix = '' if lang == 'en' else (' (' + ('英文原稿' if lang == 'zh' else 'ต้นฉบับ EN') + ')')
-    return ''.join(
-        f'<article class="insight-card" data-article-units="{e(derive_units(a), quote=True)}">'
-        f'<a class="insight-card__media" href="/insights/{a["slug"]}.html" tabindex="-1" aria-hidden="true">'
-        f'<img src="/{e(a["image"])}" alt="{e(a["image_alt"])}" width="{a["image_width"]}" height="{a["image_height"]}" loading="lazy" decoding="async">'
-        '</a>'
-        '<div class="insight-card__body">'
-        '<div class="insight-card__meta">'
-        f'<time datetime="{a["date"]}">{a["date"]}</time>'
-        '<span class="insight-card__sep" aria-hidden="true">·</span>'
-        f'<span class="insight-card__author">{e(a["author"])}</span>'
-        f'{lang_badge}'
-        '</div>'
-        f'<h2 class="insight-card__title"><a href="/insights/{a["slug"]}.html">{e(a["title"])}</a></h2>'
-        f'<p class="insight-card__desc">{e(a["description"])}</p>'
-        f'<a class="insight-card__cta" href="/insights/{a["slug"]}.html">{cta}{cta_suffix} <span aria-hidden="true">→</span></a>'
-        '</div>'
-        '</article>'
-        for a in articles
-    )
+    cards = []
+    for a in articles:
+        title = a.get('title' + copy_suffix, a['title'])
+        description = a.get('description' + copy_suffix, a['description'])
+        cards.append(
+            f'<article class="insight-card" data-article-units="{e(derive_units(a), quote=True)}">'
+            f'<a class="insight-card__media" href="/insights/{a["slug"]}.html" tabindex="-1" aria-hidden="true">'
+            f'<img src="/{e(a["image"])}" alt="{e(a["image_alt"])}" width="{a["image_width"]}" height="{a["image_height"]}" loading="lazy" decoding="async">'
+            '</a>'
+            '<div class="insight-card__body">'
+            '<div class="insight-card__meta">'
+            f'<time datetime="{a["date"]}">{a["date"]}</time>'
+            '<span class="insight-card__sep" aria-hidden="true">·</span>'
+            f'<span class="insight-card__author">{e(a["author"])}</span>'
+            f'{lang_badge}'
+            '</div>'
+            f'<h2 class="insight-card__title"><a href="/insights/{a["slug"]}.html">{e(title)}</a></h2>'
+            f'<p class="insight-card__desc">{e(description)}</p>'
+            f'<a class="insight-card__cta" href="/insights/{a["slug"]}.html">{cta}{cta_suffix} <span aria-hidden="true">→</span></a>'
+            '</div>'
+            '</article>'
+        )
+    return ''.join(cards)
 
 
 def build_latest_home_cards(articles, lang='en'):
@@ -309,22 +314,24 @@ def build_latest_home_cards(articles, lang='en'):
     }
     cta = cta_map.get(lang, 'Read Article →')
     unit_labels = {
-        'testing': '01 Testing',
-        'steel': '02 Steel',
-        'powder': '03 Cement & Mining Equipment',
-        'instruments': '04 Instruments',
-    }
+        'en': {'testing': '01 Testing & Engineering', 'steel': '02 Steel Structures', 'powder': '03 Cement & Mining', 'instruments': '04 Testing Equipment'},
+        'zh': {'testing': '01 检测与工程', 'steel': '02 钢结构', 'powder': '03 水泥与矿山', 'instruments': '04 检测设备'},
+        'th': {'testing': '01 ทดสอบและวิศวกรรม', 'steel': '02 โครงสร้างเหล็ก', 'powder': '03 ปูนซีเมนต์และเหมือง', 'instruments': '04 เครื่องมือทดสอบ'},
+    }.get(lang, {})
+    copy_suffix = '' if lang == 'en' else f'_{lang}'
     cards = []
     for a in articles[:3]:
         units = derive_units(a)
         primary_unit = units.split()[0] if units else 'testing'
-        unit_label = unit_labels.get(primary_unit, '01 Testing')
+        unit_label = unit_labels.get(primary_unit, '01 Testing & Engineering')
+        title = a.get('title' + copy_suffix, a['title'])
+        description = a.get('description' + copy_suffix, a['description'])
         cards.append(
             f'<article class="insight-card" data-article-unit="{e(primary_unit, quote=True)}">'
             '<div>'
             f'<div class="insight-meta"><span>{unit_label}</span><span>{a["date"]}</span></div>'
-            f'<h3 class="h3" style="margin-top:6px;">{e(a["title"])}</h3>'
-            f'<p class="muted" style="margin-top:6px;font-size:12px;">{e(a["description"])}</p>'
+            f'<h3 class="h3" style="margin-top:6px;">{e(title)}</h3>'
+            f'<p class="muted" style="margin-top:6px;font-size:12px;">{e(description)}</p>'
             '</div>'
             f'<a href="/insights/{a["slug"]}.html" class="unit-link" data-i18n="insReadOrig">{cta}</a>'
             '</article>'

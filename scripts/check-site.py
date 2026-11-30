@@ -51,7 +51,7 @@ for name,d in pages.items():
    if u.fragment and path in pages:check(u.fragment in ids[path],f'{name}: broken #{u.fragment} in {path}')
 for name in pages:
  s=(ROOT/name).read_text(encoding='utf-8')
- check(not re.search(r'Founded in 2005|Login|Register|Unsplash|AI Chat|placeholder@|example\.com',s,re.I),f'{name}: forbidden legacy content')
+ check(not re.search(r'Founded in 2005|Login|\bRegister\b|Unsplash|AI Chat|placeholder@|example\.com',s,re.I),f'{name}: forbidden legacy content')
 manifest=json.loads((ROOT/'ASSET_MANIFEST.json').read_text(encoding='utf-8'))
 import hashlib
 for a in manifest['assets']:

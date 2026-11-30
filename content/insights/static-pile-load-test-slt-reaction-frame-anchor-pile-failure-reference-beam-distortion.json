@@ -1,7 +1,7 @@
 {
   "slug": "static-pile-load-test-slt-reaction-frame-anchor-pile-failure-reference-beam-distortion",
   "title": "High-Capacity Static Pile Load Testing (SLT): Reaction Frames, Anchor Pull-Out, Reference Beam Thermal Deflection, and Clearance Geometry",
-  "description": "High-capacity SLT field guide: anchor pull-out mechanics, reference beam thermal bowing, clearance geometry, and ASTM D1143 / ISO 22477-1 calibration.",
+  "description": "A practical field guide to anchor-pile tension, reaction-frame geometry, reference-beam thermal movement and ASTM D1143 / ISO 22477-1 testing considerations.",
   "author": "AN-THAI Engineering",
   "date": "2026-11-27",
   "image": "assets/images/insights/slt-reaction-frame-failure-modes.webp",
@@ -10,7 +10,7 @@
   "image_width": 1200,
   "image_height": 720,
   "cta_route": "engineering",
-  "cta_label": "Discuss a static pile load testing plan",
+  "cta_label": "Discuss a Static Load Testing Plan",
   "cta_note": "Submit your pile schedule, reaction frame design, soil profile, and site geometry. AN-THAI provides independent engineering review of reaction safety factors, thermal protection plans, and ASTM D1143 / ISO 22477-1 testing compliance.",
   "sections": [
     {
@@ -139,5 +139,9 @@
       "question": "How do ASTM D1143 and ISO 22477-1 govern load measurement and calibration in static pile tests?",
       "answer": "ASTM D1143-20 §§8.2.3–8.2.6 specifies that when multiple jacks are used, each jack shall have a load cell or equivalent in series, or they shall be calibrated as a unit where practicable. ISO 22477-1:2018 §4.5 permits load measurement via calibrated pressure devices (calibration valid for 6 months) or calibrated load cells (calibration valid for 12 months). Using an in-line electronic load cell eliminates measurement errors caused by hydraulic seal packing friction and mechanical hysteresis."
     }
-  ]
+  ],
+  "title_zh": "大吨位基桩静载试验（SLT）：反力架、锚桩抗拔、基准梁热变形与净距控制",
+  "title_th": "การทดสอบเสาเข็มรับน้ำหนักสถิตกำลังสูง (SLT): โครงปฏิกิริยา แรงถอนเสาเข็มสมอ การโก่งจากความร้อนของคานอ้างอิง และระยะปลอดภัย",
+  "description_zh": "面向大吨位静载试验的实战指南：锚桩拉力、反力架几何、基准梁热位移及 ASTM D1143 / ISO 22477-1 要点。",
+  "description_th": "แนวปฏิบัติภาคสนามสำหรับแรงดึงเสาเข็มสมอ เรขาคณิตโครงปฏิกิริยา การเคลื่อนตัวจากความร้อนของคานอ้างอิง และ ASTM D1143 / ISO 22477-1"
 }

@@ -461,10 +461,8 @@ Prepare your enquiry, then send it from your email app. This website does not tr
 04 · DELIVER || 04 · 交付指导 || 04 · ส่งมอบและแนะนำ
 02 · MATCH || 02 · 选型匹配 || 02 · การเทียบสเปก
 AN-THAI Engineering | Substructure to Superstructure || 安泰工程 ｜ 从地下基础到地上结构 || AN-THAI Engineering | จากฐานรากสู่โครงสร้าง
-Foundation Testing & Geotech | AN-THAI Engineering || 桩基与岩土工程检测 | 安泰工程 || การทดสอบเสาเข็มและวิศวกรรมปฐพี | AN-THAI Engineering
 Steel Procurement Agency | AN-THAI Engineering || 钢结构采购代理 | 安泰工程 || ตัวแทนจัดหาโครงสร้างเหล็ก | AN-THAI Engineering
 03 Powder-Process Equipment Coordination | AN-THAI Engineering || 03 粉体工艺设备成套协调 ｜ 安泰工程 || 03 การจัดหาและประสานงานเครื่องจักรแปรรูปผง | AN-THAI Engineering
-04 Testing Instruments Supply & Calibration | AN-THAI Engineering || 04 工程检测仪器选型与校准 ｜ 安泰工程 || 04 จัดหาและสอบเทียบเครื่องมือทดสอบ | AN-THAI Engineering
 Company Profile | AN-THAI Engineering || 公司介绍 ｜ 安泰工程 || ข้อมูลบริษัท | AN-THAI Engineering
 Contact | AN-THAI Engineering || 联系我们 ｜ 安泰工程 || ติดต่อเรา | AN-THAI Engineering
 Engineering Insights | AN-THAI Engineering || 工程专栏 ｜ 安泰工程 || บทความวิศวกรรม | AN-THAI Engineering
@@ -493,18 +491,15 @@ Field Testing & Measurement Instruments | AN-THAI Engineering || 工程现场检
 01 · Identity & Presence || 01 · 实体身份与现场覆盖 || 01 · ข้อมูลนิติบุคคลและพื้นที่ให้บริการ
 Who We Are || 关于安泰工程 || เกี่ยวกับเรา
 AN-THAI Engineering Company Limited is an independent engineering technical practice registered in Bangkok, Thailand (1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800). We operate across the Greater Bangkok Metropolitan Area, the Eastern Economic Corridor (EEC / Rayong / Chonburi), and major Thai industrial corridors. || 安泰工程有限公司（AN-THAI Engineering Company Limited）是在泰国曼谷正式注册的独立工程技术实体（地址：1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue, Bangkok 10800）。我们的现场技术协调与工程服务覆盖大曼谷都会区、东部经济走廊（EEC / 罗勇 / 春武里）及泰国各主要工业园区。 || บริษัท แอน-ไทย เอ็นจิเนียริ่ง จำกัด เป็นนิติบุคคลวิศวกรรมอิสระจดทะเบียน ณ กรุงเทพมหานคร (1339 อาคารอรวรรณ ถ.ประชาราษฎร์สาย 1 แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพฯ 10800) ดำเนินงานครอบคลุมพื้นที่กรุงเทพฯ ปริมณฑล เขตพัฒนาพิเศษภาคตะวันออก (EEC ระยอง ชลบุรี) และนิคมอุตสาหกรรมหลัก
-Our engineering practice delivers integrated technical coordination connecting substructure geotechnical testing, buyer-side structural steel procurement agency, powder-process equipment coordination, and specialized field measurement instruments. We combine international project standards (ASTM, BS, EN, ISO) with local Thai regulatory and engineering codes (TIS, EIT, BMA). || 安泰工程提供打通桩基岩土工程检测、买方结构钢材采办代理、工业粉体工艺设备协调以及现场专业检测仪器的综合工程技术服务。我们深度整合国际工程规范（ASTM、BS、EN、ISO）与泰国本地工程法令标准（TIS、EIT、BMA建筑许可要求）。 || เราให้บริการประสานงานด้านวิศวกรรมครบวงจร เชื่อมโยงงานทดสอบปฐพีและฐานราก การจัดหาโครงสร้างเหล็กฝั่งผู้ซื้อ เครื่องจักรระบบผงอุตสาหกรรม และเครื่องมือทดสอบภาคสนาม ผสานมาตรฐานสากล (ASTM, BS, EN, ISO) เข้ากับมาตรฐานวิศวกรรมและข้อกำหนดกฎหมายไทย (มอก., วสท., กทม.)
 Operating Positioning || 业务定位与原则 || ตำแหน่งเชิงวิชาชีพและขอบเขต
 From Substructure to Superstructure || 从地下桩基到地面结构 || จากโครงสร้างชั้นใต้ดินสู่โครงสร้างส่วนบน
 We bridge international project developers, EPC contractors, and equipment manufacturers with registered Thai Professional Engineers and verified field execution teams. Every scope has transparent commercial boundaries, traceable data, and written responsibility demarcations. || 安泰为国际项目业主、EPC总包商及设备制造商与泰国注册资深专业工程师（วุฒิวิศวกร / สามัญวิศวกร）及现场执行团队搭建桥梁。每项业务均具备透明的商业边界、可追溯的原始数据和书面界定的责任分工。 || เราทำหน้าที่เป็นสะพานเชื่อมโยงผู้พัฒนาโครงการสากล ผู้รับเหมา EPC และผู้ผลิต เข้ากับวุฒิวิศวกรและสามัญวิศวกรไทยที่ได้รับใบอนุญาต พร้อมทีมงานภาคสนาม ทุกขอบเขตงานมีความโปร่งใส ตรวจสอบย้อนกลับได้ และมีข้อตกลงความรับผิดชอบเป็นลายลักษณ์อักษร
 Parallel technical service lines operating under unified engineering coordination, not separate legal entities. || 四个业务单元由安泰工程统一技术协调与交付管理，各自保持清晰的专业边界与责任分工。 || สายงานบริการทางเทคนิค 4 ด้าน ดำเนินงานภายใต้การประสานงานวิศวกรรมแบบบูรณาการ พร้อมขอบเขตความรับผิดชอบที่ชัดเจน
 Static load testing (SLT), dynamic testing (PDA), integrity testing (PIT/CSL), borehole drilling, and Thai statutory engineering review. || 静载试验（SLT）、高应变动载（PDA）、低应变反射波法（PIT）、跨孔声波透射法（CSL）、地质勘察钻探与泰国法定资质签章审查。 || การทดสอบรับน้ำหนักเสาเข็ม (SLT), การทดสอบไดนามิก (PDA), การทดสอบความสมบูรณ์ (PIT/CSL), งานเจาะสำรวจดิน และการลงนามรับรองตามกฎหมายไทย
-Independent buyer-side procurement agency: technical RFQ alignment, factory QC audits, mill cert traceability (ASTM/GB), and pre-shipment sign-off. || 独立买方采办代理：中泰双语技术规格对齐、中国工厂质量审查、钢厂质保书溯源（ASTM/GB双标）、第三方驻厂监造与出厂验收签发。 || ตัวแทนจัดหาโครงสร้างเหล็กฝั่งผู้ซื้อ: เทียบสเปกเทคนิค RFQ, ตรวจสอบโรงงาน, ตรวจสอบย้อนกลับใบรับรองโรงงาน (ASTM/GB) และตรวจรับก่อนส่งมอบ
 Selection, supply coordination, local delivery, calibration documentation, and sensor matching for pile testing hardware and site instruments. || 桩基检测仪（PIT/CSL）、位移计、力传感器、数据采集仪的选型、现货调配、校准证书及中文/英文/泰文技术支持。 || การคัดเลือกและจัดหาเครื่องมือทดสอบเสาเข็ม (PIT/CSL), เซนเซอร์, เกจวัด และระบบตรวจวัดภาคสนาม พร้อมเอกสารสอบเทียบและการสนับสนุนด้านเทคนิค
 View Testing Services → || 查看工程检测业务 → || ดูบริการงานทดสอบ →
 View Steel Agency → || 查看钢材采办业务 → || ดูบริการจัดหาเหล็ก →
 View Powder Equipment → || 查看粉体设备业务 → || ดูระบบอุปกรณ์ผง →
-View Testing Instruments → || 查看检测仪器业务 → || ดูเครื่องมือทดสอบ →
 02 · Professional Governance || 02 · 专业团队与协作治理 || 02 · ธรรมาภิบาลวิชาชีพและทีมงาน
 Our Team & Partner Network || 专业团队与合作伙伴网络 || ทีมงานวิศวกรและเครือข่ายพันธมิตร
 We deliver through an accountable, multi-tiered structure combining in-house bilingual engineering coordination, certified Thai Professional Engineers, and accredited specialist testing laboratories. || 我们通过权责严谨的三层架构执行交付：自有多语种技术协调团队、泰国法定注册高级工程师（วุฒิวิศวกร / สามัญวิศวกร）以及具备资质认证的专业合作实验室。 || เราดำเนินงานผ่านโครงสร้างสามระดับที่รัดกุม: ทีมประสานงานเทคนิคหลายภาษา วิศวกรวิชาชีพไทยที่ได้รับอนุญาต และห้องปฏิบัติการทดสอบเฉพาะทางที่ได้รับการรับรอง
@@ -514,7 +509,6 @@ Licensed Thai Engineers (PE) || 泰国注册执照工程师（PE） || วุฒ
 Statutory engineering sign-offs, structural calculations, and regulatory submissions are conducted strictly by Thai licensed Professional Engineers (วุฒิวิศวกร / สามัญวิศวกร). || 法定计算书校核、结构受力复核、政府报建审批（BMA / IEAT / 工业部）由具备泰国工程师理事会（COE）有效执照的注册资深工程师独立审查并加盖执业印章。 || การลงนามรับรองทางวิศวกรรมตามกฎหมาย การคำนวณโครงสร้าง และการยื่นขออนุญาตก่อสร้าง ดำเนินการโดยวุฒิวิศวกรหรือสามัญวิศวกรไทยที่มีใบอนุญาตถูกต้อง
 Accredited Execution Partners || 资质认证检测机构与制造商 || พันธมิตรห้องแล็บและผู้ผลิต
 Specialized deep foundation testing, certified soil laboratories, and heavy equipment fabrication are carried out through verified local partner labs and Chinese OEM plants under AN-THAI QA oversight. || 大型桩基静载反力架架设、土工三轴试验及重型工业设备制造，由具备认证资质的泰国本地特种工程公司及中国OEM制造基地在安泰驻场QA监督下实施。 || การทดสอบรับน้ำหนักเสาเข็มขนาดใหญ่ แล็บปฐพี และการผลิตเครื่องจักรหนัก ดำเนินการร่วมกับห้องปฏิบัติการในไทยและผู้ผลิต OEM ภายใต้การควบคุม QA ของ AN-THAI
-Strict Operational Boundary Disclaimer || 严格合规与运营边界声明 || ข้อกำหนดและขอบเขตความรับผิดชอบอย่างเคร่งครัด
 AN-THAI Engineering explicitly clarifies that it does not claim unowned physical manufacturing plants, proprietary blast furnaces, or uncertified testing facilities. Our value lies in rigorous technical coordination, independent quality governance, certified Thai PE sign-offs, and verified field execution. || 安泰工程郑重声明：安泰不虚构自身未拥有的制造工厂、高炉炼钢基地或未获资质认证的实验室。我们的核心价值在于严谨的中泰工程技术协调、独立的买方质量把关、泰国法定注册工程师盖章以及扎实可靠的现场执行管理。 || AN-THAI ขอแจ้งอย่างชัดเจนว่า เราไม่มีการกล่าวอ้างโรงงานผลิตหรือแล็บที่ไม่ได้เป็นเจ้าของ คุณค่าของเราคือการประสานงานวิศวกรรมที่โปร่งใส การควบคุมคุณภาพอิสระ การรับรองโดยวิศวกรวิชาชีพไทย และการดำเนินงานภาคสนามที่ตรวจสอบได้
 03 · Engineering Delivery Chain || 03 · 工程交付全链条 || 03 · กระบวนการส่งมอบงานวิศวกรรม
 How We Deliver Your Project || 标准化工程交付流程 || ขั้นตอนการส่งมอบโครงการ
@@ -528,7 +522,6 @@ Deploy calibrated field instrumentation, monitor static/dynamic load test execut
 4. QA Handover & Formal Documentation || 4. 质量验收与法定工程报告移交 || 4. ส่งมอบงานและรายงานวิศวกรรมฉบับสมบูรณ์
 Issue formal comprehensive engineering reports with Thai PE stamped certification, raw test curves, mill certificates, and bilingual technical summaries. || 出具加盖泰国注册工程师有效执业印章的正式工程技术检测报告，移交包含原始测试曲线、材质质保书及中英双语执行摘要的全套法定归档卷宗。 || ออกรายงานวิศวกรรมฉบับทางการพร้อมการประทับตราวิศวกรไทยที่ได้รับอนุญาต ส่งมอบกราฟผลทดสอบ ใบรับรองโรงงาน และบทสรุปผู้บริหารสองภาษา
 04 · Traceable Track Record || 04 · 真实项目业绩与经验沉淀 || 04 · ผลงานจริงที่ตรวจสอบย้อนกลับได้
-Project Evidence & Delivery Track Record || 工程实绩与实名案例沉淀 || ผลงานโครงการและประวัติการส่งมอบงาน
 AN-THAI has delivered technical coordination across diverse construction and industrial projects throughout Thailand, spanning deep foundation pile testing in Bangkok high-rises, heavy structural steel mill audits for EEC logistics hubs, and mineral processing plant equipment coordination. || 安泰工程在全泰国范围内积累了扎实的工程技术实绩，涵盖曼谷超高层建筑深层嵌岩灌注桩检测、东部经济走廊（EEC）物流园区重型钢结构采办监造、以及中泰工业园区大型粉磨工艺设备边界协调。 || AN-THAI ได้ส่งมอบงานประสานงานวิศวกรรมในโครงการก่อสร้างและอุตสาหกรรมทั่วประเทศไทย ทั้งการทดสอบเสาเข็มเจาะลึกในอาคารสูงกรุงเทพฯ การตรวจรับโครงสร้างเหล็กใน EEC และการประสานงานเครื่องจักรบดผง
 In accordance with commercial client confidentiality agreements (NDAs) and engineering compliance standards, all case studies are presented with project-level technical context while protecting proprietary client identities. || 依据商业保密协议（NDA）及工程合规标准，我们在案例库中对业主商业信息进行脱敏处理，同时完整保留地质条件、桩型参数、钢材规格、实测缺陷数据及工程复核结论供同行参考核实。 || ตามข้อตกลงการรักษาความลับทางการค้า (NDA) และจรรยาบรรณวิศวกรรม กรณีศึกษาทั้งหมดได้รับการปกป้องชื่อผู้ว่าจ้าง แต่คงไว้ซึ่งข้อมูลเทคนิค ข้อมูลชั้นดิน สเปกเหล็ก และผลการวิเคราะห์เพื่อประโยชน์ทางวิชาการ
 Explore Delivery Cases → || 查看工程实绩案例库 → || ดูกรณีศึกษาผลงานวิศวกรรม →
@@ -538,7 +531,6 @@ All dynamic sensors, load cells, LVDTs, and acoustic probes are calibrated annua
 06 · Direct Access || 06 · 直接对接工程团队 || 06 · ติดต่อทีมวิศวกรโดยตรง
 Speak Directly with an Engineer || 与常驻曼谷的工程师直接交流 || ปรึกษาวิศวกรประจำสำนักงานกรุงเทพฯ
 Have an ongoing project in Bangkok, EEC, or anywhere in Thailand? Discuss your technical specifications, drawing review, or testing schedule directly with our bilingual coordination desk. || 无论您在曼谷、罗勇、春武里或泰国其他工业园区有在建工程，均可随时联系我们的中泰双语工程师，探讨技术规范、图纸转换或现场试验排期。 || หากท่านมีโครงการก่อสร้างในกรุงเทพฯ, EEC หรือพื้นที่ใดในไทย ติดต่อทีมวิศวกรสองภาษาของเราเพื่อหารือข้อกำหนดเทคนิค การแปลงแบบ หรือตารางทดสอบได้ทันที
-Open Technical Inquiry Desk || 提交工程技术咨询 || เปิดโต๊ะรับเรื่องปรึกษาเทคนิค
 Office Address || 曼谷办事处地址 || ที่ตั้งสำนักงาน
 Telephone || 联系电话 || เบอร์โทรศัพท์
 Email Desk || 电子邮箱 || อีเมลติดต่อ
@@ -569,7 +561,6 @@ Rayong EEC 600-Ton Static Pile Load Test (SLT) & Reaction Frame Coordination || 
 Pre-test anchor pile tensile capacity review, reaction frame structural calculation, and calibrated hydraulic jacking execution up to 200% design working load per ASTM D1143 / EIT standard. || 试验前锚桩抗拔受力校核、反力架钢梁挠度与承载力复算，以及采用多级高精度液压千斤顶按ASTM D1143/泰国EIT规范执行加载至设计工作荷载200%的静载试验。 || การคำนวณกำลังต้านแรงดึงของเสาเข็มสมอ ตรวจสอบความแข็งแรงของคานเหล็กรับแรง และควบคุมการทดสอบแรงกดด้วยแม่แรงไฮดรอลิกตามมาตรฐาน ASTM D1143 / วสท.
 Calibrated multi-cycle Load-Settlement curves, rebound and net settlement analysis, and formal certification of ultimate bearing capacity. || 全套检定校准证书、多级加载-沉降时程曲线（Q-S曲线）、回弹率与净沉降分析，以及泰国注册工程师签章认定的单桩承载力合格鉴定书。 || กราฟน้ำหนักบรรทุก-การทรุดตัว (Load-Settlement), การวิเคราะห์การคืนตัว และหนังสือรับรองกำลังรับน้ำหนักอย่างเป็นทางการ
 Industrial Warehouse Heavy Structural Steel Sourcing, Mill Traceability & QA/QC Audit || 春武里工业物流中心重型钢结构采办代理、钢厂质保书溯源与驻厂QA/QC监督 || การจัดหาโครงสร้างเหล็กขนาดใหญ่สำหรับคลังสินค้าอุตสาหกรรม จ.ชลบุรี พร้อมการตรวจสอบย้อนกลับโรงงานและควบคุม QA/QC
-Buyer-side technical representation: RFQ alignment between Chinese fabricators and Thai project engineer, mill test certificate traceability (ASTM A36/A572 vs GB Q355B), and third-party ultrasonic weld inspection (UT/MT). || 代表国际业主履行独立买方技术代表职责：打通中国钢构加工厂与泰国项目工程师的技术对接，审查钢材质保书（MTC）微观元素与双标对照，实施第三方焊缝超声探伤（UT/MT）抽检及防腐涂层厚度检测。 || ทำหน้าที่ตัวแทนเทคนิคฝั่งผู้ซื้อ: เทียบสเปก RFQ ระหว่างโรงงานในจีนกับวิศวกรโครงการ ตรวจสอบย้อนกลับใบรับรองโรงงาน (ASTM/GB) และตรวจสอบแนวเชื่อมด้วยคลื่นเสียงความถี่สูง (UT/MT)
 Comprehensive pre-shipment inspection docket: 100% heat number traceability register, NDT inspection logs, zinc coating dry film thickness (DFT) records, and factory release sign-off. || 完整出厂质量验收卷宗：100%炉批号追溯台账、无损检测（NDT）报告、热镀锌干膜厚度（DFT）实测记录及买方出厂放行批准书。 || เอกสารการตรวจรับก่อนส่งมอบครบชุด: ทะเบียนหมายเลขความร้อน (Heat Number) 100%, บันทึกผลการทดสอบ NDT, ความหนาของสีเคลือบ และใบปล่อยสินค้า
 Unit 01 · Testing & Geotech || 业务单元 01 · 桩基与岩土工程检测 || หน่วยบริการ 01 · งานทดสอบเสาเข็มและปฐพี
 Unit 02 · Steel Procurement || 业务单元 02 · 结构钢材采办代理 || หน่วยบริการ 02 · การจัดหาโครงสร้างเหล็ก
@@ -579,17 +570,64 @@ Key Technical Deliverables || 核心技术交付成果 || ผลงานส่�
 Related Technical Guide || 关联技术指南 || คู่มือเทคนิคที่เกี่ยวข้อง
 View Service Scope || 查看业务单元详情 || ดูรายละเอียดบริการ
 Discuss Similar Scope → || 对接同类项目需求 → || ปรึกษาขอบเขตงานลักษณะนี้ →
-Cement & Mining Process Equipment | AN-THAI Engineering || 水泥与矿山工艺装备 | 安泰工程 AN-THAI Engineering || เครื่องจักรและระบบสำหรับอุตสาหกรรมปูนซีเมนต์และเหมืองแร่ | AN-THAI Engineering
 Technical coordination and supply support for cement and mining process equipment: crushing, grinding, pyro-processing peripherals, classification, conveying, electrical control, commissioning coordination, and spares. || 面向水泥与矿山全流程工艺装备提供技术协调与供货对接：破碎、粉磨、烧成周边、分级收尘、输送储运、电控配套、调试协调与备件对接。 || บริการประสานงานเทคนิคและจัดหาเครื่องจักรสำหรับอุตสาหกรรมปูนซีเมนต์และเหมืองแร่: บดย่อย บดละเอียด ระบบประกอบเตาเผา คัดแยก ลำเลียง ควบคุมไฟฟ้าและเครื่องมือวัด ร่วมเดินระบบ และอะไหล่
-Pile testing, buyer-side steel procurement agency, cement and mining process equipment coordination, and testing instruments in Thailand. || 在泰国提供桩基检测、买方立场钢结构采购代理、水泥与矿山工艺装备协调及工程检测仪器供应服务。 || บริการทดสอบเสาเข็ม ตัวแทนจัดหาโครงสร้างเหล็กฝั่งผู้ซื้อ ประสานงานเครื่องจักรปูนซีเมนต์และเหมืองแร่ และเครื่องมือทดสอบในประเทศไทย
-Moved to Cement & Mining Process Equipment | AN-THAI Engineering || 页面已迁移至水泥与矿山工艺装备 | 安泰工程 || ย้ายไปยังหน้าเครื่องจักรปูนซีเมนต์และเหมืองแร่ | AN-THAI Engineering
-This page has moved to Cement & Mining Process Equipment at /cement-mining-equipment.html. || 本页已迁移至水泥与矿山工艺装备页面（/cement-mining-equipment.html）。 || หน้านี้ได้ย้ายไปยังหน้าเครื่องจักรปูนซีเมนต์และเหมืองแร่ (/cement-mining-equipment.html) แล้ว
 Foundation piling hammer rig and steel static load reaction frame on site || 施工现场打桩锤机与钢梁静载反力架实景 || ภาพเครื่องตอกเสาเข็มและโครงรับแรงทดสอบสถิตในหน้างานจริง
 Hydraulic jack, steel reaction beams, and anchor piles during a static pile load test || 静载试验中的液压千斤顶、钢反力梁与锚桩现场 || ภาพแม่แรงไฮดรอลิก คานรับแรง และเสาเข็มสมอในการทดสอบรับน้ำหนักแบบสถิต
 Structural steel H-beams undergoing welding, dimensional check, and coating inspection || 重钢制造车间内 H 型钢焊缝、尺寸与涂层检验 || งานตรวจสอบรอยเชื่อม ขนาด และการเคลือบผิวโครงสร้างเหล็ก H-Beam ในโรงงาน
 Industrial cement and mineral processing facility with preheater tower, grinding mill hall, conveyors, and crushing bay || 现代水泥与矿山工艺厂区：预热器塔、粉磨车间、输送系统与破碎工段 || โรงงานอุตสาหกรรมปูนซีเมนต์และเหมืองแร่ หอ Preheater อาคารบด สายพานลำเลียง และหน่วยบดย่อย
 Portable pile testing analyzer connected to side-mounted pile shaft sensors || 便携式数字桩基检测分析仪与桩身侧装传感器 || เครื่องวิเคราะห์ทดสอบเสาเข็มแบบพกพาพร้อมเซนเซอร์ติดตั้งข้างตัวเสาเข็ม
 Geotechnical and materials testing instruments with Bangkok engineering coordination room || 岩土与材料实验室仪器实景及曼谷技术协调办公室 || ภาพเครื่องมือทดสอบปฐพีและวัสดุในห้องปฏิบัติการพันธมิตรพร้อมห้องประสานงานกรุงเทพฯ
+Engineering Testing, Steel, Cement & Mining Solutions | AN-THAI Engineering || 工程检测、钢结构、水泥与矿山方案 | 安泰工程 || โซลูชันงานทดสอบ วิศวกรรม โครงสร้างเหล็ก ปูนซีเมนต์และเหมืองแร่ | AN-THAI Engineering
+Bangkok-based engineering company delivering testing and engineering services, structural steel supply, cement and mining projects, and testing equipment in Thailand and internationally. || 立足曼谷的工程公司，在泰国及国际范围提供工程检测服务、钢结构供货、水泥与矿山项目及检测设备。 || บริษัทวิศวกรรมในกรุงเทพฯ ให้บริการทดสอบและวิศวกรรม จัดหาโครงสร้างเหล็ก โครงการปูนซีเมนต์และเหมืองแร่ และอุปกรณ์ทดสอบทั้งในไทยและต่างประเทศ
+Testing & Engineering Services | AN-THAI Engineering || 检测与工程技术服务 | 安泰工程 || บริการทดสอบและวิศวกรรม | AN-THAI Engineering
+Foundation testing, geotechnical investigation, structural and material inspection, engineering monitoring, design adaptation and owner-side quality assurance in Thailand. || 在泰国提供桩基检测、岩土勘察、结构与材料检测、工程监测、设计转化及业主方质量保障。 || การทดสอบฐานราก สำรวจปฐพี ตรวจสอบโครงสร้างและวัสดุ ติดตามงานวิศวกรรม ปรับแบบ และ QA ฝ่ายเจ้าของในประเทศไทย
+Steel Structures & Procurement | AN-THAI Engineering || 钢结构与采购 | 安泰工程 || โครงสร้างเหล็กและการจัดหา | AN-THAI Engineering
+Structural steel supply and independent procurement for international buyers, including detailing, fabrication coordination, quality inspection and delivery from manufacturing resources in China and Vietnam. || 为国际买方提供钢结构供货与独立采购，涵盖深化设计、制造协调、质量检验及中国和越南制造资源交付。 || การจัดหาโครงสร้างเหล็กและการจัดหาอิสระสำหรับผู้ซื้อสากล รวม detailing ประสานการผลิต ตรวจคุณภาพ และส่งมอบจากทรัพยากรการผลิตในจีนและเวียดนาม
+Cement & Mining Engineering | AN-THAI Engineering || 水泥与矿山工程 | 安泰工程 || วิศวกรรมปูนซีเมนต์และเหมืองแร่ | AN-THAI Engineering
+Cement and mining engineering for equipment supply, complete production systems, EP and EPC project delivery, plant modernization, capacity expansion and process optimization. || 水泥与矿山工程服务涵盖设备供货、完整生产系统、EP/EPC 项目交付、工厂现代化、扩产及工艺优化。 || วิศวกรรมปูนซีเมนต์และเหมืองแร่สำหรับการจัดหาอุปกรณ์ ระบบผลิตครบชุด EP/EPC ปรับปรุงโรงงาน ขยายกำลังผลิต และเพิ่มประสิทธิภาพกระบวนการ
+Testing & Measurement Equipment | AN-THAI Engineering || 检测与测量设备 | 安泰工程 || เครื่องมือทดสอบและวัด | AN-THAI Engineering
+Professional testing and measurement equipment for pile testing, geotechnical, structural and laboratory applications, with system configuration, calibration arrangements and technical support. || 面向桩基检测、岩土、结构与实验室应用的专业检测测量设备，并提供系统配置、校准安排与技术支持。 || อุปกรณ์ทดสอบและวัดสำหรับงานเสาเข็ม ปฐพี โครงสร้าง และห้องปฏิบัติการ พร้อมการกำหนดระบบ การสอบเทียบ และการสนับสนุนทางเทคนิค
+About AN-THAI Engineering | Thai Engineering Expertise and International Industrial Resources || 关于安泰工程 | 泰国工程经验与国际工业资源 || เกี่ยวกับ AN-THAI Engineering | ความเชี่ยวชาญวิศวกรรมไทยและทรัพยากรอุตสาหกรรมสากล
+AN-THAI Engineering Company Limited is a Bangkok-based engineering company providing testing and engineering services, structural steel, cement and mining solutions, and testing equipment. || 安泰工程有限公司是一家立足曼谷的工程公司，提供检测与工程技术服务、钢结构、水泥与矿山方案及检测设备。 || AN-THAI Engineering Company Limited เป็นบริษัทวิศวกรรมในกรุงเทพฯ ให้บริการทดสอบและวิศวกรรม โครงสร้างเหล็ก โซลูชันปูนซีเมนต์และเหมืองแร่ และอุปกรณ์ทดสอบ
+Contact AN-THAI Engineering | Engineering, Steel and Industrial Projects || 联系安泰工程 | 工程、钢结构与工业项目 || ติดต่อ AN-THAI Engineering | งานวิศวกรรม โครงสร้างเหล็ก และโครงการอุตสาหกรรม
+Contact AN-THAI Engineering in Bangkok for testing and engineering services, structural steel supply, cement and mining projects, and testing equipment. || 联系曼谷安泰工程，咨询工程检测、钢结构供货、水泥与矿山项目及检测设备。 || ติดต่อ AN-THAI Engineering กรุงเทพฯ สำหรับงานทดสอบและวิศวกรรม จัดหาโครงสร้างเหล็ก โครงการปูนซีเมนต์และเหมือง และอุปกรณ์ทดสอบ
+Engineering Insights | AN-THAI Engineering || 工程洞察 | 安泰工程 || Engineering Insights | AN-THAI Engineering
+Practical engineering insight on pile testing, geotechnical investigation, structural steel, cement and mining technology, and measurement equipment. || 关于桩基检测、岩土勘察、钢结构、水泥与矿山技术及测量设备的实用工程洞察。 || ความรู้ทางวิศวกรรมด้านการทดสอบเสาเข็ม ปฐพี โครงสร้างเหล็ก เทคโนโลยีปูนซีเมนต์และเหมือง และอุปกรณ์วัด
+Page Not Found | AN-THAI Engineering || 页面未找到 | 安泰工程 || ไม่พบหน้าที่ต้องการ | AN-THAI Engineering
+Page not found on AN-THAI Engineering. Continue to testing services, steel structures, engineering experience, insights or contact. || 未找到安泰工程页面。可继续浏览检测服务、钢结构、工程经验、工程洞察或联系我们。 || ไม่พบหน้าที่ต้องการบน AN-THAI Engineering โปรดไปที่บริการทดสอบ โครงสร้างเหล็ก ประสบการณ์วิศวกรรม บทความ หรือหน้าติดต่อ
+Return to the homepage or continue to Testing & Engineering Services, Steel Structures & Procurement, Engineering Experience, Insights or Contact. || 返回首页，或继续浏览检测与工程技术服务、钢结构与采购、工程经验、工程洞察或联系我们。 || กลับหน้าแรก หรือไปที่บริการทดสอบและวิศวกรรม โครงสร้างเหล็กและการจัดหา ประสบการณ์วิศวกรรม บทความ หรือหน้าติดต่อ
+Return Home || 返回首页 || กลับหน้าแรก
+Testing & Engineering Services || 检测与工程技术服务 || บริการทดสอบและวิศวกรรม
+Steel Structures & Procurement || 钢结构与采购 || โครงสร้างเหล็กและการจัดหา
+Cement & Mining Engineering || 水泥与矿山工程 || วิศวกรรมปูนซีเมนต์และเหมืองแร่
+Testing & Measurement Equipment || 检测与测量设备 || เครื่องมือทดสอบและวัด
+Engineering Experience || 工程经验 || ประสบการณ์วิศวกรรม
+Skip to main content || 跳至主要内容 || ข้ามไปยังเนื้อหาหลัก
+LINE QR code for AN-THAI Engineering || AN-THAI Engineering LINE 二维码 || คิวอาร์โค้ด LINE ของ AN-THAI Engineering
+WeChat QR code for AN-THAI Engineering (James2021) || AN-THAI Engineering 微信二维码（James2021） || คิวอาร์โค้ด WeChat ของ AN-THAI Engineering (James2021)
+LINE and WeChat QR codes || LINE 与微信二维码 || คิวอาร์โค้ด LINE และ WeChat
+01 Testing · 04 Instruments || 01 检测 · 04 仪器 || 01 การทดสอบ · 04 เครื่องมือ
+404 · PAGE NOT FOUND || 404 · 页面未找到 || 404 · ไม่พบหน้าที่ต้องการ
+This page is not here. || 此页面不存在。 || ไม่พบหน้านี้
+Contact Our Team || 联系我们的团队 || ติดต่อทีมงาน
+Moved to Cement & Mining Engineering | AN-THAI Engineering || 已迁移至水泥与矿山工程 | 安泰工程 || ย้ายไปยังวิศวกรรมปูนซีเมนต์และเหมืองแร่ | AN-THAI Engineering
+This page has moved to Cement & Mining Engineering at /cement-mining-equipment.html. || 本页已迁移至水泥与矿山工程页面（/cement-mining-equipment.html）。 || หน้านี้ได้ย้ายไปยังหน้าวิศวกรรมปูนซีเมนต์และเหมืองแร่ (/cement-mining-equipment.html) แล้ว
+High-Capacity Static Pile Load Testing (SLT): Reaction Frames, Anchor Pull-Out, Reference Beam Thermal Deflection, and Clearance Geometry || 大吨位基桩静载试验（SLT）：反力架、锚桩抗拔、基准梁热变形与净距控制 || การทดสอบเสาเข็มรับน้ำหนักสถิตกำลังสูง (SLT): โครงปฏิกิริยา แรงถอนเสาเข็มสมอ การโก่งจากความร้อนของคานอ้างอิง และระยะปลอดภัย
+A practical field guide to anchor-pile tension, reaction-frame geometry, reference-beam thermal movement and ASTM D1143 / ISO 22477-1 testing considerations. || 面向大吨位静载试验的实战指南：锚桩拉力、反力架几何、基准梁热位移及 ASTM D1143 / ISO 22477-1 要点。 || แนวปฏิบัติภาคสนามสำหรับแรงดึงเสาเข็มสมอ เรขาคณิตโครงปฏิกิริยา การเคลื่อนตัวจากความร้อนของคานอ้างอิง และ ASTM D1143 / ISO 22477-1
+Why CSL Sonic Logging Can Show False Defects in Bangkok Bored Piles || 为何曼谷钻孔灌注桩的 CSL 声波检测会出现伪缺陷 || เหตุใดการตรวจ CSL ในเสาเข็มเจาะกรุงเทพฯ อาจแสดงข้อบกพร่องเท็จ
+How thermal contraction can cause tube-debonding anomalies in CSL records, and how engineers distinguish them from genuine defects. || 热收缩如何造成 CSL 管壁脱空异常，以及工程师如何区分脱空与真实混凝土缺陷。 || การหดตัวจากความร้อนทำให้เกิดความผิดปกติจากการหลุดของท่อ CSL และวิธีที่วิศวกรแยกจากข้อบกพร่องคอนกรีตจริง
+When a Pile Integrity Report Says “Pass” but the Waveform Looks Odd: Seven Questions || 桩身完整性报告写“合格”，但波形异常时：七个问题 || เมื่อรายงานความสมบูรณ์เสาเข็มระบุ “ผ่าน” แต่รูปคลื่นผิดปกติ: เจ็ดคำถาม
+Seven practical questions for reviewing a low-strain pile integrity report, its source records and the evidence behind the conclusion. || 审查低应变完整性报告、原始记录及其结论依据的七个实用问题。 || เจ็ดคำถามสำหรับทบทวนรายงาน PIT บันทึกต้นทาง และหลักฐานที่สนับสนุนข้อสรุป
+Before Booking a Pile Integrity Test in Thailand: The Owner’s Site-Readiness Pack || 在泰国预约桩身完整性检测前：业主现场准备清单 || ก่อนจองการทดสอบความสมบูรณ์เสาเข็มในประเทศไทย: ชุดเตรียมความพร้อมหน้างานสำหรับเจ้าของโครงการ
+A practical pre-test checklist covering pile records, access, engineering scope and data handover before mobilization. || 覆盖桩记录、现场可及性、工程范围和检测前资料移交的实用检查清单。 || รายการตรวจก่อนทดสอบ PIT ครอบคลุมทะเบียนเสาเข็ม การเข้าถึง ขอบเขตวิศวกรรม และการส่งข้อมูลก่อน mobilisation
+Static Load Test vs PDA in Thailand: Building Trustworthy Pile Capacity Evidence || 泰国静载试验与 PDA 对比：建立可信的桩承载证据 || การทดสอบน้ำหนักสถิตเทียบ PDA ในประเทศไทย: การสร้างหลักฐานกำลังรับน้ำหนักที่น่าเชื่อถือ
+How Thai engineering teams can combine static load testing, PDA/CAPWAP and auditable field records to support better pile acceptance decisions. || 泰国工程团队如何结合静载、PDA/CAPWAP 与可审计现场记录支持桩验收决策。 || วิธีที่ทีมวิศวกรรมไทยผสานการทดสอบสถิต PDA/CAPWAP และบันทึกภาคสนามที่ตรวจสอบได้เพื่อสนับสนุนการตัดสินใจรับงานเสาเข็ม
+Global Foundation & Full-Spectrum Engineering Inspection: Technical Field Manual & Global Practice Guide || 全球基础与全范围工程检测：技术现场手册与全球实践指南 || การตรวจสอบฐานรากและงานวิศวกรรมครบวงจรทั่วโลก: คู่มือภาคสนามและแนวปฏิบัติสากล
+A global engineering practice guide covering deep foundations, superstructures, steel NDT, materials testing, geotechnics and forensic structural inspection. || 涵盖深基础、上部结构、钢结构 NDT、材料检测、岩土与结构事故鉴定的全球工程实践指南。 || คู่มือวิศวกรรมครอบคลุมฐานราก โครงสร้างส่วนบน NDT โครงสร้างเหล็ก วัสดุ ปฐพี และการตรวจสอบโครงสร้างหลังเหตุขัดข้อง
+HIGH-CAPACITY SLT & PILE-TEST EVIDENCE || 大吨位静载试验与桩基检测证据 || หลักฐาน SLT กำลังสูงและการทดสอบเสาเข็ม
+Before Booking a Pile Integrity Test in Thailand: The Owner's Site-Readiness Pack || 在泰国预约桩身完整性检测前：业主现场准备清单 || ก่อนจองการทดสอบความสมบูรณ์เสาเข็มในประเทศไทย: ชุดเตรียมความพร้อมหน้างานสำหรับเจ้าของโครงการ
+Static pile load test with kentledge blocks and hydraulic jack || 使用配重块与液压千斤顶的桩基静载试验 || การทดสอบน้ำหนักสถิตเสาเข็มด้วยแท่งถ่วงและแม่แรงไฮดรอลิก
+Pile Integrity Testing & Measurement Equipment || 桩身完整性检测与测量设备 || อุปกรณ์ทดสอบความสมบูรณ์เสาเข็มและอุปกรณ์วัด
 Rotary pile drilling rig, foundation pile caps, steel truss span, and industrial process silos || 旋挖钻机、桩帽基础、钢桁架梁架设与工业料仓设施 || เครื่องเจาะเสาเข็มโรตารี ฐานรากเสาเข็ม โครงสร้างสะพานเหล็กถัก และไซโลอุตสาหกรรม
 Structural steel fabrication in a manufacturing workshop || 制造车间内的重型结构钢制作 || งานประกอบเหล็กโครงสร้างในโรงงานผลิต
 Welding inspection in a steel fabrication workshop || 钢结构制造车间焊缝检验 || งานตรวจสอบรอยเชื่อมในโรงงานประกอบเหล็ก
@@ -602,3 +640,33 @@ Pre-Engineered Building portal-frame steel industrial warehouse || 预制门式�
 Heavy welded structural steel H-beams and thick-plate box columns || 重型焊接 H 型钢与厚板箱型柱结构构件 || คานเหล็ก H-Beam ขนาดใหญ่และเสากล่องเหล็กแผ่นหนา
 Multi-tier petrochemical industrial structural steel pipe rack || 石化与工业装置多层钢结构管廊架 || โครงเหล็กแร็กท่ออุตสาหกรรมหลายชั้นสำหรับโรงงานปิโตรเคมี
 Fabricated structural steel base plates, gusset plates, high-strength bolts, and anchor bolts || 钢结构柱脚底板、节点连接板、高强螺栓副与预埋地脚螺栓 || แผ่นฐานเสาเหล็ก เพลตต่อโครงสร้าง สลักเกลียวกำลังสูง และสมอบกยึดฐานราก
+
+# About credentials
+Licenses & Corporate Credentials || 许可证与企业资质 || ใบอนุญาตและข้อมูลนิติบุคคล
+Corporate Engineering Practice License || 企业工程执业许可证 || ใบอนุญาตประกอบวิชาชีพวิศวกรรมนิติบุคคล
+Corporate Engineering Practice License issued by the Council of Engineers, Thailand. || 由泰国工程理事会签发的企业工程执业许可证。 || ใบอนุญาตประกอบวิชาชีพวิศวกรรมนิติบุคคล ออกโดยสภาวิศวกร
+License No. || 许可证号 || เลขที่ใบอนุญาต
+Issuer || 签发机构 || ผู้ออกใบอนุญาต
+Council of Engineers, Thailand || 泰国工程理事会 || สภาวิศวกร
+Valid || 有效期 || มีผลถึง
+View Corporate Engineering Practice License No. 3201/68 || 查看企业工程执业许可证 3201/68 号 || ดูใบอนุญาตประกอบวิชาชีพวิศวกรรมของนิติบุคคล เลขที่ 3201/68
+Download original license || 下载许可证原图 || ดาวน์โหลดใบอนุญาตต้นฉบับ
+Corporate Engineering Practice License No. 3201/68 issued by the Council of Engineers, Thailand || 泰国工程理事会签发的企业工程执业许可证 3201/68 || ใบอนุญาตประกอบวิชาชีพวิศวกรรมนิติบุคคลเลขที่ 3201/68 จากสภาวิศวกร
+Official COE lookup portal || COE 官方查询入口 || พอร์ทัลตรวจสอบอย่างเป็นทางการของสภาวิศวกร
+Official Council of Engineers verification portal QR code || 泰国工程理事会官方查询门户二维码 || คิวอาร์โค้ดพอร์ทัลตรวจสอบอย่างเป็นทางการของสภาวิศวกร
+Corporate Registration || 企业注册信息 || ข้อมูลการจดทะเบียนนิติบุคคล
+Corporate information recorded by the Department of Business Development. || 泰国商业发展厅登记的企业信息。 || ข้อมูลนิติบุคคลจากกรมพัฒนาธุรกิจการค้า
+Juristic name || 法人名称 || ชื่อนิติบุคคล
+Registered No. || 注册号 || เลขทะเบียน
+Type || 类型 || ประเภท
+Company Limited || 有限公司 || บริษัทจำกัด
+Status || 状态 || สถานะ
+Operating || 营业中 || ดำเนินกิจการอยู่
+Registered date || 注册日期 || วันที่จดทะเบียน
+Registered capital || 注册资本 || ทุนจดทะเบียน
+Industry group || 行业分类 || หมวดธุรกิจ
+Other technical testing and analysis, not elsewhere classified || 其他未另分类的技术检测与分析 || การทดสอบและวิเคราะห์ทางเทคนิคอื่น ๆ ซึ่งมิได้จัดประเภทไว้ในที่อื่น
+Source: DBD DataWarehouse+, Department of Business Development (data as of 29 Nov 2026). || 来源：泰国商业发展厅 DBD DataWarehouse+（数据截至 2026 年 11 月 29 日）。 || แหล่งข้อมูล: DBD DataWarehouse+ กรมพัฒนาธุรกิจการค้า (ข้อมูล ณ 29 พ.ย. 2026)
+Official DBD lookup portal || DBD 官方查询入口 || พอร์ทัลตรวจสอบอย่างเป็นทางการของ DBD
+Official Department of Business Development verification portal QR code || 泰国商业发展厅官方查询门户二维码 || คิวอาร์โค้ดพอร์ทัลตรวจสอบอย่างเป็นทางการของกรมพัฒนาธุรกิจการค้า
+6 Feb 2025 || 2025 年 2 月 6 日 || 6 ก.พ. 2025

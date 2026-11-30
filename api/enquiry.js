@@ -45,6 +45,10 @@ const SAFE_ERR_NAMES = new Set([
 function safeName(n) { return typeof n === 'string' && SAFE_ERR_NAMES.has(n) ? n : (n ? 'OTHER' : null); }
 function safeCode(c) { return typeof c === 'string' && SAFE_ERR_CODES.has(c) ? c : (c ? 'OTHER' : null); }
 function classify(err) {
+  // Never let diagnostics interrupt the fallback response.
+  try { return classifyRaw(err); } catch { return 'unknown'; }
+}
+function classifyRaw(err) {
   const name = err && err.name;
   const code = (err && (err.cause && err.cause.code)) || (err && err.code);
   const msg = String((err && err.message) || '');

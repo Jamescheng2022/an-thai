@@ -482,9 +482,7 @@ def generate():
         if lang == 'en':
             (ROOT / 'cases/index.html').write_text(idx_html, encoding='utf-8')
 
-        idx_url = page_url(lang, 'index.html')
-        if idx_url not in sitemap:
-            sitemap = sitemap.replace('</urlset>', f'<url><loc>{idx_url}</loc><lastmod>2026-11-25</lastmod></url>\n</urlset>')
+        # Projects are hidden until real cases exist: keep the route, omit it from the sitemap.
 
     if (dist / 'sitemap.xml').is_file():
         (dist / 'sitemap.xml').write_text(sitemap, encoding='utf-8')

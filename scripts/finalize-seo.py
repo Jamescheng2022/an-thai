@@ -111,7 +111,7 @@ def generate():
             b_data = json.loads(brochures_cfg.read_text(encoding='utf-8'))
             brochure_ids = sorted(
                 b['id'] for b in b_data.get('brochures', [])
-                if b.get('published') is not False and b.get('id')
+                if b.get('published') is True and b.get('id')
             )
         allowlist_js = (
             '/*__PUBLISHED_SLUGS_START__*/'

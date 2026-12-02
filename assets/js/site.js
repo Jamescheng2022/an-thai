@@ -52,14 +52,15 @@
   window.ANTHAI_FLUSH_TRACK = function () {
     if (!Array.isArray(window.ANTHAI_PENDING_TRACK) || !window.ANTHAI_PENDING_TRACK.length) return;
     if (typeof window.gtag !== 'function' && !Array.isArray(window.dataLayer)) return;
-    var queue = window.ANTHAI_PENDING_TRACK.slice(0);
+    var queue = window.ANTHAI_PENDING_TRACK.splice(0, window.ANTHAI_PENDING_TRACK.length);
     var remaining = [];
     for (var i = 0; i < queue.length; i++) {
       if (!dispatchTrackItem(queue[i])) {
         remaining.push(queue[i]);
       }
     }
-    window.ANTHAI_PENDING_TRACK = remaining.slice(0, 20);
+    var tail = window.ANTHAI_PENDING_TRACK.splice(0, window.ANTHAI_PENDING_TRACK.length);
+    window.ANTHAI_PENDING_TRACK = remaining.concat(tail).slice(0, 20);
   };
 
   window.ANTHAI_TRACK = function (eventName, params, onSent) {

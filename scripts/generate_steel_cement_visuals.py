@@ -304,8 +304,8 @@ def gen_dedusting_mcc_interface():
          'Match classifier rotor speed range and duct pressure drop against mill exhaust velocity so coarse reject grit returns cleanly without choking finished product Blaine fineness.'),
         ('PULSE-JET BAGHOUSE & ID FAN MARGIN', '#fb923c',
          'Audit air-to-cloth ratio, compressed air header pressure, high-moisture dew-point insulation, stack mg/Nm³ limit, and induced-draft fan static pressure reserve.'),
-        ('MEDIUM-VOLTAGE MCC & PLC INTERLOCKS', '#a78bfa',
-         'Define altitude and ambient derating, MV switchgear voltage/frequency (380V–10kV, 50/60Hz), locked lubrication/bearing trips, and belt-weigher calibration access.'),
+        ('LV / MV MCC & PLC INTERLOCKS', '#a78bfa',
+         'Define altitude and ambient derating, LV/MV switchgear voltage/frequency (380V–10kV, 50/60Hz), locked lubrication/bearing trips, and belt-weigher calibration access.'),
     ]
     y = 122
     for title, color, desc in items:

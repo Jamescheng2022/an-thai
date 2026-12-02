@@ -113,4 +113,17 @@ with tempfile.TemporaryDirectory(prefix='.seo-check-', dir=root) as seo_tmp:
     else:
         raise AssertionError('finalize-seo passed silently when dist/llms.txt was missing')
 
+    # Verify finalize-seo requires explicit published === true on brochures allowlist
+    (seo_fix / 'dist/llms.txt').write_text((root / 'dist/llms.txt').read_text(encoding='utf-8'), encoding='utf-8')
+    shutil.copytree(root / 'content', seo_fix / 'content')
+    b_cfg = json.loads((seo_fix / 'assets/data/brochures.json').read_text(encoding='utf-8'))
+    b_cfg['brochures'].append({'id': 'implicit-unpublished-brochure', 'published': None})
+    b_cfg['brochures'].append({'id': 'omitted-published-brochure'})
+    (seo_fix / 'assets/data/brochures.json').write_text(json.dumps(b_cfg), encoding='utf-8')
+    seo_mod.generate()
+    site_js_out = (seo_fix / 'dist/assets/js/site.js').read_text(encoding='utf-8')
+    assert 'implicit-unpublished-brochure' not in site_js_out
+    assert 'omitted-published-brochure' not in site_js_out
+    assert 'anthai-testing-engineering-cn-en' in site_js_out
+
 print('PASS: updates builder draft exclusion, static rendering, NewsArticle JSON-LD, and negative gates')

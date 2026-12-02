@@ -52,6 +52,12 @@ PAGES = [
     "insights/static-load-vs-pda-thailand-pile-capacity.html",
     "insights/pile-integrity-test-report-review-checklist.html",
     "insights/static-pile-load-test-slt-reaction-frame-anchor-pile-failure-reference-beam-distortion.html",
+    "insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html",
+    "insights/cement-mining-grinding-circuit-process-data-rfq-checklist.html",
+    "updates/index.html",
+    "updates/structural-steel-rfq-mtc-buyer-checklist-published.html",
+    "updates/cement-mining-grinding-rfq-data-pack-published.html",
+    "updates/bilingual-testing-engineering-brochure-pdf-viewer.html",
 ]
 VIEWPORTS = [390, 768, 1024, 1440]
 CONTACT_PAGES = ["contact.html", "zh/contact.html", "th/contact.html"]
@@ -345,6 +351,8 @@ def run_tests():
 
             page.set_viewport_size({"width": 1440, "height": 900})
             page.goto(f"{base_url}/index.html", wait_until="networkidle")
+            assert page.locator("#latestUpdates").is_visible(), "Expected #latestUpdates on homepage with published updates"
+            assert page.locator("#latestUpdates .insight-card").count() == 3
             dropdown = page.locator("#desktopServicesBtn")
             dropdown.click()
             assert dropdown.get_attribute("aria-expanded") == "true"

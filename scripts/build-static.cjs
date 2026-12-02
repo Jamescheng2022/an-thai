@@ -63,6 +63,7 @@ if (fs.existsSync(path.join(root, 'content'))) {
   });
 }
 if (fs.existsSync(path.join(root, 'insights'))) fs.cpSync(path.join(root, 'insights'), path.join(output, 'insights'), {recursive: true});
+if (fs.existsSync(path.join(root, 'updates'))) fs.cpSync(path.join(root, 'updates'), path.join(output, 'updates'), {recursive: true});
 
 // Run localizer (generates static /zh/ and /th/ pages)
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/localize.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
@@ -72,6 +73,12 @@ require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/
 
 // Run V1.0 cases compiler (compiles verified reference cases + AI similarity index into dist/cases/, /zh/cases/, /th/cases/)
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/build-cases.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
+
+// Run static verified Updates compiler (dist/updates/ + homepage #latestUpdates)
+require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/build-updates.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
+
+// Reconcile full dist/sitemap.xml & llms.txt cleanly across EN/ZH/TH + Insights + Updates
+require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/finalize-seo.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
 
 // One release switch controls optional customer-facing product surfaces.
 // Keep the implementation and backend intact so the AI desk can be re-enabled later.

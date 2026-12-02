@@ -1,0 +1,127 @@
+{
+  "slug": "cement-mining-grinding-circuit-process-data-rfq-checklist",
+  "title": "Cement & Mining Grinding Equipment RFQ: Essential Process Data Pack",
+  "description": "Key ore grindability, moisture, feed size, throughput, and utility parameters plant owners must prepare before sizing VRMs, ball mills, or crushers.",
+  "author": "AN-THAI Engineering",
+  "date": "2026-12-02",
+  "units": ["powder"],
+  "cta_route": "powder",
+  "cta_label": "Discuss Cement or Mining Process Requirements",
+  "cta_note": "Send your raw material characteristics, feed and product particle size targets, required throughput (tph), power constraints, and EP/EPC scope boundary to start engineering coordination.",
+  "image": "assets/images/cement-mining.webp",
+  "image_alt": "Industrial cement and mineral processing plant illustration showing preheater tower, grinding hall, conveyors, and crushing bay",
+  "image_caption": "Illustrative industrial cement and mineral processing facility layout; conceptual facility visual.",
+  "image_width": 1200,
+  "image_height": 670,
+  "sections": [
+    {
+      "heading": "Why equipment sizing quotes diverge when process data is missing",
+      "paragraphs": [
+        "Requesting a quotation for a cement grinding station, vertical roller mill (VRM), ball mill, roller press, or quarry crushing plant using only a daily tonnage number guarantees incomparable proposals. A 100 metric tons per hour (tph) limestone or clinker grinding line can differ by more than 25% in installed motor power, separator airflow, and baghouse filter area depending on material grindability, feed moisture, and target Blaine fineness.",
+        "This technical checklist defines the mandatory process, utility, and interface parameters plant owners and engineering teams should assemble prior to equipment selection, capacity expansion, or EP/EPC tender evaluation for cement and mineral processing facilities."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/cement-mining-grinding-rfq-inputs.webp",
+          "image_alt": "Six mandatory process inputs for cement and mineral grinding equipment RFQ diagram",
+          "caption": "Six foundational process inputs required before sizing VRMs, ball mills, roller presses, or crushers.",
+          "declaration": "Original engineering schematic diagram, AN-THAI Engineering; illustrative reference.",
+          "width": 1100,
+          "height": 680
+        }
+      ]
+    },
+    {
+      "heading": "Document feed grindability, abrasiveness, and seasonal moisture",
+      "paragraphs": [
+        "Every comminution machine is governed by rock mechanics and thermal mass balance. Include mineral composition (limestone, clinker, granulated blast-furnace slag, fly ash, gypsum, basalt, or metal ore), measured Bond Ball Mill Work Index (BWI, kWh/t), Bond Abrasion Index (Ai), bulk density, and clay or sticky fines fraction.",
+        "Moisture reporting must state both average dry-season and peak wet-season moisture percentages. When feed moisture rises above 4% to 6% in raw meal or slag grinding, conventional closed-circuit ball mills typically require dedicated hot-gas drying chambers or pre-dryers, whereas Vertical Roller Mills (VRMs) can integrate crushing, grinding, drying, and air classification inside one swept chamber when paired with an adequate hot-gas generator or kiln waste-gas duct."
+      ],
+      "links": [
+        {
+          "label": "ASTM C150/C150M-22: Standard Specification for Portland Cement",
+          "url": "https://store.astm.org/c0150_c0150m-22.html"
+        }
+      ]
+    },
+    {
+      "heading": "Specify feed top size, product fineness, and grinding circuit choice",
+      "paragraphs": [
+        "Define the maximum lump size (Dmax and 80% passing P80 in mm) entering the grinding or crushing stage alongside target finished fineness—typically expressed in Blaine specific surface area (cm²/g per ASTM C204) and 45-micron / 80-micron sieve residue for cement, or target P80/P95 micron liberation passing size for mineral processing.",
+        "Circuit architecture follows these boundaries directly. Closed-circuit ball mills offer straightforward mechanical maintenance and flexible multi-grade switching. Vertical Roller Mills optimize specific electrical energy and footprint on high-tonnage or high-moisture feeds. On brownfield plant modernization projects, adding a high-pressure roller press pre-grinding module with a static V-separator ahead of an existing ball mill often debottlenecks capacity without scrapping intact civil foundations."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/grinding-mill-selection-comparison.webp",
+          "image_alt": "Illustrative engineering comparison of Ball Mill, Vertical Roller Mill, and Roller Press circuits",
+          "caption": "Comparison of mechanical interfaces, moisture drying capability, and brownfield retrofit fit across grinding circuits.",
+          "declaration": "Original engineering schematic diagram, AN-THAI Engineering; illustrative reference.",
+          "width": 1100,
+          "height": 680
+        }
+      ],
+      "links": [
+        {
+          "label": "ASTM C204-23: Standard Test Methods for Fineness of Hydraulic Cement by Air-Permeability Apparatus",
+          "url": "https://store.astm.org/c0204-23.html"
+        }
+      ]
+    },
+    {
+      "heading": "Integrate dust collection, electrical control, and bulk conveying",
+      "paragraphs": [
+        "Grinding mills never operate in isolation. RFQ evaluations frequently overlook secondary bottlenecks in bucket elevators, air slides, belt conveyors, baghouse dust collectors, and medium-voltage Motor Control Centers (MCC). Specify site altitude, maximum ambient air temperature, local grid voltage/frequency (e.g., 380V/400V/6.6kV/10kV at 50Hz or 60Hz), compressed-air supply limits, and statutory stack particulate limits (mg/Nm³).",
+        "Where brownfield capacity expansion is planned, audit existing baghouse fan static pressure margins and conveying drive ratings before finalizing larger mill throughput targets, otherwise separator airflow restrictions will cap output well below nominal mill capacity."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/lab-equipment.webp",
+          "image_alt": "Industrial grinding and powder processing line visual in testing and process environment",
+          "caption": "Grinding mill lines require coordinated airflow dedusting, conveying surge control, and MCC interlocks.",
+          "declaration": "Editorial industrial powder-process equipment image; illustrative facility visual.",
+          "width": 900,
+          "height": 491
+        }
+      ]
+    },
+    {
+      "heading": "Lock EP versus EPC boundaries and commissioning performance tests",
+      "paragraphs": [
+        "State early in the tender whether your project requires standalone equipment and spare parts supply, Engineering & Procurement (EP) with erection supervision, or integrated Engineering, Procurement, and Construction (EPC) delivery. Clarify who holds responsibility for geotechnical investigation, dynamic mill foundation design, structural steel towers, local civil contracting, PLC automation integration, and wear-resistant spare-part stocking.",
+        "Before contract signature, confirm the exact Performance Guarantee test protocol: continuous run duration, sampling intervals for Blaine fineness or sieve residue, specific power consumption meter boundaries (mill drive only vs complete circuit including auxiliaries), and calibration traceability for belt weighers."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/ep-epc-interface-handover-gate.webp",
+          "image_alt": "Four-gate EP vs EPC scope and commissioning performance verification workflow diagram",
+          "caption": "Interface gates linking process design, equipment factory QA, mechanical alignment, and performance guarantee audits.",
+          "declaration": "Original engineering schematic diagram, AN-THAI Engineering; illustrative reference.",
+          "width": 1100,
+          "height": 680
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why is Bond Work Index (BWI) essential before requesting a cement or ore mill quote?",
+      "answer": "Grinding energy demand scales directly with material hardness and grindability. Without laboratory or verified representative BWI values, mill diameter, motor kW, and recirculating load cannot be accurately sized."
+    },
+    {
+      "question": "When does a Vertical Roller Mill (VRM) offer clear advantages over a ball mill?",
+      "answer": "VRMs generally integrate crushing, grinding, internal hot-gas drying, and air separation within one compact vertical footprint, which is particularly effective when feed moisture is elevated or plant ground space is constrained."
+    },
+    {
+      "question": "How can existing cement ball mill plants expand capacity without building a brand-new line?",
+      "answer": "Many brownfield plants evaluate adding a high-pressure roller press pre-grinding module, dynamic high-efficiency separator upgrades, and coordinated baghouse fan capacity improvements after auditing existing civil and electrical limits."
+    },
+    {
+      "question": "What should be included in an initial AN-THAI cement or mining project inquiry?",
+      "answer": "Provide raw material or ore type, seasonal moisture, feed top size and required product fineness, target throughput (tph), desired project model (equipment supply, EP, or EPC), site location, grid power specs, and target schedule."
+    }
+  ],
+  "title_zh": "水泥粉磨与矿山选矿装备 RFQ 询价必备工艺参数清单",
+  "title_th": "รายการข้อมูลกระบวนการผลิตสำหรับ RFQ เครื่องจักรบดปูนซีเมนต์และเหมืองแร่",
+  "description_zh": "设备选型立磨（VRM）、球磨机、辊压机与破碎线前，业主必须核定的矿石功指数（BWI）、水分、粒度、产能与 EP/EPC 边界清单。",
+  "description_th": "พารามิเตอร์สำคัญที่ต้องเตรียมก่อนคัดเลือก VRM ลูกบอลมิลล์ โรลเลอร์เพรส หรือเครื่องบดย่อย ทั้งค่า BWI ความชื้น กำลังผลิต และขอบเขต EP/EPC"
+}

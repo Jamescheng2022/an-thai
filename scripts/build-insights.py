@@ -157,32 +157,107 @@ def load_articles(directory):
             f'Visual contract failed: word count {word_count} requires >= {min_figures} distinct body visuals, got {len(body_figures)}'
         )
 
+        # Validate opt-in verified translations & glossary compliance
+        glossary = load_glossary()
+        en_full_text = ' '.join(
+            [a['title'], a['description']]
+            + [s['heading'] + ' ' + ' '.join(s['paragraphs']) for s in a['sections']]
+        )
+        translations = a.get('translations', {})
+        if translations:
+            assert isinstance(translations, dict), (source, 'translations must be dict')
+            for lc, tr_obj in translations.items():
+                assert lc in ('zh', 'th'), (source, f'Unsupported translation locale {lc!r}')
+                if not isinstance(tr_obj, dict) or tr_obj.get('reviewed') is not True:
+                    continue
+                for rk in ('title', 'description', 'reviewed_by', 'reviewed_date'):
+                    assert isinstance(tr_obj.get(rk), str) and tr_obj[rk].strip(), (source, f'translations.{lc}.{rk} required when reviewed=true')
+                date.fromisoformat(tr_obj['reviewed_date'])
+                assert len(tr_obj['description']) <= 160, (source, f'translations.{lc}.description exceeds 160 chars')
+                tr_secs = tr_obj.get('sections', [])
+                assert tr_secs and all(s.get('heading') and s.get('paragraphs') for s in tr_secs), (source, f'translations.{lc}.sections required')
+                tr_full_text = ' '.join(
+                    [tr_obj['title'], tr_obj['description']]
+                    + [s['heading'] + ' ' + ' '.join(s['paragraphs']) for s in tr_secs]
+                )
+                validate_glossary_terms(en_full_text, tr_full_text, lc, glossary, source)
+
         articles.append(a)
     return sorted(articles, key=lambda a: (a['date'], a['slug']), reverse=True)
 
-def render(a, articles, shell):
-    url = BASE+'insights/'+a['slug']+'.html'
-    image = BASE+a['image']
+def load_site_ops():
+    p = ROOT / 'config/site-ops.json'
+    if p.is_file():
+        try:
+            return json.loads(p.read_text(encoding='utf-8'))
+        except Exception:
+            return {}
+    return {}
+
+
+def load_glossary():
+    p = ROOT / 'content/glossary.json'
+    if p.is_file():
+        try:
+            return json.loads(p.read_text(encoding='utf-8')).get('terms', [])
+        except Exception:
+            return []
+    return []
+
+
+def validate_glossary_terms(en_text, loc_text, lang, glossary, source):
+    en_low = en_text.lower()
+    for term in glossary:
+        en_phrase = str(term.get('en', '')).strip().lower()
+        target = str(term.get(lang, '')).strip()
+        abbr = str(term.get('abbr') or '').strip()
+        if not en_phrase or not target:
+            continue
+        if en_phrase in en_low:
+            has_target = (target in loc_text) or (abbr and re.search(r'\b' + re.escape(abbr) + r'\b', loc_text))
+            assert has_target, (source, f'Glossary term missing in reviewed {lang} translation: expected {target!r} (or {abbr!r}) for {term["en"]!r}')
+
+
+def verified_translation_langs(a):
+    tr = a.get('translations', {})
+    if not isinstance(tr, dict):
+        return []
+    return [lc for lc in ('zh', 'th') if isinstance(tr.get(lc), dict) and tr[lc].get('reviewed') is True]
+
+
+def render(a, articles, shell, lang='en'):
+    verified_langs = verified_translation_langs(a)
+    tr_data = a.get('translations', {}).get(lang, {}) if lang != 'en' else {}
+    cur_title = tr_data.get('title', a['title']) if lang != 'en' else a['title']
+    cur_desc = tr_data.get('description', a['description']) if lang != 'en' else a['description']
+    cur_sections = tr_data.get('sections', a['sections']) if lang != 'en' else a['sections']
+    cur_faq = tr_data.get('faq', a.get('faq', [])) if lang != 'en' else a.get('faq', [])
+    prefix = '' if lang == 'en' else f'{lang}/'
+    url = BASE + prefix + 'insights/' + a['slug'] + '.html'
+    image = BASE + a['image']
+    in_lang = {'en': 'en', 'zh': 'zh-CN', 'th': 'th'}[lang]
     graph = [
-        {'@type':'Article', 'headline':a['title'], 'description':a['description'],
+        {'@type':'Article', 'headline':cur_title, 'description':cur_desc,
          'image':image, 'datePublished':a['date'], 'author':{'@type':'Organization', 'name':a['author']},
          'publisher':{'@type':'Organization', 'name':'AN-THAI Engineering Company Limited'},
-         'mainEntityOfPage':url, 'inLanguage':'en'},
+         'mainEntityOfPage':url, 'inLanguage':in_lang},
         {'@type':'BreadcrumbList', 'itemListElement':[
-            {'@type':'ListItem', 'position':1, 'name':'Home', 'item':BASE},
-            {'@type':'ListItem', 'position':2, 'name':'Insights', 'item':BASE+'insights.html'},
-            {'@type':'ListItem', 'position':3, 'name':a['title'], 'item':url}]}]
-    faq = a.get('faq', [])
-    if faq:
+            {'@type':'ListItem', 'position':1, 'name':'Home', 'item':BASE + prefix},
+            {'@type':'ListItem', 'position':2, 'name':'Insights', 'item':BASE + prefix + 'insights/'},
+            {'@type':'ListItem', 'position':3, 'name':cur_title, 'item':url}]}]
+    if cur_faq:
         graph.append({'@type':'FAQPage', 'mainEntity':[{'@type':'Question', 'name':f['question'],
-            'acceptedAnswer':{'@type':'Answer', 'text':f['answer']}} for f in faq]})
+            'acceptedAnswer':{'@type':'Answer', 'text':f['answer']}} for f in cur_faq]})
 
-    def render_section(s):
+    def render_section(s, idx):
         h = '<h2>' + e(s['heading']) + '</h2>'
         p = ''.join('<p>' + e(para) + '</p>' for para in s['paragraphs'])
-        figs = s.get('figures', [])
+        en_s = a['sections'][idx] if idx < len(a['sections']) else {}
+        figs = s.get('figures') if s.get('figures') else en_s.get('figures', [])
         if 'figure' in s and isinstance(s['figure'], dict):
             figs = [s['figure']] + list(figs)
+        elif not figs and 'figure' in en_s and isinstance(en_s['figure'], dict):
+            figs = [en_s['figure']]
         figures_html = ''
         for fig in figs:
             img = (
@@ -201,25 +276,29 @@ def render(a, articles, shell):
                 f'<span class="figure-declaration">{e(fig["declaration"])}</span>'
                 '</figcaption></figure>'
             )
+        links_list = s.get('links') if s.get('links') else en_s.get('links', [])
         links_html = ''
-        if s.get('links'):
+        if links_list:
             links_html = '<ul class="insight-source-links">' + ''.join(
                 f'<li><a href="{e(link["url"], quote=True)}" rel="noopener noreferrer">{e(link["label"])}</a></li>'
-                for link in s['links']
+                for link in links_list
             ) + '</ul>'
         return f'<section class="insight-section">{h}{p}{figures_html}{links_html}</section>'
 
-    sections = ''.join(render_section(s) for s in a['sections'])
-    faqs = '<section class="insight-faq"><h2>Frequently asked questions</h2><div class="faq-list">'+''.join('<details open><summary>'+e(f['question'])+'</summary><p>'+e(f['answer'])+'</p></details>' for f in faq)+'</div></section>' if faq else ''
+    sections = ''.join(render_section(s, idx) for idx, s in enumerate(cur_sections))
+    faq_heading = {'en': 'Frequently asked questions', 'zh': '常见问题解答', 'th': 'คำถามที่พบบ่อย'}[lang]
+    faqs = f'<section class="insight-faq"><h2>{faq_heading}</h2><div class="faq-list">'+''.join('<details open><summary>'+e(f['question'])+'</summary><p>'+e(f['answer'])+'</p></details>' for f in cur_faq)+'</div></section>' if cur_faq else ''
     related = [x for x in articles if x['slug'] != a['slug']][:3]
     related_html = ''.join('<li><a href="/insights/'+x['slug']+'.html"><span>'+e(x['title'])+'</span><span class="arrow" aria-hidden="true">→</span></a></li>' for x in related)
-    related_html = '<ul class="insight-related-list">'+related_html+'</ul>' if related else '<p><a class="arrow-link" href="/insights.html">Browse all Insights <span>→</span></a></p>'
+    related_html = '<ul class="insight-related-list">'+related_html+'</ul>' if related else '<p><a class="arrow-link" href="/insights/">Browse all Insights <span>→</span></a></p>'
     caption = e(a.get('image_caption') or a['image_alt'])
     route = a.get('cta_route')
-    cta_href = '/contact.html?type=' + route + '#enquiry-form' if route in CTA_ROUTES else '/contact.html'
-    cta_label = a.get('cta_label') or 'Contact AN-THAI'
-    cta_note = a.get('cta_note') or 'Connect with AN-THAI to discuss the relevant project scope and requirements.'
-    values = {'title':e(a['title']), 'author':e(a['author']), 'date':e(a['date']),
+    cta_href = ('/' + prefix + 'contact.html?type=' + route + '#enquiry-form') if route in CTA_ROUTES else ('/' + prefix + 'contact.html')
+    cta_label = tr_data.get('cta_label') or a.get('cta_label') or 'Contact AN-THAI'
+    cta_note = tr_data.get('cta_note') or a.get('cta_note') or 'Connect with AN-THAI to discuss the relevant project scope and requirements.'
+    primary_unit = (derive_units(a).split() or ['testing'])[0]
+    values = {'title':e(cur_title), 'author':e(a['author']), 'date':e(a['date']),
+        'slug':e(a['slug'], quote=True), 'unit':e(primary_unit, quote=True),
         'cta_href':e(cta_href, quote=True), 'cta_label':e(cta_label), 'cta_note':e(cta_note),
         'image':e('/'+a['image']), 'image_alt':e(a['image_alt']), 'image_caption':caption,
         'width':str(a['image_width']), 'height':str(a['image_height']),
@@ -227,27 +306,37 @@ def render(a, articles, shell):
     body = (ROOT/'templates/article.html').read_text(encoding='utf-8')
     for key, value in values.items(): body = body.replace('{{'+key+'}}', value)
     shell = re.sub(r'<main.*?</main>', lambda _:body, shell, flags=re.S)
-    shell = re.sub(r'<title>.*?</title>', lambda _:'<title>'+e(a['title'])+' | AN-THAI Engineering</title>', shell)
+    shell = re.sub(r'<title>.*?</title>', lambda _:'<title>'+e(cur_title)+' | AN-THAI Engineering</title>', shell)
     shell = re.sub(r'<link rel="alternate"[^>]*>', '', shell)
     shell = re.sub(r'<nav class="language-switch".*?</nav>', '', shell, flags=re.S)
+    zh_href = f'/zh/insights/{e(a["slug"], quote=True)}.html' if 'zh' in verified_langs else '/zh/insights/index.html'
+    th_href = f'/th/insights/{e(a["slug"], quote=True)}.html' if 'th' in verified_langs else '/th/insights/index.html'
     article_lang_nav = (
         '<nav class="lang-switch" aria-label="Language">'
-        f'<a href="/insights/{e(a["slug"], quote=True)}.html" class="lang-btn" data-language="en" data-lang="EN" lang="en" hreflang="en" aria-current="true" aria-pressed="true">EN</a>'
-        '<a href="/zh/insights/index.html" class="lang-btn" data-language="zh" data-lang="ZH" lang="zh-CN" hreflang="zh-CN" aria-pressed="false">中文</a>'
-        '<a href="/th/insights/index.html" class="lang-btn" data-language="th" data-lang="TH" lang="th" hreflang="th" aria-pressed="false">ไทย</a>'
+        f'<a href="/insights/{e(a["slug"], quote=True)}.html" class="lang-btn" data-language="en" data-lang="EN" lang="en" hreflang="en"' + (' aria-current="true" aria-pressed="true"' if lang == 'en' else ' aria-pressed="false"') + '>EN</a>'
+        f'<a href="{zh_href}" class="lang-btn" data-language="zh" data-lang="ZH" lang="zh-CN" hreflang="zh-CN"' + (' aria-current="true" aria-pressed="true"' if lang == 'zh' else ' aria-pressed="false"') + '>中文</a>'
+        f'<a href="{th_href}" class="lang-btn" data-language="th" data-lang="TH" lang="th" hreflang="th"' + (' aria-current="true" aria-pressed="true"' if lang == 'th' else ' aria-pressed="false"') + '>ไทย</a>'
         '</nav>'
     )
     shell = re.sub(r'<nav class="lang-switch"[^>]*>.*?</nav>', lambda _: article_lang_nav, shell, flags=re.S)
     shell = re.sub(r'<meta (?:name="(?:description|twitter:[^"]*)"|property="og:[^"]*")[^>]*>', '', shell)
     shell = re.sub(r'<link rel="canonical"[^>]*>', '', shell)
     shell = re.sub(r'<script type="application/ld\+json">.*?</script>', '', shell, flags=re.S)
-    head = '<link rel="canonical" href="'+url+'"><meta name="description" content="'+e(a['description'], quote=True)+'">'
+    alt_head = ''
+    if verified_langs:
+        alt_head += f'<link rel="alternate" hreflang="en" href="{BASE}insights/{e(a["slug"], quote=True)}.html">'
+        for vlc in verified_langs:
+            hl = 'zh-CN' if vlc == 'zh' else vlc
+            alt_head += f'<link rel="alternate" hreflang="{hl}" href="{BASE}{vlc}/insights/{e(a["slug"], quote=True)}.html">'
+        alt_head += f'<link rel="alternate" hreflang="x-default" href="{BASE}insights/{e(a["slug"], quote=True)}.html">'
+    og_loc = {'en': 'en_TH', 'zh': 'zh_CN', 'th': 'th_TH'}[lang]
+    head = '<link rel="canonical" href="'+url+'">'+alt_head+'<meta name="description" content="'+e(cur_desc, quote=True)+'">'
     for attr, key, value in [
         ('property','og:site_name','AN-THAI Engineering'),
-        ('property','og:locale','en_TH'),
+        ('property','og:locale',og_loc),
         ('property','og:type','article'),
-        ('property','og:title',a['title']),
-        ('property','og:description',a['description']),
+        ('property','og:title',cur_title),
+        ('property','og:description',cur_desc),
         ('property','og:url',url),
         ('property','og:image',image),
         ('property','og:image:alt',a['image_alt']),
@@ -279,15 +368,20 @@ def derive_units(a):
 def build_cards(articles, lang='en'):
     cta = CTA_LABELS.get(lang, 'Read article')
     copy_suffix = '' if lang == 'en' else f'_{lang}'
-    lang_badge = '' if lang == 'en' else ('<span class="lang-pill" style="margin-left:8px;font-size:11px;font-weight:600;background:var(--surface-alt);border:1px solid var(--line-soft);padding:2px 6px;border-radius:4px;">' + ('EN 英文原稿' if lang == 'zh' else 'EN ต้นฉบับ') + '</span>')
-    cta_suffix = '' if lang == 'en' else (' (' + ('英文原稿' if lang == 'zh' else 'ต้นฉบับ EN') + ')')
     cards = []
     for a in articles:
-        title = a.get('title' + copy_suffix, a['title'])
-        description = a.get('description' + copy_suffix, a['description'])
+        v_langs = verified_translation_langs(a)
+        zh_card_href = f'/zh/insights/{a["slug"]}.html' if 'zh' in v_langs else f'/insights/{a["slug"]}.html'
+        th_card_href = f'/th/insights/{a["slug"]}.html' if 'th' in v_langs else f'/insights/{a["slug"]}.html'
+        card_href = zh_card_href if lang == 'zh' else (th_card_href if lang == 'th' else f'/insights/{a["slug"]}.html')
+        has_tr = lang in v_langs
+        c_badge = '' if (lang == 'en' or has_tr) else ('<span class="lang-pill" style="margin-left:8px;font-size:11px;font-weight:600;background:var(--surface-alt);border:1px solid var(--line-soft);padding:2px 6px;border-radius:4px;">' + ('EN 英文原稿' if lang == 'zh' else 'EN ต้นฉบับ') + '</span>')
+        c_suffix = '' if (lang == 'en' or has_tr) else (' (' + ('英文原稿' if lang == 'zh' else 'ต้นฉบับ EN') + ')')
+        title = a.get('translations', {}).get(lang, {}).get('title') if has_tr else a.get('title' + copy_suffix, a['title'])
+        description = a.get('translations', {}).get(lang, {}).get('description') if has_tr else a.get('description' + copy_suffix, a['description'])
         cards.append(
             f'<article class="insight-card" data-article-units="{e(derive_units(a), quote=True)}">'
-            f'<a class="insight-card__media" href="/insights/{a["slug"]}.html" tabindex="-1" aria-hidden="true">'
+            f'<a class="insight-card__media" href="{card_href}" tabindex="-1" aria-hidden="true">'
             f'<img src="/{e(a["image"])}" alt="{e(a["image_alt"])}" width="{a["image_width"]}" height="{a["image_height"]}" loading="lazy" decoding="async">'
             '</a>'
             '<div class="insight-card__body">'
@@ -295,11 +389,11 @@ def build_cards(articles, lang='en'):
             f'<time datetime="{a["date"]}">{a["date"]}</time>'
             '<span class="insight-card__sep" aria-hidden="true">·</span>'
             f'<span class="insight-card__author">{e(a["author"])}</span>'
-            f'{lang_badge}'
+            f'{c_badge}'
             '</div>'
-            f'<h2 class="insight-card__title"><a href="/insights/{a["slug"]}.html">{e(title)}</a></h2>'
+            f'<h2 class="insight-card__title"><a href="{card_href}">{e(title)}</a></h2>'
             f'<p class="insight-card__desc">{e(description)}</p>'
-            f'<a class="insight-card__cta" href="/insights/{a["slug"]}.html">{cta}{cta_suffix} <span aria-hidden="true">→</span></a>'
+            f'<a class="insight-card__cta" href="{card_href}">{cta}{c_suffix} <span aria-hidden="true">→</span></a>'
             '</div>'
             '</article>'
         )
@@ -313,10 +407,12 @@ def build_latest_home_cards(articles, lang='en'):
         'th': 'อ่านบทความ (ต้นฉบับ EN) →',
     }
     cta = cta_map.get(lang, 'Read Article →')
+    ops = load_site_ops()
+    ops_units = ops.get('units', {})
     unit_labels = {
-        'en': {'testing': '01 Testing & Engineering', 'steel': '02 Steel Structures', 'powder': '03 Cement & Mining', 'instruments': '04 Testing Equipment'},
-        'zh': {'testing': '01 检测与工程', 'steel': '02 钢结构', 'powder': '03 水泥与矿山', 'instruments': '04 检测设备'},
-        'th': {'testing': '01 ทดสอบและวิศวกรรม', 'steel': '02 โครงสร้างเหล็ก', 'powder': '03 ปูนซีเมนต์และเหมือง', 'instruments': '04 เครื่องมือทดสอบ'},
+        'en': {k: v.get('labels', {}).get('en', k) for k, v in ops_units.items()} or {'testing': '01 Testing & Engineering', 'steel': '02 Steel Structures', 'powder': '03 Cement & Mining', 'instruments': '04 Testing Equipment'},
+        'zh': {k: v.get('labels', {}).get('zh', k) for k, v in ops_units.items()} or {'testing': '01 检测与工程', 'steel': '02 钢结构', 'powder': '03 水泥与矿山', 'instruments': '04 检测设备'},
+        'th': {k: v.get('labels', {}).get('th', k) for k, v in ops_units.items()} or {'testing': '01 ทดสอบและวิศวกรรม', 'steel': '02 โครงสร้างเหล็ก', 'powder': '03 ปูนซีเมนต์และเหมือง', 'instruments': '04 เครื่องมือทดสอบ'},
     }.get(lang, {})
     copy_suffix = '' if lang == 'en' else f'_{lang}'
     cards = []
@@ -407,15 +503,22 @@ def generate():
     root_insights.mkdir(exist_ok=True)
     shell = (dist/'insights.html').read_text(encoding='utf-8') if (dist/'insights.html').is_file() else (ROOT/'insights.html').read_text(encoding='utf-8')
     sitemap = (dist/'sitemap.xml').read_text(encoding='utf-8') if (dist/'sitemap.xml').is_file() else (ROOT/'sitemap.xml').read_text(encoding='utf-8')
-    llms = ((dist/'llms.txt').read_text(encoding='utf-8') if (dist/'llms.txt').is_file() else (ROOT/'llms.txt').read_text(encoding='utf-8'))+'\n## Insights\n\n- '+BASE+'insights.html\n'
+    llms = ((dist/'llms.txt').read_text(encoding='utf-8') if (dist/'llms.txt').is_file() else (ROOT/'llms.txt').read_text(encoding='utf-8'))+'\n## Insights\n\n- '+BASE+'insights/\n'
     for a in articles:
-        rendered = render(a, articles, shell)
+        rendered = render(a, articles, shell, lang='en')
         (target/(a['slug']+'.html')).write_text(rendered, encoding='utf-8')
         (root_insights/(a['slug']+'.html')).write_text(rendered, encoding='utf-8')
         url = BASE+'insights/'+a['slug']+'.html'
         if url not in sitemap:
             sitemap = sitemap.replace('</urlset>', '<url><loc>'+url+'</loc><lastmod>'+a['date']+'</lastmod></url>\n</urlset>')
         llms += '- ['+a['title']+']('+url+')\n'
+        for vlc in verified_translation_langs(a):
+            loc_shell_path = dist / vlc / 'insights.html'
+            if loc_shell_path.is_file():
+                loc_shell = loc_shell_path.read_text(encoding='utf-8')
+                loc_dir = dist / vlc / 'insights'
+                loc_dir.mkdir(parents=True, exist_ok=True)
+                (loc_dir / f'{a["slug"]}.html').write_text(render(a, articles, loc_shell, lang=vlc), encoding='utf-8')
 
     i18n = _load_i18n_dict()
     if (dist/'insights/index.html').exists():

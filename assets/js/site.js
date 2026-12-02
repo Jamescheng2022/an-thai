@@ -242,6 +242,58 @@
     });
   });
 
+  // Non-PII AI Search Referral & Content CTA Telemetry
+  (function initContentTelemetry() {
+    var AI_HOSTS = ['chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'claude.ai', 'gemini.google.com', 'copilot.microsoft.com', 'bing.com', 'you.com', 'phind.com'];
+    try {
+      var refHost = '';
+      if (typeof document.referrer === 'string' && document.referrer) {
+        try { refHost = (new URL(document.referrer)).hostname.toLowerCase(); } catch (e1) {}
+      }
+      var utmSource = '';
+      if (typeof URLSearchParams === 'function' && window.location && window.location.search) {
+        utmSource = ((new URLSearchParams(window.location.search)).get('utm_source') || '').toLowerCase();
+      }
+      var matchedAi = '';
+      for (var i = 0; i < AI_HOSTS.length; i++) {
+        var h = AI_HOSTS[i];
+        if ((refHost && (refHost === h || refHost.slice(-h.length - 1) === '.' + h)) || (utmSource && utmSource.indexOf(h.split('.')[0]) !== -1)) {
+          matchedAi = h;
+          break;
+        }
+      }
+      if (matchedAi) {
+        var sentKey = 'anthai_ai_ref_v1';
+        var already = false;
+        try { already = Boolean(window.sessionStorage && window.sessionStorage.getItem(sentKey)); } catch (e2) {}
+        if (!already) {
+          try { if (window.sessionStorage) window.sessionStorage.setItem(sentKey, matchedAi); } catch (e3) {}
+          window.ANTHAI_TRACK('ai_referral', {
+            source_host: matchedAi,
+            landing_path: window.location ? window.location.pathname : ''
+          });
+        }
+      }
+    } catch (e4) {}
+
+    if (typeof document.addEventListener === 'function') {
+      document.addEventListener('click', function (ev) {
+        try {
+          var target = ev && ev.target && typeof ev.target.closest === 'function' ? ev.target.closest('[data-track]') : null;
+          if (!target) return;
+          var evtName = target.getAttribute('data-track');
+          if (!evtName) return;
+          window.ANTHAI_TRACK(evtName, {
+            content_type: target.getAttribute('data-track-type') || '',
+            slug: target.getAttribute('data-track-slug') || '',
+            unit: target.getAttribute('data-track-unit') || '',
+            cta_target: target.getAttribute('data-track-target') || ''
+          });
+        } catch (e5) {}
+      });
+    }
+  })();
+
   // SourceRating Live Adapter & i18n UI
   var adapter = null;
   var liveMount = document.getElementById('liveMessagesMount');

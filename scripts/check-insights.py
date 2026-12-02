@@ -207,6 +207,34 @@ with tempfile.TemporaryDirectory(prefix='.insights-check-', dir=root) as tempora
     sample['faq'] = []
     assert 'FAQPage' not in module.render(sample, [sample], (fixture/'dist/insights.html').read_text(encoding='utf-8'))
 
+    # Test opt-in verified translations & glossary enforcement
+    shutil.copytree(root/'config', fixture/'config')
+    (fixture/'content/glossary.json').write_text((root/'content/glossary.json').read_text(encoding='utf-8'), encoding='utf-8')
+    bad_tr = copy.deepcopy(sample)
+    bad_tr['sections'][0]['paragraphs'].append('Verify Mill Test Certificate before dispatch.')
+    bad_tr['translations'] = {
+        'zh': {
+            'reviewed': True,
+            'reviewed_by': 'QA Engineer',
+            'reviewed_date': '2026-12-02',
+            'title': '测试标题',
+            'description': '测试描述',
+            'sections': [{'heading': '章节', 'paragraphs': ['发货前仅核对普通文件。']}]
+        }
+    }
+    source.write_text(json.dumps(bad_tr), encoding='utf-8')
+    try:
+        module.load_articles(content)
+    except AssertionError as err:
+        assert 'Glossary term missing' in str(err), f'Unexpected glossary error: {err}'
+    else:
+        raise AssertionError('Accepted reviewed zh translation missing glossary term')
+
+    unreviewed_tr = copy.deepcopy(sample)
+    unreviewed_tr['translations'] = {'zh': {'reviewed': False, 'title': 'Draft ZH'}}
+    assert module.verified_translation_langs(unreviewed_tr) == []
+    assert 'rel="alternate"' not in module.render(unreviewed_tr, [unreviewed_tr], (fixture/'dist/insights.html').read_text(encoding='utf-8'))
+
 assert not (root/'dist/insights/sample-template.html').exists()
 assert 'sample-template' not in (root/'dist/sitemap.xml').read_text(encoding='utf-8')
 print('PASS: isolated sample render, inline figures, visual contract gates, localized index CTAs, FAQ/no FAQ, index, llms, sitemap and draft exclusion')

@@ -1,0 +1,141 @@
+{
+  "slug": "structural-steel-rfq-boq-mill-certificate-buyer-checklist",
+  "title": "Structural Steel RFQ, BOQ & Mill Certificate Checklist for Buyers",
+  "description": "How industrial steel buyers verify IFC drawings, EN 10204 3.1 mill certificates, weld NDT, and coating specs before fabrication or export.",
+  "author": "AN-THAI Engineering",
+  "date": "2026-12-02",
+  "units": ["steel"],
+  "cta_route": "steel",
+  "cta_label": "Discuss a Structural Steel Package or Inspection",
+  "cta_note": "Share your IFC drawings, BOQ, steel grades, coating specifications, and destination port so AN-THAI can scope direct steel supply or independent buyer-side procurement inspection.",
+  "image": "assets/images/steel/steel-hero.webp",
+  "image_alt": "Structural steel H-beams inside a fabrication workshop undergoing dimensional and coating review",
+  "image_caption": "Editorial industrial steel fabrication facility photograph (Unsplash License, Declan Sun); illustrative industry image, not an AN-THAI-owned mill.",
+  "image_width": 1200,
+  "image_height": 670,
+  "sections": [
+    {
+      "heading": "Why cross-border structural steel orders fail before shipping",
+      "paragraphs": [
+        "Most cross-border structural steel disputes do not start at sea; they begin in an incomplete Request for Quotation (RFQ). When an inquiry lists only an approximate tonnage and general building footprint without locked Issued for Construction (IFC) drawings, grade equivalencies, welding inspection hold points, and coating film requirements, competing fabricators price incompatible assumptions.",
+        "This buyer checklist applies to industrial plant owners, EPC contractors, and procurement managers sourcing pre-engineered buildings (PEB), heavy welded girders, pipe racks, space frames, or custom connection assemblies across borders. AN-THAI supports both coordinated direct steel supply from drawings and independent buyer-side procurement representation; clearly defining the commercial model upfront prevents hidden exclusions at fabrication or port arrival."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/steel-rfq-mtc-holdpoint-workflow.webp",
+          "image_alt": "Four-stage structural steel RFQ to pre-shipment verification workflow diagram",
+          "caption": "Four-stage structural steel quality and traceability chain from RFQ lock to pre-shipment packing release.",
+          "declaration": "Original engineering schematic diagram, AN-THAI Engineering; illustrative reference.",
+          "width": 1100,
+          "height": 680
+        }
+      ]
+    },
+    {
+      "heading": "Lock IFC drawings, BOQ breakdowns, and steel grade equivalencies",
+      "paragraphs": [
+        "Before inviting quotations, freeze the revision number of all structural general arrangement drawings, connection schedules, and Tekla or BIM models if available. Separate primary built-up frames, crane girders, secondary purlins/girts, grating/checkered plates, anchor bolts, and high-strength structural fasteners into distinct Bill of Quantities (BOQ) line items so unit weights and fabrication labor can be compared like for like.",
+        "Where cross-code material substitution may arise—for example, comparing ASTM A36 or ASTM A572 Grade 50 against EN 10025 S275/S355 or GB/T Q235B/Q355B—require the structural engineer of record to approve allowable substitutions in writing prior to order placement. Yield strength alone does not govern equivalency: elongation, Charpy V-notch impact temperature, carbon equivalent (CEV) for weldability, and through-thickness ductility must all align with project design calculations."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/steel/steel-detailing.webp",
+          "image_alt": "3D structural steel connection detailing model showing bolted splice and gusset plates",
+          "caption": "Shop connection modeling and clash resolution ahead of plate cutting prevent field erection delays.",
+          "declaration": "Editorial 3D structural detailing illustration; representative workflow visual.",
+          "width": 960,
+          "height": 540
+        }
+      ],
+      "links": [
+        {
+          "label": "ASTM A36/A36M-19: Standard Specification for Carbon Structural Steel",
+          "url": "https://store.astm.org/a0036_a0036m-19.html"
+        },
+        {
+          "label": "ASTM A572/A572M-21e01: High-Strength Low-Alloy Structural Steel",
+          "url": "https://store.astm.org/a0572_a0572m-21e01.html"
+        }
+      ]
+    },
+    {
+      "heading": "Verify EN 10204 3.1 Mill Test Certificates and heat traceability",
+      "paragraphs": [
+        "Paper certificates without physical heat-number traceability are a common port and site-acceptance vulnerability. Specify in the purchase order that primary plates, hot-rolled sections, and structural hollow sections must be supplied with Mill Test Certificates (MTCs) verifiable to the producing steel mill, including chemical ladle analysis, mechanical yield/tensile values, and batch heat numbers.",
+        "During shop fabrication inspection, trace the heat number stamped or stenciled on raw steel plates and rolled profiles before nesting and cutting, and confirm that cut piece-marks transfer heat traceability onto inspection logs. Anchor bolt materials and high-strength bolt assemblies (such as ASTM F3125 grades) must carry separate batch inspection records and ship early if civil foundation pours precede main steel erection."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/steel/steel-heavy.webp",
+          "image_alt": "Heavy welded structural steel H-beams and thick-plate assemblies stacked in fabrication yard",
+          "caption": "Built-up heavy structural sections require batch heat traceability across flanges, webs, and stiffeners.",
+          "declaration": "Editorial industrial structural steel photography (Unsplash License); illustrative.",
+          "width": 960,
+          "height": 720
+        }
+      ],
+      "links": [
+        {
+          "label": "ASTM F3125/F3125M-22: High Strength Structural Bolts and Assemblies",
+          "url": "https://store.astm.org/f3125_f3125m-22.html"
+        }
+      ]
+    },
+    {
+      "heading": "Define welding NDT hold points, galvanizing, and export packing",
+      "paragraphs": [
+        "Ambiguous phrases such as 'welding per international standard' leave Non-Destructive Testing (NDT) coverage undefined. State the governing welding code (such as AWS D1.1 or ISO 3834/EN 1090), require reviewed Welding Procedure Specifications (WPS) and Procedure Qualification Records (PQR), and specify mandatory percentages for Visual Testing (VT), Magnetic Particle Testing (MT), and Ultrasonic Testing (UT) on full-penetration butt welds and crane-girder flanges.",
+        "Protective coatings and sea-freight packing require equal clarity. If specifying painted steel, lock surface abrasive blast grade, primer/midcoat/topcoat chemistry, and minimum Dry Film Thickness (DFT). If specifying Hot-Dip Galvanizing (HDG) under standards such as ASTM A123/A123M, ensure shop drawings incorporate venting and drainage holes on hollow members and gusset corners before dipping. Finally, inspect piece-mark tagging, timber dunnage, moisture barriers, and container or flat-rack Verified Gross Mass (VGM) tally records before vessel loading."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/steel/steel-welding.webp",
+          "image_alt": "Welder fabricating structural steel joint in workshop environment",
+          "caption": "Qualified welding procedures, fit-up tolerances, and NDT hold points must be audited prior to blasting and coating.",
+          "declaration": "Editorial workshop welding photograph (Unsplash License, Cemrecan Yurtman); illustrative.",
+          "width": 900,
+          "height": 506
+        }
+      ],
+      "links": [
+        {
+          "label": "ASTM A123/A123M-17: Zinc (Hot-Dip Galvanized) Coatings on Iron and Steel Products",
+          "url": "https://store.astm.org/a0123_a0123m-17.html"
+        },
+        {
+          "label": "American Welding Society (AWS): Welding Standards & Publications",
+          "url": "https://www.aws.org/standards-and-publications/"
+        }
+      ]
+    },
+    {
+      "heading": "Choosing direct steel supply versus independent buyer-side procurement",
+      "paragraphs": [
+        "When sending an RFQ, clarify whether you require AN-THAI for direct coordinated supply—managing detailing coordination, fabrication, quality inspection, and international logistics as a unified steel package—or as an independent buyer-side procurement representative auditing a shortlisted manufacturer on transparent buyer-side fees without undisclosed supplier commissions.",
+        "In both models, an actionable inquiry pack contains: project location and destination port, latest structural drawings and BOQ, steel grade and standard requirements, coating or galvanizing specification, desired fabrication and delivery schedule, and any special trial-assembly or witness-inspection gates."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can Chinese GB or European EN steel grades automatically replace ASTM steel grades?",
+      "answer": "No. Grade substitutions must always be reviewed and approved in writing by the project's structural engineer of record. Weldability (carbon equivalent), elongation, thickness-dependent yield drops, and impact toughness requirements differ across ASTM, EN, and GB specifications."
+    },
+    {
+      "question": "Why should anchor bolts and base-plate templates ship separately from main frames?",
+      "answer": "Civil foundation concreting occurs weeks or months ahead of structural steel erection. Shipping anchor bolt assemblies, leveling nuts, and rigid setting templates in an early release batch prevents site casting delays."
+    },
+    {
+      "question": "What triggers unexpected rejections during hot-dip galvanizing inspection?",
+      "answer": "Missing drain or vent holes in sealed hollow sections or stiffener pockets, excessive weld spatter or slag, uneven zinc coating thickness below ASTM A123 minimum tables, and distortion of thin built-up plates during thermal immersion."
+    },
+    {
+      "question": "How does direct supply differ from independent procurement on AN-THAI projects?",
+      "answer": "Direct supply coordinates fabrication, inspection, export packing, and shipping as a single steel delivery package from drawings. Independent procurement represents the buyer exclusively for supplier sourcing, comparable RFQ evaluation, factory audits, and pre-shipment inspection."
+    }
+  ],
+  "title_zh": "跨境钢结构采购 RFQ、工程量清单（BOQ）与钢厂材质证书核查指南",
+  "title_th": "รายการตรวจสอบ RFQ โครงสร้างเหล็ก BOQ และใบรับรองวัสดุโรงงาน (MTC) สำหรับผู้จัดซื้อ",
+  "description_zh": "工业钢结构买方在下单前核验施工图（IFC）、EN 10204 3.1 材质证明书、焊缝无损检测（NDT）与防腐涂装规范的实战清单。",
+  "description_th": "แนวทางตรวจสอบแบบ IFC ใบรับรอง EN 10204 3.1 การตรวจรอยเชื่อม NDT และมาตรฐานการเคลือบผิวก่อนสั่งผลิตโครงสร้างเหล็ก"
+}

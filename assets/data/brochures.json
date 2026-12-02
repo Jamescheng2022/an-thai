@@ -13,6 +13,11 @@
       "pages": 10,
       "fileSize": "0.7 MB",
       "fileLanguage": "EN / 中文",
+      "fileLanguageLabel": {
+        "EN": "EN / 中文",
+        "ZH": "中英双语",
+        "TH": "อังกฤษ / จีน"
+      },
       "title": {
         "EN": "AN-THAI Engineering Testing & Inspection Brochure",
         "ZH": "安泰工程检测与检验业务宣传册",
@@ -40,6 +45,11 @@
       "pages": 8,
       "fileSize": "1.9 MB",
       "fileLanguage": "English",
+      "fileLanguageLabel": {
+        "EN": "English",
+        "ZH": "英文",
+        "TH": "ภาษาอังกฤษ"
+      },
       "title": {
         "EN": "Sinoma Hefei / HCRDI Mining & Heavy Industry Brochure",
         "ZH": "中材合肥 / 合肥院矿山与重工装备英文宣传册",

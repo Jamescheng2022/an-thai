@@ -241,16 +241,17 @@
     var title = pickLoc(doc.title, lang);
     var summary = pickLoc(doc.summary, lang);
     var disclosure = pickLoc(doc.disclosure, lang);
+    var fileLangLabel = (doc.fileLanguageLabel && pickLoc(doc.fileLanguageLabel, lang)) || doc.fileLanguage;
     var standaloneHref = readerRelHref(doc.id, lang);
-    var metaLine = esc(doc.fileLanguage) + ' · ' + esc(doc.pages) + ' ' + esc(str(lang, 'pagesUnit')) + ' · ' + esc(doc.fileSize);
+    var metaLine = esc(fileLangLabel) + ' · ' + esc(doc.pages) + ' ' + esc(str(lang, 'pagesUnit')) + ' · ' + esc(doc.fileSize);
     return [
       '<article class="brochure-card" data-brochure-card="' + esc(doc.id) + '">',
-        '<a href="' + esc(standaloneHref) + '" class="brochure-thumb" data-brochure-open="' + esc(doc.id) + '" aria-label="' + esc(str(lang, 'viewBtn') + ': ' + title) + '">',
+        '<a href="' + esc(doc.pdf) + '" class="brochure-thumb" data-brochure-open="' + esc(doc.id) + '" aria-label="' + esc(str(lang, 'viewBtn') + ': ' + title) + '">',
           '<img src="' + esc(doc.thumb) + '" alt="' + esc(title) + '" width="' + esc(doc.thumbWidth || 420) + '" height="' + esc(doc.thumbHeight || 594) + '" loading="lazy" decoding="async" />',
         '</a>',
         '<div class="brochure-card-body">',
           '<div class="brochure-meta">',
-            '<span class="tag-pill">' + esc(doc.fileLanguage) + '</span>',
+            '<span class="tag-pill">' + esc(fileLangLabel) + '</span>',
             '<span class="mono brochure-meta-size">' + esc(doc.pages) + ' ' + esc(str(lang, 'pagesUnit')) + ' · ' + esc(doc.fileSize) + '</span>',
           '</div>',
           '<h3 class="h3">' + esc(title) + '</h3>',
@@ -441,11 +442,36 @@
         return task.promise.then(function () {
           delete state.activeTasks[pageNum];
           slot.classList.add('is-rendered');
+          reclaimOffscreenCanvases(state.currentPage);
         }).catch(function (err) {
           delete state.activeTasks[pageNum];
           if (err && err.name === 'RenderingCancelledException') return;
         });
       }).catch(function () {});
+    }
+
+    function reclaimOffscreenCanvases(anchorPage) {
+      if (state.viewMode !== 'scroll' || state.destroyed) return;
+      var keepMin = Math.max(1, anchorPage - 2);
+      var keepMax = Math.min(state.numPages, anchorPage + 2);
+      var slots = pagesEl.querySelectorAll('.pdf-page-slot');
+      for (var i = 0; i < slots.length; i++) {
+        var slot = slots[i];
+        var p = parseInt(slot.getAttribute('data-pdf-page') || '0', 10);
+        if (!p || (p >= keepMin && p <= keepMax)) continue;
+        if (state.activeTasks[p]) {
+          try { state.activeTasks[p].cancel(); } catch (e) {}
+          delete state.activeTasks[p];
+        }
+        var canvas = slot.querySelector('canvas');
+        if (canvas) {
+          canvas.width = 0;
+          canvas.height = 0;
+          canvas.remove();
+        }
+        slot.classList.remove('is-rendered');
+        delete state.renderedSlots[p];
+      }
     }
 
     function setupScrollObserver(gen) {
@@ -477,6 +503,7 @@
         if (bestRatio > 0 && bestPage !== state.currentPage) {
           state.currentPage = bestPage;
           updateNavUi();
+          reclaimOffscreenCanvases(bestPage);
         }
       }, { root: stageEl, rootMargin: '320px 0px', threshold: [0.05, 0.45, 0.8] });
 
@@ -644,8 +671,38 @@
         setShareOpen(false);
       }
     }
+    function getFocusableElements() {
+      var nodes = viewerEl.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      var list = [];
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (el.offsetParent !== null || el === document.activeElement) list.push(el);
+      }
+      return list;
+    }
+
     function onDocKeydown(e) {
       if (state.destroyed) return;
+      if (isModal && e.key === 'Tab') {
+        var focusables = getFocusableElements();
+        if (focusables.length === 0) {
+          e.preventDefault();
+          return;
+        }
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        var inside = viewerEl.contains(document.activeElement);
+        if (e.shiftKey) {
+          if (!inside || document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (!inside || document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+        return;
+      }
       if (e.key === 'Escape') {
         if (state.shareMenuOpen) { setShareOpen(false); return; }
         if (viewerEl.classList.contains('is-fullscreen-fallback')) {
@@ -666,7 +723,7 @@
       rebuildLayout(true);
     }
 
-    mountEl.addEventListener('click', function (e) {
+    function onMountClick(e) {
       var target = e.target.closest('button, a');
       if (!target) return;
       if (target.hasAttribute('data-pdf-close')) {
@@ -711,7 +768,9 @@
         track('contact_click', { channel: 'line_share', doc_id: doc.id });
         setShareOpen(false);
       }
-    });
+    }
+
+    mountEl.addEventListener('click', onMountClick);
 
     document.addEventListener('click', onDocClick);
     document.addEventListener('keydown', onDocKeydown);
@@ -762,6 +821,7 @@
         document.removeEventListener('click', onDocClick);
         document.removeEventListener('keydown', onDocKeydown);
         document.removeEventListener('fullscreenchange', onFsChange);
+        mountEl.removeEventListener('click', onMountClick);
         if (document.fullscreenElement === viewerEl && typeof document.exitFullscreen === 'function') {
           document.exitFullscreen().catch(function () {});
         }
@@ -843,10 +903,11 @@
         var grid = shelf.querySelector('[data-brochure-grid]');
         if (matches.length === 0) {
           shelf.hidden = true;
+          if (grid) grid.innerHTML = '';
           continue;
         }
         shelf.hidden = false;
-        if (grid && !grid.querySelector('[data-brochure-card]')) {
+        if (grid) {
           grid.innerHTML = matches.map(function (b) { return renderBrochureCardHtml(b, lang); }).join('');
         }
       }

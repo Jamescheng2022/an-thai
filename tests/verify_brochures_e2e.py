@@ -3,14 +3,17 @@
 Tests real dist/ output across 390px, 768px and 1440px viewports and EN/ZH/TH locales:
 - Lazy PDF.js loading (zero pdf.min.mjs request on index/testing initial load)
 - Real PDF.js canvas rendering on both official PDFs (non-empty painted canvas)
-- Continuous scroll, single-page navigation, zoom, fullscreen fallback, share menu, download
+- Continuous scroll with bounded canvas memory, single-page navigation, zoom, fullscreen, share, download
+- 390px 200% zoom keeps left edge reachable (no unreachable negative scroll offset)
+- Modal focus trap keeps Tab/Shift+Tab inside open dialog and avoids duplicate GA4 listeners across reopen
 - Empty business units remain hidden with zero placeholders
 - Mobile/tablet navigation menu regression check
 - Anti-injection / path-traversal / XSS safety on ?doc=
 - Fallback download/open links when PDF.js fails to load
-- GA4 event emission (brochure_view, brochure_download, whatsapp_click, contact_click, email_click)
+- GA4 event emission counts (brochure_view, brochure_download, whatsapp_click, contact_click, email_click)
 """
-import json
+import argparse
+import os
 import socketserver
 import threading
 from functools import partial
@@ -80,18 +83,25 @@ def assert_no_overflow(page, label):
     assert not overflow, f"Horizontal overflow detected on {label}"
 
 
+def maybe_screenshot(page, screens_dir, name):
+    if screens_dir is not None:
+        screens_dir.mkdir(parents=True, exist_ok=True)
+        page.screenshot(path=str(screens_dir / name))
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--screenshots-dir", default=os.environ.get("ANTHAI_E2E_SCREENSHOTS_DIR", ""))
+    args = parser.parse_args()
+    screens_dir = Path(args.screenshots_dir) if args.screenshots_dir else None
+
     httpd, port = start_server()
     base = f"http://127.0.0.1:{port}"
-    screens_dir = Path(
-        r"C:\Users\cheng\.t3\userdata\providers\antigravity\ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32\antigravity-acp\brain\77349f8c-18e5-4d1d-aa73-ce68b11e7eb4\scratch\e2e_screens"
-    )
-    screens_dir.mkdir(parents=True, exist_ok=True)
 
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
-            context = browser.new_context(viewport={"width": 1440, "height": 900})
+            context = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=2)
             page = context.new_page()
 
             page_errors = []
@@ -101,7 +111,6 @@ def main():
             page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
             page.on("request", lambda req: pdfjs_requests.append(req.url) if "pdf.min.mjs" in req.url else None)
 
-            # Attach mock gtag before load for GA4 verification
             page.add_init_script(
                 """window.__gaEvents = [];
                 window.gtag = function(cmd, name, params) {
@@ -109,12 +118,12 @@ def main():
                 };"""
             )
 
-            # 1. Homepage must NOT load pdf.min.mjs or brochures.js
+            # 1. Homepage must NOT load pdf.min.mjs
             page.goto(f"{base}/index.html", wait_until="networkidle")
             assert len(pdfjs_requests) == 0, "pdf.min.mjs loaded eagerly on index.html!"
             assert_no_overflow(page, "1440 index.html")
 
-            # 2. Testing page (lazy load -> click View Brochure -> modal renders CN/EN 10-page PDF)
+            # 2. Testing page (lazy load -> modal open -> single/scroll/zoom/share/focus-trap -> close -> reopen GA4 check)
             page.goto(f"{base}/testing.html", wait_until="networkidle")
             assert len(pdfjs_requests) == 0, "pdf.min.mjs loaded eagerly on testing.html before click!"
             assert_no_overflow(page, "1440 testing.html")
@@ -123,7 +132,17 @@ def main():
             assert len(pdfjs_requests) >= 1, "pdf.min.mjs did not lazy-load on View Brochure click"
             assert page.locator("[data-pdf-total]").inner_text() == "10"
 
-            # Verify mode switch (Single Page + Next), zoom, share menu, fullscreen fallback, and close
+            # Verify focus trap inside modal across Tab & Shift+Tab
+            for _ in range(16):
+                page.keyboard.press("Tab")
+                inside = page.evaluate("() => Boolean(document.activeElement && document.activeElement.closest('.pdf-modal-backdrop'))")
+                assert inside, "Keyboard Tab focus escaped open modal!"
+            for _ in range(4):
+                page.keyboard.press("Shift+Tab")
+                inside = page.evaluate("() => Boolean(document.activeElement && document.activeElement.closest('.pdf-modal-backdrop'))")
+                assert inside, "Keyboard Shift+Tab focus escaped open modal!"
+
+            # Mode switch, zoom, share menu, and close
             page.locator('[data-pdf-mode="single"]').click()
             assert_canvas_painted(page)
             page.locator("[data-pdf-next]").click()
@@ -135,6 +154,13 @@ def main():
             page.locator('[data-pdf-mode="scroll"]').click()
             assert_canvas_painted(page)
 
+            # Bounded canvas check while scrolling through all 10 pages
+            for slot_idx in range(1, 11):
+                page.locator(f'.pdf-page-slot[data-pdf-page="{slot_idx}"]').scroll_into_view_if_needed()
+                page.wait_for_timeout(120)
+            live_canvases = page.locator(".pdf-pages canvas").count()
+            assert live_canvases <= 6, f"Expected bounded <= 6 live canvases during scroll, found {live_canvases}"
+
             page.locator("[data-pdf-share-toggle]").click()
             assert page.locator("[data-pdf-share-menu]").is_visible()
             wa_href = page.locator("[data-pdf-share-wa]").get_attribute("href")
@@ -145,11 +171,29 @@ def main():
             assert email_href.startswith("mailto:?subject=")
             page.locator("[data-pdf-copy]").click()
 
-            page.screenshot(path=str(screens_dir / "1440_testing_modal.png"))
+            maybe_screenshot(page, screens_dir, "1440_testing_modal.png")
             page.locator("[data-pdf-close]").click()
             assert not page.locator(".pdf-modal-backdrop.is-open").count()
 
-            # 3. Cement & Mining page -> Sinoma Hefei 8-page PDF + disclosure check
+            # Reopen modal and verify one download click emits exactly 1 brochure_download event (not duplicated)
+            page.evaluate("() => { window.__gaEvents = []; }")
+            page.locator('[data-brochure-open="anthai-testing-engineering-cn-en"]').last.click()
+            assert_canvas_painted(page)
+            page.evaluate(
+                """() => {
+                    const dl = document.querySelector('.pdf-modal-backdrop [data-pdf-download]');
+                    if (dl) dl.addEventListener('click', e => e.preventDefault());
+                }"""
+            )
+            page.locator('.pdf-modal-backdrop [data-pdf-download]').click()
+            events_after_reopen = page.evaluate("() => window.__gaEvents")
+            dl_events = [e for e in events_after_reopen if e["name"] == "brochure_download"]
+            view_events = [e for e in events_after_reopen if e["name"] == "brochure_view"]
+            assert len(view_events) == 1, f"Expected 1 brochure_view on reopen, got {view_events}"
+            assert len(dl_events) == 1, f"Expected 1 brochure_download on reopen, got {dl_events}"
+            page.locator("[data-pdf-close]").click()
+
+            # 3. Cement & Mining page -> Sinoma Hefei 8-page PDF + disclosure check across EN/ZH/TH
             for loc_prefix in ["", "zh/", "th/"]:
                 page.goto(f"{base}/{loc_prefix}cement-mining-equipment.html", wait_until="networkidle")
                 assert_no_overflow(page, f"1440 {loc_prefix}cement-mining-equipment.html")
@@ -164,7 +208,7 @@ def main():
             assert_canvas_painted(page)
             assert page.locator("[data-pdf-total]").inner_text() == "8"
             assert "AI-generated" in page.locator(".pdf-disclosure").inner_text()
-            page.screenshot(path=str(screens_dir / "1440_mining_modal.png"))
+            maybe_screenshot(page, screens_dir, "1440_mining_modal.png")
             page.locator("[data-pdf-close]").click()
 
             # 4. Empty units MUST remain hidden with zero placeholders
@@ -173,18 +217,18 @@ def main():
                 assert not page.locator("[data-brochure-unit]").is_visible(), f"Empty unit should stay hidden on {empty_page}"
                 assert_no_overflow(page, f"1440 {empty_page}")
 
-            # 5. Standalone /brochures.html?doc=... across EN / ZH / TH + GA4 events
+            # 5. Standalone /brochures.html?doc=... across EN / ZH / TH + GA4 count check
             for loc_prefix, expected_lang in [("", "en"), ("zh/", "zh-CN"), ("th/", "th")]:
                 page.goto(f"{base}/{loc_prefix}brochures.html?doc=sinoma-hefei-mining-a4-en", wait_until="networkidle")
                 assert page.locator("html").get_attribute("lang") == expected_lang
                 assert_canvas_painted(page)
                 assert_no_overflow(page, f"1440 {loc_prefix}brochures.html?doc=sinoma-hefei-mining-a4-en")
                 events = page.evaluate("() => window.__gaEvents")
-                view_events = [e for e in events if e["name"] == "brochure_view"]
-                assert len(view_events) == 1, f"Expected exactly 1 deduplicated brochure_view, got {view_events}"
-                assert view_events[0]["params"].get("doc_id") == "sinoma-hefei-mining-a4-en"
+                v_events = [e for e in events if e["name"] == "brochure_view"]
+                assert len(v_events) == 1, f"Expected 1 brochure_view, got {v_events}"
+                assert v_events[0]["params"].get("doc_id") == "sinoma-hefei-mining-a4-en"
 
-            # 6. Mobile 390px and Tablet 768px tests (reader + nav menu regression!)
+            # 6. Mobile 390px and Tablet 768px tests (reader, 200% zoom left edge reachability, nav menu regression)
             for vw, vh in [(390, 844), (768, 1024)]:
                 page.set_viewport_size({"width": vw, "height": vh})
                 for route in ["testing.html", "zh/cement-mining-equipment.html", "th/brochures.html?doc=anthai-testing-engineering-cn-en"]:
@@ -192,20 +236,48 @@ def main():
                     assert_no_overflow(page, f"{vw}px {route}")
                     if "doc=" in route:
                         assert_canvas_painted(page)
-                        page.screenshot(path=str(screens_dir / f"{vw}_standalone_reader.png"))
-                # Mobile/tablet hamburger menu & services accordion regression check
+                        maybe_screenshot(page, screens_dir, f"{vw}_standalone_reader.png")
+
                 page.goto(f"{base}/testing.html", wait_until="networkidle")
                 page.locator("#mobileMenuBtn").click()
                 assert page.locator("#mobileNav.is-open").is_visible()
                 page.locator("#mobileServicesBtn").click()
                 assert page.locator("#mobileServicesPanel").is_visible()
                 assert_no_overflow(page, f"{vw}px mobile menu open")
+
                 if vw == 390:
-                    page.screenshot(path=str(screens_dir / "390_testing_shelf.png"))
+                    maybe_screenshot(page, screens_dir, "390_testing_shelf.png")
                     page.locator('[data-brochure-open="anthai-testing-engineering-cn-en"]').last.click()
                     assert_canvas_painted(page)
                     assert_no_overflow(page, "390px modal open")
-                    page.screenshot(path=str(screens_dir / "390_testing_modal.png"))
+                    # Zoom to 200% and verify left edge is reachable at scrollLeft == 0 and right edge is reachable via scroll
+                    for _ in range(4):
+                        page.locator('[data-pdf-zoom="in"]').click()
+                    assert_canvas_painted(page)
+                    reach = page.evaluate(
+                        """() => {
+                            const stage = document.querySelector('[data-pdf-stage]');
+                            const slot = document.querySelector('.pdf-page-slot[data-pdf-page="1"]');
+                            stage.scrollLeft = 0;
+                            const sRect = stage.getBoundingClientRect();
+                            const pRect = slot.getBoundingClientRect();
+                            const maxScroll = stage.scrollWidth - stage.clientWidth;
+                            stage.scrollLeft = maxScroll;
+                            const scrolledLeft = stage.scrollLeft;
+                            return {
+                                stageLeft: sRect.left,
+                                slotLeftAtZero: pRect.left,
+                                slotWidth: pRect.width,
+                                stageClientWidth: stage.clientWidth,
+                                maxScroll: maxScroll,
+                                scrolledLeft: scrolledLeft
+                            };
+                        }"""
+                    )
+                    assert reach["slotWidth"] > reach["stageClientWidth"], f"Expected zoomed width > stage width: {reach}"
+                    assert reach["slotLeftAtZero"] >= reach["stageLeft"] - 1, f"Left edge unreachable at scrollLeft=0: {reach}"
+                    assert reach["scrolledLeft"] > 0, f"Horizontal scroll did not advance: {reach}"
+                    maybe_screenshot(page, screens_dir, "390_testing_modal.png")
                     page.locator("[data-pdf-close]").click()
 
             # 7. Security: injection / traversal / XSS payloads fail closed
@@ -225,10 +297,11 @@ def main():
             assert fallback_links.nth(0).get_attribute("href") == "/assets/downloads/sinoma-hefei-anthai-mining-brochure-a4.pdf"
             page.unroute("**/assets/vendor/pdfjs/**")
 
-            # 9. GA4 events: brochure_download, whatsapp_click, contact_click, email_click
+            # 9. GA4 link events: exact counts (no duplicates)
             page.goto(f"{base}/testing.html", wait_until="networkidle")
             page.evaluate(
                 """() => {
+                    window.__gaEvents = [];
                     document.querySelectorAll('a[download], a[href*="wa.me"], a[href*="contact.html"], a[href^="mailto:"]').forEach(a => {
                         a.addEventListener('click', e => e.preventDefault());
                     });
@@ -238,15 +311,16 @@ def main():
             page.locator('.site-footer a[href*="wa.me"]').click()
             page.locator('.header-contact').click()
             page.locator('.site-footer a[href^="mailto:"]').click()
-            ev_names = {e["name"] for e in page.evaluate("() => window.__gaEvents")}
-            expected_events = {"brochure_download", "whatsapp_click", "contact_click", "email_click"}
-            assert expected_events <= ev_names, f"Missing GA4 events: {expected_events - ev_names}"
+            counts = {}
+            for ev in page.evaluate("() => window.__gaEvents"):
+                counts[ev["name"]] = counts.get(ev["name"], 0) + 1
+            for req_ev in ("brochure_download", "whatsapp_click", "contact_click", "email_click"):
+                assert counts.get(req_ev) == 1, f"Expected count 1 for {req_ev}, got {counts}"
 
             assert not page_errors, f"Uncaught page errors: {page_errors}"
-            # Ignore expected aborted request error from step 8
             real_console_errors = [m for m in console_errors if "ERR_FAILED" not in m and "Failed to fetch dynamically imported module" not in m]
             assert not real_console_errors, f"Unexpected console errors: {real_console_errors}"
-            print("PASS: brochures E2E verified across 390/768/1440px, EN/ZH/TH, lazy-load, canvas render, controls, fallback, security & GA4!")
+            print("PASS: brochures E2E verified across 390/768/1440px, EN/ZH/TH, lazy-load, bounded canvases, 200% mobile zoom reachability, focus trap, exact GA4 counts, fallback & security!")
             browser.close()
     finally:
         httpd.shutdown()

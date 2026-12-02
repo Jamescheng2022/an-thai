@@ -7,7 +7,7 @@ const features = JSON.parse(fs.readFileSync(path.join(root, 'config/features.jso
 const files = [
   'index.html', 'about.html', 'contact.html', 'testing.html',
   'steel-procurement.html', 'cement-mining-equipment.html', 'powder-equipment.html', 'testing-instruments.html',
-  'services.html', 'equipment.html', 'portfolio.html', 'insights.html',
+  'brochures.html', 'services.html', 'equipment.html', 'portfolio.html', 'insights.html',
   '404.html', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'llms.txt'
 ];
 for (const file of files) {
@@ -32,6 +32,27 @@ if (fs.existsSync(path.join(root, 'assets'))) {
       src !== legacyDownloadsDir && !src.startsWith(legacyDownloadsDir + path.sep) &&
       !unusedPresetDirs.some((d) => src === d || src.startsWith(d + path.sep))
   });
+}
+// Publish only approved PDFs listed in assets/data/brochures.json (excludes unmerged draft PDFs)
+{
+  const brochuresCfg = JSON.parse(fs.readFileSync(path.join(root, 'assets/data/brochures.json'), 'utf8'));
+  const dlOut = path.join(output, 'assets', 'downloads');
+  fs.mkdirSync(dlOut, { recursive: true });
+  for (const b of (brochuresCfg.brochures || [])) {
+    if (!b || b.published !== true) continue;
+    if (!/^[a-z0-9-]+$/.test(String(b.id || ''))) throw new Error(`Invalid brochure id: ${b.id}`);
+    if (typeof b.pdf !== 'string' || !b.pdf.startsWith('/assets/downloads/') || b.pdf.includes('..')) {
+      throw new Error(`Invalid brochure pdf path: ${b.pdf}`);
+    }
+    if (typeof b.thumb !== 'string' || !b.thumb.startsWith('/assets/images/brochures/') || b.thumb.includes('..')) {
+      throw new Error(`Invalid brochure thumb path: ${b.thumb}`);
+    }
+    const srcPdf = path.join(root, b.pdf.replace(/^\/+/, ''));
+    const srcThumb = path.join(root, b.thumb.replace(/^\/+/, ''));
+    if (!fs.statSync(srcPdf).isFile()) throw new Error(`Missing brochure PDF: ${b.pdf}`);
+    if (!fs.statSync(srcThumb).isFile()) throw new Error(`Missing brochure thumbnail: ${b.thumb}`);
+    fs.copyFileSync(srcPdf, path.join(dlOut, path.basename(srcPdf)));
+  }
 }
 if (fs.existsSync(path.join(root, 'cases'))) fs.cpSync(path.join(root, 'cases'), path.join(output, 'cases'), {recursive: true});
 if (fs.existsSync(path.join(root, 'content'))) {

@@ -216,12 +216,30 @@
     });
   });
 
-  // GA4 link hooks
+  // GA4 link hooks (avoid PII and duplicate tracking)
   document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
-    a.addEventListener('click', function () { window.ANTHAI_TRACK('email_click', { href: a.href }); });
+    a.addEventListener('click', function () {
+      if (a.hasAttribute('data-track-handled')) return;
+      window.ANTHAI_TRACK('email_click', { channel: 'email', page: window.location ? window.location.pathname : '' });
+    });
   });
   document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
-    a.addEventListener('click', function () { window.ANTHAI_TRACK('phone_click', { href: a.href }); });
+    a.addEventListener('click', function () {
+      window.ANTHAI_TRACK('phone_click', { channel: 'phone', page: window.location ? window.location.pathname : '' });
+    });
+  });
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (a.hasAttribute('data-track-handled')) return;
+      window.ANTHAI_TRACK('whatsapp_click', { channel: 'whatsapp', page: window.location ? window.location.pathname : '' });
+    });
+  });
+  document.querySelectorAll('a[href*="contact.html"], a[href*="line.me"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (a.hasAttribute('data-track-handled')) return;
+      var ch = (a.getAttribute('href') || '').indexOf('line.me') !== -1 ? 'line' : 'contact_page';
+      window.ANTHAI_TRACK('contact_click', { channel: ch, page: window.location ? window.location.pathname : '' });
+    });
   });
 
   // SourceRating Live Adapter & i18n UI

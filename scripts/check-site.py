@@ -59,7 +59,7 @@ for a in manifest['assets']:
 locs=[x.text for x in ET.parse(ROOT/'sitemap.xml').iter() if x.tag.endswith('}loc')]
 vercel_cfg = json.loads((ROOT / 'vercel.json').read_text(encoding='utf-8'))
 redirect_sources = {r['source'].lstrip('/') for r in vercel_cfg.get('redirects', [])}
-expected_sitemap = {'https://an-thai.com/' + ('' if p == 'index.html' else p) for p in pages if p != '404.html' and p not in redirect_sources} | {'https://an-thai.com/cases/', 'https://an-thai.com/insights/'}
+expected_sitemap = {'https://an-thai.com/' + ('' if p == 'index.html' else p) for p in pages if p != '404.html' and p not in redirect_sources} | {'https://an-thai.com/insights/'}
 check(set(locs) == expected_sitemap, 'sitemap routes')
 check('Sitemap: https://an-thai.com/sitemap.xml' in (ROOT/'robots.txt').read_text(encoding='utf-8'),'robots sitemap')
 check(not list((ROOT/'assets').rglob('*.b64')),'legacy image chunks')

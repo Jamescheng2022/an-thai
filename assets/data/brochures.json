@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-02.2",
+  "version": "2026-12-02.3",
   "pdfjsBase": "/assets/vendor/pdfjs/4.10.38",
   "brochures": [
     {
@@ -30,15 +30,15 @@
       }
     },
     {
-      "id": "sinoma-hefei-mining-a4-en",
+      "id": "anthai-cement-mining-en",
       "unit": "cement-mining",
-      "published": false,
-      "pdf": "/assets/downloads/sinoma-hefei-anthai-mining-brochure-a4.pdf",
-      "thumb": "/assets/images/brochures/anthai-testing-brochure-cover.webp",
+      "published": true,
+      "pdf": "/assets/downloads/an-thai-cement-mining-brochure-en.pdf",
+      "thumb": "/assets/images/brochures/anthai-cement-mining-cover.webp",
       "thumbWidth": 420,
-      "thumbHeight": 594,
+      "thumbHeight": 595,
       "pages": 8,
-      "fileSize": "1.9 MB",
+      "fileSize": "0.52 MB",
       "fileLanguage": "English",
       "fileLanguageLabel": {
         "EN": "English",
@@ -46,7 +46,7 @@
         "TH": "ภาษาอังกฤษ"
       },
       "title": {
-        "EN": "Mining & Heavy Industry Engineering Brochure",
+        "EN": "AN-THAI Cement & Mining Engineering Brochure",
         "ZH": "矿山与重工装备工程宣传册",
         "TH": "โบรชัวร์วิศวกรรมเหมืองแร่และอุตสาหกรรมหนัก"
       },

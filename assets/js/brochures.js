@@ -277,6 +277,7 @@
 
     var state = {
       pdfDoc: null,
+      loadingTask: null,
       numPages: 0,
       currentPage: Math.max(1, parseInt(options.initialPage || '1', 10) || 1),
       viewMode: 'scroll',
@@ -286,6 +287,7 @@
       observer: null,
       resizeObserver: null,
       resizeTimer: null,
+      scrollRaf: 0,
       renderGeneration: 0,
       renderedSlots: Object.create(null),
       activeTasks: Object.create(null),
@@ -474,38 +476,77 @@
       }
     }
 
+    function syncVisibleScrollState(gen) {
+      if (state.destroyed || state.viewMode !== 'scroll' || gen !== state.renderGeneration || !stageEl) return;
+      var stageRect = stageEl.getBoundingClientRect();
+      if (!stageRect || stageRect.height <= 0) return;
+      var slots = pagesEl.querySelectorAll('.pdf-page-slot');
+      var bestPage = state.currentPage;
+      var bestOverlap = -1;
+      var visiblePages = [];
+      for (var i = 0; i < slots.length; i++) {
+        var slot = slots[i];
+        var p = parseInt(slot.getAttribute('data-pdf-page') || '0', 10);
+        if (!p) continue;
+        var rect = slot.getBoundingClientRect();
+        var overlap = Math.min(rect.bottom, stageRect.bottom) - Math.max(rect.top, stageRect.top);
+        if (overlap > 0) {
+          visiblePages.push(p);
+          if (overlap > bestOverlap) {
+            bestOverlap = overlap;
+            bestPage = p;
+          }
+        }
+      }
+      if (bestOverlap > 0 && bestPage !== state.currentPage) {
+        state.currentPage = bestPage;
+        updateNavUi();
+      }
+      var anchor = bestOverlap > 0 ? bestPage : state.currentPage;
+      reclaimOffscreenCanvases(anchor);
+      for (var k = 0; k < visiblePages.length; k++) {
+        renderPageSlot(visiblePages[k], gen);
+      }
+      if (anchor - 1 >= 1) renderPageSlot(anchor - 1, gen);
+      if (anchor + 1 <= state.numPages) renderPageSlot(anchor + 1, gen);
+    }
+
+    function onStageScroll() {
+      if (state.destroyed || state.viewMode !== 'scroll') return;
+      if (state.scrollRaf) return;
+      var scheduleFrame = typeof window.requestAnimationFrame === 'function'
+        ? window.requestAnimationFrame
+        : function (fn) { return setTimeout(fn, 16); };
+      state.scrollRaf = scheduleFrame(function () {
+        state.scrollRaf = 0;
+        syncVisibleScrollState(state.renderGeneration);
+      });
+    }
+
     function setupScrollObserver(gen) {
       if (state.observer) {
         state.observer.disconnect();
         state.observer = null;
       }
       if (typeof IntersectionObserver !== 'function') {
-        for (var p = 1; p <= state.numPages; p++) renderPageSlot(p, gen);
+        syncVisibleScrollState(gen);
         return;
       }
       state.observer = new IntersectionObserver(function (entries) {
         if (state.destroyed || gen !== state.renderGeneration) return;
-        var bestRatio = 0;
-        var bestPage = state.currentPage;
         for (var i = 0; i < entries.length; i++) {
           var ent = entries[i];
+          if (!ent.isIntersecting) continue;
           var pageNum = parseInt(ent.target.getAttribute('data-pdf-page') || '0', 10);
           if (!pageNum) continue;
-          if (ent.isIntersecting) {
+          if (Math.abs(pageNum - state.currentPage) <= 2) {
             renderPageSlot(pageNum, gen);
-            if (pageNum + 1 <= state.numPages) renderPageSlot(pageNum + 1, gen);
-            if (ent.intersectionRatio > bestRatio) {
-              bestRatio = ent.intersectionRatio;
-              bestPage = pageNum;
-            }
+          }
+          if (pageNum + 1 <= state.numPages && Math.abs((pageNum + 1) - state.currentPage) <= 2) {
+            renderPageSlot(pageNum + 1, gen);
           }
         }
-        if (bestRatio > 0 && bestPage !== state.currentPage) {
-          state.currentPage = bestPage;
-          updateNavUi();
-          reclaimOffscreenCanvases(bestPage);
-        }
-      }, { root: stageEl, rootMargin: '320px 0px', threshold: [0.05, 0.45, 0.8] });
+      }, { root: stageEl, rootMargin: '240px 0px', threshold: [0.05] });
 
       var slots = pagesEl.querySelectorAll('.pdf-page-slot');
       for (var j = 0; j < slots.length; j++) state.observer.observe(slots[j]);
@@ -775,6 +816,7 @@
     document.addEventListener('click', onDocClick);
     document.addEventListener('keydown', onDocKeydown);
     document.addEventListener('fullscreenchange', onFsChange);
+    if (stageEl) stageEl.addEventListener('scroll', onStageScroll, { passive: true });
 
     if (typeof ResizeObserver === 'function' && stageEl) {
       var lastW = stageEl.clientWidth;
@@ -800,14 +842,23 @@
         url: doc.pdf,
         standardFontDataUrl: pdfjsBase + '/standard_fonts/'
       });
+      state.loadingTask = loadingTask;
       return loadingTask.promise;
     }).then(function (pdfDoc) {
-      if (state.destroyed || !pdfDoc) return;
+      if (state.destroyed) {
+        if (pdfDoc && typeof pdfDoc.destroy === 'function') {
+          try { pdfDoc.destroy(); } catch (e) {}
+        }
+        return;
+      }
+      if (!pdfDoc) return;
+      state.loadingTask = null;
       state.pdfDoc = pdfDoc;
       state.numPages = pdfDoc.numPages;
       if (statusEl) statusEl.hidden = true;
       rebuildLayout(state.currentPage > 1);
     }).catch(function () {
+      state.loadingTask = null;
       if (!state.destroyed) showFailureFallback();
     });
 
@@ -816,17 +867,27 @@
         state.destroyed = true;
         cancelAllTasks();
         clearTimeout(state.resizeTimer);
+        if (state.scrollRaf && typeof window.cancelAnimationFrame === 'function') {
+          window.cancelAnimationFrame(state.scrollRaf);
+        }
+        state.scrollRaf = 0;
         if (state.observer) state.observer.disconnect();
         if (state.resizeObserver) state.resizeObserver.disconnect();
         document.removeEventListener('click', onDocClick);
         document.removeEventListener('keydown', onDocKeydown);
         document.removeEventListener('fullscreenchange', onFsChange);
         mountEl.removeEventListener('click', onMountClick);
+        if (stageEl) stageEl.removeEventListener('scroll', onStageScroll);
         if (document.fullscreenElement === viewerEl && typeof document.exitFullscreen === 'function') {
           document.exitFullscreen().catch(function () {});
         }
+        if (state.loadingTask && typeof state.loadingTask.destroy === 'function') {
+          try { state.loadingTask.destroy(); } catch (e) {}
+          state.loadingTask = null;
+        }
         if (state.pdfDoc && typeof state.pdfDoc.destroy === 'function') {
           try { state.pdfDoc.destroy(); } catch (e) {}
+          state.pdfDoc = null;
         }
         mountEl.innerHTML = '';
       }

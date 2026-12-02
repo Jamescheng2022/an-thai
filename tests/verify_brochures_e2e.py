@@ -280,6 +280,42 @@ def main():
                     maybe_screenshot(page, screens_dir, "390_testing_modal.png")
                     page.locator("[data-pdf-close]").click()
 
+                    # 6b. 390x1000 at 75% zoom scrolled to page 8: current page must not jump ahead to 10
+                    page.set_viewport_size({"width": 390, "height": 1000})
+                    page.locator('[data-brochure-open="anthai-testing-engineering-cn-en"]').last.click()
+                    assert_canvas_painted(page)
+                    page.locator('[data-pdf-zoom="out"]').click()
+                    page.wait_for_timeout(150)
+                    page.evaluate(
+                        """() => {
+                            const stage = document.querySelector('[data-pdf-stage]');
+                            const p8 = document.querySelector('.pdf-page-slot[data-pdf-page="8"]');
+                            stage.scrollTop = p8.offsetTop - stage.offsetTop;
+                        }"""
+                    )
+                    page.wait_for_timeout(200)
+                    cur_at_p8 = int(page.locator("[data-pdf-cur]").inner_text())
+                    assert cur_at_p8 < 10 and not page.locator("[data-pdf-next]").is_disabled(), (
+                        f"Page counter jumped ahead prematurely at 75% zoom: current={cur_at_p8}"
+                    )
+                    page.locator("[data-pdf-close]").click()
+
+            # 6c. No-IntersectionObserver fallback: scrolling to page 8 updates page counter and paints page 8 canvas
+            no_io_page = browser.new_page(viewport={"width": 1280, "height": 800})
+            no_io_page.add_init_script("window.IntersectionObserver = undefined;")
+            no_io_page.goto(f"{base}/brochures.html?doc=anthai-testing-engineering-cn-en", wait_until="networkidle")
+            assert_canvas_painted(no_io_page)
+            no_io_page.evaluate(
+                """() => {
+                    const stage = document.querySelector('[data-pdf-stage]');
+                    const p8 = document.querySelector('.pdf-page-slot[data-pdf-page="8"]');
+                    stage.scrollTop = p8.offsetTop - stage.offsetTop;
+                }"""
+            )
+            assert_canvas_painted(no_io_page, '.pdf-page-slot[data-pdf-page="8"].is-rendered canvas')
+            assert no_io_page.locator("[data-pdf-cur]").inner_text() == "8"
+            no_io_page.close()
+
             # 7. Security: injection / traversal / XSS payloads fail closed
             page.set_viewport_size({"width": 1440, "height": 900})
             for bad_doc in ["https://evil.example/a.pdf", "../../etc/passwd", "<img src=x onerror=alert(1)>"]:

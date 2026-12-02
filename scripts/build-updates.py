@@ -69,7 +69,7 @@ def valid_link_href(raw):
     if not isinstance(raw, str) or not raw.strip():
         return False
     val = raw.strip()
-    if any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in val):
+    if '\\' in val or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in val):
         return False
     if val.startswith('https://'):
         try:
@@ -137,6 +137,7 @@ def load_updates(json_path=None, today_iso=None):
 
         slug = item.get('slug', '')
         assert isinstance(slug, str) and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug), (item.get('id'), 'Invalid slug')
+        assert slug != 'index', (item.get('id'), 'Reserved update slug index')
         assert slug not in seen_slugs, (slug, 'Duplicate update slug')
         seen_slugs.add(slug)
 

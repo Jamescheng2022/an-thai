@@ -52,10 +52,14 @@
   window.ANTHAI_FLUSH_TRACK = function () {
     if (!Array.isArray(window.ANTHAI_PENDING_TRACK) || !window.ANTHAI_PENDING_TRACK.length) return;
     if (typeof window.gtag !== 'function' && !Array.isArray(window.dataLayer)) return;
-    var queue = window.ANTHAI_PENDING_TRACK.splice(0, window.ANTHAI_PENDING_TRACK.length);
+    var queue = window.ANTHAI_PENDING_TRACK.slice(0);
+    var remaining = [];
     for (var i = 0; i < queue.length; i++) {
-      dispatchTrackItem(queue[i]);
+      if (!dispatchTrackItem(queue[i])) {
+        remaining.push(queue[i]);
+      }
     }
+    window.ANTHAI_PENDING_TRACK = remaining.slice(0, 20);
   };
 
   window.ANTHAI_TRACK = function (eventName, params, onSent) {
@@ -274,9 +278,36 @@
   // Non-PII AI Search Referral & Content CTA Telemetry
   (function initContentTelemetry() {
     var AI_HOSTS = ['chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'claude.ai', 'gemini.google.com', 'copilot.microsoft.com', 'bing.com', 'you.com', 'phind.com'];
+    var UTM_AI_ALIASES = {
+      chatgpt: 'chatgpt.com',
+      'chatgpt.com': 'chatgpt.com',
+      'chat.openai.com': 'chat.openai.com',
+      openai: 'chatgpt.com',
+      perplexity: 'perplexity.ai',
+      'perplexity.ai': 'perplexity.ai',
+      claude: 'claude.ai',
+      'claude.ai': 'claude.ai',
+      gemini: 'gemini.google.com',
+      'gemini.google.com': 'gemini.google.com',
+      copilot: 'copilot.microsoft.com',
+      'copilot.microsoft.com': 'copilot.microsoft.com',
+      bing: 'bing.com',
+      'bing.com': 'bing.com',
+      you: 'you.com',
+      'you.com': 'you.com',
+      phind: 'phind.com',
+      'phind.com': 'phind.com'
+    };
+    var PUBLISHED_CONTENT_SLUGS = /*__PUBLISHED_SLUGS_START__*/{"article":["bored-pile-csl-testing-tube-debonding-anomaly-thailand","cement-mining-grinding-circuit-process-data-rfq-checklist","global-foundation-full-spectrum-engineering-inspection","pile-integrity-test-report-review-checklist","pit-pretest-site-readiness-owner-checklist","static-load-vs-pda-thailand-pile-capacity","static-pile-load-test-slt-reaction-frame-anchor-pile-failure-reference-beam-distortion","structural-steel-rfq-boq-mill-certificate-buyer-checklist"],"update":["bilingual-testing-engineering-brochure-pdf-viewer","cement-mining-grinding-rfq-data-pack-published","structural-steel-rfq-mtc-buyer-checklist-published"],"brochure":["anthai-testing-engineering-cn-en"]}/*__PUBLISHED_SLUGS_END__*/;
     var ALLOWED_CONTENT_TYPES = { article: 1, update: 1, brochure: 1 };
     var ALLOWED_UNITS = { testing: 1, steel: 1, powder: 1, instruments: 1 };
     var ALLOWED_CTA_TARGETS = { engineering: 1, steel: 1, powder: 1, instruments: 1, brochures: 1, contact: 1 };
+
+    function isPublishedSlug(contentType, slug) {
+      if (!contentType || !slug || !PUBLISHED_CONTENT_SLUGS) return false;
+      var list = PUBLISHED_CONTENT_SLUGS[contentType];
+      return Array.isArray(list) && list.indexOf(slug) !== -1;
+    }
 
     function classifyPageGroup(rawPath) {
       var p = String(rawPath || '/').toLowerCase().split('?')[0].split('#')[0];
@@ -306,10 +337,13 @@
       var matchedAi = '';
       for (var i = 0; i < AI_HOSTS.length; i++) {
         var h = AI_HOSTS[i];
-        if ((refHost && (refHost === h || refHost.slice(-h.length - 1) === '.' + h)) || (utmSource && utmSource.indexOf(h.split('.')[0]) !== -1)) {
+        if (refHost && (refHost === h || refHost.slice(-h.length - 1) === '.' + h)) {
           matchedAi = h;
           break;
         }
+      }
+      if (!matchedAi && utmSource && Object.prototype.hasOwnProperty.call(UTM_AI_ALIASES, utmSource)) {
+        matchedAi = UTM_AI_ALIASES[utmSource];
       }
       if (matchedAi) {
         var sentKey = 'anthai_ai_ref_v1';
@@ -338,9 +372,10 @@
           var slug = String(target.getAttribute('data-track-slug') || '');
           var unit = String(target.getAttribute('data-track-unit') || '');
           var ctaTarget = String(target.getAttribute('data-track-target') || '');
+          var safeType = Object.prototype.hasOwnProperty.call(ALLOWED_CONTENT_TYPES, cType) ? cType : '';
           window.ANTHAI_TRACK('content_cta_click', {
-            content_type: Object.prototype.hasOwnProperty.call(ALLOWED_CONTENT_TYPES, cType) ? cType : '',
-            slug: /^[a-z0-9-]+$/.test(slug) ? slug : '',
+            content_type: safeType,
+            slug: isPublishedSlug(safeType, slug) ? slug : '',
             unit: Object.prototype.hasOwnProperty.call(ALLOWED_UNITS, unit) ? unit : '',
             cta_target: Object.prototype.hasOwnProperty.call(ALLOWED_CTA_TARGETS, ctaTarget) ? ctaTarget : ''
           });

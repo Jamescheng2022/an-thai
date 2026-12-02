@@ -10,11 +10,11 @@
   - `https://store.astm.org/f3125_f3125m-22.html` — ASTM F3125/F3125M-22 High Strength Structural Bolts and Assemblies
   - `https://store.astm.org/a0123_a0123m-17.html` — ASTM A123/A123M-17 Zinc (Hot-Dip Galvanized) Coatings
   - `https://www.aws.org/standards-and-publications/` — American Welding Society Standards & Publications
-- **Visual Provenance**:
-  - Cover: `assets/images/steel/steel-hero.webp` (1200x670, Unsplash License per `docs/STEEL_PAGE_PHOTO_SOURCES.md`, Declan Sun; illustrative).
-  - Inline 1: `assets/images/insights/steel-rfq-mtc-holdpoint-workflow.webp` (1100x680, original AN-THAI PIL schematic; illustrative).
-  - Inline 2: `assets/images/steel/steel-detailing.webp` (960x540, editorial 3D connection illustration).
-  - Inline 3: `assets/images/steel/steel-heavy.webp` (960x720, Unsplash License; illustrative).
+- **Visual Provenance (100% Real Verified Photography or Original Programmatic Schematics)**:
+  - Cover: `assets/images/steel/steel-truss.webp` (850x637, Unsplash License per `docs/STEEL_PAGE_PHOTO_SOURCES.md`, Neon Wang; illustrative).
+  - Inline 1: `assets/images/insights/steel-rfq-mtc-holdpoint-workflow.webp` (1100x680, original AN-THAI PIL schematic; illustrative reference).
+  - Inline 2: `assets/images/steel/steel-fabrication.webp` (800x1000, Unsplash License per `docs/STEEL_PAGE_PHOTO_SOURCES.md`, Declan Sun; illustrative).
+  - Inline 3: `assets/images/insights/steel-mtc-grade-bolting-checklist.webp` (1100x680, original AN-THAI PIL schematic; illustrative reference).
   - Inline 4: `assets/images/steel/steel-welding.webp` (900x506, Unsplash License per `docs/STEEL_PAGE_PHOTO_SOURCES.md`, Cemrecan Yurtman; illustrative).
 - **Claim Guardrail Check**: Explains direct supply vs independent buyer-side procurement accurately per `ANTHAI_MASTER_COPY.md`; zero fabricated mills/projects/prices/accreditation claims.
 
@@ -27,10 +27,10 @@
 - **Verified Primary Sources (checked 2026-12-02, title & body confirmed HTTP 200)**:
   - `https://store.astm.org/c0150_c0150m-22.html` — ASTM C150/C150M-22 Standard Specification for Portland Cement
   - `https://store.astm.org/c0204-23.html` — ASTM C204-23 Fineness of Hydraulic Cement by Air-Permeability Apparatus (Blaine)
-- **Visual Provenance**:
-  - Cover: `assets/images/cement-mining.webp` (1200x670, editorial facility illustration).
+- **Visual Provenance (100% Original Programmatic Engineering Schematics)**:
+  - Cover: `assets/images/insights/cement-mining-circuit-overview-schematic.webp` (1200x670, original AN-THAI PIL schematic; conceptual process overview reference).
   - Inline 1: `assets/images/insights/cement-mining-grinding-rfq-inputs.webp` (1100x680, original AN-THAI PIL schematic; illustrative).
   - Inline 2: `assets/images/insights/grinding-mill-selection-comparison.webp` (1100x680, original AN-THAI PIL schematic; illustrative).
-  - Inline 3: `assets/images/lab-equipment.webp` (900x491, editorial powder-process equipment image; illustrative).
+  - Inline 3: `assets/images/insights/grinding-dedusting-mcc-interface-diagram.webp` (1100x680, original AN-THAI PIL schematic; illustrative).
   - Inline 4: `assets/images/insights/ep-epc-interface-handover-gate.webp` (1100x680, original AN-THAI PIL schematic; illustrative).
 - **Claim Guardrail Check**: Aligns strictly with `llms.txt` and `cement-mining-equipment.html`; does NOT expose unpublished `sinoma-hefei-mining-a4-en` brochure; zero OEM ownership or invented plant output guarantees.

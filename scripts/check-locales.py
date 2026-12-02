@@ -46,6 +46,7 @@ assert set(docs) == expected_pages, (
     f"Built docs mismatch. Missing: {sorted(expected_pages - set(docs))}; "
     f"Unexpected: {sorted(set(docs) - expected_pages)}"
 )
+assert not (root/'content').exists(), 'Authoring content/ JSONs (drafts and unreviewed translations) must not be packaged in dist'
 assert not (root/'content/updates.json').exists(), 'Raw updates.json with internal drafts must not be packaged in dist'
 for loc_prefix in ('', 'zh/', 'th/'):
     assert f'{loc_prefix}cement-mining-equipment.html' in docs, f'Missing {loc_prefix}cement-mining-equipment.html'

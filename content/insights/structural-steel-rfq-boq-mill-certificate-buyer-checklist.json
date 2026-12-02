@@ -8,11 +8,11 @@
   "cta_route": "steel",
   "cta_label": "Discuss a Structural Steel Package or Inspection",
   "cta_note": "Share your IFC drawings, BOQ, steel grades, coating specifications, and destination port so AN-THAI can scope direct steel supply or independent buyer-side procurement inspection.",
-  "image": "assets/images/steel/steel-hero.webp",
-  "image_alt": "Structural steel H-beams inside a fabrication workshop undergoing dimensional and coating review",
-  "image_caption": "Editorial industrial steel fabrication facility photograph (Unsplash License, Declan Sun); illustrative industry image, not an AN-THAI-owned mill.",
-  "image_width": 1200,
-  "image_height": 670,
+  "image": "assets/images/steel/steel-truss.webp",
+  "image_alt": "Tubular structural steel roof truss members and welded node joints spanning an industrial roof assembly",
+  "image_caption": "Editorial industrial structural steel roof truss photograph (Unsplash License, Neon Wang); illustrative industry photography.",
+  "image_width": 850,
+  "image_height": 637,
   "sections": [
     {
       "heading": "Why cross-border structural steel orders fail before shipping",
@@ -40,12 +40,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/steel/steel-detailing.webp",
-          "image_alt": "3D structural steel connection detailing model showing bolted splice and gusset plates",
-          "caption": "Shop connection modeling and clash resolution ahead of plate cutting prevent field erection delays.",
-          "declaration": "Editorial 3D structural detailing illustration; representative workflow visual.",
-          "width": 960,
-          "height": 540
+          "image": "assets/images/steel/steel-fabrication.webp",
+          "image_alt": "Industrial steel structural bay showing space-frame roof trusses, columns, and overhead crane girders",
+          "caption": "Freezing IFC member schedules, crane-girder interfaces, and splice details eliminates late shop-floor cutting rework.",
+          "declaration": "Editorial industrial steel hall photograph (Unsplash License, Declan Sun); illustrative.",
+          "width": 800,
+          "height": 1000
         }
       ],
       "links": [
@@ -67,12 +67,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/steel/steel-heavy.webp",
-          "image_alt": "Heavy welded structural steel H-beams and thick-plate assemblies stacked in fabrication yard",
-          "caption": "Built-up heavy structural sections require batch heat traceability across flanges, webs, and stiffeners.",
-          "declaration": "Editorial industrial structural steel photography (Unsplash License); illustrative.",
-          "width": 960,
-          "height": 720
+          "image": "assets/images/insights/steel-mtc-grade-bolting-checklist.webp",
+          "image_alt": "Schematic diagram detailing EN 10204 3.1 MTC heat traceability, cross-code steel grade equivalency checks, and ASTM F3125 bolting controls",
+          "caption": "EN 10204 3.1 heat-number traceability, CEV/Charpy grade equivalency checks, and ASTM F3125 bolt-lot verification gates.",
+          "declaration": "Original engineering schematic diagram, AN-THAI Engineering; illustrative reference.",
+          "width": 1100,
+          "height": 680
         }
       ],
       "links": [

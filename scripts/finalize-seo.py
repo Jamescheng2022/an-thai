@@ -2,6 +2,7 @@
 from html import escape
 import json
 from pathlib import Path
+import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -72,6 +73,7 @@ def generate():
     (dist / 'sitemap.xml').write_text(sitemap_xml, encoding='utf-8')
 
     llms_path = dist / 'llms.txt'
+    assert llms_path.is_file(), 'Missing required dist/llms.txt'
     forbidden_markers = [
         'https://an-thai.com/insights.html',
         'https://an-thai.com/services.html',
@@ -86,10 +88,49 @@ def generate():
     ]
     for marker in forbidden_markers:
         assert marker not in sitemap_xml, f'Forbidden marker {marker!r} found in dist/sitemap.xml'
-    if llms_path.is_file():
-        llms_text = llms_path.read_text(encoding='utf-8')
-        for marker in forbidden_markers:
-            assert marker not in llms_text, f'Forbidden marker {marker!r} found in dist/llms.txt'
+    llms_text = llms_path.read_text(encoding='utf-8')
+    for marker in forbidden_markers:
+        assert marker not in llms_text, f'Forbidden marker {marker!r} found in dist/llms.txt'
+
+    # Sync exact published content slugs allowlist into dist/assets/js/site.js
+    dist_site_js = dist / 'assets/js/site.js'
+    insights_dir = ROOT / 'content/insights'
+    updates_file = ROOT / 'content/updates.json'
+    if dist_site_js.is_file() and (insights_dir.is_dir() or updates_file.is_file()):
+        article_slugs = sorted(p.stem for p in insights_dir.glob('*.json')) if insights_dir.is_dir() else []
+        update_slugs = []
+        if updates_file.is_file():
+            u_obj = json.loads(updates_file.read_text(encoding='utf-8'))
+            update_slugs = sorted(
+                item['slug'] for item in u_obj.get('items', [])
+                if item.get('status') == 'published' and item.get('verified') is True and item.get('slug')
+            )
+        brochure_ids = []
+        brochures_cfg = ROOT / 'assets/data/brochures.json'
+        if brochures_cfg.is_file():
+            b_data = json.loads(brochures_cfg.read_text(encoding='utf-8'))
+            brochure_ids = sorted(
+                b['id'] for b in b_data.get('brochures', [])
+                if b.get('published') is not False and b.get('id')
+            )
+        allowlist_js = (
+            '/*__PUBLISHED_SLUGS_START__*/'
+            + json.dumps({
+                'article': article_slugs,
+                'update': update_slugs,
+                'brochure': brochure_ids,
+            }, separators=(',', ':'))
+            + '/*__PUBLISHED_SLUGS_END__*/'
+        )
+        js_txt = dist_site_js.read_text(encoding='utf-8')
+        assert '/*__PUBLISHED_SLUGS_START__*/' in js_txt and '/*__PUBLISHED_SLUGS_END__*/' in js_txt, 'Missing published slugs marker in dist/assets/js/site.js'
+        js_txt = re.sub(
+            r'/\*__PUBLISHED_SLUGS_START__\*/.*?/\*__PUBLISHED_SLUGS_END__\*/',
+            lambda _: allowlist_js,
+            js_txt,
+            flags=re.S,
+        )
+        dist_site_js.write_text(js_txt, encoding='utf-8')
 
     print(f'PASS: finalize-seo emitted {len(urls)} canonical URLs in dist/sitemap.xml and verified dist/llms.txt.')
 

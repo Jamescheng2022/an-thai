@@ -1,6 +1,6 @@
 # AN-THAI Content Strategy (`ANTHAI_CONTENT_STRATEGY.md`)
 
-- **Owner**: AN-THAI Operations Lead (Gemini Hydra High execution; Claude Sonnet 5.5 medium architecture & acceptance)
+- **Owner**: AN-THAI Operations Lead (Gemini 4 Neon / 3.8 Flash High Lead execution; Codex GPT-6.2 Sol medium technical review; Claude Opus 5.5 medium independent acceptance)
 - **Last Reviewed**: 2026-12-02
 - **Canonical Baseline**: `origin/main` (`6c6e542`) · `https://an-thai.com/`
 - **Linked Standards**:

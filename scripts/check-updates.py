@@ -73,7 +73,9 @@ with tempfile.TemporaryDirectory(prefix='.updates-check-', dir=root) as tmp:
         ('missing image', {**valid_item, 'image': 'assets/images/missing-999.webp'}, 'Missing image file'),
         ('banned claim', {**valid_item, 'summary': 'We are an accredited laboratory offering lowest price quotes.'}, 'Banned claim pattern'),
         ('unsafe ref_href', {**valid_item, 'ref_href': 'javascript:alert(1)'}, 'Unsafe ref_href'),
+        ('backslash ref_href', {**valid_item, 'ref_href': '/\\evil.example'}, 'Unsafe ref_href'),
         ('unsafe cta_href', {**valid_item, 'cta_href': 'http://evil.example/'}, 'Unsafe cta_href'),
+        ('reserved slug index', {**valid_item, 'slug': 'index'}, 'Reserved update slug index'),
     ]
     for label, bad, expected_err in neg_cases:
         updates_json.write_text(json.dumps({'schemaVersion': '1.0', 'items': [bad]}), encoding='utf-8')
@@ -85,11 +87,30 @@ with tempfile.TemporaryDirectory(prefix='.updates-check-', dir=root) as tmp:
             raise AssertionError(f'Negative gate failed to reject: {label}')
 
 # 4. Verify live dist tree never leaks content/updates.json or draft items/notes
+assert not (root / 'dist/content').exists(), 'dist/content authoring JSONs must be excluded from public artifact'
 assert not (root / 'dist/content/updates.json').exists(), 'dist/content/updates.json must be excluded from public artifact'
 for dist_file in (root / 'dist').rglob('*'):
     if dist_file.is_file() and dist_file.suffix.lower() in {'.html', '.json', '.xml', '.txt'}:
         txt = dist_file.read_text(encoding='utf-8', errors='ignore')
         assert 'UPD-202611-' not in txt, f'Draft update ID leaked into {dist_file}'
         assert '"audit_note"' not in txt and 'audit_note' not in txt, f'Draft audit_note leaked into {dist_file}'
+
+# 5. Verify finalize-seo fails closed if dist/llms.txt is missing
+seo_spec = importlib.util.spec_from_file_location('finalize_seo', root / 'scripts/finalize-seo.py')
+seo_mod = importlib.util.module_from_spec(seo_spec)
+seo_spec.loader.exec_module(seo_mod)
+with tempfile.TemporaryDirectory(prefix='.seo-check-', dir=root) as seo_tmp:
+    seo_fix = Path(seo_tmp)
+    for d in ('dist', 'assets', 'config'):
+        shutil.copytree(root / d, seo_fix / d)
+    shutil.copy2(root / 'vercel.json', seo_fix / 'vercel.json')
+    (seo_fix / 'dist/llms.txt').unlink()
+    seo_mod.ROOT = seo_fix
+    try:
+        seo_mod.generate()
+    except AssertionError as err:
+        assert 'llms.txt' in str(err), f'Unexpected finalize-seo error: {err}'
+    else:
+        raise AssertionError('finalize-seo passed silently when dist/llms.txt was missing')
 
 print('PASS: updates builder draft exclusion, static rendering, NewsArticle JSON-LD, and negative gates')

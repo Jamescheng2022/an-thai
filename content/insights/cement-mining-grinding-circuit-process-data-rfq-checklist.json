@@ -8,9 +8,9 @@
   "cta_route": "powder",
   "cta_label": "Discuss Cement or Mining Process Requirements",
   "cta_note": "Send your raw material characteristics, feed and product particle size targets, required throughput (tph), power constraints, and EP/EPC scope boundary to start engineering coordination.",
-  "image": "assets/images/cement-mining.webp",
-  "image_alt": "Industrial cement and mineral processing plant illustration showing preheater tower, grinding hall, conveyors, and crushing bay",
-  "image_caption": "Illustrative industrial cement and mineral processing facility layout; conceptual facility visual.",
+  "image": "assets/images/insights/cement-mining-circuit-overview-schematic.webp",
+  "image_alt": "Four-stage cement and mineral grinding RFQ engineering overview schematic linking rock mechanics, comminution, utilities, and EP/EPC handover",
+  "image_caption": "Original engineering schematic diagram, AN-THAI Engineering; conceptual process overview reference.",
   "image_width": 1200,
   "image_height": 670,
   "sections": [
@@ -35,7 +35,7 @@
       "heading": "Document feed grindability, abrasiveness, and seasonal moisture",
       "paragraphs": [
         "Every comminution machine is governed by rock mechanics and thermal mass balance. Include mineral composition (limestone, clinker, granulated blast-furnace slag, fly ash, gypsum, basalt, or metal ore), laboratory Bond Ball Mill Work Index (BWI in kWh/t), Bond Abrasion Index (Ai), loose bulk density, silica content, and clay or sticky fines fraction—especially on quarry crushing and raw-meal lines where monsoon clay can bridge apron-feeder hoppers, plug crusher discharge chutes, and choke vibrating screens.",
-        "Moisture reporting must state both average dry-season and peak wet-season moisture percentages across each blend component. When feed moisture rises above 4% to 6% in raw meal or granulated slag grinding, conventional closed-circuit ball mills typically require dedicated hot-gas drying compartments or external pre-dryers, whereas Vertical Roller Mills (VRMs) can integrate crushing, grinding, drying, and dynamic air classification inside a single swept chamber when coupled to an adequately sized kiln waste-gas duct or auxiliary hot-gas generator."
+        "Moisture reporting must state both average dry-season and peak wet-season moisture percentages across each blend component. Elevated feed moisture—typically evaluated beginning around 4% to 6% depending on clay content and stickiness in raw meal or granulated slag—means conventional closed-circuit ball mills generally require dedicated hot-gas drying compartments or external pre-dryers, whereas Vertical Roller Mills (VRMs) can integrate crushing, grinding, drying, and dynamic air classification inside a single swept chamber when coupled to an adequately sized kiln waste-gas duct or auxiliary hot-gas generator."
       ],
       "links": [
         {
@@ -75,12 +75,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/lab-equipment.webp",
-          "image_alt": "Industrial grinding and powder processing line visual in testing and process environment",
-          "caption": "Grinding mill lines require coordinated airflow dedusting, conveying surge control, and MCC interlocks.",
-          "declaration": "Editorial industrial powder-process equipment image; illustrative facility visual.",
-          "width": 900,
-          "height": 491
+          "image": "assets/images/insights/grinding-dedusting-mcc-interface-diagram.webp",
+          "image_alt": "Engineering schematic illustrating grinding mill conveying loops, separator airflow, pulse-jet baghouse dust collectors, and MCC/PLC interlocks",
+          "caption": "Coordinating conveying surge margins, dynamic separator airflow, pulse-jet baghouse dedusting, and medium-voltage MCC/PLC interlocks.",
+          "declaration": "Original engineering schematic diagram, AN-THAI Engineering; illustrative reference.",
+          "width": 1100,
+          "height": 680
         }
       ]
     },

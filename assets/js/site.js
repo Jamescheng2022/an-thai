@@ -31,11 +31,40 @@
     return window.ANTHAI_FEATURES.aiCustomerService === true;
   }
 
-  window.ANTHAI_TRACK = function (eventName, params) {
+  window.ANTHAI_PENDING_TRACK = window.ANTHAI_PENDING_TRACK || [];
+
+  function dispatchTrackItem(item) {
     try {
-      if (typeof window.gtag === 'function') window.gtag('event', eventName, params || {});
-      else if (Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', item.eventName, item.params || {});
+        if (typeof item.onSent === 'function') item.onSent();
+        return true;
+      }
+      if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push(Object.assign({ event: item.eventName }, item.params || {}));
+        if (typeof item.onSent === 'function') item.onSent();
+        return true;
+      }
     } catch (e) {}
+    return false;
+  }
+
+  window.ANTHAI_FLUSH_TRACK = function () {
+    if (!Array.isArray(window.ANTHAI_PENDING_TRACK) || !window.ANTHAI_PENDING_TRACK.length) return;
+    if (typeof window.gtag !== 'function' && !Array.isArray(window.dataLayer)) return;
+    var queue = window.ANTHAI_PENDING_TRACK.splice(0, window.ANTHAI_PENDING_TRACK.length);
+    for (var i = 0; i < queue.length; i++) {
+      dispatchTrackItem(queue[i]);
+    }
+  };
+
+  window.ANTHAI_TRACK = function (eventName, params, onSent) {
+    var item = { eventName: eventName, params: params || {}, onSent: onSent };
+    if (!dispatchTrackItem(item)) {
+      if (window.ANTHAI_PENDING_TRACK.length < 20) {
+        window.ANTHAI_PENDING_TRACK.push(item);
+      }
+    }
   };
 
   var I18N = window.ANTHAI_I18N || { EN: {} };
@@ -245,6 +274,26 @@
   // Non-PII AI Search Referral & Content CTA Telemetry
   (function initContentTelemetry() {
     var AI_HOSTS = ['chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'claude.ai', 'gemini.google.com', 'copilot.microsoft.com', 'bing.com', 'you.com', 'phind.com'];
+    var ALLOWED_CONTENT_TYPES = { article: 1, update: 1, brochure: 1 };
+    var ALLOWED_UNITS = { testing: 1, steel: 1, powder: 1, instruments: 1 };
+    var ALLOWED_CTA_TARGETS = { engineering: 1, steel: 1, powder: 1, instruments: 1, brochures: 1, contact: 1 };
+
+    function classifyPageGroup(rawPath) {
+      var p = String(rawPath || '/').toLowerCase().split('?')[0].split('#')[0];
+      p = p.replace(/^\/(?:zh|th)(?=\/|$)/, '') || '/';
+      if (p === '/' || p === '/index.html') return 'home';
+      if (p.indexOf('/testing.html') === 0) return 'testing';
+      if (p.indexOf('/steel-procurement.html') === 0) return 'steel';
+      if (p.indexOf('/cement-mining-equipment.html') === 0 || p.indexOf('/powder-equipment.html') === 0) return 'powder';
+      if (p.indexOf('/testing-instruments.html') === 0) return 'instruments';
+      if (p.indexOf('/brochures.html') === 0) return 'brochures';
+      if (p.indexOf('/insights') === 0) return 'insights';
+      if (p.indexOf('/updates') === 0) return 'updates';
+      if (p.indexOf('/about.html') === 0) return 'about';
+      if (p.indexOf('/contact.html') === 0) return 'contact';
+      return 'other';
+    }
+
     try {
       var refHost = '';
       if (typeof document.referrer === 'string' && document.referrer) {
@@ -267,10 +316,12 @@
         var already = false;
         try { already = Boolean(window.sessionStorage && window.sessionStorage.getItem(sentKey)); } catch (e2) {}
         if (!already) {
-          try { if (window.sessionStorage) window.sessionStorage.setItem(sentKey, matchedAi); } catch (e3) {}
+          var pageGroup = classifyPageGroup(window.location ? window.location.pathname : '/');
           window.ANTHAI_TRACK('ai_referral', {
             source_host: matchedAi,
-            landing_path: window.location ? window.location.pathname : ''
+            page_group: pageGroup
+          }, function () {
+            try { if (window.sessionStorage) window.sessionStorage.setItem(sentKey, matchedAi); } catch (e3) {}
           });
         }
       }
@@ -282,12 +333,16 @@
           var target = ev && ev.target && typeof ev.target.closest === 'function' ? ev.target.closest('[data-track]') : null;
           if (!target) return;
           var evtName = target.getAttribute('data-track');
-          if (!evtName) return;
-          window.ANTHAI_TRACK(evtName, {
-            content_type: target.getAttribute('data-track-type') || '',
-            slug: target.getAttribute('data-track-slug') || '',
-            unit: target.getAttribute('data-track-unit') || '',
-            cta_target: target.getAttribute('data-track-target') || ''
+          if (evtName !== 'content_cta_click') return;
+          var cType = String(target.getAttribute('data-track-type') || '');
+          var slug = String(target.getAttribute('data-track-slug') || '');
+          var unit = String(target.getAttribute('data-track-unit') || '');
+          var ctaTarget = String(target.getAttribute('data-track-target') || '');
+          window.ANTHAI_TRACK('content_cta_click', {
+            content_type: Object.prototype.hasOwnProperty.call(ALLOWED_CONTENT_TYPES, cType) ? cType : '',
+            slug: /^[a-z0-9-]+$/.test(slug) ? slug : '',
+            unit: Object.prototype.hasOwnProperty.call(ALLOWED_UNITS, unit) ? unit : '',
+            cta_target: Object.prototype.hasOwnProperty.call(ALLOWED_CTA_TARGETS, ctaTarget) ? ctaTarget : ''
           });
         } catch (e5) {}
       });

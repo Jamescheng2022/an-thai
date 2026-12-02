@@ -17,8 +17,8 @@
     {
       "heading": "Why equipment sizing quotes diverge when process data is missing",
       "paragraphs": [
-        "Requesting a quotation for a cement grinding station, vertical roller mill (VRM), ball mill, roller press, or quarry crushing plant using only a daily tonnage number guarantees incomparable proposals. A 100 metric tons per hour (tph) limestone or clinker grinding line can differ by more than 25% in installed motor power, separator airflow, and baghouse filter area depending on material grindability, feed moisture, and target Blaine fineness.",
-        "This technical checklist defines the mandatory process, utility, and interface parameters plant owners and engineering teams should assemble prior to equipment selection, capacity expansion, or EP/EPC tender evaluation for cement and mineral processing facilities."
+        "Accurate sizing for a Vertical Roller Mill (VRM), closed-circuit ball mill, roller press, or quarry crusher requires six mandatory RFQ inputs upfront: material grindability and Bond Work Index, average and peak seasonal moisture, feed top lump size and target product fineness, rated throughput and annual operating hours, site grid and dust emission limits, and the EP versus EPC scope boundary.",
+        "Requesting equipment proposals using only a nominal daily tonnage invites incompatible motor ratings, mismatched separator capacities, and undersized baghouse collectors across competing bids. This engineering data pack defines the physical, utility, and interface parameters plant owners and project engineering teams must document prior to vendor pre-selection, brownfield capacity expansion, or EP/EPC tender evaluation in cement and mineral processing plants."
       ],
       "figures": [
         {
@@ -34,8 +34,8 @@
     {
       "heading": "Document feed grindability, abrasiveness, and seasonal moisture",
       "paragraphs": [
-        "Every comminution machine is governed by rock mechanics and thermal mass balance. Include mineral composition (limestone, clinker, granulated blast-furnace slag, fly ash, gypsum, basalt, or metal ore), measured Bond Ball Mill Work Index (BWI, kWh/t), Bond Abrasion Index (Ai), bulk density, and clay or sticky fines fraction.",
-        "Moisture reporting must state both average dry-season and peak wet-season moisture percentages. When feed moisture rises above 4% to 6% in raw meal or slag grinding, conventional closed-circuit ball mills typically require dedicated hot-gas drying chambers or pre-dryers, whereas Vertical Roller Mills (VRMs) can integrate crushing, grinding, drying, and air classification inside one swept chamber when paired with an adequate hot-gas generator or kiln waste-gas duct."
+        "Every comminution machine is governed by rock mechanics and thermal mass balance. Include mineral composition (limestone, clinker, granulated blast-furnace slag, fly ash, gypsum, basalt, or metal ore), laboratory Bond Ball Mill Work Index (BWI in kWh/t), Bond Abrasion Index (Ai), loose bulk density, silica content, and clay or sticky fines fraction—especially on quarry crushing and raw-meal lines where monsoon clay can bridge apron-feeder hoppers, plug crusher discharge chutes, and choke vibrating screens.",
+        "Moisture reporting must state both average dry-season and peak wet-season moisture percentages across each blend component. When feed moisture rises above 4% to 6% in raw meal or granulated slag grinding, conventional closed-circuit ball mills typically require dedicated hot-gas drying compartments or external pre-dryers, whereas Vertical Roller Mills (VRMs) can integrate crushing, grinding, drying, and dynamic air classification inside a single swept chamber when coupled to an adequately sized kiln waste-gas duct or auxiliary hot-gas generator."
       ],
       "links": [
         {
@@ -47,8 +47,8 @@
     {
       "heading": "Specify feed top size, product fineness, and grinding circuit choice",
       "paragraphs": [
-        "Define the maximum lump size (Dmax and 80% passing P80 in mm) entering the grinding or crushing stage alongside target finished fineness—typically expressed in Blaine specific surface area (cm²/g per ASTM C204) and 45-micron / 80-micron sieve residue for cement, or target P80/P95 micron liberation passing size for mineral processing.",
-        "Circuit architecture follows these boundaries directly. Closed-circuit ball mills offer straightforward mechanical maintenance and flexible multi-grade switching. Vertical Roller Mills optimize specific electrical energy and footprint on high-tonnage or high-moisture feeds. On brownfield plant modernization projects, adding a high-pressure roller press pre-grinding module with a static V-separator ahead of an existing ball mill often debottlenecks capacity without scrapping intact civil foundations."
+        "Define the maximum feed lump size (Dmax and 80% passing P80 in mm) leaving the primary or secondary crusher alongside the required finished product fineness—typically expressed in Blaine specific surface area (cm²/g per ASTM C204) and 45-micron or 80-micron sieve residue for hydraulic cements (such as ASTM C150 blends), or target P80/P95 micron liberation passing size for mineral ore processing. Also note target separator circulating-load ratios and planned multi-grade product switching schedules.",
+        "Circuit architecture follows these boundaries directly. Closed-circuit ball mills offer straightforward mechanical maintenance, wide operator familiarity, and flexible switching across masonry and Portland cement grades, provided chamber diaphragm slots and grinding ball charge gradation match feed top size. Vertical Roller Mills optimize specific electrical energy and plant footprint on high-tonnage, abrasive, or high-moisture feeds through bed compression grinding and high-efficiency rotor classification. On brownfield cement modernization projects, adding a high-pressure roller press pre-grinding module with a static V-separator ahead of an existing ball mill often unlocks extra capacity and cuts specific power per ton while retaining intact mill civil foundations."
       ],
       "figures": [
         {
@@ -70,8 +70,8 @@
     {
       "heading": "Integrate dust collection, electrical control, and bulk conveying",
       "paragraphs": [
-        "Grinding mills never operate in isolation. RFQ evaluations frequently overlook secondary bottlenecks in bucket elevators, air slides, belt conveyors, baghouse dust collectors, and medium-voltage Motor Control Centers (MCC). Specify site altitude, maximum ambient air temperature, local grid voltage/frequency (e.g., 380V/400V/6.6kV/10kV at 50Hz or 60Hz), compressed-air supply limits, and statutory stack particulate limits (mg/Nm³).",
-        "Where brownfield capacity expansion is planned, audit existing baghouse fan static pressure margins and conveying drive ratings before finalizing larger mill throughput targets, otherwise separator airflow restrictions will cap output well below nominal mill capacity."
+        "Grinding mills never operate in isolation, yet tender evaluations frequently overlook secondary bottlenecks in bucket elevators, air slides, belt conveyors, baghouse dust collectors, and medium-voltage Motor Control Centers (MCC). Specify site altitude above sea level, peak ambient air temperature, local grid voltage and frequency (such as 380V/400V or 6.6kV/10kV at 50Hz or 60Hz), cooling-water quality, compressed-air pressure limits for pulse-jet bag cleaning, and statutory stack particulate emission thresholds (mg/Nm³).",
+        "On both greenfield and brownfield lines, specify rated dry metric tons per hour (tph) and planned annual operating hours clearly so downstream material-handling surge capacities align. When modernizing an older ball mill circuit, audit existing main exhaust fan static-pressure margins, cyclone drop-out ducts, and bucket-elevator drive power before committing to higher separator airflow or throughput targets—otherwise filter pressure drop and conveying spillback will throttle production below nominal mill ratings."
       ],
       "figures": [
         {
@@ -87,8 +87,8 @@
     {
       "heading": "Lock EP versus EPC boundaries and commissioning performance tests",
       "paragraphs": [
-        "State early in the tender whether your project requires standalone equipment and spare parts supply, Engineering & Procurement (EP) with erection supervision, or integrated Engineering, Procurement, and Construction (EPC) delivery. Clarify who holds responsibility for geotechnical investigation, dynamic mill foundation design, structural steel towers, local civil contracting, PLC automation integration, and wear-resistant spare-part stocking.",
-        "Before contract signature, confirm the exact Performance Guarantee test protocol: continuous run duration, sampling intervals for Blaine fineness or sieve residue, specific power consumption meter boundaries (mill drive only vs complete circuit including auxiliaries), and calibration traceability for belt weighers."
+        "State explicitly in the tender whether the project calls for standalone process equipment and wear-resistant spare parts supply, Engineering & Procurement (EP) with erection supervision, or integrated Engineering, Procurement, and Construction (EPC) delivery. Clarify early who bears design and supply responsibility for geotechnical site testing, dynamic mill anchor foundations, structural steel preheater or separator towers, local civil contracting, PLC/SCADA interlock logic, and wear-liner metallurgy (such as high-chromium white iron liner grades and grinding media top-up schedules).",
+        "Before contract execution, lock the exact Performance Guarantee test protocol in writing: continuous steady-state run duration, composite sampling intervals for Blaine fineness and sieve residue, electrical kWh/t metering boundaries (main mill gearbox input alone versus complete grinding circuit including separator, exhaust fan, and conveyors), vibration acceptance thresholds, and calibration verification for belt weighers and raw-material dosing feeders."
       ],
       "figures": [
         {

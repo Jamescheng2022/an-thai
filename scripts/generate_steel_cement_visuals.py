@@ -108,7 +108,7 @@ def gen_cement_rfq_inputs():
                 'Process parameters required prior to preliminary sizing of VRMs, ball mills, roller presses, or crushers')
 
     items = [
-        ('01 · FEED MATERIAL & GRINDABILITY', '#38bdf8', 'Specify rock/ore chemistry, Bond Work Index (BWI kWh/t), abrasiveness index, and silica/clay content. Guessing grindability risks 15–30% mill motor sizing errors.'),
+        ('01 · FEED MATERIAL & GRINDABILITY', '#38bdf8', 'Specify rock/ore chemistry, Bond Work Index (BWI kWh/t), abrasiveness index, and silica/clay content. Guessing grindability risks under-sized mill drives and unbalanced recirculating loads.'),
         ('02 · MOISTURE & DRYING HEAT DUTY', '#fb923c', 'Provide seasonal peak vs average moisture (%). High moisture above 4–6% requires hot-gas drying inside VRM or pre-drying ahead of ball mill circuits.'),
         ('03 · FEED & PRODUCT PSD TARGET', '#4ade80', 'Define top lump size (mm) leaving primary crusher and target product fineness (Blaine cm²/g or P80 / P95 micron passing) plus allowable oversize.'),
         ('04 · THROUGHPUT & OPERATING HOURS', '#a78bfa', 'State rated dry metric tons per hour (tph), annual operating hours, and seasonal storage buffer so separator and conveyor surge capacities match.'),

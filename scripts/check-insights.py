@@ -235,6 +235,60 @@ with tempfile.TemporaryDirectory(prefix='.insights-check-', dir=root) as tempora
     assert module.verified_translation_langs(unreviewed_tr) == []
     assert 'rel="alternate"' not in module.render(unreviewed_tr, [unreviewed_tr], (fixture/'dist/insights.html').read_text(encoding='utf-8'))
 
+    # Reviewed translation must still enforce link scheme and figure validation
+    bad_tr_link = copy.deepcopy(sample)
+    bad_tr_link['translations'] = {
+        'zh': {
+            'reviewed': True,
+            'reviewed_by': 'QA Engineer',
+            'reviewed_date': '2026-12-02',
+            'title': '测试标题',
+            'description': '测试描述',
+            'sections': [{
+                'heading': '章节',
+                'paragraphs': ['参考标准链接校验测试。'],
+                'links': [{'label': 'Unsafe Link', 'url': 'javascript:alert(1)'}]
+            }]
+        }
+    }
+    source.write_text(json.dumps(bad_tr_link), encoding='utf-8')
+    try:
+        module.load_articles(content)
+    except AssertionError as err:
+        assert 'invalid source URL' in str(err), f'Unexpected link error: {err}'
+    else:
+        raise AssertionError('Accepted reviewed zh translation with javascript: source URL')
+
+    bad_tr_fig = copy.deepcopy(sample)
+    bad_tr_fig['translations'] = {
+        'zh': {
+            'reviewed': True,
+            'reviewed_by': 'QA Engineer',
+            'reviewed_date': '2026-12-02',
+            'title': '测试标题',
+            'description': '测试描述',
+            'sections': [{
+                'heading': '章节',
+                'paragraphs': ['插图尺寸校验测试。'],
+                'figure': {
+                    'image': 'assets/images/static-load.webp',
+                    'image_alt': 'Alt text',
+                    'caption': 'Caption text',
+                    'declaration': 'Declaration text',
+                    'width': 'bad',
+                    'height': 720,
+                }
+            }]
+        }
+    }
+    source.write_text(json.dumps(bad_tr_fig), encoding='utf-8')
+    try:
+        module.load_articles(content)
+    except AssertionError as err:
+        assert 'figure dimensions' in str(err), f'Unexpected figure error: {err}'
+    else:
+        raise AssertionError('Accepted reviewed zh translation with invalid figure dimensions')
+
 assert not (root/'dist/insights/sample-template.html').exists()
 assert 'sample-template' not in (root/'dist/sitemap.xml').read_text(encoding='utf-8')
 print('PASS: isolated sample render, inline figures, visual contract gates, localized index CTAs, FAQ/no FAQ, index, llms, sitemap and draft exclusion')

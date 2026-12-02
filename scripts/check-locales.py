@@ -29,13 +29,24 @@ expected_pages = (
 )
 for insight_src in sorted((root.parent / 'content/insights').glob('*.json')):
     expected_pages.add(f'insights/{insight_src.stem}.html')
+    try:
+        i_obj = json.loads(insight_src.read_text(encoding='utf-8'))
+        for lc, tr_obj in (i_obj.get('translations') or {}).items():
+            if lc in ('zh', 'th') and isinstance(tr_obj, dict) and tr_obj.get('reviewed') is True:
+                expected_pages.add(f'{lc}/insights/{insight_src.stem}.html')
+    except Exception:
+        pass
 updates_cfg = root.parent / 'content/updates.json'
 if updates_cfg.is_file():
     u_data = json.loads(updates_cfg.read_text(encoding='utf-8'))
     for u_item in u_data.get('items', []):
         if u_item.get('status') == 'published' and u_item.get('verified') is True and u_item.get('slug'):
             expected_pages.add(f'updates/{u_item["slug"]}.html')
-assert expected_pages <= set(docs), f"Missing expected built docs: {sorted(expected_pages - set(docs))}"
+assert set(docs) == expected_pages, (
+    f"Built docs mismatch. Missing: {sorted(expected_pages - set(docs))}; "
+    f"Unexpected: {sorted(set(docs) - expected_pages)}"
+)
+assert not (root/'content/updates.json').exists(), 'Raw updates.json with internal drafts must not be packaged in dist'
 for loc_prefix in ('', 'zh/', 'th/'):
     assert f'{loc_prefix}cement-mining-equipment.html' in docs, f'Missing {loc_prefix}cement-mining-equipment.html'
 assert not (root/'content/project-references-review.json').exists(), 'Internal review-only leads must not be packaged in dist'

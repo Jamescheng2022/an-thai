@@ -20,6 +20,7 @@ module.exports = function injectAnalytics(output, env = process.env) {
       window.gtag('set',{allow_google_signals:false,allow_ad_personalization_signals:false${debug ? ",traffic_type:'internal'" : ""}});
       window.gtag('js',new Date());
       window.gtag('config',${JSON.stringify(id)},{debug_mode:${JSON.stringify(debug)}});
+      if(typeof window.ANTHAI_FLUSH_TRACK==='function')window.ANTHAI_FLUSH_TRACK();
       var tag=document.createElement('script');tag.id='ga4-library';tag.async=true;
       tag.src='https://www.googletagmanager.com/gtag/js?id='+${JSON.stringify(id)};
       document.head.appendChild(tag);

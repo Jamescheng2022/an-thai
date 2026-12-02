@@ -16,8 +16,8 @@ with tempfile.TemporaryDirectory(prefix='.updates-check-', dir=root) as tmp:
     for d in ('dist', 'templates', 'assets', 'config'):
         shutil.copytree(root / d, fixture / d)
     (fixture / 'content').mkdir(parents=True, exist_ok=True)
-    shutil.copy2(root / 'insights.html', fixture / 'insights.html')
-    shutil.copy2(root / 'index.html', fixture / 'index.html')
+    for root_html in root.glob('*.html'):
+        shutil.copy2(root_html, fixture / root_html.name)
 
     # 1. Drafts-only file produces 0 updates and zero #latestUpdates on homepage
     draft_only = {
@@ -65,21 +65,31 @@ with tempfile.TemporaryDirectory(prefix='.updates-check-', dir=root) as tmp:
     item_html = (fixture / 'dist/updates/test-verified-steel-digest.html').read_text(encoding='utf-8')
     assert 'NewsArticle' in item_html and 'BreadcrumbList' in item_html and 'data-track="content_cta_click"' in item_html
 
-    # 3. Negative gates must reject unverified, future date, missing evidence, banned claim
+    # 3. Negative gates must reject unverified, future date, missing evidence, banned claim, unsafe links
     neg_cases = [
-        ('verified false', {**valid_item, 'verified': False}),
-        ('future date', {**valid_item, 'date': '2099-01-01'}),
-        ('missing evidence', {**valid_item, 'evidence': 'nonexistent-file-123.md'}),
-        ('missing image', {**valid_item, 'image': 'assets/images/missing-999.webp'}),
-        ('banned claim', {**valid_item, 'summary': 'We are an accredited laboratory offering lowest price quotes.'}),
+        ('verified false', {**valid_item, 'verified': False}, 'Published update must have verified === true'),
+        ('future date', {**valid_item, 'date': '2099-01-01'}, 'Future date'),
+        ('missing evidence', {**valid_item, 'evidence': 'nonexistent-file-123.md'}, 'Evidence path/URL does not resolve'),
+        ('missing image', {**valid_item, 'image': 'assets/images/missing-999.webp'}, 'Missing image file'),
+        ('banned claim', {**valid_item, 'summary': 'We are an accredited laboratory offering lowest price quotes.'}, 'Banned claim pattern'),
+        ('unsafe ref_href', {**valid_item, 'ref_href': 'javascript:alert(1)'}, 'Unsafe ref_href'),
+        ('unsafe cta_href', {**valid_item, 'cta_href': 'http://evil.example/'}, 'Unsafe cta_href'),
     ]
-    for label, bad in neg_cases:
+    for label, bad, expected_err in neg_cases:
         updates_json.write_text(json.dumps({'schemaVersion': '1.0', 'items': [bad]}), encoding='utf-8')
         try:
             module.load_updates(updates_json)
-        except AssertionError:
-            pass
+        except AssertionError as err:
+            assert expected_err in str(err), f'{label} raised unexpected message: {err}'
         else:
             raise AssertionError(f'Negative gate failed to reject: {label}')
+
+# 4. Verify live dist tree never leaks content/updates.json or draft items/notes
+assert not (root / 'dist/content/updates.json').exists(), 'dist/content/updates.json must be excluded from public artifact'
+for dist_file in (root / 'dist').rglob('*'):
+    if dist_file.is_file() and dist_file.suffix.lower() in {'.html', '.json', '.xml', '.txt'}:
+        txt = dist_file.read_text(encoding='utf-8', errors='ignore')
+        assert 'UPD-202611-' not in txt, f'Draft update ID leaked into {dist_file}'
+        assert '"audit_note"' not in txt and 'audit_note' not in txt, f'Draft audit_note leaked into {dist_file}'
 
 print('PASS: updates builder draft exclusion, static rendering, NewsArticle JSON-LD, and negative gates')

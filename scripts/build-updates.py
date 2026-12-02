@@ -65,6 +65,24 @@ def load_ops():
     return DEFAULT_OPS
 
 
+def valid_link_href(raw):
+    if not isinstance(raw, str) or not raw.strip():
+        return False
+    val = raw.strip()
+    if any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in val):
+        return False
+    if val.startswith('https://'):
+        try:
+            part = urlsplit(val)
+            return bool(part.hostname) and not part.username and not part.password
+        except ValueError:
+            return False
+    if val.startswith('/') and not val.startswith('//'):
+        path_only = val.split('#', 1)[0].split('?', 1)[0]
+        return '..' not in Path(path_only.lstrip('/')).parts
+    return False
+
+
 def valid_evidence(raw):
     if not isinstance(raw, str) or not raw.strip():
         return False
@@ -154,6 +172,10 @@ def load_updates(json_path=None, today_iso=None):
         evidence = item.get('evidence', '')
         assert valid_evidence(evidence), (slug, f'Evidence path/URL does not resolve: {evidence!r}')
 
+        for href_field in ('ref_href', 'cta_href'):
+            if href_field in item and item[href_field] is not None:
+                assert valid_link_href(item[href_field]), (slug, f'Unsafe {href_field}: {item[href_field]!r}')
+
         full_text = ' '.join([title, summary, item['image_alt'], item['image_provenance']] + body)
         check_banned_claims(full_text, ops, slug)
 
@@ -232,6 +254,7 @@ def render_update_page(item, items, shell, ops):
         'evidence_html': evidence_html,
         'related': related_html,
         'cta_href': e(cta_href, quote=True),
+        'cta_target_key': e(cta_route, quote=True),
         'cta_label': e(cta_label),
         'cta_note': e(cta_note),
         'slug': e(item['slug'], quote=True),

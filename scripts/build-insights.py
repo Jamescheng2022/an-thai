@@ -84,6 +84,49 @@ def count_words(a):
     full_text = ' '.join(str(chunk) for chunk in text_chunks)
     return len(re.findall(r"\b[A-Za-z0-9'-]+\b", full_text))
 
+def validate_sections_assets_and_links(sections, canonical_cover, source):
+    """Validate section inline figures (assets, dimensions, uniqueness) and source link schemes."""
+    body_figures = []
+    body_image_canonicals = []
+    for s in sections:
+        figs = s.get('figures', [])
+        if 'figure' in s and isinstance(s['figure'], dict):
+            figs = [s['figure']] + list(figs)
+        for fig in figs:
+            assert isinstance(fig, dict), (source, 'invalid figure format')
+            for fkey in ['image', 'image_alt', 'caption', 'declaration']:
+                assert isinstance(fig.get(fkey), str) and fig[fkey].strip(), (source, fkey)
+            canonical_fig = normalize_image_path(fig['image'])
+            assert canonical_fig.startswith('assets/') and '..' not in Path(canonical_fig).parts, (source, f'invalid figure image: {fig["image"]}')
+            assert (ROOT/canonical_fig).is_file(), (source, f'missing body figure image: {fig["image"]}')
+            assert canonical_fig != canonical_cover, (source, 'body figure repeats cover image')
+            assert all(type(fig.get(k)) is int and fig[k] > 0 for k in ['width', 'height']), (source, 'figure dimensions')
+            if canonical_fig.endswith('.svg'):
+                assert parse_svg_dimensions(ROOT/canonical_fig) == (fig['width'], fig['height']), (source, 'figure SVG dimensions mismatch')
+            fig['image'] = canonical_fig
+            if any(key in fig for key in ('mobile_image', 'mobile_width', 'mobile_height')):
+                assert all(key in fig for key in ('mobile_image', 'mobile_width', 'mobile_height')), (source, 'incomplete mobile figure fields')
+                canonical_mobile = normalize_image_path(fig['mobile_image'])
+                assert canonical_mobile.startswith('assets/') and '..' not in Path(canonical_mobile).parts, (source, 'invalid mobile image path')
+                assert (ROOT/canonical_mobile).is_file(), (source, 'missing mobile image')
+                assert canonical_mobile not in (canonical_fig, canonical_cover), (source, 'mobile image repeats desktop or cover')
+                assert all(type(fig[key]) is int and fig[key] > 0 for key in ('mobile_width', 'mobile_height')), (source, 'mobile figure dimensions')
+                if canonical_mobile.endswith('.svg'):
+                    assert parse_svg_dimensions(ROOT/canonical_mobile) == (fig['mobile_width'], fig['mobile_height']), (source, 'mobile SVG dimensions mismatch')
+                fig['mobile_image'] = canonical_mobile
+                body_image_canonicals.append(canonical_mobile)
+            body_figures.append(fig)
+            body_image_canonicals.append(canonical_fig)
+        if 'links' in s:
+            assert isinstance(s['links'], list), (source, 'invalid source link list')
+            for link in s['links']:
+                assert isinstance(link, dict), (source, 'invalid source link')
+                assert isinstance(link.get('label'), str) and link['label'].strip(), (source, 'missing source label')
+                assert valid_https_reference(link.get('url')), (source, 'invalid source URL')
+    assert len(body_image_canonicals) == len(set(body_image_canonicals)), (source, 'duplicate body figure images')
+    return body_figures
+
+
 def load_articles(directory):
     articles = []
     for source in sorted(directory.glob('*.json')):
@@ -104,47 +147,8 @@ def load_articles(directory):
             assert parse_svg_dimensions(ROOT/canonical_cover) == (a['image_width'], a['image_height']), (source, 'cover SVG dimensions mismatch')
         assert a['sections'] and all(s['heading'] and s['paragraphs'] for s in a['sections']), source
 
-        # Validate inline body visuals per visual contract
-        body_figures = []
-        body_image_canonicals = []
-        for s in a['sections']:
-            figs = s.get('figures', [])
-            if 'figure' in s and isinstance(s['figure'], dict):
-                figs = [s['figure']] + list(figs)
-            for fig in figs:
-                assert isinstance(fig, dict), (source, 'invalid figure format')
-                for fkey in ['image', 'image_alt', 'caption', 'declaration']:
-                    assert isinstance(fig.get(fkey), str) and fig[fkey].strip(), (source, fkey)
-                canonical_fig = normalize_image_path(fig['image'])
-                assert canonical_fig.startswith('assets/') and '..' not in Path(canonical_fig).parts, (source, f'invalid figure image: {fig["image"]}')
-                assert (ROOT/canonical_fig).is_file(), (source, f'missing body figure image: {fig["image"]}')
-                assert canonical_fig != canonical_cover, (source, 'body figure repeats cover image')
-                assert all(type(fig.get(k)) is int and fig[k] > 0 for k in ['width', 'height']), (source, 'figure dimensions')
-                if canonical_fig.endswith('.svg'):
-                    assert parse_svg_dimensions(ROOT/canonical_fig) == (fig['width'], fig['height']), (source, 'figure SVG dimensions mismatch')
-                fig['image'] = canonical_fig
-                if any(key in fig for key in ('mobile_image', 'mobile_width', 'mobile_height')):
-                    assert all(key in fig for key in ('mobile_image', 'mobile_width', 'mobile_height')), (source, 'incomplete mobile figure fields')
-                    canonical_mobile = normalize_image_path(fig['mobile_image'])
-                    assert canonical_mobile.startswith('assets/') and '..' not in Path(canonical_mobile).parts, (source, 'invalid mobile image path')
-                    assert (ROOT/canonical_mobile).is_file(), (source, 'missing mobile image')
-                    assert canonical_mobile not in (canonical_fig, canonical_cover), (source, 'mobile image repeats desktop or cover')
-                    assert all(type(fig[key]) is int and fig[key] > 0 for key in ('mobile_width', 'mobile_height')), (source, 'mobile figure dimensions')
-                    if canonical_mobile.endswith('.svg'):
-                        assert parse_svg_dimensions(ROOT/canonical_mobile) == (fig['mobile_width'], fig['mobile_height']), (source, 'mobile SVG dimensions mismatch')
-                    fig['mobile_image'] = canonical_mobile
-                    body_image_canonicals.append(canonical_mobile)
-                body_figures.append(fig)
-                body_image_canonicals.append(canonical_fig)
-
-        assert len(body_image_canonicals) == len(set(body_image_canonicals)), (source, 'duplicate body figure images')
-        for s in a['sections']:
-            if 'links' in s:
-                assert isinstance(s['links'], list), (source, 'invalid source link list')
-                for link in s['links']:
-                    assert isinstance(link, dict), (source, 'invalid source link')
-                    assert isinstance(link.get('label'), str) and link['label'].strip(), (source, 'missing source label')
-                    assert valid_https_reference(link.get('url')), (source, 'invalid source URL')
+        # Validate inline body visuals and source links per visual/link contract
+        body_figures = validate_sections_assets_and_links(a['sections'], canonical_cover, source)
         if 'cta_route' in a:
             assert a['cta_route'] in CTA_ROUTES, (source, 'unknown CTA route')
         for field in ('cta_label', 'cta_note'):
@@ -176,6 +180,7 @@ def load_articles(directory):
                 assert len(tr_obj['description']) <= 160, (source, f'translations.{lc}.description exceeds 160 chars')
                 tr_secs = tr_obj.get('sections', [])
                 assert tr_secs and all(s.get('heading') and s.get('paragraphs') for s in tr_secs), (source, f'translations.{lc}.sections required')
+                validate_sections_assets_and_links(tr_secs, canonical_cover, source)
                 tr_full_text = ' '.join(
                     [tr_obj['title'], tr_obj['description']]
                     + [s['heading'] + ' ' + ' '.join(s['paragraphs']) for s in tr_secs]
@@ -299,7 +304,7 @@ def render(a, articles, shell, lang='en'):
     primary_unit = (derive_units(a).split() or ['testing'])[0]
     values = {'title':e(cur_title), 'author':e(a['author']), 'date':e(a['date']),
         'slug':e(a['slug'], quote=True), 'unit':e(primary_unit, quote=True),
-        'cta_href':e(cta_href, quote=True), 'cta_label':e(cta_label), 'cta_note':e(cta_note),
+        'cta_href':e(cta_href, quote=True), 'cta_target_key':e(route if route in CTA_ROUTES else 'contact', quote=True), 'cta_label':e(cta_label), 'cta_note':e(cta_note),
         'image':e('/'+a['image']), 'image_alt':e(a['image_alt']), 'image_caption':caption,
         'width':str(a['image_width']), 'height':str(a['image_height']),
         'sections':sections, 'faq':faqs, 'related':related_html}

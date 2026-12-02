@@ -40,12 +40,13 @@ def generate():
     content_dates = collect_content_dates()
 
     excluded_prefixes = ('_qa/', 'studio/', 'cases/', 'zh/cases/', 'th/cases/', 'assets/', 'content/')
+    duplicate_index_files = {'zh/insights.html', 'th/insights.html'}
     urls = []
     for html_file in sorted(dist.rglob('*.html')):
         rel = html_file.relative_to(dist).as_posix()
         if rel.startswith(excluded_prefixes):
             continue
-        if rel.endswith('404.html') or rel in redirect_sources:
+        if rel.endswith('404.html') or rel in redirect_sources or rel in duplicate_index_files:
             continue
 
         if rel == 'index.html':
@@ -71,9 +72,24 @@ def generate():
     (dist / 'sitemap.xml').write_text(sitemap_xml, encoding='utf-8')
 
     llms_path = dist / 'llms.txt'
+    forbidden_markers = [
+        'https://an-thai.com/insights.html',
+        'https://an-thai.com/services.html',
+        'https://an-thai.com/equipment.html',
+        'https://an-thai.com/portfolio.html',
+        'https://an-thai.com/powder-equipment.html',
+        '/cases/',
+        '/_qa/',
+        '404.html',
+        'UPD-202611-',
+        'sinoma-hefei-mining',
+    ]
+    for marker in forbidden_markers:
+        assert marker not in sitemap_xml, f'Forbidden marker {marker!r} found in dist/sitemap.xml'
     if llms_path.is_file():
         llms_text = llms_path.read_text(encoding='utf-8')
-        assert 'https://an-thai.com/insights.html' not in llms_text, 'llms.txt must link /insights/ rather than 301 /insights.html'
+        for marker in forbidden_markers:
+            assert marker not in llms_text, f'Forbidden marker {marker!r} found in dist/llms.txt'
 
     print(f'PASS: finalize-seo emitted {len(urls)} canonical URLs in dist/sitemap.xml and verified dist/llms.txt.')
 

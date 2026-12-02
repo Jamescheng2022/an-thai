@@ -595,15 +595,16 @@
             slot.appendChild(badge);
             pagesEl.appendChild(slot);
           }
-          setupScrollObserver(gen);
-          renderPageSlot(state.currentPage, gen);
-          if (state.currentPage + 1 <= state.numPages) renderPageSlot(state.currentPage + 1, gen);
-          if (scrollToTargetPage) {
+          if (scrollToTargetPage && stageEl) {
             var targetSlot = pagesEl.querySelector('[data-pdf-page="' + state.currentPage + '"]');
-            if (targetSlot && typeof targetSlot.scrollIntoView === 'function') {
-              targetSlot.scrollIntoView({ block: 'start' });
+            if (targetSlot) {
+              stageEl.scrollTop = Math.max(0, targetSlot.offsetTop - pagesEl.offsetTop);
             }
           }
+          setupScrollObserver(gen);
+          renderPageSlot(state.currentPage, gen);
+          if (state.currentPage - 1 >= 1) renderPageSlot(state.currentPage - 1, gen);
+          if (state.currentPage + 1 <= state.numPages) renderPageSlot(state.currentPage + 1, gen);
         }
         updateNavUi();
       }).catch(function () {});
@@ -858,6 +859,12 @@
       if (statusEl) statusEl.hidden = true;
       rebuildLayout(state.currentPage > 1);
     }).catch(function () {
+      if (state.loadingTask && typeof state.loadingTask.destroy === 'function') {
+        try {
+          var dt = state.loadingTask.destroy();
+          if (dt && typeof dt.catch === 'function') dt.catch(function () {});
+        } catch (e) {}
+      }
       state.loadingTask = null;
       if (!state.destroyed) showFailureFallback();
     });
@@ -882,11 +889,17 @@
           document.exitFullscreen().catch(function () {});
         }
         if (state.loadingTask && typeof state.loadingTask.destroy === 'function') {
-          try { state.loadingTask.destroy(); } catch (e) {}
+          try {
+            var dt2 = state.loadingTask.destroy();
+            if (dt2 && typeof dt2.catch === 'function') dt2.catch(function () {});
+          } catch (e) {}
           state.loadingTask = null;
         }
         if (state.pdfDoc && typeof state.pdfDoc.destroy === 'function') {
-          try { state.pdfDoc.destroy(); } catch (e) {}
+          try {
+            var pd = state.pdfDoc.destroy();
+            if (pd && typeof pd.catch === 'function') pd.catch(function () {});
+          } catch (e) {}
           state.pdfDoc = null;
         }
         mountEl.innerHTML = '';

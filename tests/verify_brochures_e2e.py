@@ -300,18 +300,13 @@ def main():
                     )
                     page.locator("[data-pdf-close]").click()
 
-            # 6c. No-IntersectionObserver fallback: scrolling to page 8 updates page counter and paints page 8 canvas
+            # 6c. No-IntersectionObserver fallback: ?page=8 opens on page 8, zoom out preserves page 8
             no_io_page = browser.new_page(viewport={"width": 1280, "height": 800})
             no_io_page.add_init_script("window.IntersectionObserver = undefined;")
-            no_io_page.goto(f"{base}/brochures.html?doc=anthai-testing-engineering-cn-en", wait_until="networkidle")
-            assert_canvas_painted(no_io_page)
-            no_io_page.evaluate(
-                """() => {
-                    const stage = document.querySelector('[data-pdf-stage]');
-                    const p8 = document.querySelector('.pdf-page-slot[data-pdf-page="8"]');
-                    stage.scrollTop = p8.offsetTop - stage.offsetTop;
-                }"""
-            )
+            no_io_page.goto(f"{base}/brochures.html?doc=anthai-testing-engineering-cn-en&page=8", wait_until="networkidle")
+            assert_canvas_painted(no_io_page, '.pdf-page-slot[data-pdf-page="8"].is-rendered canvas')
+            assert no_io_page.locator("[data-pdf-cur]").inner_text() == "8"
+            no_io_page.locator('[data-pdf-zoom="out"]').click()
             assert_canvas_painted(no_io_page, '.pdf-page-slot[data-pdf-page="8"].is-rendered canvas')
             assert no_io_page.locator("[data-pdf-cur]").inner_text() == "8"
             no_io_page.close()

@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var MANIFEST_URL = '/assets/data/brochures.json?v=2026-12-02.1';
+  var MANIFEST_URL = '/assets/data/brochures.json?v=2026-12-02.2';
   var VALID_ID_RE = /^[a-z0-9-]+$/;
   var ZOOM_STEPS = [0.75, 1.0, 1.25, 1.5, 2.0];
 
@@ -240,7 +240,6 @@
   function renderBrochureCardHtml(doc, lang) {
     var title = pickLoc(doc.title, lang);
     var summary = pickLoc(doc.summary, lang);
-    var disclosure = pickLoc(doc.disclosure, lang);
     var fileLangLabel = (doc.fileLanguageLabel && pickLoc(doc.fileLanguageLabel, lang)) || doc.fileLanguage;
     var standaloneHref = readerRelHref(doc.id, lang);
     var metaLine = esc(fileLangLabel) + ' · ' + esc(doc.pages) + ' ' + esc(str(lang, 'pagesUnit')) + ' · ' + esc(doc.fileSize);
@@ -256,7 +255,6 @@
           '</div>',
           '<h3 class="h3">' + esc(title) + '</h3>',
           '<p class="muted brochure-summary">' + esc(summary) + '</p>',
-          (disclosure ? '<p class="brochure-disclosure">' + esc(disclosure) + '</p>' : ''),
           '<div class="brochure-actions">',
             '<button type="button" class="btn btn-accent" data-brochure-open="' + esc(doc.id) + '">' + esc(str(lang, 'viewBtn')) + '</button>',
             '<a href="' + esc(doc.pdf) + '" download class="btn btn-outline" data-brochure-download="' + esc(doc.id) + '">' + esc(str(lang, 'downloadBtn')) + '</a>',
@@ -296,7 +294,6 @@
     };
 
     var docTitle = pickLoc(doc.title, lang);
-    var disclosure = pickLoc(doc.disclosure, lang);
     var fileLangLabel = (doc.fileLanguageLabel && pickLoc(doc.fileLanguageLabel, lang)) || doc.fileLanguage;
     var share = buildShareLinks(doc, lang);
     var standaloneHref = readerRelHref(doc.id, lang);
@@ -338,7 +335,6 @@
             (isModal ? '<button type="button" class="pdf-ctrl-btn pdf-ctrl-close" data-pdf-close="" aria-label="' + esc(str(lang, 'closeReader')) + '">✕</button>' : ''),
           '</div>',
         '</div>',
-        (disclosure ? '<div class="pdf-disclosure">' + esc(disclosure) + '</div>' : ''),
         '<div class="pdf-stage" data-pdf-stage="" tabindex="0">',
           '<div class="pdf-status-msg" data-pdf-status="">' + esc(str(lang, 'loadingPdf')) + '</div>',
           '<div class="pdf-pages" data-pdf-pages=""></div>',
@@ -1049,6 +1045,7 @@
         if (indexMount) {
           indexMount.hidden = Boolean(validDoc);
           if (!validDoc) {
+            indexMount.classList.toggle('is-two-col', registry.brochures.length >= 2);
             indexMount.innerHTML = registry.brochures.map(function (b) { return renderBrochureCardHtml(b, lang); }).join('');
           }
         }

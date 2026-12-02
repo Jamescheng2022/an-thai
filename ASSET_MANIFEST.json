@@ -491,19 +491,6 @@
       "description": "Cover thumbnail rendered directly from page 1 of assets/downloads/an-thai-engineering-brochure-cn-en.pdf",
       "provenance": "Authentic page-1 render of AN-THAI CN/EN brochure PDF",
       "kind": "brochure cover thumbnail"
-    },
-    {
-      "path": "assets/images/brochures/sinoma-hefei-mining-brochure-cover.webp",
-      "zip_source": "rendered-from-pdf-page-1",
-      "sha256": "c9e4c0c7ee5e94acab429720a188ae0c245d19fa1fd9345bce90032ff0095502",
-      "bytes": 50564,
-      "dimensions": [
-        420,
-        594
-      ],
-      "description": "Cover thumbnail rendered directly from page 1 of assets/downloads/sinoma-hefei-anthai-mining-brochure-a4.pdf",
-      "provenance": "Authentic page-1 render of Sinoma Hefei / AN-THAI mining brochure PDF",
-      "kind": "brochure cover thumbnail"
     }
   ]
 }

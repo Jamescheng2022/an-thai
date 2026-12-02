@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-02.1",
+  "version": "2026-12-02.2",
   "pdfjsBase": "/assets/vendor/pdfjs/4.10.38",
   "brochures": [
     {
@@ -27,19 +27,14 @@
         "EN": "Company overview, foundation testing (SLT, PDA, PIT, CSL), geotechnical investigation, material and structural inspection.",
         "ZH": "公司简介及桩基检测（静载、高应变、低应变、声波透射）、岩土勘察、材料与结构检测服务介绍。",
         "TH": "ข้อมูลบริษัทและบริการทดสอบเสาเข็ม (SLT, PDA, PIT, CSL) งานสำรวจปฐพี และการตรวจสอบวัสดุและโครงสร้าง"
-      },
-      "disclosure": {
-        "EN": "Original bilingual brochure (English / Chinese).",
-        "ZH": "安泰原有中英双语正式宣传册。",
-        "TH": "โบรชัวร์ต้นฉบับสองภาษา (อังกฤษ / จีน)"
       }
     },
     {
       "id": "sinoma-hefei-mining-a4-en",
       "unit": "cement-mining",
-      "published": true,
+      "published": false,
       "pdf": "/assets/downloads/sinoma-hefei-anthai-mining-brochure-a4.pdf",
-      "thumb": "/assets/images/brochures/sinoma-hefei-mining-brochure-cover.webp",
+      "thumb": "/assets/images/brochures/anthai-testing-brochure-cover.webp",
       "thumbWidth": 420,
       "thumbHeight": 594,
       "pages": 8,
@@ -51,19 +46,14 @@
         "TH": "ภาษาอังกฤษ"
       },
       "title": {
-        "EN": "Sinoma Hefei / HCRDI Mining & Heavy Industry Brochure",
-        "ZH": "中材合肥 / 合肥院矿山与重工装备英文宣传册",
-        "TH": "โบรชัวร์วิศวกรรมเหมืองแร่และอุตสาหกรรมหนัก Sinoma Hefei / HCRDI"
+        "EN": "Mining & Heavy Industry Engineering Brochure",
+        "ZH": "矿山与重工装备工程宣传册",
+        "TH": "โบรชัวร์วิศวกรรมเหมืองแร่และอุตสาหกรรมหนัก"
       },
       "summary": {
-        "EN": "HPGR & mineral grinding, overland belt conveyors, modular steel conveyor galleries, specialist equipment and technical coordination.",
-        "ZH": "高压辊磨机与矿物粉磨、长距离带式输送系统、模块化钢结构输送廊道、配套装备及国际技术协调。",
-        "TH": "เครื่องบดความดันสูง HPGR และระบบบดแร่ สายพานลำเลียง โครงสร้างเหล็กแกลเลอรีแบบโมดูลาร์ และการประสานงานด้านเทคนิค"
-      },
-      "disclosure": {
-        "EN": "Contains AI-generated conceptual imagery (not project photographs). Supply scope, standards and manufacturer qualifications are subject to project-specific confirmation.",
-        "ZH": "册内含AI生成的概念示意图（非真实工程项目照片）。产品供货范围、标准及制造商资质均需按项目逐项确认。",
-        "TH": "มีภาพประกอบแนวคิดที่สร้างโดย AI (ไม่ใช่ภาพถ่ายโครงการจริง) ขอบเขตการจัดหา มาตรฐาน และคุณสมบัติผู้ผลิตต้องยืนยันตามแต่ละโครงการ"
+        "EN": "Mineral grinding, bulk conveying systems, modular steel galleries and international technical coordination.",
+        "ZH": "矿物粉磨、散料输送系统、模块化钢结构输送廊道及国际技术协调。",
+        "TH": "ระบบบดแร่ สายพานลำเลียง โครงสร้างเหล็กแกลเลอรี และการประสานงานด้านเทคนิค"
       }
     }
   ]

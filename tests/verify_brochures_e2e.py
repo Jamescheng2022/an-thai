@@ -198,23 +198,24 @@ def main():
             assert len(dl_events) == 1, f"Expected 1 brochure_download on reopen, got {dl_events}"
             page.locator("[data-pdf-close]").click()
 
-            # 3. Cement & Mining page -> Sinoma Hefei 8-page PDF + disclosure check across EN/ZH/TH
+            # 3. Cement & Mining page stays clean (no unpublished third-party brochure exposed) and zero defensive disclosures on site
+            dist_pdfs = sorted(p.name for p in (Path(__file__).resolve().parent.parent / "dist" / "assets" / "downloads").glob("*.pdf"))
+            assert dist_pdfs == ["an-thai-engineering-brochure-cn-en.pdf"], f"Unexpected dist PDFs: {dist_pdfs}"
+            assert page.request.get(f"{base}/assets/downloads/sinoma-hefei-anthai-mining-brochure-a4.pdf").status == 404
+
             for loc_prefix in ["", "zh/", "th/"]:
+                page.goto(f"{base}/{loc_prefix}testing.html", wait_until="networkidle")
+                assert page.locator(".brochure-disclosure, .pdf-disclosure").count() == 0, f"Unexpected disclosure on {loc_prefix}testing.html"
+                dl_href = page.locator('[data-brochure-download="anthai-testing-engineering-cn-en"]').get_attribute("href")
+                dl_resp = page.request.get(f"{base}{dl_href}")
+                assert dl_resp.ok and len(dl_resp.body()) == 713242
+
                 page.goto(f"{base}/{loc_prefix}cement-mining-equipment.html", wait_until="networkidle")
                 assert_no_overflow(page, f"1440 {loc_prefix}cement-mining-equipment.html")
-                disc = page.locator('[data-brochure-card="sinoma-hefei-mining-a4-en"] .brochure-disclosure').inner_text()
-                assert disc.strip(), f"Missing disclosure on {loc_prefix}cement-mining-equipment.html"
-                dl_href = page.locator('[data-brochure-download="sinoma-hefei-mining-a4-en"]').get_attribute("href")
-                dl_resp = page.request.get(f"{base}{dl_href}")
-                assert dl_resp.ok and len(dl_resp.body()) == 2033372
-
-            page.goto(f"{base}/cement-mining-equipment.html", wait_until="networkidle")
-            page.locator('[data-brochure-open="sinoma-hefei-mining-a4-en"]').last.click()
-            assert_canvas_painted(page)
-            assert page.locator("[data-pdf-total]").inner_text() == "8"
-            assert "AI-generated" in page.locator(".pdf-disclosure").inner_text()
-            maybe_screenshot(page, screens_dir, "1440_mining_modal.png")
-            page.locator("[data-pdf-close]").click()
+                assert not page.locator('[data-brochure-unit="cement-mining"]').is_visible(), (
+                    f"Unpublished mining shelf should stay hidden on {loc_prefix}cement-mining-equipment.html"
+                )
+                assert page.locator('[data-brochure-card="sinoma-hefei-mining-a4-en"]').count() == 0
 
             # 4. Empty units MUST remain hidden with zero placeholders
             for empty_page in ["steel-procurement.html", "testing-instruments.html"]:
@@ -224,14 +225,21 @@ def main():
 
             # 5. Standalone /brochures.html?doc=... across EN / ZH / TH + GA4 count check
             for loc_prefix, expected_lang in [("", "en"), ("zh/", "zh-CN"), ("th/", "th")]:
-                page.goto(f"{base}/{loc_prefix}brochures.html?doc=sinoma-hefei-mining-a4-en", wait_until="networkidle")
+                page.goto(f"{base}/{loc_prefix}brochures.html?doc=anthai-testing-engineering-cn-en", wait_until="networkidle")
                 assert page.locator("html").get_attribute("lang") == expected_lang
                 assert_canvas_painted(page)
-                assert_no_overflow(page, f"1440 {loc_prefix}brochures.html?doc=sinoma-hefei-mining-a4-en")
+                assert page.locator("[data-pdf-total]").inner_text() == "10"
+                assert page.locator(".pdf-disclosure").count() == 0
+                assert_no_overflow(page, f"1440 {loc_prefix}brochures.html?doc=anthai-testing-engineering-cn-en")
                 events = page.evaluate("() => window.__gaEvents")
                 v_events = [e for e in events if e["name"] == "brochure_view"]
                 assert len(v_events) == 1, f"Expected 1 brochure_view, got {v_events}"
-                assert v_events[0]["params"].get("doc_id") == "sinoma-hefei-mining-a4-en"
+                assert v_events[0]["params"].get("doc_id") == "anthai-testing-engineering-cn-en"
+
+            # Unpublished doc id must fail closed
+            page.goto(f"{base}/brochures.html?doc=sinoma-hefei-mining-a4-en", wait_until="networkidle")
+            assert page.locator("#brochuresAlertMount").is_visible(), "Unpublished doc id should show not-found alert"
+            assert not page.locator("#pdfViewerMount").is_visible(), "Unpublished doc id must not mount viewer"
 
             # 6. Mobile 390px and Tablet 768px tests (reader, 200% zoom left edge reachability, nav menu regression)
             for vw, vh in [(390, 844), (768, 1024)]:
@@ -326,11 +334,11 @@ def main():
 
             # 8. Failure fallback when PDF.js fails to load
             page.route("**/assets/vendor/pdfjs/**", lambda route: route.abort())
-            page.goto(f"{base}/brochures.html?doc=sinoma-hefei-mining-a4-en", wait_until="networkidle")
+            page.goto(f"{base}/brochures.html?doc=anthai-testing-engineering-cn-en", wait_until="networkidle")
             fallback_links = page.locator(".pdf-status-msg.is-error a")
             fallback_links.first.wait_for(state="visible", timeout=10000)
             assert fallback_links.count() == 2
-            assert fallback_links.nth(0).get_attribute("href") == "/assets/downloads/sinoma-hefei-anthai-mining-brochure-a4.pdf"
+            assert fallback_links.nth(0).get_attribute("href") == "/assets/downloads/an-thai-engineering-brochure-cn-en.pdf"
             page.unroute("**/assets/vendor/pdfjs/**")
 
             # 8b. Slow/stalled PDF download closed mid-flight: 0 leaked workers and 0 uncaught pageerrors

@@ -456,12 +456,7 @@ window.ANTHAI_I18N = {
     "brochuresPageTitle": "Brochures & Technical Catalogues",
     "brochureTestTitle": "AN-THAI Engineering Testing & Inspection Brochure",
     "brochureTestSummary": "Company overview, foundation testing (SLT, PDA, PIT, CSL), geotechnical investigation, material and structural inspection.",
-    "brochureTestDisclosure": "Original bilingual brochure (English / Chinese).",
-    "brochureTestPages": "10 pages · 0.7 MB",
-    "brochureMiningTitle": "Sinoma Hefei / HCRDI Mining & Heavy Industry Brochure",
-    "brochureMiningSummary": "HPGR & mineral grinding, overland belt conveyors, modular steel conveyor galleries, specialist equipment and technical coordination.",
-    "brochureMiningDisclosure": "Contains AI-generated conceptual imagery (not project photographs). Supply scope, standards and manufacturer qualifications are subject to project-specific confirmation.",
-    "brochureMiningPages": "8 pages · 1.9 MB"
+    "brochureTestPages": "10 pages · 0.7 MB"
   },
   "ZH": {
     "brandSub": "泰国工程支持 · 地基至结构",
@@ -920,12 +915,7 @@ window.ANTHAI_I18N = {
     "brochuresPageTitle": "宣传册与技术资料",
     "brochureTestTitle": "安泰工程检测与检验业务宣传册",
     "brochureTestSummary": "公司简介及桩基检测（静载、高应变、低应变、声波透射）、岩土勘察、材料与结构检测服务介绍。",
-    "brochureTestDisclosure": "安泰原有中英双语正式宣传册。",
-    "brochureTestPages": "10 页 · 0.7 MB",
-    "brochureMiningTitle": "中材合肥 / 合肥院矿山与重工装备英文宣传册",
-    "brochureMiningSummary": "高压辊磨机与矿物粉磨、长距离带式输送系统、模块化钢结构输送廊道、配套装备及国际技术协调。",
-    "brochureMiningDisclosure": "册内含AI生成的概念示意图（非真实工程项目照片）。产品供货范围、标准及制造商资质均需按项目逐项确认。",
-    "brochureMiningPages": "8 页 · 1.9 MB"
+    "brochureTestPages": "10 页 · 0.7 MB"
   },
   "TH": {
     "brandSub": "ประเทศไทย · ฐานรากสู่โครงสร้าง",
@@ -1384,11 +1374,6 @@ window.ANTHAI_I18N = {
     "brochuresPageTitle": "โบรชัวร์และแคตตาล็อกเทคนิค",
     "brochureTestTitle": "โบรชัวร์บริการทดสอบและวิศวกรรม AN-THAI",
     "brochureTestSummary": "ข้อมูลบริษัทและบริการทดสอบเสาเข็ม (SLT, PDA, PIT, CSL) งานสำรวจปฐพี และการตรวจสอบวัสดุและโครงสร้าง",
-    "brochureTestDisclosure": "โบรชัวร์ต้นฉบับสองภาษา (อังกฤษ / จีน)",
-    "brochureTestPages": "10 หน้า · 0.7 MB",
-    "brochureMiningTitle": "โบรชัวร์วิศวกรรมเหมืองแร่และอุตสาหกรรมหนัก Sinoma Hefei / HCRDI",
-    "brochureMiningSummary": "เครื่องบดความดันสูง HPGR และระบบบดแร่ สายพานลำเลียง โครงสร้างเหล็กแกลเลอรีแบบโมดูลาร์ และการประสานงานด้านเทคนิค",
-    "brochureMiningDisclosure": "มีภาพประกอบแนวคิดที่สร้างโดย AI (ไม่ใช่ภาพถ่ายโครงการจริง) ขอบเขตการจัดหา มาตรฐาน และคุณสมบัติผู้ผลิตต้องยืนยันตามแต่ละโครงการ",
-    "brochureMiningPages": "8 หน้า · 1.9 MB"
+    "brochureTestPages": "10 หน้า · 0.7 MB"
   }
 };

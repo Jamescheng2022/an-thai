@@ -672,11 +672,8 @@ Official Department of Business Development verification portal QR code || 泰�
 
 # Brochures & PDF Reader
 Brochures & Technical Catalogues | AN-THAI Engineering || 宣传册与技术资料 | 安泰工程 || โบรชัวร์และแคตตาล็อกเทคนิค | AN-THAI Engineering
-Technical brochures and product catalogues for AN-THAI Engineering testing services and Sinoma Hefei / HCRDI mining and industrial equipment. || 安泰工程检测与技术服务及中材合肥 / 合肥院矿山工业装备正式宣传册与技术资料在线阅读及下载。 || โบรชัวร์และแคตตาล็อกเทคนิคสำหรับบริการทดสอบทางวิศวกรรมของ AN-THAI และอุปกรณ์เหมืองแร่และอุตสาหกรรม Sinoma Hefei / HCRDI
+Technical brochures and catalogues for AN-THAI Engineering services and capabilities. || 安泰工程检测与技术服务正式宣传册与技术资料在线阅读及下载。 || โบรชัวร์และแคตตาล็อกเทคนิคสำหรับบริการและขีดความสามารถด้านวิศวกรรมของ AN-THAI
 AN-THAI Engineering Testing & Inspection Brochure cover || 安泰工程检测与检验宣传册封面 || หน้าปกโบรชัวร์บริการทดสอบและวิศวกรรม AN-THAI
-Sinoma Hefei / HCRDI Mining & Heavy Industry Brochure cover || 中材合肥 / 合肥院矿山与重工装备宣传册封面 || หน้าปกโบรชัวร์วิศวกรรมเหมืองแร่และอุตสาหกรรมหนัก Sinoma Hefei / HCRDI
 BROCHURES & CATALOGUES || 宣传册与技术资料 || โบรชัวร์และเอกสารเทคนิค
 Read AN-THAI Engineering Testing & Inspection Brochure online || 在线阅读安泰工程检测与检验宣传册 || อ่านโบรชัวร์บริการทดสอบและวิศวกรรม AN-THAI ออนไลน์
-Read Sinoma Hefei / HCRDI Mining & Heavy Industry Brochure online || 在线阅读中材合肥 / 合肥院矿山与重工装备宣传册 || อ่านโบรชัวร์วิศวกรรมเหมืองแร่และอุตสาหกรรมหนัก Sinoma Hefei / HCRDI ออนไลน์
 EN / 中文 || 中英双语 || อังกฤษ / จีน
-English || 英文 || ภาษาอังกฤษ

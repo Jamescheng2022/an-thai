@@ -16,6 +16,7 @@ import argparse
 import os
 import socketserver
 import threading
+import time
 from functools import partial
 from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
@@ -25,6 +26,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
+SLOW_PDF_DELAY_SEC = 0.0
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -35,7 +37,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
             pass
 
     def do_GET(self):
-        if urlparse(self.path).path == "/api/enquiry":
+        path = urlparse(self.path).path
+        if path == "/api/enquiry":
             body = b'{"ok":true,"configured":true,"backend":"resend"}'
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
@@ -43,6 +46,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if SLOW_PDF_DELAY_SEC > 0 and path.endswith(".pdf"):
+            time.sleep(SLOW_PDF_DELAY_SEC)
         super().do_GET()
 
     def log_message(self, _format, *_args):
@@ -327,6 +332,22 @@ def main():
             assert fallback_links.count() == 2
             assert fallback_links.nth(0).get_attribute("href") == "/assets/downloads/sinoma-hefei-anthai-mining-brochure-a4.pdf"
             page.unroute("**/assets/vendor/pdfjs/**")
+
+            # 8b. Slow/stalled PDF download closed mid-flight: 0 leaked workers and 0 uncaught pageerrors
+            global SLOW_PDF_DELAY_SEC
+            page.goto(f"{base}/testing.html", wait_until="networkidle")
+            SLOW_PDF_DELAY_SEC = 0.35
+            try:
+                for _ in range(3):
+                    page.locator('[data-brochure-open="anthai-testing-engineering-cn-en"]').last.click()
+                    page.wait_for_timeout(80)
+                    page.locator("[data-pdf-close]").click()
+                    page.wait_for_timeout(80)
+            finally:
+                SLOW_PDF_DELAY_SEC = 0.0
+            page.locator('[data-brochure-open="anthai-testing-engineering-cn-en"]').last.click()
+            assert_canvas_painted(page)
+            page.locator("[data-pdf-close]").click()
 
             # 9. GA4 link events: exact counts (no duplicates)
             page.goto(f"{base}/testing.html", wait_until="networkidle")

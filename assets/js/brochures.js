@@ -278,6 +278,7 @@
     var state = {
       pdfDoc: null,
       loadingTask: null,
+      fetchController: typeof AbortController === 'function' ? new AbortController() : null,
       numPages: 0,
       currentPage: Math.max(1, parseInt(options.initialPage || '1', 10) || 1),
       viewMode: 'scroll',
@@ -296,6 +297,7 @@
 
     var docTitle = pickLoc(doc.title, lang);
     var disclosure = pickLoc(doc.disclosure, lang);
+    var fileLangLabel = (doc.fileLanguageLabel && pickLoc(doc.fileLanguageLabel, lang)) || doc.fileLanguage;
     var share = buildShareLinks(doc, lang);
     var standaloneHref = readerRelHref(doc.id, lang);
 
@@ -304,7 +306,7 @@
         '<div class="pdf-toolbar">',
           '<div class="pdf-toolbar-title">',
             '<div class="pdf-doc-name">' + esc(docTitle) + '</div>',
-            '<div class="pdf-doc-sub mono">' + esc(doc.fileLanguage) + ' · ' + esc(doc.fileSize) + '</div>',
+            '<div class="pdf-doc-sub mono">' + esc(fileLangLabel) + ' · ' + esc(doc.fileSize) + '</div>',
           '</div>',
           '<div class="pdf-toolbar-controls">',
             '<div class="pdf-btn-group" role="group" aria-label="Page navigation">',
@@ -837,10 +839,18 @@
     updateNavUi();
     track('brochure_view', { doc_id: doc.id, unit: doc.unit, file_lang: doc.fileLanguage, ui_lang: lang, surface: surface });
 
-    loadPdfJs(pdfjsBase).then(function (pdfjsLib) {
-      if (state.destroyed) return;
+    Promise.all([
+      loadPdfJs(pdfjsBase),
+      fetch(doc.pdf, state.fetchController ? { signal: state.fetchController.signal } : undefined).then(function (res) {
+        if (!res.ok) throw new Error('PDF fetch failed: ' + res.status);
+        return res.arrayBuffer();
+      })
+    ]).then(function (results) {
+      if (state.destroyed) return null;
+      var pdfjsLib = results[0];
+      var buf = results[1];
       var loadingTask = pdfjsLib.getDocument({
-        url: doc.pdf,
+        data: new Uint8Array(buf),
         standardFontDataUrl: pdfjsBase + '/standard_fonts/'
       });
       state.loadingTask = loadingTask;
@@ -848,8 +858,12 @@
     }).then(function (pdfDoc) {
       if (state.destroyed) {
         if (pdfDoc && typeof pdfDoc.destroy === 'function') {
-          try { pdfDoc.destroy(); } catch (e) {}
+          try {
+            var pdd = pdfDoc.destroy();
+            if (pdd && typeof pdd.catch === 'function') pdd.catch(function () {});
+          } catch (e) {}
         }
+        state.loadingTask = null;
         return;
       }
       if (!pdfDoc) return;
@@ -872,6 +886,10 @@
     return {
       destroy: function () {
         state.destroyed = true;
+        if (state.fetchController) {
+          try { state.fetchController.abort(); } catch (e) {}
+          state.fetchController = null;
+        }
         cancelAllTasks();
         clearTimeout(state.resizeTimer);
         if (state.scrollRaf && typeof window.cancelAnimationFrame === 'function') {

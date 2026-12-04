@@ -863,7 +863,6 @@
         return;
       }
       if (!pdfDoc) return;
-      state.loadingTask = null;
       state.pdfDoc = pdfDoc;
       state.numPages = pdfDoc.numPages;
       if (statusEl) statusEl.hidden = true;
@@ -902,20 +901,20 @@
         if (document.fullscreenElement === viewerEl && typeof document.exitFullscreen === 'function') {
           document.exitFullscreen().catch(function () {});
         }
-        if (state.loadingTask && typeof state.loadingTask.destroy === 'function') {
-          try {
-            var dt2 = state.loadingTask.destroy();
-            if (dt2 && typeof dt2.catch === 'function') dt2.catch(function () {});
-          } catch (e) {}
-          state.loadingTask = null;
-        }
         if (state.pdfDoc && typeof state.pdfDoc.destroy === 'function') {
           try {
             var pd = state.pdfDoc.destroy();
             if (pd && typeof pd.catch === 'function') pd.catch(function () {});
           } catch (e) {}
-          state.pdfDoc = null;
         }
+        state.pdfDoc = null;
+        if (state.loadingTask && typeof state.loadingTask.destroy === 'function') {
+          try {
+            var dt2 = state.loadingTask.destroy();
+            if (dt2 && typeof dt2.catch === 'function') dt2.catch(function () {});
+          } catch (e) {}
+        }
+        state.loadingTask = null;
         mountEl.innerHTML = '';
       }
     };

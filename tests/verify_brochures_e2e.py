@@ -120,7 +120,28 @@ def main():
                 """window.__gaEvents = [];
                 window.gtag = function(cmd, name, params) {
                     if (cmd === 'event') window.__gaEvents.push({ name: name, params: params || {} });
-                };"""
+                };
+                window.__liveWorkers = 0;
+                window.__totalWorkersCreated = 0;
+                const OrigWorker = window.Worker;
+                if (OrigWorker) {
+                    window.Worker = function(...args) {
+                        const w = new OrigWorker(...args);
+                        window.__liveWorkers += 1;
+                        window.__totalWorkersCreated += 1;
+                        const origTerm = w.terminate.bind(w);
+                        let ended = false;
+                        w.terminate = function() {
+                            if (!ended) {
+                                ended = true;
+                                window.__liveWorkers = Math.max(0, window.__liveWorkers - 1);
+                            }
+                            return origTerm();
+                        };
+                        return w;
+                    };
+                    window.Worker.prototype = OrigWorker.prototype;
+                }"""
             )
 
             # 1. Homepage must NOT load pdf.min.mjs
@@ -416,6 +437,20 @@ def main():
             page.locator('[data-brochure-open="anthai-testing-engineering-cn-en"]').last.click()
             assert_canvas_painted(page)
             page.locator("[data-pdf-close]").click()
+            page.wait_for_function("() => window.__liveWorkers === 0", timeout=5000)
+
+            # 8c. Repeated full render open/close cycles must release all workers for both PDFs
+            for url_path, doc_id in [
+                ("testing.html", "anthai-testing-engineering-cn-en"),
+                ("cement-mining-equipment.html", "anthai-cement-mining-en"),
+            ]:
+                page.goto(f"{base}/{url_path}", wait_until="networkidle")
+                for _ in range(3):
+                    page.locator(f'[data-brochure-open="{doc_id}"]').last.click()
+                    assert_canvas_painted(page)
+                    page.locator("[data-pdf-close]").click()
+                    page.wait_for_function("() => window.__liveWorkers === 0", timeout=5000)
+                assert page.evaluate("() => window.__totalWorkersCreated") >= 3, f"Expected workers created for {doc_id}"
 
             # 9. GA4 link events: exact counts (no duplicates)
             page.goto(f"{base}/testing.html", wait_until="networkidle")

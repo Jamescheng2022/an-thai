@@ -462,7 +462,7 @@ function verifyPublicParity(dir) {
       const footerHrefs = footerTokens
         .filter((t) => t.type === 'tag' && t.tagName === 'a')
         .map((t) => resolveFullUrl(t.attrs.href || '', rel));
-      for (const reqText of ['1339', '10800', '3201/68', '0105568029775']) {
+      for (const reqText of ['1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800, Thailand', '3201/68', '0105568029775']) {
         if (!footerText.includes(reqText)) throw new Error(`Footer parity text check failed (${reqText}) on ${rel}`);
       }
       const expectedAboutCred = `https://an-thai.com${langPrefix}about.html#credentials`;

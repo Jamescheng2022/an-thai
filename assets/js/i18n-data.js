@@ -1044,7 +1044,7 @@ window.ANTHAI_I18N = {
     "dcFaq3A": "可按直接供货或买方独立采购方式，提供大跨度主机房钢屋架、设备夹层、发电机与冷机撬块框架及多层管廊/电缆桥架，全程执行 EN 10204 3.1 材质核查、AWS D1.1/D1.1M:2025 焊缝无损检测和 ASTM A123/A123M-24 热镀锌检验。",
     "dcFaq4Q": "在已投运数据中心园区旁进行二期扩建时，安泰能否提供监测支持？",
     "dcFaq4A": "可以。针对邻近带电一期机房的扩建工程，安泰可协调或供应支护测斜仪、地下水位计、沉降监测及三轴施工振动监测仪器与 DAQ 系统。",
-    "footerOfficeAddr": "泰国曼谷 1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800",
+    "footerOfficeAddr": "1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800, Thailand",
     "footerCredLink": "COE 3201/68 · DBD 0105568029775",
     "footerCoeLink": "COE 官网核验",
     "footerDbdLink": "DBD 登记核验"
@@ -1569,7 +1569,7 @@ window.ANTHAI_I18N = {
     "dcFaq3A": "AN-THAI ให้บริการจัดหาโดยตรงหรือจัดหาอิสระในนามผู้ซื้อสำหรับโครงเหล็กช่วงกว้างของ Data Hall พื้นลอย สคิดเครื่องกำเนิดไฟฟ้าและชิลเลอร์ และแร็คท่อ-ถาดสายไฟ พร้อมเอกสาร EN 10204 3.1 การตรวจ AWS D1.1/D1.1M:2025 และชุบสังกะสี ASTM A123/A123M-24",
     "dcFaq4Q": "AN-THAI สนับสนุนการตรวจวัดระหว่างขยายเฟสข้างอาคารดาต้าเซ็นเตอร์ที่เปิดใช้งานอยู่ได้หรือไม่",
     "dcFaq4A": "ได้ สำหรับโครงการหลายเฟส AN-THAI สนับสนุนเครื่องวัดการเคลื่อนตัวกำแพงกันดิน พิโซมิเตอร์ ระดับทรุดตัว การตรวจวัดแรงสั่นสะเทือน และอุปกรณ์วัดค่าพร้อมชุดบันทึกข้อมูล DAQ ตามเกณฑ์โครงการ",
-    "footerOfficeAddr": "1339 อาคารอรวรรณ ถ.ประชาราษฎร์สาย 1 แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพฯ 10800",
+    "footerOfficeAddr": "1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800, Thailand",
     "footerCredLink": "COE 3201/68 · DBD 0105568029775",
     "footerCoeLink": "ตรวจสอบ COE",
     "footerDbdLink": "ตรวจสอบ DBD"

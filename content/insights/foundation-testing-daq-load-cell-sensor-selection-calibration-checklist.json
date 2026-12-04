@@ -1,0 +1,87 @@
+{
+  "slug": "foundation-testing-daq-load-cell-sensor-selection-calibration-checklist",
+  "title": "Foundation Testing Equipment & DAQ Selection: Sensor, Datum & Calibration Checklist",
+  "description": "Engineering procurement checklist for SLT load cells, LVDT displacement datums, PDA strain/accelerometers, CSL probes, and calibrated DAQ systems.",
+  "author": "AN-THAI Engineering",
+  "date": "2026-12-04",
+  "units": ["instruments", "data-center"],
+  "cta_route": "instruments",
+  "cta_label": "Request Equipment & Sensor Configuration",
+  "cta_note": "Share your governing standard (active ASTM D1143/D1143M-26 or ASTM D4945-26, or historical withdrawn-2025 ASTM D5882-16 / D6760-16 where contract-specified), target capacity or pile depth, and site power conditions for calibrated hardware configuration.",
+  "image": "assets/images/field-instruments.webp",
+  "image_alt": "Portable pile testing analyzer connected to field strain and acceleration transducers on test pile",
+  "image_caption": "Representative field pile testing analyzer and sensor configuration (AN-THAI reference).",
+  "image_width": 1200,
+  "image_height": 670,
+  "sections": [
+    {
+      "heading": "Why field testing instruments must be specified as a calibrated measurement chain",
+      "paragraphs": [
+        "Purchasing individual transducers, cables, or display loggers without matching full-scale range, sampling bandwidth, and calibration traceability creates blind spots during critical pile acceptance or structural monitoring campaigns. A 1000-tonne hydraulic jack reading pressure alone cannot isolate seal friction—only an in-line load cell verified against the calibrated readout proves real axial force at the pile head.",
+        "Treating sensor matching, DAQ signal conditioning, metrology calibration, and spare cables/training as one unified procurement scope ensures field teams capture defensible raw data on the first mobilization."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/daq-sensor-calibration-architecture.webp",
+          "image_alt": "Four-block architecture linking transducer matching, DAQ sampling and UPS power autonomy, metrology calibration certificates, and training/spares packing",
+          "caption": "End-to-end measurement chain from pile-head transducer selection to metrology-traceable DAQ logging.",
+          "declaration": "Original programmatic AN-THAI Engineering diagram; illustrative equipment architecture.",
+          "width": 1200,
+          "height": 670
+        }
+      ],
+      "links": [
+        { "label": "ASTM D1143/D1143M-26 Static Axial Compressive Load Testing", "url": "https://store.astm.org/d1143_d1143m-26.html" },
+        { "label": "ASTM D4945-26 High-Strain Dynamic Testing (PDA)", "url": "https://store.astm.org/d4945-26.html" }
+      ]
+    },
+    {
+      "heading": "Matching sensors and datums across SLT, PDA, PIT, CSL, and monitoring",
+      "paragraphs": [
+        "Static Load Testing (ASTM D1143/D1143M-26) requires an independent thermal-shielded settlement reference beam mounting LVDTs or high-resolution dial gauges alongside calibrated in-line load cells and synchronized multi-jack hydraulic manifolds.",
+        "For high-strain dynamic testing (ASTM D4945-26), strain transducers and piezoelectric or piezoresistive accelerometers must survive hard-rock driving shock without saturating, whereas Cross-Hole Sonic Logging (historical ASTM D6760-16, withdrawn 2025 with no replacement; referenced when specified by contract) demands probe outer-diameter clearance matching Schedule 40 steel or PVC access tubes plus depth encoder calibration over the full waterproof cable length."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/slt-pda-csl-instrument-selection-matrix.webp",
+          "image_alt": "Comparison matrix matching ASTM D1143 static load, ASTM D4945/D5882 dynamic and PIT, and ASTM D6760 CSL hardware requirements",
+          "caption": "Sensor, datum, and probe-sizing checks grouped by primary foundation verification method.",
+          "declaration": "Original programmatic AN-THAI Engineering diagram; illustrative specification matrix.",
+          "width": 1100,
+          "height": 680
+        }
+      ],
+      "links": [
+        { "label": "ASTM D6760-16 Crosshole Sonic Logging (Withdrawn 2025; no replacement)", "url": "https://store.astm.org/d6760-16.html" },
+        { "label": "ASTM D5882-16 Low-Strain Pile Integrity Testing (Withdrawn 2025; no replacement)", "url": "https://store.astm.org/d5882-16.html" }
+      ]
+    },
+    {
+      "heading": "Pre-dispatch metrology dossier, 220V/50Hz checks, and field consumables",
+      "paragraphs": [
+        "Every delivered kit should include serial-matched factory or metrology calibration certificates, zero-drift checks, combined-system verification between jack/load cell/readout, and Thailand/ASEAN 220V 50Hz charger compatibility—plus battery autonomy rated for multi-day static load holds.",
+        "Do not overlook field consumables: spare shielded cables, waterproof couplers, epoxy/coupling grease kits, winch slip rings, and local-language operator manuals prevent multi-day standby charges on remote sites."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/instrument-calibration-handover-dossier.webp",
+          "image_alt": "Pre-shipment calibration handover dossier listing serial-matched certificates, IP ingress checks, battery autonomy, and field spares",
+          "caption": "Handover inspection items verified prior to shipping field testing instrumentation.",
+          "declaration": "Original programmatic AN-THAI Engineering schematic; illustrative QA checklist.",
+          "width": 1100,
+          "height": 680
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why pair a hydraulic pressure gauge with an in-line load cell for ASTM D1143 tests?",
+      "answer": "Ram seal friction and eccentric reaction-beam loading cause hydraulic line pressure to overstate true pile-head force. An in-line load cell directly measures applied load independently of ram friction."
+    },
+    {
+      "question": "Does AN-THAI provide configuration guidance before ordering testing hardware?",
+      "answer": "Yes. Share your test standard, maximum capacity or bored-pile depth, tube diameter, and monitoring schedule so AN-THAI can confirm compatible sensors, DAQ channels, calibration documentation, and spares."
+    }
+  ]
+}

@@ -13,13 +13,13 @@
     {
       "heading": "The high stakes of CSL anomaly alerts on Bangkok job sites",
       "paragraphs": [
-        "In Bangkok's high-rise building and transit infrastructure sectors, large-diameter wet-process bored piles (1.0 m to 1.8 m diameter) installed through thick soft marine clay into deep sand layers are standard practice. To verify concrete shaft integrity, structural specifications and supervising consulting engineers (วิศวกรที่ปรึกษา) routinely mandate Cross-Hole Sonic Logging (CSL) in accordance with ASTM D6760 on 100% of major foundation elements.",
+        "In Bangkok's high-rise building and transit infrastructure sectors, large-diameter wet-process bored piles (1.0 m to 1.8 m diameter) installed through thick soft marine clay into deep sand layers are standard practice. To verify concrete shaft integrity, structural specifications and supervising consulting engineers (วิศวกรที่ปรึกษา) commonly specify Cross-Hole Sonic Logging (CSL), historically referenced under ASTM D6760-16 (withdrawn by ASTM in 2025 with no replacement; applied where stipulated by project specifications) across major foundation elements.",
         "A severe anomaly on a CSL waterfall plot—characterized by a First Arrival Time (FAT) increase exceeding 20% and relative energy reduction greater than 20 dB—immediately triggers stop-work notices, dispute between general contractors and piling subcontractors, and costly non-destructive testing debates. However, experienced foundation engineers in Thailand recognize that a substantial fraction of reported CSL defects are acoustic artifacts caused by tube debonding rather than compromised structural concrete."
       ],
       "links": [
         {
-          "label": "ASTM D6760: Standard Test Method for Integrity Testing of Concrete Deep Foundations by Ultrasonic Crosshole Testing",
-          "url": "https://www.astm.org/d6760-16.html"
+          "label": "ASTM D6760-16: Ultrasonic Crosshole Testing (Withdrawn 2025; no replacement)",
+          "url": "https://store.astm.org/d6760-16.html"
         }
       ]
     },
@@ -101,7 +101,7 @@
     {
       "heading": "Contractual protocol for Thai site engineers and owners",
       "paragraphs": [
-        "To avoid costly disputes and project delays, project owners and contractors operating in Thailand should establish clear CSL evaluation protocols in the project foundation specification prior to breaking ground. Standard ASTM D6760 notes that an anomaly does not automatically constitute a structural defect; it requires evaluation by a qualified geotechnical or materials specialist.",
+        "To avoid costly disputes and project delays, project owners and contractors operating in Thailand should establish clear CSL evaluation protocols in the project foundation specification prior to breaking ground. Historical ASTM D6760-16 practice (note: ASTM withdrew D6760-16 in 2025 with no replacement; project contracts dictate applicable criteria) emphasizes that an anomaly does not automatically constitute a structural defect and requires evaluation by a qualified geotechnical or materials specialist.",
         "Never accept a preliminary CSL field report as grounds for immediate pile rejection without multi-path analysis and water-coupling verification. When debonding is suspected, request the testing agency provide raw signal traces (waterfall logs, individual transit time records, and frequency spectra) for independent engineering review.",
         "AN-THAI Engineering provides independent foundation integrity test evaluation, CSL log re-interpretation, and site QA advisory services across Greater Bangkok and Eastern Economic Corridor (EEC) industrial sites. We help project teams differentiate genuine geotechnical defects from acoustic measurement anomalies, safeguarding project schedules and structural integrity."
       ]
@@ -118,7 +118,7 @@
     },
     {
       "question": "What is the standard curing time before conducting CSL testing in Thailand?",
-      "answer": "Per standard Thai specifications and ASTM D6760 guidelines, CSL testing should not be performed earlier than 3 to 7 days after concrete placement, depending on cement type and mix design. Testing too early risks encountering unsettled hydration temperatures and ongoing shrinkage, increasing the likelihood of false debonding indications."
+      "answer": "Timing is governed by the project specification and Engineer of Record. Where a contract explicitly adopts historical ASTM D6760-16 guidelines (note: ASTM withdrew D6760-16 in 2025 with no replacement), §7.4.2 specifies a minimum waiting period of 3 to 7 days after concrete placement depending on concrete strength and shaft diameter (unless a different timing is agreed with the specifier), while advising that piles fitted with plastic access tubes should be tested as soon as practical because delay can increase debonding and data loss."
     }
   ],
   "cta_route": "engineering",

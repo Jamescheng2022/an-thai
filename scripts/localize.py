@@ -7,7 +7,7 @@ import re
 import os
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ['index', 'testing', 'steel-procurement', 'cement-mining-equipment', 'powder-equipment', 'testing-instruments', 'brochures', 'about', 'contact', 'insights', 'services', 'equipment', 'portfolio', '404']
+PAGES = ['index', 'testing', 'data-centers', 'steel-procurement', 'cement-mining-equipment', 'powder-equipment', 'testing-instruments', 'brochures', 'about', 'contact', 'insights', 'services', 'equipment', 'portfolio', '404']
 
 # Load legacy translations.txt if present
 MAP = {}
@@ -31,6 +31,14 @@ if i18n_js_path.is_file():
             I18N = json.loads(json_part)
         except Exception as e:
             print(f'Warning: failed to parse i18n-data.js: {e}')
+
+I18N_BY_EN = {}
+for _k, _en_val in I18N.get('EN', {}).items():
+    if isinstance(_en_val, str) and _en_val.strip():
+        I18N_BY_EN[_en_val.strip()] = {
+            'ZH': I18N.get('ZH', {}).get(_k),
+            'TH': I18N.get('TH', {}).get(_k),
+        }
 
 IDENTITY = {'AT', 'AN-THAI', 'AN-THAI ENGINEERING', 'AN-THAI ENGINEERING COMPANY LIMITED', 'AN-THAI ENGINEERING CO., LTD.', 'AN-THAI Engineering Company Limited', 'AN-THAI Engineering Company Limited · Bangkok', 'info@an-thai.com', '+66 90 292 1749', '+66-90-292-1749', 'Bangkok, Thailand', 'LINE', 'WhatsApp', 'James2021', ': James2021', '· James2021', 'LINE Direct', 'WhatsApp: +66 90 292 1749', '13 May 2025 – 12 May 2028', '6 Feb 2025', 'THB 5,000,000.00', 'coe.or.th', 'datawarehouse2.dbd.go.th', '© 2026 AN-THAI Engineering Company Limited'}
 LABELS = {'en': ['Language', 'Close menu', 'Open menu'], 'zh': ['语言', '关闭菜单', '打开菜单'], 'th': ['ภาษา', 'ปิดเมนู', 'เปิดเมนู']}
@@ -193,6 +201,8 @@ class Localizer(HTMLParser):
                     attrs_dict[key] = f'{p_prefix}insights/index.html{query_part}{hash_part}'
                 elif base_page == 'insights.html':
                     attrs_dict[key] = f'{p_prefix}insights.html{query_part}{hash_part}'
+                elif base_page in ['updates/index.html', 'updates', 'updates/']:
+                    attrs_dict[key] = f'{p_prefix}updates/index.html{query_part}{hash_part}'
                 elif base_page in ['cases/index.html', 'cases', 'cases/']:
                     attrs_dict[key] = f'{p_prefix}cases/index.html{query_part}{hash_part}'
                 elif base_page.endswith('.html'):
@@ -250,8 +260,32 @@ class Localizer(HTMLParser):
                             for k, v in x.items():
                                 if k == 'inLanguage':
                                     out[k] = {'en':'en','zh':'zh-CN','th':'th'}[self.lang]
-                                elif k in ['name', 'description'] and isinstance(v, str) and v in MAP:
-                                    out[k] = self.tr(v)
+                                elif k in ['name', 'description', 'text'] and isinstance(v, str):
+                                    s_v = v.strip()
+                                    if s_v in MAP:
+                                        out[k] = self.tr(s_v)
+                                    elif self.lang_upper in ('ZH', 'TH') and s_v in I18N_BY_EN and I18N_BY_EN[s_v].get(self.lang_upper):
+                                        out[k] = I18N_BY_EN[s_v][self.lang_upper]
+                                    else:
+                                        out[k] = v
+                                elif k == 'item' and x.get('@type') == 'ListItem' and isinstance(v, str) and v.startswith('https://an-thai.com/'):
+                                    rel = v[len('https://an-thai.com/'):].lstrip('/')
+                                    if rel == '' or rel == 'index.html':
+                                        out[k] = url(self.lang, 'index')
+                                    elif rel.endswith('.html') and rel[:-5] in PAGES:
+                                        out[k] = url(self.lang, rel[:-5])
+                                    else:
+                                        out[k] = v
+                                elif k == 'serviceType' and isinstance(v, list):
+                                    new_list = []
+                                    for item in v:
+                                        if isinstance(item, str) and item.strip() in MAP:
+                                            new_list.append(self.tr(item.strip()))
+                                        elif isinstance(item, str) and self.lang_upper in ('ZH', 'TH') and item.strip() in I18N_BY_EN and I18N_BY_EN[item.strip()].get(self.lang_upper):
+                                            new_list.append(I18N_BY_EN[item.strip()][self.lang_upper])
+                                        else:
+                                            new_list.append(item)
+                                    out[k] = new_list
                                 else:
                                     out[k] = walk(v)
                             if x.get('@type') in ['Service', 'WebPage']:

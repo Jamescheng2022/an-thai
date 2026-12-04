@@ -24,6 +24,7 @@ DIST = ROOT / "dist"
 PAGES = [
     "index.html",
     "testing.html",
+    "data-centers.html",
     "steel-procurement.html",
     "cement-mining-equipment.html",
     "powder-equipment.html",
@@ -34,17 +35,22 @@ PAGES = [
     "equipment.html",
     "portfolio.html",
     "zh/index.html",
+    "zh/data-centers.html",
     "zh/about.html",
     "zh/contact.html",
     "zh/insights/index.html",
+    "zh/updates/index.html",
     "zh/cases/index.html",
     "zh/steel-procurement.html",
     "th/index.html",
+    "th/data-centers.html",
     "th/about.html",
     "th/contact.html",
     "th/insights/index.html",
+    "th/updates/index.html",
     "th/cases/index.html",
     "cases/index.html",
+    "updates/index.html",
     "insights/index.html",
     "insights/global-foundation-full-spectrum-engineering-inspection.html",
     "insights/bored-pile-csl-testing-tube-debonding-anomaly-thailand.html",
@@ -52,6 +58,10 @@ PAGES = [
     "insights/static-load-vs-pda-thailand-pile-capacity.html",
     "insights/pile-integrity-test-report-review-checklist.html",
     "insights/static-pile-load-test-slt-reaction-frame-anchor-pile-failure-reference-beam-distortion.html",
+    "insights/data-center-foundation-geotechnical-structural-steel-thailand-checklist.html",
+    "insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html",
+    "insights/cement-mining-grinding-circuit-process-data-rfq-checklist.html",
+    "insights/foundation-testing-daq-load-cell-sensor-selection-calibration-checklist.html",
 ]
 VIEWPORTS = [390, 768, 1024, 1440]
 CONTACT_PAGES = ["contact.html", "zh/contact.html", "th/contact.html"]
@@ -105,6 +115,63 @@ def start_server():
     return httpd, port
 
 
+def _extract_menu_hrefs(html):
+    """Parse real <a> href attributes inside #desktopServicesMenu, #mobileServicesPanel, and #mobileNav."""
+    from html.parser import HTMLParser
+
+    class MenuParser(HTMLParser):
+        VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+        def __init__(self):
+            super().__init__()
+            self.depth = {"desktop": 0, "panel": 0, "mobile": 0}
+            self.has = {"desktop": False, "panel": False, "mobile": False, "mob_btn": False, "nav_desktop": False}
+            self.hrefs = {"desktop": [], "panel": [], "mobile": []}
+
+        def handle_starttag(self, tag, attrs):
+            ad = dict(attrs)
+            tid = ad.get("id", "")
+            cls = ad.get("class", "").split()
+            if tag == "nav" and "nav-desktop" in cls:
+                self.has["nav_desktop"] = True
+            if tid == "mobileServicesBtn":
+                self.has["mob_btn"] = True
+            entered = []
+            if tid == "desktopServicesMenu":
+                self.has["desktop"] = True
+                entered.append("desktop")
+            if tid == "mobileServicesPanel":
+                self.has["panel"] = True
+                entered.append("panel")
+            if tid == "mobileNav":
+                self.has["mobile"] = True
+                entered.append("mobile")
+            if tag.lower() not in self.VOID_TAGS:
+                for k in ("desktop", "panel", "mobile"):
+                    if self.depth[k] > 0 or k in entered:
+                        self.depth[k] += 1
+            if tag == "a" and "href" in ad and ad["href"]:
+                for k in ("desktop", "panel", "mobile"):
+                    if self.depth[k] > 0:
+                        self.hrefs[k].append(ad["href"])
+
+        def handle_endtag(self, tag):
+            if tag.lower() in self.VOID_TAGS:
+                return
+            for k in ("desktop", "panel", "mobile"):
+                if self.depth[k] > 0:
+                    self.depth[k] -= 1
+
+    parser = MenuParser()
+    parser.feed(html)
+    return parser.has, parser.hrefs
+
+
+def _is_dc_href(href):
+    path = urlparse(href).path
+    return path == "data-centers.html" or path.endswith("/data-centers.html")
+
+
 def assert_static_release_surface():
     html_files = list(DIST.rglob("*.html"))
     assert html_files, "No HTML files found in dist/"
@@ -113,9 +180,24 @@ def assert_static_release_surface():
     for html_file in html_files:
         html = html_file.read_text(encoding="utf-8")
         assert "window.ANTHAI_FEATURES" in html, f"Missing feature flag in {html_file}"
+        assert "1168/16" not in html, f"Registered address leaked in {html_file}"
         assert '"aiCustomerService":false' in html, f"AI customer service must be disabled in {html_file}"
         for marker in AI_ASSET_MARKERS:
             assert marker not in html, f"Disabled AI asset still referenced in {html_file}: {marker}"
+        has, hrefs = _extract_menu_hrefs(html)
+        if has["nav_desktop"]:
+            assert has["desktop"] and any(_is_dc_href(h) for h in hrefs["desktop"]), (
+                f"desktopServicesMenu missing targeted data-centers.html anchor in {html_file}"
+            )
+            assert has["mobile"], f"mobileNav missing alongside nav-desktop in {html_file}"
+            if has["mob_btn"]:
+                assert has["panel"] and any(_is_dc_href(h) for h in hrefs["panel"]), (
+                    f"mobileServicesPanel missing or lacking targeted data-centers.html anchor in {html_file}"
+                )
+            else:
+                assert any(_is_dc_href(h) for h in hrefs["mobile"]), (
+                    f"mobileNav missing targeted data-centers.html anchor in {html_file}"
+                )
         public_emails = set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", html))
         assert public_emails <= allowed_public_emails, f"Unexpected public email in {html_file}: {public_emails}"
         mailto_links = set(re.findall(r"mailto:[^\"'<>\s]+", html))
@@ -344,12 +426,59 @@ def run_tests():
             assert not bridge_requests, f"Disabled AI bridge was requested: {bridge_requests}"
 
             page.set_viewport_size({"width": 1440, "height": 900})
+            page.goto(f"{base_url}/insights/index.html", wait_until="networkidle")
+            total_cards = page.locator(".insights-grid .insight-card").count()
+            dc_filter = page.locator('#insightsFilters .filter-btn[data-filter="data-center"]')
+            assert dc_filter.is_visible(), "Data Centers filter button missing on /insights/index.html"
+            dc_filter.click()
+            visible_cards = page.locator(".insights-grid .insight-card:not([hidden])").count()
+            hidden_cards = page.locator(".insights-grid .insight-card[hidden]").count()
+            assert visible_cards >= 3 and hidden_cards >= 1 and (visible_cards + hidden_cards == total_cards), (
+                f"Expected Data Center filter to show >=3 cards and hide non-DC cards, got visible={visible_cards}, hidden={hidden_cards}, total={total_cards}"
+            )
+
+            page.goto(f"{base_url}/contact.html?type=data-center&ref=data-center", wait_until="networkidle")
+            assert page.locator("#cRoute").input_value() == "Data Center Infrastructure"
+            assert "Data Center Infrastructure" in page.locator("#cNotes").input_value()
+
             page.goto(f"{base_url}/index.html", wait_until="networkidle")
             dropdown = page.locator("#desktopServicesBtn")
             dropdown.click()
             assert dropdown.get_attribute("aria-expanded") == "true"
+            sub_Count = page.locator("#desktopServicesMenu .nav-drop-sub").count()
+            assert sub_Count == 5
+            for idx in range(sub_Count):
+                assert not page.locator("#desktopServicesMenu .nav-drop-sub").nth(idx).is_visible(), (
+                    "Technical path .nav-drop-sub must stay hidden in desktop menu"
+                )
             page.keyboard.press("Escape")
             assert dropdown.get_attribute("aria-expanded") == "false"
+
+            # Verify Testing (.grid-4 -> 8 cards) and Cement & Mining (.grid-5-balanced -> 5 cards) leave zero orphan gaps
+            for grid_path, sel in [
+                ("testing.html", "section.section .grid-4 > article.card"),
+                ("cement-mining-equipment.html", "section.section .grid-5-balanced > article.card"),
+            ]:
+                page.goto(f"{base_url}/{grid_path}", wait_until="networkidle")
+                right_aligned = page.evaluate(
+                    """(s) => {
+                        const cards = Array.from(document.querySelectorAll(s));
+                        if (!cards.length) return false;
+                        const firstRowRight = Math.max(...cards.map(c => Math.round(c.getBoundingClientRect().right)));
+                        const lastRight = Math.round(cards[cards.length - 1].getBoundingClientRect().right);
+                        return Math.abs(firstRowRight - lastRight) <= 4;
+                    }""",
+                    sel,
+                )
+                assert right_aligned, f"Trailing orphan grid slot detected on {grid_path}"
+
+            # Verify Brochure PDF viewer & download asset reachability
+            page.goto(f"{base_url}/brochures.html?doc=anthai-testing-engineering-cn-en", wait_until="networkidle")
+            page.locator(".pdf-canvas").first.wait_for(state="visible", timeout=15000)
+            dl_href = page.locator('a[download][href$=".pdf"]').first.get_attribute("href")
+            assert dl_href and "/assets/downloads/" in dl_href
+            pdf_ok = page.evaluate(f"fetch('{dl_href}', {{method: 'HEAD'}}).then(r => r.ok)")
+            assert pdf_ok, f"Brochure download failed: {dl_href}"
 
             page.set_viewport_size({"width": 390, "height": 844})
             page.goto(f"{base_url}/index.html", wait_until="networkidle")

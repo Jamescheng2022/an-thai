@@ -5,7 +5,7 @@ const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
 const features = JSON.parse(fs.readFileSync(path.join(root, 'config/features.json'), 'utf8'));
 const files = [
-  'index.html', 'about.html', 'contact.html', 'testing.html',
+  'index.html', 'about.html', 'contact.html', 'testing.html', 'data-centers.html',
   'steel-procurement.html', 'cement-mining-equipment.html', 'powder-equipment.html', 'testing-instruments.html',
   'brochures.html', 'services.html', 'equipment.html', 'portfolio.html', 'insights.html',
   '404.html', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'llms.txt'
@@ -55,13 +55,7 @@ if (fs.existsSync(path.join(root, 'assets'))) {
   }
 }
 if (fs.existsSync(path.join(root, 'cases'))) fs.cpSync(path.join(root, 'cases'), path.join(output, 'cases'), {recursive: true});
-if (fs.existsSync(path.join(root, 'content'))) {
-  const excludedContent = new Set(['project-references-review.json', 'cases.json', 'cases-ai-index.json', 'image_evidence.json']);
-  fs.cpSync(path.join(root, 'content'), path.join(output, 'content'), {
-    recursive: true,
-    filter: (src) => !excludedContent.has(path.basename(src))
-  });
-}
+// Authoring content/ JSONs and pre-rendered updates/ HTML are excluded from blind copy; verified outputs are compiled cleanly below.
 if (fs.existsSync(path.join(root, 'insights'))) fs.cpSync(path.join(root, 'insights'), path.join(output, 'insights'), {recursive: true});
 
 // Run localizer (generates static /zh/ and /th/ pages)
@@ -72,6 +66,12 @@ require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/
 
 // Run V1.0 cases compiler (compiles verified reference cases + AI similarity index into dist/cases/, /zh/cases/, /th/cases/)
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/build-cases.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
+
+// Run static verified Updates compiler (dist/updates/ + homepage #latestUpdates)
+require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/build-updates.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
+
+// Reconcile full dist/sitemap.xml, dist/llms.txt, and client CTA slug allowlist cleanly
+require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/finalize-seo.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
 
 // One release switch controls optional customer-facing product surfaces.
 // Keep the implementation and backend intact so the AI desk can be re-enabled later.

@@ -31,11 +31,41 @@
     return window.ANTHAI_FEATURES.aiCustomerService === true;
   }
 
-  window.ANTHAI_TRACK = function (eventName, params) {
+  window.ANTHAI_PENDING_TRACK = window.ANTHAI_PENDING_TRACK || [];
+
+  function dispatchTrackItem(item) {
+    if (!item || typeof item.event !== 'string') return true;
+    if (typeof window.gtag !== 'function' || window.ANTHAI_GA_READY === false) return false;
     try {
-      if (typeof window.gtag === 'function') window.gtag('event', eventName, params || {});
-      else if (Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
-    } catch (e) {}
+      window.gtag('event', item.event, item.params || {});
+    } catch (e) {
+      return false;
+    }
+    if (typeof item.onSent === 'function') {
+      try { item.onSent(); } catch (e) {}
+    }
+    return true;
+  }
+
+  window.ANTHAI_FLUSH_TRACK = function () {
+    var q = window.ANTHAI_PENDING_TRACK;
+    if (!Array.isArray(q) || !q.length) return;
+    var batch = q.splice(0, q.length);
+    var failed = [];
+    for (var i = 0; i < batch.length; i++) {
+      if (!dispatchTrackItem(batch[i])) failed.push(batch[i]);
+    }
+    if (failed.length) {
+      Array.prototype.unshift.apply(q, failed);
+      if (q.length > 20) q.length = 20;
+    }
+  };
+
+  window.ANTHAI_TRACK = function (eventName, params, onSent) {
+    var item = { event: String(eventName || ''), params: params || {}, onSent: onSent };
+    if (!dispatchTrackItem(item)) {
+      if (window.ANTHAI_PENDING_TRACK.length < 20) window.ANTHAI_PENDING_TRACK.push(item);
+    }
   };
 
   var I18N = window.ANTHAI_I18N || { EN: {} };
@@ -241,6 +271,93 @@
       window.ANTHAI_TRACK('contact_click', { channel: ch, page: window.location ? window.location.pathname : '' });
     });
   });
+
+  var PUBLISHED_SLUGS = /*__PUBLISHED_SLUGS_START__*/{"article":[],"update":[],"brochure":[]}/*__PUBLISHED_SLUGS_END__*/;
+
+  function initContentTelemetry() {
+    var UTM_AI_ALIASES = {
+      'chatgpt.com': 'chatgpt', 'chat.openai.com': 'chatgpt', 'openai.com': 'chatgpt',
+      'perplexity.ai': 'perplexity', 'claude.ai': 'claude', 'gemini.google.com': 'gemini',
+      'copilot.microsoft.com': 'copilot', 'bing.com': 'bing', 'you.com': 'you'
+    };
+    try {
+      var refRaw = (document.referrer || '').trim();
+      var search = new URLSearchParams(window.location ? window.location.search : '');
+      var utmSrc = (search.get('utm_source') || '').toLowerCase().trim();
+      var aiSource = '';
+      if (utmSrc && Object.prototype.hasOwnProperty.call(UTM_AI_ALIASES, utmSrc)) {
+        aiSource = UTM_AI_ALIASES[utmSrc];
+      } else if (refRaw) {
+        var host = '';
+        try { host = new URL(refRaw).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) {}
+        if (host && Object.prototype.hasOwnProperty.call(UTM_AI_ALIASES, host)) {
+          aiSource = UTM_AI_ALIASES[host];
+        } else {
+          for (var key in UTM_AI_ALIASES) {
+            if (Object.prototype.hasOwnProperty.call(UTM_AI_ALIASES, key) && (host === key || host.endsWith('.' + key))) {
+              aiSource = UTM_AI_ALIASES[key];
+              break;
+            }
+          }
+        }
+      }
+      var dedupeKey = 'anthai_ai_ref_' + aiSource;
+      if (aiSource && (!window.sessionStorage || !window.sessionStorage.getItem(dedupeKey))) {
+        window.ANTHAI_TRACK('ai_referral', {
+          ai_source: aiSource,
+          landing_page: window.location ? window.location.pathname : '/'
+        }, function () {
+          try { if (window.sessionStorage) window.sessionStorage.setItem(dedupeKey, '1'); } catch (e) {}
+        });
+      }
+    } catch (e) {}
+
+    if (document.querySelectorAll) {
+      document.querySelectorAll('[data-track="content_cta_click"]').forEach(function (el) {
+        el.setAttribute('data-track-handled', '1');
+        el.addEventListener('click', function () {
+          var cType = (el.getAttribute('data-track-type') || '').toLowerCase();
+          var rawSlug = (el.getAttribute('data-track-slug') || '').toLowerCase();
+          var cUnit = (el.getAttribute('data-track-unit') || 'general').toLowerCase();
+          var cTarget = (el.getAttribute('data-track-target') || 'contact').toLowerCase();
+          var allowed = (PUBLISHED_SLUGS && Array.isArray(PUBLISHED_SLUGS[cType])) ? PUBLISHED_SLUGS[cType] : [];
+          var safeSlug = (allowed.indexOf(rawSlug) !== -1) ? rawSlug : '';
+          if (['article', 'update', 'brochure'].indexOf(cType) !== -1 && !safeSlug) return;
+          window.ANTHAI_TRACK('content_cta_click', {
+            content_type: cType || 'page',
+            slug: safeSlug,
+            unit: cUnit,
+            target: cTarget
+          });
+        });
+      });
+
+      var filterBtns = document.querySelectorAll('#insightsFilters .filter-btn[data-filter]');
+      if (filterBtns.length) {
+        var cards = document.querySelectorAll('.insights-grid .insight-card[data-article-units]');
+        var emptyNote = document.getElementById('insightsFilterEmpty');
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var selected = (btn.getAttribute('data-filter') || 'all').toLowerCase();
+            filterBtns.forEach(function (b) {
+              var active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            var shown = 0;
+            cards.forEach(function (card) {
+              var units = (card.getAttribute('data-article-units') || '').toLowerCase().split(/\s+/);
+              var match = selected === 'all' || units.indexOf(selected) !== -1;
+              card.hidden = !match;
+              if (match) shown += 1;
+            });
+            if (emptyNote) emptyNote.hidden = shown > 0;
+          });
+        });
+      }
+    }
+  }
+  initContentTelemetry();
 
   // SourceRating Live Adapter & i18n UI
   var adapter = null;
@@ -684,6 +801,9 @@
     if (s.indexOf('steel') !== -1 || s.indexOf('procurement') !== -1) {
       return '02 Steel Structures & Procurement';
     }
+    if (s.indexOf('data-center') !== -1 || s.indexOf('datacenter') !== -1 || s.indexOf('data center') !== -1) {
+      return 'Data Center Infrastructure';
+    }
     if (s.indexOf('testing') !== -1 || s.indexOf('geotech') !== -1 || s.indexOf('pile') !== -1 || s.indexOf('engineering') !== -1 || s.indexOf('consult') !== -1 || s.indexOf('precast') !== -1) {
       return '01 Testing & Engineering Services';
     }
@@ -717,7 +837,13 @@
       notesLines.push('Category: ' + String(categoryParam));
     }
     if (refParam) {
-      notesLines.push('Reference ID: ' + String(refParam));
+      if (String(refParam).toLowerCase() === 'data-center' || String(targetRoute || '').toLowerCase() === 'data-center') {
+        notesLines.push('Vertical: Data Center Infrastructure (Geotechnical / Structural Steel / Thai PE / Monitoring)');
+      } else {
+        notesLines.push('Reference ID: ' + String(refParam));
+      }
+    } else if (targetRoute && String(targetRoute).toLowerCase() === 'data-center') {
+      notesLines.push('Vertical: Data Center Infrastructure (Geotechnical / Structural Steel / Thai PE / Monitoring)');
     }
     if (notesLines.length) {
       var prefillText = notesLines.join('\n') + '\nRequirements: ';
@@ -1173,7 +1299,7 @@
       categories:['เครื่องมือทดสอบความสมบูรณ์ของเสาเข็ม','ระบบทดสอบเสาเข็มแบบพลศาสตร์ความเครียดสูง','ระบบทดสอบคลื่นเสียงผ่านท่อ / อัลตราโซนิก','เครื่องมือวัดสำหรับการทดสอบรับน้ำหนักแบบสถิต','เครื่องมือทดสอบปฐพีและภาคสนาม','เครื่องมือทดสอบวัสดุ / ห้องปฏิบัติการ','โหลดเซลล์ / เซนเซอร์ / ระบบเก็บข้อมูล','การติดตั้ง / ฝึกอบรม / สนับสนุนทางเทคนิค']
     } : {category:'Equipment category',requirements:'Requirements',enquiry:'AN-THAI enquiry',labels:['Name','Company','Email','Phone','Request'],status:'Your enquiry is prepared for info@an-thai.com. Send it from your email app, or reach us via info@an-thai.com, WhatsApp (+66 90 292 1749), LINE (https://line.me/ti/p/p0_XsfILmH), or WeChat (James2021). This website does not transmit the form or create a customer record.'};
     var qParams = new URLSearchParams(window.location.search);
-    var qTypes = {testing:'Engineering services',engineering:'Engineering services',equipment:'Testing instruments',instruments:'Testing instruments',steel:'Steel / space-structure cooperation',powder:'Cement & mining equipment cooperation',cement:'Cement & mining equipment cooperation',mining:'Cement & mining equipment cooperation'};
+    var qTypes = {testing:'Engineering services','data-center':'Engineering services',engineering:'Engineering services',equipment:'Testing instruments',instruments:'Testing instruments',steel:'Steel / space-structure cooperation',powder:'Cement & mining equipment cooperation',cement:'Cement & mining equipment cooperation',mining:'Cement & mining equipment cooperation'};
     if (quoteForm.elements && quoteForm.elements.requestType && Object.prototype.hasOwnProperty.call(qTypes, qParams.get('type'))) {
       quoteForm.elements.requestType.value = qTypes[qParams.get('type')];
     }

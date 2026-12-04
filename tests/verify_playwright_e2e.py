@@ -126,12 +126,23 @@ def assert_static_release_surface():
         assert '"aiCustomerService":false' in html, f"AI customer service must be disabled in {html_file}"
         for marker in AI_ASSET_MARKERS:
             assert marker not in html, f"Disabled AI asset still referenced in {html_file}: {marker}"
-        m_desk = re.search(r'<div id="desktopServicesMenu"[^>]*>.*?</div>', html, re.S)
-        if m_desk:
-            assert "data-centers.html" in m_desk.group(0), f"desktopServicesMenu missing data-centers.html in {html_file}"
-        m_mob = re.search(r'<div id="mobileServicesPanel"[^>]*>.*?</div>', html, re.S)
-        if m_mob:
-            assert "data-centers.html" in m_mob.group(0), f"mobileServicesPanel missing data-centers.html in {html_file}"
+        dc_anchor_re = re.compile(r'<a\b[^>]*\bhref=["\'](?:[^"\']*\/)?data-centers\.html(?:[?#][^"\']*)?["\']', re.I)
+        if '<nav class="nav-desktop"' in html:
+            m_desk = re.search(r'<div id="desktopServicesMenu"[^>]*>.*?</div>', html, re.S)
+            assert m_desk and dc_anchor_re.search(m_desk.group(0)), (
+                f"desktopServicesMenu missing targeted data-centers.html anchor in {html_file}"
+            )
+            m_mob = re.search(r'<div id="mobileServicesPanel"[^>]*>.*?</div>', html, re.S)
+            m_mnav = re.search(r'<nav id="mobileNav"[^>]*>.*?</nav>', html, re.S)
+            assert m_mnav, f"mobileNav missing alongside nav-desktop in {html_file}"
+            if m_mob:
+                assert dc_anchor_re.search(m_mob.group(0)), (
+                    f"mobileServicesPanel missing targeted data-centers.html anchor in {html_file}"
+                )
+            else:
+                assert dc_anchor_re.search(m_mnav.group(0)), (
+                    f"mobileNav missing targeted data-centers.html anchor in {html_file}"
+                )
         public_emails = set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", html))
         assert public_emails <= allowed_public_emails, f"Unexpected public email in {html_file}: {public_emails}"
         mailto_links = set(re.findall(r"mailto:[^\"'<>\s]+", html))
@@ -361,11 +372,15 @@ def run_tests():
 
             page.set_viewport_size({"width": 1440, "height": 900})
             page.goto(f"{base_url}/insights/index.html", wait_until="networkidle")
+            total_cards = page.locator(".insights-grid .insight-card").count()
             dc_filter = page.locator('#insightsFilters .filter-btn[data-filter="data-center"]')
             assert dc_filter.is_visible(), "Data Centers filter button missing on /insights/index.html"
             dc_filter.click()
             visible_cards = page.locator(".insights-grid .insight-card:not([hidden])").count()
-            assert visible_cards >= 3, f"Expected >=3 Data Center cards after filter click, got {visible_cards}"
+            hidden_cards = page.locator(".insights-grid .insight-card[hidden]").count()
+            assert visible_cards >= 3 and hidden_cards >= 1 and (visible_cards + hidden_cards == total_cards), (
+                f"Expected Data Center filter to show >=3 cards and hide non-DC cards, got visible={visible_cards}, hidden={hidden_cards}, total={total_cards}"
+            )
 
             page.goto(f"{base_url}/contact.html?type=data-center&ref=data-center", wait_until="networkidle")
             assert page.locator("#cRoute").input_value() == "Data Center Infrastructure"

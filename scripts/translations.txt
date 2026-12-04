@@ -711,5 +711,5 @@ Data Center Geotechnical & Pile Testing (SLT, PDA, CSL, PIT) || 数据中心岩�
 Structural Steel, Generator/Chiller Skids & MEP Pipe Racks || 数据中心钢结构、发电机/冷机撬块与 MEP 管廊架 || เหล็กโครงสร้าง สคิดเครื่องกำเนิดไฟฟ้า-ชิลเลอร์ และแร็ค MEP
 Thailand Foreign Drawing Adaptation & COE 3201/68 Permit Support || 泰国海外图纸适配与 COE 3201/68 报建许可支持 || การปรับแบบต่างประเทศและสนับสนุนใบอนุญาต COE 3201/68 ในไทย
 Excavation, Settlement & Live-Campus Vibration Monitoring || 基坑支护、沉降与在运行园区施工振动监测 || การตรวจวัดดินขุด การทรุดตัว และแรงสั่นสะเทือนข้างอาคารใช้งานจริง
-Data Center Engineering, Foundation QA & Structural Steel in Thailand || 泰国数据中心工程、地基 QA 与结构钢解决方案 | 安泰工程 || วิศวกรรมดาต้าเซ็นเตอร์ งาน QA ฐานราก และเหล็กโครงสร้างในประเทศไทย | AN-THAI
+Data Center Engineering, Foundation QA & Structural Steel in Thailand || 泰国数据中心工程、地基 QA 与结构钢解决方案 || วิศวกรรมดาต้าเซ็นเตอร์ งาน QA ฐานราก และเหล็กโครงสร้างในประเทศไทย
 

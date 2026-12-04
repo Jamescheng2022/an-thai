@@ -268,6 +268,14 @@ class Localizer(HTMLParser):
                                         out[k] = I18N_BY_EN[s_v][self.lang_upper]
                                     else:
                                         out[k] = v
+                                elif k == 'item' and x.get('@type') == 'ListItem' and isinstance(v, str) and v.startswith('https://an-thai.com/'):
+                                    rel = v[len('https://an-thai.com/'):].lstrip('/')
+                                    if rel == '' or rel == 'index.html':
+                                        out[k] = url(self.lang, 'index')
+                                    elif rel.endswith('.html') and rel[:-5] in PAGES:
+                                        out[k] = url(self.lang, rel[:-5])
+                                    else:
+                                        out[k] = v
                                 elif k == 'serviceType' and isinstance(v, list):
                                     new_list = []
                                     for item in v:

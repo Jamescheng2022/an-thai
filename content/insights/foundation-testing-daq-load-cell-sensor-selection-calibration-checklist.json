@@ -7,7 +7,7 @@
   "units": ["instruments", "data-center"],
   "cta_route": "instruments",
   "cta_label": "Request Equipment & Sensor Configuration",
-  "cta_note": "Share test standard (ASTM D1143/D4945/D5882/D6760), target capacity or pile depth, and site power conditions for calibrated hardware configuration.",
+  "cta_note": "Share your governing standard (active ASTM D1143/D1143M-26 or ASTM D4945-26, or historical withdrawn-2025 ASTM D5882-16 / D6760-16 where contract-specified), target capacity or pile depth, and site power conditions for calibrated hardware configuration.",
   "image": "assets/images/field-instruments.webp",
   "image_alt": "Portable pile testing analyzer connected to field strain and acceleration transducers on test pile",
   "image_caption": "Representative field pile testing analyzer and sensor configuration (AN-THAI reference).",

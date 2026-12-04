@@ -28,7 +28,7 @@ All 12 cited ASTM & AWS standards were verified directly against `store.astm.org
 7. `https://store.astm.org/a0572_a0572m-25.html` — ASTM A572/A572M-25 (**Active Standard**, supersedes `-21e01`)
 8. `https://store.astm.org/a0123_a0123m-24.html` — ASTM A123/A123M-24 (**Active Standard**, supersedes `-17`)
 9. `https://store.astm.org/f3125_f3125m-26.html` — ASTM F3125/F3125M-26 (**Active Standard**, supersedes `-22`)
-10. `https://www.aws.org/standards-and-publications/` — AWS D1.1/D1.1M:2025 (**25th ed., ANSI approved Mar 19, 2025**, supersedes `:2020`)
+10. `https://www.aws.org/standards-and-publications/` — AWS D1.1/D1.1M:2025-AMD1 (**25th ed., incorporating Amendment 1 in the February 2026 reprint**, supersedes `:2020`; retain base `:2025` where specified by contract)
 11. `https://store.astm.org/c0150_c0150m-24.html` — ASTM C150/C150M-24 (**Active Standard**, supersedes `-22`)
 12. `https://store.astm.org/c0204-26.html` — ASTM C204-26 (**Active Standard**, supersedes `-23`)
 

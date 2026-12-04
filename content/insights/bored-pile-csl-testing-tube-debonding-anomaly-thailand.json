@@ -118,7 +118,7 @@
     },
     {
       "question": "What is the standard curing time before conducting CSL testing in Thailand?",
-      "answer": "Per standard Thai specifications and ASTM D6760 guidelines, CSL testing should not be performed earlier than 3 to 7 days after concrete placement, depending on cement type and mix design. Testing too early risks encountering unsettled hydration temperatures and ongoing shrinkage, increasing the likelihood of false debonding indications."
+      "answer": "Per governing project specifications and historical ASTM D6760-16 guidelines (note: ASTM withdrew D6760-16 in 2025 with no replacement; applied only where stipulated by project contracts), CSL testing should not be performed earlier than 3 to 7 days after concrete placement, depending on cement type and mix design. Testing too early risks encountering unsettled hydration temperatures and ongoing shrinkage, increasing the likelihood of false debonding indications."
     }
   ],
   "cta_route": "engineering",

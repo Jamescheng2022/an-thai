@@ -4,11 +4,11 @@
   "description": "A global engineering practice guide covering deep foundations, superstructures, steel NDT, materials testing, geotechnics and forensic structural inspection.",
   "author": "AN-THAI Engineering",
   "date": "2026-11-24",
-  "image": "assets/images/hero-engineering.webp",
-  "image_alt": "Foundation piling rig, structural bridge truss spans, and industrial plant structures",
-  "image_caption": "Substructure to superstructure infrastructure scope spanning deep foundation testing, structural steel, and plant inspection.",
-  "image_width": 900,
-  "image_height": 687,
+  "image": "assets/images/hero-field-clean.webp",
+  "image_alt": "Pile driving rig and static pile load test reaction frame in field conditions",
+  "image_caption": "Rotary piling rig and high-capacity static pile load test reaction steelwork (Illustrative field photo from AN-THAI brochure).",
+  "image_width": 530,
+  "image_height": 318,
   "sections": [
     {
       "heading": "Strategic positioning: The dual-core architecture for global infrastructure megaprojects",

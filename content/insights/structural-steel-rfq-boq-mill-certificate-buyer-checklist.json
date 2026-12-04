@@ -72,7 +72,7 @@
         }
       ],
       "links": [
-        { "label": "AWS D1.1/D1.1M:2025 (25th ed.) / AWS Codes & Standards", "url": "https://www.aws.org/standards-and-publications/" },
+        { "label": "AWS D1.1/D1.1M:2025-AMD1 (Feb 2026 reprint) / AWS Codes & Standards", "url": "https://www.aws.org/standards-and-publications/" },
         { "label": "ASTM A123/A123M-24 Zinc Coatings (HDG)", "url": "https://store.astm.org/a0123_a0123m-24.html" }
       ]
     }

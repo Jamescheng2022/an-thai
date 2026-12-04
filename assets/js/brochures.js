@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var MANIFEST_URL = '/assets/data/brochures.json?v=2026-12-02.2';
+  var MANIFEST_URL = '/assets/data/brochures.json?v=2026-12-04.1';
   var VALID_ID_RE = /^[a-z0-9-]+$/;
   var ZOOM_STEPS = [0.75, 1.0, 1.25, 1.5, 2.0];
 

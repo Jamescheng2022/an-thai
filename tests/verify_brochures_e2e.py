@@ -198,9 +198,12 @@ def main():
             assert len(dl_events) == 1, f"Expected 1 brochure_download on reopen, got {dl_events}"
             page.locator("[data-pdf-close]").click()
 
-            # 3. Cement & Mining page stays clean (no unpublished third-party brochure exposed) and zero defensive disclosures on site
+            # 3. Both official brochures published (10p Testing + 9p Cement & Mining), old Sinoma brochure removed/404, zero disclosures
             dist_pdfs = sorted(p.name for p in (Path(__file__).resolve().parent.parent / "dist" / "assets" / "downloads").glob("*.pdf"))
-            assert dist_pdfs == ["an-thai-engineering-brochure-cn-en.pdf"], f"Unexpected dist PDFs: {dist_pdfs}"
+            assert dist_pdfs == [
+                "an-thai-cement-mining-brochure-en.pdf",
+                "an-thai-engineering-brochure-cn-en.pdf",
+            ], f"Unexpected dist PDFs: {dist_pdfs}"
             assert page.request.get(f"{base}/assets/downloads/sinoma-hefei-anthai-mining-brochure-a4.pdf").status == 404
 
             for loc_prefix in ["", "zh/", "th/"]:
@@ -212,10 +215,36 @@ def main():
 
                 page.goto(f"{base}/{loc_prefix}cement-mining-equipment.html", wait_until="networkidle")
                 assert_no_overflow(page, f"1440 {loc_prefix}cement-mining-equipment.html")
-                assert not page.locator('[data-brochure-unit="cement-mining"]').is_visible(), (
-                    f"Unpublished mining shelf should stay hidden on {loc_prefix}cement-mining-equipment.html"
+                assert page.locator('[data-brochure-unit="cement-mining"]').is_visible(), (
+                    f"Mining brochure shelf missing on {loc_prefix}cement-mining-equipment.html"
                 )
                 assert page.locator('[data-brochure-card="sinoma-hefei-mining-a4-en"]').count() == 0
+                assert page.locator(".brochure-disclosure, .pdf-disclosure").count() == 0
+                cover_ok = page.evaluate(
+                    """() => {
+                        const img = document.querySelector('[data-brochure-card="anthai-cement-mining-en"] img');
+                        return Boolean(img && img.complete && img.naturalWidth > 0);
+                    }"""
+                )
+                assert cover_ok, f"Mining brochure cover failed to load on {loc_prefix}cement-mining-equipment.html"
+                mining_dl_href = page.locator('[data-brochure-download="anthai-cement-mining-en"]').get_attribute("href")
+                mining_dl_resp = page.request.get(f"{base}{mining_dl_href}")
+                assert mining_dl_resp.ok and len(mining_dl_resp.body()) == 1915143
+                page.locator('[data-brochure-open="anthai-cement-mining-en"]').last.click()
+                assert_canvas_painted(page)
+                assert page.locator("[data-pdf-total]").inner_text() == "9"
+                page.locator('.pdf-page-slot[data-pdf-page="9"]').scroll_into_view_if_needed()
+                assert_canvas_painted(page, '.pdf-page-slot[data-pdf-page="9"].is-rendered canvas')
+                if not loc_prefix:
+                    maybe_screenshot(page, screens_dir, "1440_mining_modal.png")
+                page.locator("[data-pdf-close]").click()
+
+                # Brochure hub index renders both official cards cleanly in EN/ZH/TH
+                page.goto(f"{base}/{loc_prefix}brochures.html", wait_until="networkidle")
+                assert page.locator('[data-brochure-card="anthai-testing-engineering-cn-en"]').is_visible()
+                assert page.locator('[data-brochure-card="anthai-cement-mining-en"]').is_visible()
+                assert page.locator('#brochuresIndexGrid.is-two-col').count() == 1
+                assert_no_overflow(page, f"1440 {loc_prefix}brochures.html")
 
             # 4. Empty units MUST remain hidden with zero placeholders
             for empty_page in ["steel-procurement.html", "testing-instruments.html"]:
@@ -223,33 +252,42 @@ def main():
                 assert not page.locator("[data-brochure-unit]").is_visible(), f"Empty unit should stay hidden on {empty_page}"
                 assert_no_overflow(page, f"1440 {empty_page}")
 
-            # 5. Standalone /brochures.html?doc=... across EN / ZH / TH + GA4 count check
-            for loc_prefix, expected_lang in [("", "en"), ("zh/", "zh-CN"), ("th/", "th")]:
-                page.goto(f"{base}/{loc_prefix}brochures.html?doc=anthai-testing-engineering-cn-en", wait_until="networkidle")
-                assert page.locator("html").get_attribute("lang") == expected_lang
-                assert_canvas_painted(page)
-                assert page.locator("[data-pdf-total]").inner_text() == "10"
-                assert page.locator(".pdf-disclosure").count() == 0
-                assert_no_overflow(page, f"1440 {loc_prefix}brochures.html?doc=anthai-testing-engineering-cn-en")
-                events = page.evaluate("() => window.__gaEvents")
-                v_events = [e for e in events if e["name"] == "brochure_view"]
-                assert len(v_events) == 1, f"Expected 1 brochure_view, got {v_events}"
-                assert v_events[0]["params"].get("doc_id") == "anthai-testing-engineering-cn-en"
+            # 5. Standalone /brochures.html?doc=... across BOTH official PDFs & EN / ZH / TH + GA4 count check
+            for doc_id, expected_pages in [("anthai-testing-engineering-cn-en", "10"), ("anthai-cement-mining-en", "9")]:
+                for loc_prefix, expected_lang in [("", "en"), ("zh/", "zh-CN"), ("th/", "th")]:
+                    page.goto(f"{base}/{loc_prefix}brochures.html?doc={doc_id}", wait_until="networkidle")
+                    assert page.locator("html").get_attribute("lang") == expected_lang
+                    assert_canvas_painted(page)
+                    assert page.locator("[data-pdf-total]").inner_text() == expected_pages
+                    assert page.locator(".pdf-disclosure").count() == 0
+                    assert_no_overflow(page, f"1440 {loc_prefix}brochures.html?doc={doc_id}")
+                    events = page.evaluate("() => window.__gaEvents")
+                    v_events = [e for e in events if e["name"] == "brochure_view"]
+                    assert len(v_events) == 1, f"Expected 1 brochure_view, got {v_events}"
+                    assert v_events[0]["params"].get("doc_id") == doc_id
 
-            # Unpublished doc id must fail closed
-            page.goto(f"{base}/brochures.html?doc=sinoma-hefei-mining-a4-en", wait_until="networkidle")
-            assert page.locator("#brochuresAlertMount").is_visible(), "Unpublished doc id should show not-found alert"
-            assert not page.locator("#pdfViewerMount").is_visible(), "Unpublished doc id must not mount viewer"
+            # Removed/invalid doc id must fail closed in EN / ZH / TH
+            for loc_prefix in ["", "zh/", "th/"]:
+                page.goto(f"{base}/{loc_prefix}brochures.html?doc=sinoma-hefei-mining-a4-en", wait_until="networkidle")
+                assert page.locator("#brochuresAlertMount").is_visible(), "Unpublished doc id should show not-found alert"
+                assert not page.locator("#pdfViewerMount").is_visible(), "Unpublished doc id must not mount viewer"
 
             # 6. Mobile 390px and Tablet 768px tests (reader, 200% zoom left edge reachability, nav menu regression)
             for vw, vh in [(390, 844), (768, 1024)]:
                 page.set_viewport_size({"width": vw, "height": vh})
-                for route in ["testing.html", "zh/cement-mining-equipment.html", "th/brochures.html?doc=anthai-testing-engineering-cn-en"]:
+                for route in [
+                    "testing.html",
+                    "cement-mining-equipment.html",
+                    "zh/cement-mining-equipment.html",
+                    "th/brochures.html?doc=anthai-testing-engineering-cn-en",
+                    "brochures.html?doc=anthai-cement-mining-en",
+                ]:
                     page.goto(f"{base}/{route}", wait_until="networkidle")
                     assert_no_overflow(page, f"{vw}px {route}")
                     if "doc=" in route:
                         assert_canvas_painted(page)
-                        maybe_screenshot(page, screens_dir, f"{vw}_standalone_reader.png")
+                        suffix = "mining" if "cement-mining" in route else "testing"
+                        maybe_screenshot(page, screens_dir, f"{vw}_standalone_{suffix}.png")
 
                 page.goto(f"{base}/testing.html", wait_until="networkidle")
                 page.locator("#mobileMenuBtn").click()
@@ -311,6 +349,17 @@ def main():
                     assert cur_at_p8 < 10 and not page.locator("[data-pdf-next]").is_disabled(), (
                         f"Page counter jumped ahead prematurely at 75% zoom: current={cur_at_p8}"
                     )
+                    page.locator("[data-pdf-close]").click()
+
+                    # 6b-2. 390x844 mobile check on Cement & Mining brochure modal + 9-page navigation
+                    page.set_viewport_size({"width": 390, "height": 844})
+                    page.goto(f"{base}/cement-mining-equipment.html", wait_until="networkidle")
+                    assert_no_overflow(page, "390px cement-mining-equipment.html")
+                    maybe_screenshot(page, screens_dir, "390_mining_shelf.png")
+                    page.locator('[data-brochure-open="anthai-cement-mining-en"]').last.click()
+                    assert_canvas_painted(page)
+                    assert page.locator("[data-pdf-total]").inner_text() == "9"
+                    maybe_screenshot(page, screens_dir, "390_mining_modal.png")
                     page.locator("[data-pdf-close]").click()
 
             # 6c. No-IntersectionObserver fallback: ?page=8 opens on page 8, zoom out preserves page 8

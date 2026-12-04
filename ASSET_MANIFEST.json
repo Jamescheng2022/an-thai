@@ -491,6 +491,19 @@
       "description": "Cover thumbnail rendered directly from page 1 of assets/downloads/an-thai-engineering-brochure-cn-en.pdf",
       "provenance": "Authentic page-1 render of AN-THAI CN/EN brochure PDF",
       "kind": "brochure cover thumbnail"
+    },
+    {
+      "path": "assets/images/brochures/anthai-cement-mining-brochure-cover.webp",
+      "zip_source": "rendered-from-pdf-page-1",
+      "sha256": "bd9e6d9221ac584311848a5e92b0b79cf77020b097edda70284dc9e350012c3e",
+      "bytes": 43650,
+      "dimensions": [
+        420,
+        594
+      ],
+      "description": "Cover thumbnail rendered directly from page 1 of assets/downloads/an-thai-cement-mining-brochure-en.pdf",
+      "provenance": "Authentic page-1 render of AN-THAI Cement & Mining brochure PDF",
+      "kind": "brochure cover thumbnail"
     }
   ]
 }

@@ -27,6 +27,8 @@ def collect_sitemap_urls():
         rel = p.relative_to(DIST).as_posix()
         if rel.startswith('_qa/') or rel.startswith('studio/') or rel == '404.html' or rel.endswith('/404.html'):
             continue
+        if rel.startswith('cases/') or rel.startswith('zh/cases/') or rel.startswith('th/cases/'):
+            continue
         if rel in redirect_sources:
             continue
         if rel == 'index.html':

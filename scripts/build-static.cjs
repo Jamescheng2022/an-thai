@@ -55,9 +55,8 @@ if (fs.existsSync(path.join(root, 'assets'))) {
   }
 }
 if (fs.existsSync(path.join(root, 'cases'))) fs.cpSync(path.join(root, 'cases'), path.join(output, 'cases'), {recursive: true});
-// Authoring content/ JSONs (updates drafts, unreviewed translations, cases registries) are compiled to static HTML and excluded from public dist.
+// Authoring content/ JSONs and pre-rendered updates/ HTML are excluded from blind copy; verified outputs are compiled cleanly below.
 if (fs.existsSync(path.join(root, 'insights'))) fs.cpSync(path.join(root, 'insights'), path.join(output, 'insights'), {recursive: true});
-if (fs.existsSync(path.join(root, 'updates'))) fs.cpSync(path.join(root, 'updates'), path.join(output, 'updates'), {recursive: true});
 
 // Run localizer (generates static /zh/ and /th/ pages)
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/localize.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});

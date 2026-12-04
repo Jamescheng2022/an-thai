@@ -2,9 +2,11 @@
 from datetime import date
 from html import escape
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 import json
+import posixpath
 import re
+import shutil
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://an-thai.com/'
@@ -27,31 +29,60 @@ def valid_https_reference(raw):
 
 def resolve_evidence_url(raw_url, published_brochures):
     assert isinstance(raw_url, str) and raw_url.strip(), 'Empty evidence URL/path'
-    if '\\' in raw_url:
+    decoded_raw = unquote(raw_url)
+    if '\\' in raw_url or '\\' in decoded_raw:
         raise AssertionError(f'Backslash disallowed in evidence URL: {raw_url}')
+    if any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in raw_url):
+        raise AssertionError(f'Whitespace/control character disallowed in evidence URL: {raw_url}')
+    if '..' in decoded_raw.split('/') or '..' in Path(decoded_raw.split('?', 1)[0]).parts:
+        raise AssertionError(f'Path traversal disallowed in evidence URL: {raw_url}')
+
     if raw_url.startswith('https://'):
         assert valid_https_reference(raw_url), f'Invalid HTTPS evidence URL: {raw_url}'
         return raw_url
-    assert raw_url.startswith('/'), f'Evidence path must start with "/" or "https://": {raw_url}'
+
+    assert raw_url.startswith('/') and not raw_url.startswith('//'), (
+        f'Local evidence path must start with a single "/": {raw_url}'
+    )
     parts = urlsplit(raw_url)
-    clean_path = parts.path.lstrip('/')
-    assert '..' not in Path(clean_path).parts, f'Path traversal disallowed: {raw_url}'
-    if clean_path == 'brochures.html' and parts.query:
+    assert not parts.scheme and not parts.netloc, f'Unexpected scheme or network host in local evidence path: {raw_url}'
+
+    decoded_path = unquote(parts.path)
+    norm_path = posixpath.normpath('/' + decoded_path.lstrip('/')).lstrip('/')
+    assert norm_path != '..' and not norm_path.startswith('../'), f'Path traversal disallowed: {raw_url}'
+
+    if norm_path == 'brochures.html' and parts.query:
         for param in parts.query.split('&'):
             if param.startswith('doc='):
                 doc_id = param.split('=', 1)[1]
                 assert doc_id in published_brochures, f'Evidence references unpublished or missing brochure doc={doc_id}'
-    if clean_path.startswith('insights/') and clean_path.endswith('.html'):
-        slug = Path(clean_path).stem
+
+    if norm_path.startswith('insights/') and norm_path.endswith('.html'):
+        slug = Path(norm_path).stem
         if slug != 'index':
-            assert (ROOT / 'content' / 'insights' / f'{slug}.json').is_file(), f'Missing referenced insight JSON: {clean_path}'
+            assert (ROOT / 'content' / 'insights' / f'{slug}.json').is_file(), f'Missing referenced insight JSON: {norm_path}'
             return raw_url
-    target_candidates = [ROOT / clean_path, ROOT / 'dist' / clean_path]
-    if clean_path.endswith('/') or not clean_path:
-        sub = (clean_path.rstrip('/') + '/index.html') if clean_path else 'index.html'
-        target_candidates.extend([ROOT / sub, ROOT / 'dist' / sub])
-    assert any(c.is_file() for c in target_candidates), f'Evidence path does not resolve cleanly: {raw_url}'
-    return raw_url
+
+    # Validate strictly against published/emitted public routes (never internal ROOT-only folders like docs/ or content/)
+    public_prefixes = ('assets/', 'insights/', 'updates/')
+    public_root_pages = {
+        '', 'index.html', 'testing.html', 'data-centers.html', 'steel-procurement.html',
+        'cement-mining-equipment.html', 'testing-instruments.html', 'brochures.html',
+        'about.html', 'contact.html',
+    }
+    sub_norm = (norm_path.rstrip('/') + '/index.html') if (norm_path.endswith('/') or not norm_path) else norm_path
+    is_allowed_public = (
+        norm_path in public_root_pages
+        or any(norm_path.startswith(p) for p in public_prefixes)
+    )
+    assert is_allowed_public, f'Evidence path must target an emitted public route (not repo-internal files): {raw_url}'
+
+    dist_root = ROOT / 'dist'
+    if (dist_root / sub_norm).is_file():
+        return raw_url
+    if (norm_path in public_root_pages or norm_path.startswith('assets/')) and (ROOT / sub_norm).is_file():
+        return raw_url
+    raise AssertionError(f'Evidence path does not resolve to an emitted public file: {raw_url}')
 
 
 def load_published_brochure_ids():
@@ -176,7 +207,7 @@ def render_update_detail(item, all_items, shell_en):
         'home_label': 'Home',
         'updates_index_href': '/updates/index.html',
         'updates_label': 'Updates',
-        'eyebrow': f'AN-THAI Verified Update · {item["category"]}',
+        'eyebrow': e(f'AN-THAI Verified Update · {item["category"]}'),
         'title': e(item['title']),
         'location': e(item['location']),
         'date': e(item['date']),
@@ -406,8 +437,13 @@ def generate():
     dist = ROOT / 'dist'
     dist_updates = dist / 'updates'
     root_updates = ROOT / 'updates'
+    shutil.rmtree(dist_updates, ignore_errors=True)
     dist_updates.mkdir(parents=True, exist_ok=True)
     root_updates.mkdir(parents=True, exist_ok=True)
+    valid_names = {f'{item["slug"]}.html' for item in items} | {'index.html'}
+    for stale in root_updates.glob('*.html'):
+        if stale.name not in valid_names:
+            stale.unlink()
 
     shell_en = _prepare_shell('en')
     for item in items:

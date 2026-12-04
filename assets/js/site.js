@@ -35,16 +35,16 @@
 
   function dispatchTrackItem(item) {
     if (!item || typeof item.event !== 'string') return true;
+    if (typeof window.gtag !== 'function' || window.ANTHAI_GA_READY === false) return false;
     try {
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', item.event, item.params || {});
-        if (typeof item.onSent === 'function') item.onSent();
-        return true;
-      }
+      window.gtag('event', item.event, item.params || {});
     } catch (e) {
       return false;
     }
-    return false;
+    if (typeof item.onSent === 'function') {
+      try { item.onSent(); } catch (e) {}
+    }
+    return true;
   }
 
   window.ANTHAI_FLUSH_TRACK = function () {
@@ -801,7 +801,10 @@
     if (s.indexOf('steel') !== -1 || s.indexOf('procurement') !== -1) {
       return '02 Steel Structures & Procurement';
     }
-    if (s.indexOf('testing') !== -1 || s.indexOf('geotech') !== -1 || s.indexOf('pile') !== -1 || s.indexOf('engineering') !== -1 || s.indexOf('consult') !== -1 || s.indexOf('precast') !== -1 || s.indexOf('data-center') !== -1 || s.indexOf('datacenter') !== -1) {
+    if (s.indexOf('data-center') !== -1 || s.indexOf('datacenter') !== -1 || s.indexOf('data center') !== -1) {
+      return 'Data Center Infrastructure';
+    }
+    if (s.indexOf('testing') !== -1 || s.indexOf('geotech') !== -1 || s.indexOf('pile') !== -1 || s.indexOf('engineering') !== -1 || s.indexOf('consult') !== -1 || s.indexOf('precast') !== -1) {
       return '01 Testing & Engineering Services';
     }
     return '';

@@ -30,6 +30,30 @@ def main():
     published = load_verified_updates()
     assert len(published) >= 1, 'Expected at least 1 verified published update'
 
+    # Strict parity check: emitted detail files must match ONLY verified published slugs
+    emitted_slugs = {p.stem for p in (DIST / 'updates').glob('*.html') if p.stem != 'index'}
+    expected_slugs = {item['slug'] for item in published}
+    assert emitted_slugs == expected_slugs, f'Updates detail mismatch: emitted={sorted(emitted_slugs)} expected={sorted(expected_slugs)}'
+
+    # Negative security/validation gates
+    for bad_ev in [
+        '//attacker.example/phish',
+        '/content/updates.json',
+        '/docs/owner/ANTHAI_COMPANY_CREDENTIALS.md',
+        '/updates/%2e%2e/content/updates.json',
+        '/insights\\..\\about.html',
+    ]:
+        try:
+            resolve_evidence_url(bad_ev, published_brochures)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError(f'Accepted unsafe evidence path: {bad_ev}')
+
+    xss_sample = dict(published[0], category='Cat<script>alert(1)</script>')
+    xss_html = _build_updates.render_update_detail(xss_sample, [xss_sample], (DIST / 'insights.html').read_text(encoding='utf-8'))
+    assert 'Cat&lt;script&gt;alert(1)&lt;/script&gt;' in xss_html and 'Cat<script>alert(1)</script>' not in xss_html, 'Update category must be HTML escaped'
+
     for item in published:
         for ev in item['evidence']:
             resolve_evidence_url(ev['url'], published_brochures)

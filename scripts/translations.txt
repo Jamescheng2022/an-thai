@@ -706,4 +706,10 @@ Static pile load testing reaction setup for heavy industrial and data center fou
 Diagram showing AN-THAI's four coordinated engineering capabilities for Thailand data centers: geotechnical and deep foundations, structural steel and MEP racks, Thai statutory permit adaptation, and monitoring instruments. || 示意图：安泰面向泰国数据中心的四项协同工程能力（岩土与深基础、钢结构与机电管廊、泰国法定报建适配、监测仪器）。 || แผนภาพสี่ขีดความสามารถประสานงานของ AN-THAI สำหรับดาต้าเซ็นเตอร์ในไทย: งานปฐพี-ฐานราก เหล็กโครงสร้าง-แร็ค MEP การปรับแบบไทย และเครื่องมือตรวจวัด
 Four-stage Bangkok soft-clay to sand-strata pile foundation QA workflow for data centers from SPT ground model to live-campus monitoring. || 示意图：曼谷软土至砂层数据中心桩基四阶段 QA 流程（从 SPT 地勘模型到在运行园区监测）。 || แผนภาพกระบวนการ QA เสาเข็ม 4 ขั้นตอนบนดินอ่อนกรุงเทพฯ สู่ชั้นทรายสำหรับดาต้าเซ็นเตอร์
 Four procurement hold points for data center structural steel and MEP skids: Tekla/BIM clash lock, EN 10204 3.1 MTC traceability, AWS D1.1 NDT, and HDG/export packing. || 示意图：数据中心钢结构与 MEP 设备撬块四大采购质量控制节点（BIM 冻结、EN 10204 3.1、AWS D1.1 与热镀锌装箱）。 || แผนภาพ 4 จุดตรวจสอบการจัดหาเหล็กโครงสร้างและสคิด MEP สำหรับดาต้าเซ็นเตอร์: ล็อกแบบ BIM, EN 10204 3.1, AWS D1.1 และ HDG
+Data Centers || 数据中心 || ดาต้าเซ็นเตอร์
+Data Center Geotechnical & Pile Testing (SLT, PDA, CSL, PIT) || 数据中心岩土勘察与桩基检测（静载/高应变/声波透射/低应变） || งานทดสอบปฐพีและเสาเข็มดาต้าเซ็นเตอร์ (SLT, PDA, CSL, PIT)
+Structural Steel, Generator/Chiller Skids & MEP Pipe Racks || 数据中心钢结构、发电机/冷机撬块与 MEP 管廊架 || เหล็กโครงสร้าง สคิดเครื่องกำเนิดไฟฟ้า-ชิลเลอร์ และแร็ค MEP
+Thailand Foreign Drawing Adaptation & COE 3201/68 Permit Support || 泰国海外图纸适配与 COE 3201/68 报建许可支持 || การปรับแบบต่างประเทศและสนับสนุนใบอนุญาต COE 3201/68 ในไทย
+Excavation, Settlement & Live-Campus Vibration Monitoring || 基坑支护、沉降与在运行园区施工振动监测 || การตรวจวัดดินขุด การทรุดตัว และแรงสั่นสะเทือนข้างอาคารใช้งานจริง
+
 

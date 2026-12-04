@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0",
+  "siteId": "an-thai",
+  "siteName": "AN-THAI Engineering Company Limited",
+  "baseUrl": "https://an-thai.com/",
+  "ga4MeasurementId": "G-6PQ8Q9TQGJ",
+  "defaultLocale": "en",
+  "supportedLocales": ["en", "zh", "th"],
+  "localeHtmlLang": {
+    "en": "en",
+    "zh": "zh-CN",
+    "th": "th"
+  },
+  "glossaryPath": "content/glossary.json",
+  "ledgerPath": "docs/editorial/PUBLISHED_ARTICLES_LEDGER.md",
+  "units": {
+    "testing": {
+      "code": "01",
+      "ctaRoute": "engineering",
+      "page": "/testing.html",
+      "brochureId": "anthai-testing-engineering-cn-en",
+      "labels": {
+        "en": "01 Testing & Engineering",
+        "zh": "01 检测与工程",
+        "th": "01 ทดสอบและวิศวกรรม"
+      }
+    },
+    "steel": {
+      "code": "02",
+      "ctaRoute": "steel",
+      "page": "/steel-procurement.html",
+      "brochureId": null,
+      "labels": {
+        "en": "02 Steel Structures",
+        "zh": "02 钢结构",
+        "th": "02 โครงสร้างเหล็ก"
+      }
+    },
+    "powder": {
+      "code": "03",
+      "ctaRoute": "powder",
+      "page": "/cement-mining-equipment.html",
+      "brochureId": null,
+      "labels": {
+        "en": "03 Cement & Mining",
+        "zh": "03 水泥与矿山",
+        "th": "03 ปูนซีเมนต์และเหมือง"
+      }
+    },
+    "instruments": {
+      "code": "04",
+      "ctaRoute": "instruments",
+      "page": "/testing-instruments.html",
+      "brochureId": null,
+      "labels": {
+        "en": "04 Testing Equipment",
+        "zh": "04 检测设备",
+        "th": "04 เครื่องมือทดสอบ"
+      }
+    }
+  },
+  "unitRouteAliases": {
+    "engineering": "testing",
+    "testing": "testing",
+    "steel": "steel",
+    "powder": "powder",
+    "cement-mining": "powder",
+    "instruments": "instruments",
+    "company": "testing"
+  },
+  "allowedUpdateTypes": [
+    "article-release",
+    "brochure-release",
+    "technical-digest",
+    "standards-note",
+    "capability-note"
+  ],
+  "sitemapExcludePrefixes": ["_qa/", "studio/", "cases/"],
+  "bannedClaimPatterns": [
+    "accredited laboratory",
+    "authorized distributor",
+    "sole distributor",
+    "exclusive distributor",
+    "completed project for",
+    "guaranteed approval",
+    "lowest price",
+    "placeholder@",
+    "example\\.com",
+    "sourcerating",
+    "live chat"
+  ],
+  "aiReferralHosts": [
+    "chatgpt.com",
+    "chat.openai.com",
+    "perplexity.ai",
+    "claude.ai",
+    "gemini.google.com",
+    "copilot.microsoft.com",
+    "bing.com",
+    "you.com",
+    "phind.com"
+  ],
+  "imageProvenancePolicy": {
+    "allowSyntheticProductPhotos": false,
+    "requireExplicitDeclaration": true,
+    "requireExistingLocalAsset": true
+  }
+}

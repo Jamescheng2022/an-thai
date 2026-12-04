@@ -21,8 +21,33 @@ class Doc(HTMLParser):
 for preview in (root/'_qa').glob('*.html'):
     assert 'noindex,nofollow' in preview.read_text(encoding='utf-8'), preview
 docs={p.relative_to(root).as_posix():Doc(p.read_text(encoding='utf-8')) for p in root.rglob('*.html') if '_qa' not in p.relative_to(root).parts and not p.relative_to(root).as_posix().startswith('studio/')}
-expected_docs = 54
-assert len(docs) == expected_docs, f"Expected {expected_docs} docs, got {len(docs)}"
+core_base_pages = ['index', 'testing', 'steel-procurement', 'cement-mining-equipment', 'powder-equipment', 'testing-instruments', 'brochures', 'about', 'contact', 'insights', 'services', 'equipment', 'portfolio', '404']
+expected_pages = (
+    {f'{p}.html' for p in core_base_pages}
+    | {f'{loc}/{p}.html' for loc in ('zh', 'th') for p in core_base_pages}
+    | {'cases/index.html', 'zh/cases/index.html', 'th/cases/index.html', 'insights/index.html', 'zh/insights/index.html', 'th/insights/index.html', 'updates/index.html'}
+)
+for insight_src in sorted((root.parent / 'content/insights').glob('*.json')):
+    expected_pages.add(f'insights/{insight_src.stem}.html')
+    try:
+        i_obj = json.loads(insight_src.read_text(encoding='utf-8'))
+        for lc, tr_obj in (i_obj.get('translations') or {}).items():
+            if lc in ('zh', 'th') and isinstance(tr_obj, dict) and tr_obj.get('reviewed') is True:
+                expected_pages.add(f'{lc}/insights/{insight_src.stem}.html')
+    except Exception:
+        pass
+updates_cfg = root.parent / 'content/updates.json'
+if updates_cfg.is_file():
+    u_data = json.loads(updates_cfg.read_text(encoding='utf-8'))
+    for u_item in u_data.get('items', []):
+        if u_item.get('status') == 'published' and u_item.get('verified') is True and u_item.get('slug'):
+            expected_pages.add(f'updates/{u_item["slug"]}.html')
+assert set(docs) == expected_pages, (
+    f"Built docs mismatch. Missing: {sorted(expected_pages - set(docs))}; "
+    f"Unexpected: {sorted(set(docs) - expected_pages)}"
+)
+assert not (root/'content').exists(), 'Authoring content/ JSONs (drafts and unreviewed translations) must not be packaged in dist'
+assert not (root/'content/updates.json').exists(), 'Raw updates.json with internal drafts must not be packaged in dist'
 for loc_prefix in ('', 'zh/', 'th/'):
     assert f'{loc_prefix}cement-mining-equipment.html' in docs, f'Missing {loc_prefix}cement-mining-equipment.html'
 assert not (root/'content/project-references-review.json').exists(), 'Internal review-only leads must not be packaged in dist'
@@ -36,8 +61,21 @@ for name,d in docs.items():
     language='zh-CN' if name.startswith('zh/') else 'th' if name.startswith('th/') else 'en'
     assert ('html',{'lang':language}) in d.tags, name
     alternatives=[a for t,a in d.tags if t=='link' and a.get('rel')=='alternate']
-    standalone = (name.startswith('insights/') and name != 'insights/index.html')
-    assert {a['hreflang'] for a in alternatives}==(set() if standalone else {'en','zh-CN','th','x-default'}),name
+    is_article_or_update = (
+        (name.startswith('insights/') and name != 'insights/index.html')
+        or name.startswith('updates/')
+        or re.fullmatch(r'(?:zh|th)/(?:insights|updates)/(?!index\.html$)[^/]+\.html', name) is not None
+    )
+    if is_article_or_update:
+        bare = re.sub(r'^(?:zh|th)/', '', name)
+        verified_langs = {'en', 'x-default'} if any((root/f'{lc}/{bare}').is_file() for lc in ('zh', 'th')) else set()
+        if (root/f'zh/{bare}').is_file():
+            verified_langs.add('zh-CN')
+        if (root/f'th/{bare}').is_file():
+            verified_langs.add('th')
+        assert {a['hreflang'] for a in alternatives} == verified_langs, (name, verified_langs, alternatives)
+    else:
+        assert {a['hreflang'] for a in alternatives}=={'en','zh-CN','th','x-default'},name
     assert len([a for t,a in d.tags if t=='link' and a.get('rel')=='canonical'])==1,name
     assert len([a for t,a in d.tags if t=='h1'])==1,name
     lang_switches = [a for t,a in d.tags if (t=='a' and 'data-language' in a) or (t=='button' and 'data-lang' in a)]

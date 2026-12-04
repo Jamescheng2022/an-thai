@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0",
+  "lastReviewed": "2026-12-02",
+  "terms": [
+    {
+      "key": "slt",
+      "unit": "testing",
+      "en": "Static Load Test",
+      "zh": "静载荷试验",
+      "th": "การทดสอบรับน้ำหนักบรรทุกสถิต",
+      "abbr": "SLT"
+    },
+    {
+      "key": "pda",
+      "unit": "testing",
+      "en": "High-Strain Dynamic Pile Test",
+      "zh": "高应变动力试桩",
+      "th": "การทดสอบเสาเข็มแบบพลศาสตร์ความเครียดสูง",
+      "abbr": "PDA"
+    },
+    {
+      "key": "pit",
+      "unit": "testing",
+      "en": "Low-Strain Pile Integrity Test",
+      "zh": "低应变基桩完整性检测",
+      "th": "การทดสอบความสมบูรณ์ของเสาเข็มแบบความเครียดต่ำ",
+      "abbr": "PIT"
+    },
+    {
+      "key": "csl",
+      "unit": "testing",
+      "en": "Crosshole Sonic Logging",
+      "zh": "声波透射法检测",
+      "th": "การทดสอบเสาเข็มด้วยคลื่นเสียงความถี่สูงผ่านท่อ",
+      "abbr": "CSL"
+    },
+    {
+      "key": "mtc",
+      "unit": "steel",
+      "en": "Mill Test Certificate",
+      "zh": "钢厂材质证明书",
+      "th": "ใบรับรองคุณภาพวัสดุจากโรงงาน",
+      "abbr": "MTC"
+    },
+    {
+      "key": "peb",
+      "unit": "steel",
+      "en": "Pre-Engineered Building",
+      "zh": "预工程化轻钢建筑",
+      "th": "อาคารโครงสร้างเหล็กสำเร็จรูป",
+      "abbr": "PEB"
+    },
+    {
+      "key": "ndt",
+      "unit": "steel",
+      "en": "Non-Destructive Testing",
+      "zh": "无损检测",
+      "th": "การทดสอบแบบไม่ทำลาย",
+      "abbr": "NDT"
+    },
+    {
+      "key": "hdg",
+      "unit": "steel",
+      "en": "Hot-Dip Galvanizing",
+      "zh": "热浸镀锌",
+      "th": "การชุบกัลวาไนซ์แบบจุ่มร้อน",
+      "abbr": "HDG"
+    },
+    {
+      "key": "vrm",
+      "unit": "powder",
+      "en": "Vertical Roller Mill",
+      "zh": "立式辊磨机",
+      "th": "เครื่องบดลูกกลิ้งแนวตั้ง",
+      "abbr": "VRM"
+    },
+    {
+      "key": "clinker",
+      "unit": "powder",
+      "en": "Cement Clinker",
+      "zh": "水泥熟料",
+      "th": "ปูนเม็ด",
+      "abbr": null
+    },
+    {
+      "key": "epc",
+      "unit": "powder",
+      "en": "Engineering, Procurement and Construction",
+      "zh": "工程总承包",
+      "th": "งานวิศวกรรม จัดหา และก่อสร้าง",
+      "abbr": "EPC"
+    },
+    {
+      "key": "load_cell",
+      "unit": "instruments",
+      "en": "Load Cell",
+      "zh": "荷载传感器",
+      "th": "โหลดเซลล์",
+      "abbr": null
+    },
+    {
+      "key": "lvdt",
+      "unit": "instruments",
+      "en": "Displacement Transducer",
+      "zh": "位移传感器",
+      "th": "เซนเซอร์วัดการเคลื่อนตัว",
+      "abbr": "LVDT"
+    },
+    {
+      "key": "daq",
+      "unit": "instruments",
+      "en": "Data Acquisition System",
+      "zh": "数据采集系统",
+      "th": "ระบบเก็บข้อมูล",
+      "abbr": "DAQ"
+    }
+  ]
+}

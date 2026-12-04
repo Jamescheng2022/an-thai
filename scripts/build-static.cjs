@@ -123,7 +123,7 @@ function renderBrochureCardHtml(doc, lang) {
         `<h3 class="h3">${escHtml(title)}</h3>` +
         `<p class="muted brochure-summary">${escHtml(summary)}</p>` +
         `<div class="brochure-actions">` +
-          `<button type="button" class="btn btn-accent" data-brochure-open="${escHtml(doc.id)}">${escHtml(ui.viewBtn)}</button>` +
+          `<a href="${escHtml(doc.pdf)}" class="btn btn-accent" data-brochure-open="${escHtml(doc.id)}">${escHtml(ui.viewBtn)}</a>` +
           `<a href="${escHtml(doc.pdf)}" download class="btn btn-outline" data-brochure-download="${escHtml(doc.id)}">${escHtml(ui.downloadBtn)}</a>` +
           `<a href="${escHtml(standaloneHref)}" class="brochure-ext-link mono" title="${metaLine}">${escHtml(ui.standaloneBtn)} →</a>` +
         `</div>` +
@@ -382,11 +382,24 @@ function applyReleaseFeatures(dir) {
 }
 applyReleaseFeatures(output);
 
-function normalizeLocalHref(href, langPrefix) {
+function resolveLocalServiceHref(href, relPath) {
   if (!href) return '';
-  const clean = href.split('#')[0].split('?')[0];
-  if (clean.startsWith('./')) return langPrefix + clean.slice(2);
-  return clean.replace(/^\/+/, '/');
+  try {
+    const resolved = new URL(href, 'https://an-thai.com/' + relPath);
+    if (resolved.origin !== 'https://an-thai.com') return resolved.href;
+    return resolved.pathname;
+  } catch {
+    return '';
+  }
+}
+
+function resolveFullUrl(href, relPath) {
+  if (!href) return '';
+  try {
+    return new URL(href, 'https://an-thai.com/' + relPath).href;
+  } catch {
+    return '';
+  }
 }
 
 function verifyPublicParity(dir) {
@@ -446,17 +459,20 @@ function verifyPublicParity(dir) {
       const footerEndIdx = findMatchingEndIndex(tokens, footerOpenIdx);
       const footerTokens = tokens.slice(footerOpenIdx, footerEndIdx + 1);
       const footerText = footerTokens.filter((t) => t.type === 'text').map((t) => t.raw).join(' ');
-      const footerHrefs = footerTokens.filter((t) => t.type === 'tag' && t.tagName === 'a').map((t) => t.attrs.href || '');
+      const footerHrefs = footerTokens
+        .filter((t) => t.type === 'tag' && t.tagName === 'a')
+        .map((t) => resolveFullUrl(t.attrs.href || '', rel));
       for (const reqText of ['1339', '10800', '3201/68', '0105568029775']) {
         if (!footerText.includes(reqText)) throw new Error(`Footer parity text check failed (${reqText}) on ${rel}`);
       }
-      if (!footerHrefs.some((h) => h.endsWith('about.html#credentials'))) {
-        throw new Error(`Footer parity link missing about.html#credentials on ${rel}`);
+      const expectedAboutCred = `https://an-thai.com${langPrefix}about.html#credentials`;
+      if (!footerHrefs.includes(expectedAboutCred)) {
+        throw new Error(`Footer parity link missing ${expectedAboutCred} on ${rel}: ${JSON.stringify(footerHrefs)}`);
       }
-      if (!footerHrefs.some((h) => h === 'https://coe.or.th/')) {
+      if (!footerHrefs.includes('https://coe.or.th/')) {
         throw new Error(`Footer parity link missing https://coe.or.th/ on ${rel}`);
       }
-      if (!footerHrefs.some((h) => h === 'https://datawarehouse2.dbd.go.th/')) {
+      if (!footerHrefs.includes('https://datawarehouse2.dbd.go.th/')) {
         throw new Error(`Footer parity link missing https://datawarehouse2.dbd.go.th/ on ${rel}`);
       }
     }
@@ -469,7 +485,7 @@ function verifyPublicParity(dir) {
       const deskHrefs = tokens
         .slice(deskIdx, deskEnd + 1)
         .filter((t) => t.type === 'tag' && t.tagName === 'a' && t.attrs.role === 'menuitem')
-        .map((t) => normalizeLocalHref(t.attrs.href, langPrefix));
+        .map((t) => resolveLocalServiceHref(t.attrs.href, rel));
       if (JSON.stringify(deskHrefs) !== JSON.stringify(expectedHrefs)) {
         throw new Error(`Desktop services menu destinations mismatch on ${rel}: ${JSON.stringify(deskHrefs)}`);
       }
@@ -480,7 +496,7 @@ function verifyPublicParity(dir) {
       const mobHrefs = tokens
         .slice(mobIdx, mobEnd + 1)
         .filter((t) => t.type === 'tag' && t.tagName === 'a')
-        .map((t) => normalizeLocalHref(t.attrs.href, langPrefix));
+        .map((t) => resolveLocalServiceHref(t.attrs.href, rel));
       if (JSON.stringify(mobHrefs) !== JSON.stringify(expectedHrefs)) {
         throw new Error(`Mobile services panel destinations mismatch on ${rel}: ${JSON.stringify(mobHrefs)}`);
       }

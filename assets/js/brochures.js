@@ -256,7 +256,7 @@
           '<h3 class="h3">' + esc(title) + '</h3>',
           '<p class="muted brochure-summary">' + esc(summary) + '</p>',
           '<div class="brochure-actions">',
-            '<button type="button" class="btn btn-accent" data-brochure-open="' + esc(doc.id) + '">' + esc(str(lang, 'viewBtn')) + '</button>',
+            '<a href="' + esc(doc.pdf) + '" class="btn btn-accent" data-brochure-open="' + esc(doc.id) + '">' + esc(str(lang, 'viewBtn')) + '</a>',
             '<a href="' + esc(doc.pdf) + '" download class="btn btn-outline" data-brochure-download="' + esc(doc.id) + '">' + esc(str(lang, 'downloadBtn')) + '</a>',
             '<a href="' + esc(standaloneHref) + '" class="brochure-ext-link mono" title="' + esc(metaLine) + '">' + esc(str(lang, 'standaloneBtn')) + ' →</a>',
           '</div>',

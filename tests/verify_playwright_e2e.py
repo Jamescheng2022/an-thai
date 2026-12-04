@@ -525,6 +525,12 @@ def run_tests():
                 assert shelf.locator(".brochure-card").count() >= 1, (
                     f"Published brochure card missing without JS on {pub_unit_page}"
                 )
+                primary_action = shelf.locator(".brochure-actions a.btn-accent[data-brochure-open]").first
+                assert primary_action.is_visible(), f"Primary View Brochure link missing without JS on {pub_unit_page}"
+                pdf_href = primary_action.get_attribute("href")
+                assert pdf_href and pdf_href.startswith("/assets/downloads/") and pdf_href.endswith(".pdf"), (
+                    f"Invalid no-JS View Brochure href on {pub_unit_page}: {pdf_href}"
+                )
             nojs_ctx.close()
 
             # 2) Steel heading hierarchy & consolidated workflow check

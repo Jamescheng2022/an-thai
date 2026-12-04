@@ -115,6 +115,63 @@ def start_server():
     return httpd, port
 
 
+def _extract_menu_hrefs(html):
+    """Parse real <a> href attributes inside #desktopServicesMenu, #mobileServicesPanel, and #mobileNav."""
+    from html.parser import HTMLParser
+
+    class MenuParser(HTMLParser):
+        VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+        def __init__(self):
+            super().__init__()
+            self.depth = {"desktop": 0, "panel": 0, "mobile": 0}
+            self.has = {"desktop": False, "panel": False, "mobile": False, "mob_btn": False, "nav_desktop": False}
+            self.hrefs = {"desktop": [], "panel": [], "mobile": []}
+
+        def handle_starttag(self, tag, attrs):
+            ad = dict(attrs)
+            tid = ad.get("id", "")
+            cls = ad.get("class", "").split()
+            if tag == "nav" and "nav-desktop" in cls:
+                self.has["nav_desktop"] = True
+            if tid == "mobileServicesBtn":
+                self.has["mob_btn"] = True
+            entered = []
+            if tid == "desktopServicesMenu":
+                self.has["desktop"] = True
+                entered.append("desktop")
+            if tid == "mobileServicesPanel":
+                self.has["panel"] = True
+                entered.append("panel")
+            if tid == "mobileNav":
+                self.has["mobile"] = True
+                entered.append("mobile")
+            if tag.lower() not in self.VOID_TAGS:
+                for k in ("desktop", "panel", "mobile"):
+                    if self.depth[k] > 0 or k in entered:
+                        self.depth[k] += 1
+            if tag == "a" and "href" in ad and ad["href"]:
+                for k in ("desktop", "panel", "mobile"):
+                    if self.depth[k] > 0:
+                        self.hrefs[k].append(ad["href"])
+
+        def handle_endtag(self, tag):
+            if tag.lower() in self.VOID_TAGS:
+                return
+            for k in ("desktop", "panel", "mobile"):
+                if self.depth[k] > 0:
+                    self.depth[k] -= 1
+
+    parser = MenuParser()
+    parser.feed(html)
+    return parser.has, parser.hrefs
+
+
+def _is_dc_href(href):
+    path = urlparse(href).path
+    return path == "data-centers.html" or path.endswith("/data-centers.html")
+
+
 def assert_static_release_surface():
     html_files = list(DIST.rglob("*.html"))
     assert html_files, "No HTML files found in dist/"
@@ -126,21 +183,18 @@ def assert_static_release_surface():
         assert '"aiCustomerService":false' in html, f"AI customer service must be disabled in {html_file}"
         for marker in AI_ASSET_MARKERS:
             assert marker not in html, f"Disabled AI asset still referenced in {html_file}: {marker}"
-        dc_anchor_re = re.compile(r'<a\b[^>]*\bhref=["\'](?:[^"\']*\/)?data-centers\.html(?:[?#][^"\']*)?["\']', re.I)
-        if '<nav class="nav-desktop"' in html:
-            m_desk = re.search(r'<div id="desktopServicesMenu"[^>]*>.*?</div>', html, re.S)
-            assert m_desk and dc_anchor_re.search(m_desk.group(0)), (
+        has, hrefs = _extract_menu_hrefs(html)
+        if has["nav_desktop"]:
+            assert has["desktop"] and any(_is_dc_href(h) for h in hrefs["desktop"]), (
                 f"desktopServicesMenu missing targeted data-centers.html anchor in {html_file}"
             )
-            m_mob = re.search(r'<div id="mobileServicesPanel"[^>]*>.*?</div>', html, re.S)
-            m_mnav = re.search(r'<nav id="mobileNav"[^>]*>.*?</nav>', html, re.S)
-            assert m_mnav, f"mobileNav missing alongside nav-desktop in {html_file}"
-            if m_mob:
-                assert dc_anchor_re.search(m_mob.group(0)), (
-                    f"mobileServicesPanel missing targeted data-centers.html anchor in {html_file}"
+            assert has["mobile"], f"mobileNav missing alongside nav-desktop in {html_file}"
+            if has["mob_btn"]:
+                assert has["panel"] and any(_is_dc_href(h) for h in hrefs["panel"]), (
+                    f"mobileServicesPanel missing or lacking targeted data-centers.html anchor in {html_file}"
                 )
             else:
-                assert dc_anchor_re.search(m_mnav.group(0)), (
+                assert any(_is_dc_href(h) for h in hrefs["mobile"]), (
                     f"mobileNav missing targeted data-centers.html anchor in {html_file}"
                 )
         public_emails = set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", html))

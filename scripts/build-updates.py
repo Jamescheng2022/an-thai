@@ -383,8 +383,8 @@ def render_updates_index(items, lang, shell):
         {
             '@type': 'BreadcrumbList',
             'itemListElement': [
-                {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE},
-                {'@type': 'ListItem', 'position': 2, 'name': 'Updates', 'item': canon},
+                {'@type': 'ListItem', 'position': 1, 'name': {'en': 'Home', 'zh': '首页', 'th': 'หน้าแรก'}[lang], 'item': BASE if lang == 'en' else f'{BASE}{lang}/'},
+                {'@type': 'ListItem', 'position': 2, 'name': {'en': 'Updates', 'zh': '技术动态', 'th': 'อัปเดต'}[lang], 'item': canon},
             ],
         },
     ]

@@ -285,7 +285,15 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
         <div class="footer-summary" data-i18n="footerBusinessSummary">{tr("footerBusinessSummary", "Engineering services, structural steel, industrial equipment and engineering project delivery.")}</div>
         <div class="footer-bottom">
           <span data-i18n="footerCopy">{tr("footerCopy", "© 2026 AN-THAI Engineering Company Limited")}</span>
-          <span class="mono">Bangkok, Thailand</span>
+          <span class="footer-meta-links">
+            <span data-i18n="footerOfficeAddr">{tr("footerOfficeAddr", "1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800, Thailand")}</span>
+            <span aria-hidden="true">·</span>
+            <a href="{prefix}/about.html#credentials" data-i18n="footerCredLink">{tr("footerCredLink", "COE 3201/68 · DBD 0105568029775")}</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://coe.or.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerCoeLink">{tr("footerCoeLink", "COE Portal")}</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://datawarehouse2.dbd.go.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerDbdLink">{tr("footerDbdLink", "DBD Portal")}</a>
+          </span>
         </div>
       </div>
     </footer>
@@ -326,6 +334,7 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
               <option value="02 Steel Structures & Procurement" data-i18n="fRoute2">{tr("fRoute2", "Steel Structures & Procurement")}</option>
               <option value="03 Cement & Mining Engineering" data-i18n="fRoute3">{tr("fRoute3", "Cement & Mining Engineering")}</option>
               <option value="04 Testing & Measurement Equipment" data-i18n="fRoute4">{tr("fRoute4", "Testing & Measurement Equipment")}</option>
+              <option value="Data Center Infrastructure" data-i18n="fRoute5">{tr("fRoute5", "Data Center Infrastructure")}</option>
             </select>
           </div>
           <div class="field"><label for="drawerLoc" data-i18n="fLoc">{tr("fLoc", "Project Location")}</label><input id="drawerLoc" type="text" data-i18n-ph="fLocPh" placeholder="{tr("fLocPh", "Rayong EEC / Bangkok / Port")}" /></div>

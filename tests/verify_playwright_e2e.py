@@ -481,13 +481,94 @@ def run_tests():
             assert pdf_ok, f"Brochure download failed: {dl_href}"
 
             page.set_viewport_size({"width": 390, "height": 844})
-            page.goto(f"{base_url}/index.html", wait_until="networkidle")
-            mobile_menu = page.locator("#mobileMenuBtn")
-            mobile_menu.click()
-            assert mobile_menu.get_attribute("aria-expanded") == "true"
-            page.locator("#mobileServicesBtn").click()
-            assert page.locator("#mobileServicesPanel").is_visible()
-            print("PASS: desktop services dropdown and mobile navigation remain functional.")
+            for nav_route in ("index.html", "zh/index.html", "th/index.html"):
+                page.goto(f"{base_url}/{nav_route}", wait_until="networkidle")
+                mobile_menu = page.locator("#mobileMenuBtn")
+                mobile_menu.click()
+                assert mobile_menu.get_attribute("aria-expanded") == "true", f"Mobile menu failed on {nav_route}"
+                page.locator("#mobileServicesBtn").click()
+                assert page.locator("#mobileServicesPanel").is_visible(), f"Mobile services panel failed on {nav_route}"
+                assert page.locator("#mobileServicesPanel a").count() == 5, f"Expected 5 mobile services on {nav_route}"
+            print("PASS: desktop services dropdown and EN/ZH/TH mobile navigation remain functional.")
+
+            # V1.2.1 Regression Checks:
+            # 1) SSR no-JS check: zero inactive chat markup & empty brochure hidden without JS
+            nojs_ctx = browser.new_context(java_script_enabled=False)
+            nojs_page = nojs_ctx.new_page()
+            for ssr_route in ("index.html", "steel-procurement.html", "testing-instruments.html", "zh/contact.html", "th/about.html", "cases/index.html", "insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html"):
+                nojs_page.goto(f"{base_url}/{ssr_route}", wait_until="domcontentloaded")
+                assert nojs_page.locator("#deskDrawer, .bottom-bar, #fieldUpdatesSection, [data-open-desk], .desk-btn").count() == 0, (
+                    f"SSR inactive chat markup leaked in {ssr_route}"
+                )
+            for empty_unit_page in ("steel-procurement.html", "testing-instruments.html"):
+                nojs_page.goto(f"{base_url}/{empty_unit_page}", wait_until="domcontentloaded")
+                assert not nojs_page.locator("[data-brochure-unit]").is_visible(), (
+                    f"Empty brochure shelf visible without JS on {empty_unit_page}"
+                )
+            for pub_unit_page in ("testing.html", "cement-mining-equipment.html"):
+                nojs_page.goto(f"{base_url}/{pub_unit_page}", wait_until="domcontentloaded")
+                assert nojs_page.locator("[data-brochure-unit] .brochure-card").count() >= 1, (
+                    f"Published brochure missing without JS on {pub_unit_page}"
+                )
+            nojs_ctx.close()
+
+            # 2) Steel heading hierarchy & consolidated workflow check
+            page.set_viewport_size({"width": 1440, "height": 900})
+            page.goto(f"{base_url}/steel-procurement.html", wait_until="networkidle")
+            steel_h2s = page.locator("main h2").all_inner_texts()
+            steel_h3s = page.locator("main h3").all_inner_texts()
+            for bad_h2 in ("Project Brief", "Manufacturing Route", "Production Quality", "Delivery", "How We Deliver", "Brochures & Catalogues"):
+                assert bad_h2 not in steel_h2s, f"Unexpected H2 {bad_h2!r} in steel-procurement.html: {steel_h2s}"
+            for expected_h3 in ("Project Brief", "Manufacturing Route", "Production Quality", "Delivery", "Choose Your Manufacturing Route"):
+                assert expected_h3 in steel_h3s, f"Missing expected H3 {expected_h3!r} in steel-procurement.html: {steel_h3s}"
+
+            # 3) Contact form 5 options across EN/ZH/TH + CTA prefill navigation check
+            expected_routes = [
+                "01 Testing & Engineering Services",
+                "02 Steel Structures & Procurement",
+                "03 Cement & Mining Engineering",
+                "04 Testing & Measurement Equipment",
+                "Data Center Infrastructure",
+            ]
+            for cpage in CONTACT_PAGES:
+                page.goto(f"{base_url}/{cpage}", wait_until="networkidle")
+                opts = page.locator("#cRoute option").evaluate_all("els => els.map(o => o.value)")
+                assert opts == expected_routes, f"Contact route options mismatch on {cpage}: {opts}"
+
+            for src_page, link_sel, expected_val in [
+                ("steel-procurement.html", "a[href*='contact.html?route=02']", "02 Steel Structures & Procurement"),
+                ("cement-mining-equipment.html", "a[href*='contact.html?route=03']", "03 Cement & Mining Engineering"),
+                ("testing-instruments.html", "a[href*='contact.html?route=04']", "04 Testing & Measurement Equipment"),
+                ("insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html", ".insight-cta a[href*='contact.html']", "02 Steel Structures & Procurement"),
+            ]:
+                page.goto(f"{base_url}/{src_page}", wait_until="networkidle")
+                page.locator(link_sel).first.click()
+                page.wait_for_url("**/contact.html*", timeout=10000)
+                page.wait_for_load_state("networkidle")
+                assert page.locator("#cRoute").input_value() == expected_val, (
+                    f"CTA prefill failed from {src_page}: expected {expected_val}, got {page.locator('#cRoute').input_value()}"
+                )
+
+            # 4) Footer verified Bangkok address & COE/DBD verification links across EN/ZH/TH & generated pages
+            for fpage in ("index.html", "zh/index.html", "th/index.html", "cases/index.html", "updates/index.html", "insights/index.html"):
+                page.goto(f"{base_url}/{fpage}", wait_until="networkidle")
+                ft = page.locator("footer.site-footer").inner_text()
+                assert "1339" in ft and "10800" in ft, f"Missing Bangkok office address in footer on {fpage}"
+                assert "3201/68" in ft and "0105568029775" in ft, f"Missing COE/DBD IDs in footer on {fpage}"
+                assert page.locator('footer.site-footer a[href*="coe.or.th"]').count() >= 1, f"Missing coe.or.th link on {fpage}"
+                assert page.locator('footer.site-footer a[href*="datawarehouse2.dbd.go.th"]').count() >= 1, f"Missing DBD link on {fpage}"
+                assert page.locator('footer.site-footer a[href*="about.html#credentials"]').count() >= 1, f"Missing about#credentials link on {fpage}"
+
+            # 5) Check vercel.json redirects & 49-URL sitemap integrity
+            vercel_cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+            redir_map = {r["source"]: r["destination"] for r in vercel_cfg.get("redirects", []) if r.get("statusCode") == 301}
+            assert redir_map.get("/powder-equipment.html") == "/cement-mining-equipment.html"
+            assert redir_map.get("/zh/powder-equipment.html") == "/zh/cement-mining-equipment.html"
+            assert redir_map.get("/th/powder-equipment.html") == "/th/cement-mining-equipment.html"
+            assert redir_map.get("/equipment.html") == "/cement-mining-equipment.html"
+            sitemap_locs = re.findall(r"<loc>([^<]+)</loc>", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
+            assert len(sitemap_locs) == 49, f"Expected 49 sitemap URLs, got {len(sitemap_locs)}"
+            print("PASS: V1.2.1 SSR/no-JS, steel outline, 5-route prefill, footer credentials, redirects & sitemap checks passed.")
 
             check_credentials_locales(page, base_url)
             page.unroute("**/api/sr-bridge*")

@@ -73,6 +73,52 @@ require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/
 // Reconcile full dist/sitemap.xml, dist/llms.txt, and client CTA slug allowlist cleanly
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/finalize-seo.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
 
+const brochuresCfg = JSON.parse(fs.readFileSync(path.join(root, 'assets/data/brochures.json'), 'utf8'));
+const publishedBrochureUnits = new Set(
+  (brochuresCfg.brochures || [])
+    .filter((b) => b && b.published === true && typeof b.unit === 'string' && b.unit.trim())
+    .map((b) => b.unit.trim())
+);
+
+function stripBalancedElements(html, tagName, openPredicate) {
+  const openTagRe = new RegExp(`<${tagName}\\b[^>]*>`, 'gi');
+  const tokenRe = new RegExp(`<(\/?)${tagName}(?=[\\s/>])[^>]*>`, 'gi');
+  let result = '';
+  let cursor = 0;
+  openTagRe.lastIndex = 0;
+  let match;
+  while ((match = openTagRe.exec(html)) !== null) {
+    if (match.index < cursor) continue;
+    const openTag = match[0];
+    if (!openPredicate(openTag)) continue;
+    result += html.slice(cursor, match.index);
+    if (/\/>\s*$/.test(openTag)) {
+      cursor = match.index + openTag.length;
+      openTagRe.lastIndex = cursor;
+      continue;
+    }
+    tokenRe.lastIndex = match.index + openTag.length;
+    let depth = 1;
+    let tok;
+    let endIdx = match.index + openTag.length;
+    while ((tok = tokenRe.exec(html)) !== null) {
+      if (tok[1] === '/') depth -= 1;
+      else if (!/\/>\s*$/.test(tok[0])) depth += 1;
+      if (depth === 0) {
+        endIdx = tok.index + tok[0].length;
+        break;
+      }
+    }
+    if (depth !== 0) {
+      throw new Error(`Unbalanced <${tagName}> while stripping public release surface`);
+    }
+    while (html[endIdx] === '\r' || html[endIdx] === '\n') endIdx += 1;
+    cursor = endIdx;
+    openTagRe.lastIndex = cursor;
+  }
+  return result + html.slice(cursor);
+}
+
 // One release switch controls optional customer-facing product surfaces.
 // Keep the implementation and backend intact so the AI desk can be re-enabled later.
 function applyReleaseFeatures(dir) {
@@ -96,13 +142,82 @@ function applyReleaseFeatures(dir) {
     // Projects are not ready for public navigation. Keep route and source intact.
     // Remove legacy entry points from all generated/localized/article pages.
     html = html.replace(/<a\b[^>]*\bdata-i18n=["']navCases["'][^>]*>[\s\S]*?<\/a>\s*/gi, '');
+    // Strip empty unit brochure shelves so pages without published PDFs show zero placeholders without JS.
+    html = stripBalancedElements(html, 'section', (tag) => {
+      if (!/\bclass=["'][^"']*\bbrochure-shelf\b/i.test(tag)) return false;
+      const m = /\bdata-brochure-unit=["']([^"']+)["']/i.exec(tag);
+      return Boolean(m && !publishedBrochureUnits.has(m[1]));
+    });
     if (features.aiCustomerService !== true) {
       for (const pattern of aiScriptTags) html = html.replace(pattern, '');
+      html = stripBalancedElements(html, 'div', (tag) => (
+        /\bid=["']deskDrawer["']/i.test(tag) ||
+        /\bclass=["'][^"']*\bbottom-bar\b/i.test(tag) ||
+        /\bclass=["'][^"']*\bdesk-btn\b/i.test(tag) ||
+        /\bdata-open-desk\b/i.test(tag)
+      ));
+      html = stripBalancedElements(html, 'section', (tag) => (
+        /\bid=["']fieldUpdatesSection["']/i.test(tag) ||
+        /\bclass=["'][^"']*\bdesk-btn\b/i.test(tag)
+      ));
+      html = stripBalancedElements(html, 'button', (tag) => (
+        /\bdata-open-desk\b/i.test(tag) || /\bclass=["'][^"']*\bdesk-btn\b/i.test(tag)
+      ));
+      html = stripBalancedElements(html, 'a', (tag) => (
+        /\bdata-open-desk\b/i.test(tag) || /\bclass=["'][^"']*\bdesk-btn\b/i.test(tag)
+      ));
     }
     fs.writeFileSync(file, html);
   }
 }
 applyReleaseFeatures(output);
+
+function verifyPublicParity(dir) {
+  const legacyOrRedirectPages = new Set([
+    'powder-equipment.html', 'zh/powder-equipment.html', 'th/powder-equipment.html',
+    'services.html', 'zh/services.html', 'th/services.html',
+    'equipment.html', 'zh/equipment.html', 'th/equipment.html',
+    'portfolio.html', 'zh/portfolio.html', 'th/portfolio.html',
+  ]);
+  for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      verifyPublicParity(file);
+      continue;
+    }
+    if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+    const rel = path.relative(output, file).replace(/\\/g, '/');
+    if (rel.startsWith('studio/') || rel.startsWith('_qa/')) continue;
+    const html = fs.readFileSync(file, 'utf8');
+    if (features.aiCustomerService !== true) {
+      for (const marker of ['id="deskDrawer"', 'class="bottom-bar"', 'id="fieldUpdatesSection"', 'data-open-desk']) {
+        if (html.includes(marker)) throw new Error(`Inactive chat UI marker ${marker} leaked into ${rel}`);
+      }
+    }
+    if (!rel.endsWith('powder-equipment.html')) {
+      for (const reqText of ['1339', '10800', '3201/68', '0105568029775', 'about.html#credentials', 'https://coe.or.th/', 'https://datawarehouse2.dbd.go.th/']) {
+        if (!html.includes(reqText)) throw new Error(`Footer parity check failed (${reqText}) on ${rel}`);
+      }
+    }
+    if (!legacyOrRedirectPages.has(rel) && !rel.endsWith('404.html')) {
+      const menuMatches = html.match(/id="desktopServicesMenu"[\s\S]*?<\/div>/);
+      if (!menuMatches || (menuMatches[0].match(/role="menuitem"/g) || []).length !== 5) {
+        throw new Error(`Header desktop Services dropdown must have 5 items on ${rel}`);
+      }
+      const mobMatches = html.match(/id="mobileServicesPanel"[\s\S]*?<\/div>/);
+      if (!mobMatches || (mobMatches[0].match(/<a\b/g) || []).length !== 5) {
+        throw new Error(`Header mobile Services panel must have 5 items on ${rel}`);
+      }
+    }
+    if (rel === 'contact.html' || rel === 'zh/contact.html' || rel === 'th/contact.html') {
+      const cRouteMatch = /<select\b[^>]*\bid=["']cRoute["'][^>]*>([\s\S]*?)<\/select>/i.exec(html);
+      if (!cRouteMatch || (cRouteMatch[1].match(/<option\b/gi) || []).length !== 5) {
+        throw new Error(`Contact form #cRoute must expose 5 business units on ${rel}`);
+      }
+    }
+  }
+}
+verifyPublicParity(output);
 
 require('./inject-analytics.cjs')(output);
 require('./check-themes.cjs');

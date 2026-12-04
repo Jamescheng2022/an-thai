@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0",
+  "terms": [
+    {
+      "id": "slt-astm-d1143",
+      "term": "Static Load Testing (ASTM D1143)",
+      "unit": "testing",
+      "definition": "Maintained-load hydraulic jack verification using reaction piles or kentledge to measure pile head settlement vs. applied compression load beneath heavy industrial and data center slabs."
+    },
+    {
+      "id": "pda-astm-d4945",
+      "term": "High-Strain Dynamic Testing / PDA & CAPWAP (ASTM D4945)",
+      "unit": "testing",
+      "definition": "Impact-induced strain and acceleration wave measurement analyzed by signal matching to evaluate mobilized shaft friction, end bearing, and driving stresses."
+    },
+    {
+      "id": "csl-astm-d6760",
+      "term": "Cross-Hole Sonic Logging (ASTM D6760)",
+      "unit": "testing",
+      "definition": "Ultrasonic pulse transit time and energy attenuation logging across water-filled access tubes embedded in deep bored piles and diaphragm wall panels."
+    },
+    {
+      "id": "pit-astm-d5882",
+      "term": "Low-Strain Pile Integrity Testing (ASTM D5882)",
+      "unit": "testing",
+      "definition": "Hand-held hammer sonic-echo reflection screening to detect major shaft cross-section reductions, soil inclusions, or early concrete discontinuities."
+    },
+    {
+      "id": "thai-coe-3201-68",
+      "term": "Thailand COE 3201/68 & Thai PE Adaptation",
+      "unit": "testing",
+      "definition": "Licensed juristic civil engineering practice registration enabling adaptation of foreign AISC, Eurocode, or GB structural calculations and Or.1 documentation into Thai EIT compliant submissions."
+    },
+    {
+      "id": "en-10204-3-1",
+      "term": "EN 10204 3.1 Mill Test Certificate",
+      "unit": "steel",
+      "definition": "Manufacturer-certified inspection document recording actual chemical composition and mechanical test results tied by heat number to structural plates, sections, and fasteners."
+    },
+    {
+      "id": "bwi-comminution",
+      "term": "Bond Work Index (BWI) & Abrasion Index (Ai)",
+      "unit": "powder",
+      "definition": "Standardized ore/clinker grindability and wear-rate inputs required to size vertical roller mills, ball mills, roller presses, classifiers, and liner metallurgy accurately."
+    },
+    {
+      "id": "daq-sensor-calibration",
+      "term": "Field DAQ & Transducer Calibration",
+      "unit": "instruments",
+      "definition": "Matched in-line load cells, LVDT displacement datums, strain transducers, accelerometers, and multichannel loggers with current metrology calibration certificates."
+    }
+  ]
+}

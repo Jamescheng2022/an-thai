@@ -224,6 +224,10 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
               <span data-i18n="svcMenu4">{tr("svcMenu4", "Testing & Measurement Equipment")}</span>
               <span class="nav-drop-sub">/testing-instruments.html</span>
             </a>
+            <a href="{prefix}/data-centers.html" role="menuitem" data-page-id="data-centers">
+              <span data-i18n="svcMenu5">{tr("svcMenu5", "Data Center Infrastructure")}</span>
+              <span class="nav-drop-sub">/data-centers.html</span>
+            </a>
           </div>
         </div>
         <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
@@ -251,6 +255,7 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
         <a href="{prefix}/steel-procurement.html" data-page-id="steel" data-i18n="svcMenu2">{tr("svcMenu2", "Steel Structures & Procurement")}</a>
         <a href="{prefix}/cement-mining-equipment.html" data-page-id="powder" data-i18n="svcMenu3">{tr("svcMenu3", "Cement & Mining Engineering")}</a>
         <a href="{prefix}/testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">{tr("svcMenu4", "Testing & Measurement Equipment")}</a>
+        <a href="{prefix}/data-centers.html" data-page-id="data-centers" data-i18n="svcMenu5">{tr("svcMenu5", "Data Center Infrastructure")}</a>
       </div>
       <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
       <a href="{prefix}/about.html" data-page-id="about" data-i18n="navAbout">{tr("navAbout", "About")}</a>

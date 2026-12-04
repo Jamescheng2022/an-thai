@@ -47,6 +47,11 @@ with tempfile.TemporaryDirectory(prefix='.insights-check-', dir=root) as tempora
                              (fixture/'dist/insights.html').read_text(encoding='utf-8'))
     assert '<picture>' in pit_html and 'pit-report-review-scope-mobile.svg' in pit_html
     assert 'https://store.astm.org/d5882-16.html' in pit_html
+    assert '/insights/' in pit_html
+    assert 'data-track="content_cta_click"' in pit_html
+    assert 'data-track-slug="pile-integrity-test-report-review-checklist"' in pit_html
+    assert 'data-track-unit="testing"' in pit_html
+    assert 'data-track-target="engineering"' in pit_html
     assert 'href="/contact.html?type=engineering#enquiry-form"' in pit_html
     assert 'Discuss a Pile-Test Report Review' in pit_html
     for invalid_url in ['http://example.com/standard', 'javascript:alert(1)', 'https://example.com/has space']:

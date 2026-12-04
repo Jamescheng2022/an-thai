@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "siteUrl": "https://an-thai.com",
+  "company": {
+    "legalName": "AN-THAI Engineering Company Limited",
+    "shortName": "AN-THAI Engineering",
+    "dbdRegistrationNo": "0105568029775",
+    "dbdRegistrationDate": "2025-02-06",
+    "registeredCapitalThb": 5000000,
+    "coeLicenseNo": "3201/68",
+    "coeValidFrom": "2025-05-13",
+    "coeValidTo": "2028-05-12",
+    "address": "1168/16 Moo 1, Soi Sukhumvit 109 (Santikham), Samrong Nuea, Mueang Samut Prakan 10270, Thailand",
+    "phone": "+66 90 292 1749",
+    "email": "info@an-thai.com",
+    "lineHandle": "p0_XsfILmH",
+    "wechatId": "James2021"
+  },
+  "analytics": {
+    "ga4MeasurementId": "G-Q8L5G34Q0E"
+  },
+  "verticals": [
+    { "key": "testing", "path": "/testing.html", "label": "01 Testing & Engineering" },
+    { "key": "steel", "path": "/steel-procurement.html", "label": "02 Steel Structures" },
+    { "key": "powder", "path": "/cement-mining-equipment.html", "label": "03 Cement & Mining" },
+    { "key": "instruments", "path": "/testing-instruments.html", "label": "04 Testing Equipment" },
+    { "key": "data-center", "path": "/data-centers.html", "label": "Data Centers" }
+  ],
+  "publicRoutes": {
+    "insightsIndex": "/insights/",
+    "updatesIndex": "/updates/",
+    "brochuresIndex": "/brochures.html",
+    "casesIndex": "/cases/"
+  },
+  "seoRules": {
+    "maxMetaDescriptionChars": 160,
+    "excludeFromDist": ["content"],
+    "publishRequires": {
+      "status": "published",
+      "verified": true
+    }
+  }
+}

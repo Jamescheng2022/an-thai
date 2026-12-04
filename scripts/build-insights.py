@@ -18,7 +18,7 @@ CTA_LABELS = {
     'th': 'อ่านบทความ'
 }
 
-CTA_ROUTES = {'engineering', 'steel', 'powder', 'instruments'}
+CTA_ROUTES = {'engineering', 'steel', 'powder', 'instruments', 'data-center'}
 
 def valid_https_reference(raw):
     if not isinstance(raw, str) or not raw.startswith('https://'):
@@ -170,7 +170,7 @@ def render(a, articles, shell):
          'mainEntityOfPage':url, 'inLanguage':'en'},
         {'@type':'BreadcrumbList', 'itemListElement':[
             {'@type':'ListItem', 'position':1, 'name':'Home', 'item':BASE},
-            {'@type':'ListItem', 'position':2, 'name':'Insights', 'item':BASE+'insights.html'},
+            {'@type':'ListItem', 'position':2, 'name':'Insights', 'item':BASE+'insights/'},
             {'@type':'ListItem', 'position':3, 'name':a['title'], 'item':url}]}]
     faq = a.get('faq', [])
     if faq:
@@ -216,10 +216,18 @@ def render(a, articles, shell):
     related_html = '<ul class="insight-related-list">'+related_html+'</ul>' if related else '<p><a class="arrow-link" href="/insights.html">Browse all Insights <span>→</span></a></p>'
     caption = e(a.get('image_caption') or a['image_alt'])
     route = a.get('cta_route')
-    cta_href = '/contact.html?type=' + route + '#enquiry-form' if route in CTA_ROUTES else '/contact.html'
+    if route == 'data-center':
+        cta_href = '/contact.html?type=data-center&ref=data-center#enquiry-form'
+    elif route in CTA_ROUTES:
+        cta_href = '/contact.html?type=' + route + '#enquiry-form'
+    else:
+        cta_href = '/contact.html'
     cta_label = a.get('cta_label') or 'Contact AN-THAI'
     cta_note = a.get('cta_note') or 'Connect with AN-THAI to discuss the relevant project scope and requirements.'
+    primary_unit = derive_units(a).split()[0] if derive_units(a) else 'testing'
+    cta_target_key = 'data-centers' if route == 'data-center' else (route or 'contact')
     values = {'title':e(a['title']), 'author':e(a['author']), 'date':e(a['date']),
+        'slug':e(a['slug'], quote=True), 'unit':e(primary_unit, quote=True), 'cta_target_key':e(cta_target_key, quote=True),
         'cta_href':e(cta_href, quote=True), 'cta_label':e(cta_label), 'cta_note':e(cta_note),
         'image':e('/'+a['image']), 'image_alt':e(a['image_alt']), 'image_caption':caption,
         'width':str(a['image_width']), 'height':str(a['image_height']),
@@ -273,6 +281,7 @@ def derive_units(a):
         'steel': 'steel',
         'powder': 'powder',
         'instruments': 'instruments',
+        'data-center': 'data-center',
     }.get(route, 'testing')
 
 
@@ -314,9 +323,9 @@ def build_latest_home_cards(articles, lang='en'):
     }
     cta = cta_map.get(lang, 'Read Article →')
     unit_labels = {
-        'en': {'testing': '01 Testing & Engineering', 'steel': '02 Steel Structures', 'powder': '03 Cement & Mining', 'instruments': '04 Testing Equipment'},
-        'zh': {'testing': '01 检测与工程', 'steel': '02 钢结构', 'powder': '03 水泥与矿山', 'instruments': '04 检测设备'},
-        'th': {'testing': '01 ทดสอบและวิศวกรรม', 'steel': '02 โครงสร้างเหล็ก', 'powder': '03 ปูนซีเมนต์และเหมือง', 'instruments': '04 เครื่องมือทดสอบ'},
+        'en': {'testing': '01 Testing & Engineering', 'steel': '02 Steel Structures', 'powder': '03 Cement & Mining', 'instruments': '04 Testing Equipment', 'data-center': 'Data Centers'},
+        'zh': {'testing': '01 检测与工程', 'steel': '02 钢结构', 'powder': '03 水泥与矿山', 'instruments': '04 检测设备', 'data-center': '数据中心'},
+        'th': {'testing': '01 ทดสอบและวิศวกรรม', 'steel': '02 โครงสร้างเหล็ก', 'powder': '03 ปูนซีเมนต์และเหมือง', 'instruments': '04 เครื่องมือทดสอบ', 'data-center': 'ดาต้าเซ็นเตอร์'},
     }.get(lang, {})
     copy_suffix = '' if lang == 'en' else f'_{lang}'
     cards = []
@@ -368,13 +377,33 @@ def _localize_insights_subdir(base_html, lang, i18n):
     out = re.sub(r'<meta property="og:url" content="[^"]*"\s*/?>', f'<meta property="og:url" content="{canon}" />', out, count=1)
     out = out.replace('../assets/', '/assets/').replace('./assets/', '/assets/')
     if lang != 'en':
-        for slug in ['index', 'testing', 'steel-procurement', 'cement-mining-equipment', 'powder-equipment', 'testing-instruments', 'about', 'contact']:
+        for slug in ['index', 'testing', 'data-centers', 'steel-procurement', 'cement-mining-equipment', 'powder-equipment', 'testing-instruments', 'brochures', 'about', 'contact']:
             out = out.replace(f'href="../{slug}.html', f'href="/{lang}/{slug}.html')
             out = out.replace(f'href="/{slug}.html', f'href="/{lang}/{slug}.html')
+        out = out.replace('href="../updates/index.html"', f'href="/{lang}/updates/index.html"')
+        out = out.replace('href="/updates/index.html"', f'href="/{lang}/updates/index.html"')
         out = out.replace('href="../cases/index.html"', f'href="/{lang}/cases/index.html"')
         out = out.replace('href="../insights/index.html"', f'href="/{lang}/insights/index.html"')
         out = out.replace('href="/cases/index.html"', f'href="/{lang}/cases/index.html"')
         out = out.replace('href="/insights/index.html"', f'href="/{lang}/insights/index.html"')
+
+        loc_meta = {
+            'zh': {
+                'title': '工程技术洞察 | 安泰工程 AN-THAI Engineering',
+                'desc': '安泰工程实用技术洞察：泰国桩基检测、数据中心基础设施、钢结构采购合规、水泥矿山粉磨与检测仪器选型指南。',
+            },
+            'th': {
+                'title': 'บทความและข้อมูลเชิงลึกทางวิศวกรรม | AN-THAI Engineering',
+                'desc': 'คู่มือวิศวกรรมภาคปฏิบัติจาก AN-THAI: การทดสอบเสาเข็ม ดาต้าเซ็นเตอร์ การจัดหาเหล็กโครงสร้าง เครื่องจักรซีเมนต์-เหมือง และเครื่องมือทดสอบ',
+            },
+        }.get(lang)
+        if loc_meta:
+            out = re.sub(r'<title>.*?</title>', lambda _: f'<title>{e(loc_meta["title"])}</title>', out, count=1)
+            out = re.sub(r'<meta name="description" content="[^"]*"\s*/?>', f'<meta name="description" content="{e(loc_meta["desc"], quote=True)}" />', out, count=1)
+            out = re.sub(r'<meta property="og:title" content="[^"]*"\s*/?>', f'<meta property="og:title" content="{e(loc_meta["title"], quote=True)}" />', out, count=1)
+            out = re.sub(r'<meta property="og:description" content="[^"]*"\s*/?>', f'<meta property="og:description" content="{e(loc_meta["desc"], quote=True)}" />', out, count=1)
+            out = re.sub(r'<meta name="twitter:title" content="[^"]*"\s*/?>', f'<meta name="twitter:title" content="{e(loc_meta["title"], quote=True)}" />', out, count=1)
+            out = re.sub(r'<meta name="twitter:description" content="[^"]*"\s*/?>', f'<meta name="twitter:description" content="{e(loc_meta["desc"], quote=True)}" />', out, count=1)
     else:
         out = out.replace('href="../', 'href="/')
 
@@ -407,7 +436,7 @@ def generate():
     root_insights.mkdir(exist_ok=True)
     shell = (dist/'insights.html').read_text(encoding='utf-8') if (dist/'insights.html').is_file() else (ROOT/'insights.html').read_text(encoding='utf-8')
     sitemap = (dist/'sitemap.xml').read_text(encoding='utf-8') if (dist/'sitemap.xml').is_file() else (ROOT/'sitemap.xml').read_text(encoding='utf-8')
-    llms = ((dist/'llms.txt').read_text(encoding='utf-8') if (dist/'llms.txt').is_file() else (ROOT/'llms.txt').read_text(encoding='utf-8'))+'\n## Insights\n\n- '+BASE+'insights.html\n'
+    llms = ((dist/'llms.txt').read_text(encoding='utf-8') if (dist/'llms.txt').is_file() else (ROOT/'llms.txt').read_text(encoding='utf-8'))+'\n## Insights\n\n- '+BASE+'insights/\n'
     for a in articles:
         rendered = render(a, articles, shell)
         (target/(a['slug']+'.html')).write_text(rendered, encoding='utf-8')

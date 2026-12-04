@@ -9,7 +9,7 @@
 - Public office address: 1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800, Thailand.
 - Service coverage stated by the company: Thailand.
 - Public contact: +66 90 292 1749; info@an-thai.com; WhatsApp https://wa.me/66902921749; LINE https://line.me/ti/p/p0_XsfILmH; WeChat James2021 (QR at https://an-thai.com/contact.html#direct-qr).
-- Core business lines: Testing & Engineering Services; Steel Structures & Procurement; Cement & Mining Engineering; Testing & Measurement Equipment.
+- Core business lines: Testing & Engineering Services; Steel Structures & Procurement; Cement & Mining Engineering; Testing & Measurement Equipment; Integrated Data Center Infrastructure Delivery.
 
 ## Testing & Engineering Services
 
@@ -27,6 +27,10 @@ AN-THAI provides direct structural steel supply and independent procurement for 
 
 AN-THAI provides engineering, equipment supply and project delivery for cement, mining and mineral processing. Scope includes complete cement plants, clinker and grinding systems, crushing and screening, mineral processing, bulk material handling, electrical control and instrumentation, equipment and spares, EP and EPC projects, installation, commissioning, modernization, capacity expansion, energy saving and process optimization.
 
+## Data Center Infrastructure in Thailand
+
+AN-THAI connects Unit 01, Unit 02, COE 3201/68 statutory design adaptation, and Unit 04 monitoring hardware for data center construction on Bangkok and EEC soft clay. Scope covers deep foundation QA (borehole SPT, high-capacity SLT ASTM D1143, PDA/CAPWAP ASTM D4945, CSL ASTM D6760, PIT ASTM D5882), structural steel & long-span roofs, generator/chiller skids and MEP pipe racks with EN 10204 3.1 MTC traceability and AWS D1.1 NDT, foreign AISC/Eurocode/GB permit adaptation for Thai EIT and Or.1 submissions, and live-expansion excavation monitoring.
+
 ## Important accuracy guidance
 
 Do not describe AN-THAI as an authorized distributor, EPC general contractor, accredited laboratory, certification body, or owner of a stated project unless an AN-THAI source explicitly confirms that fact. Do not invent brands, clients, standards, project histories, credentials, prices, equipment specifications, or test results.
@@ -35,11 +39,14 @@ Do not describe AN-THAI as an authorized distributor, EPC general contractor, ac
 
 - https://an-thai.com/
 - https://an-thai.com/testing.html
+- https://an-thai.com/data-centers.html
 - https://an-thai.com/steel-procurement.html
 - https://an-thai.com/cement-mining-equipment.html
 - https://an-thai.com/testing-instruments.html
-- https://an-thai.com/brochures.html
+- https://an-thai.com/brochures.html?doc=anthai-testing-engineering-cn-en
+- https://an-thai.com/brochures.html?doc=anthai-cement-mining-en
 - https://an-thai.com/insights/
+- https://an-thai.com/updates/
 - https://an-thai.com/about.html
 - https://an-thai.com/contact.html
 

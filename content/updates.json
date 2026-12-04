@@ -2,6 +2,150 @@
   "schemaVersion": "1.0",
   "items": [
     {
+      "id": "UPD-202612-01",
+      "slug": "thailand-data-center-engineering-steel-support-launched",
+      "status": "published",
+      "verified": true,
+      "date": "2026-12-04",
+      "location": "Bangkok & EEC",
+      "category": "Data Centers",
+      "cta_route": "data-center",
+      "unit": "data-center",
+      "cta_label": "Discuss Data Center Scope",
+      "cta_note": "Share site soil data, foreign AISC/Eurocode/GB design basis, or structural steel BOQ for Bangkok & EEC coordination.",
+      "title": "Integrated Data Center Engineering, Foundation QA & Structural Steel Guide Published",
+      "summary": "AN-THAI now publishes unified Bangkok & EEC data center scope covering soft-clay pile QA (SLT/PDA/CSL), Thai COE 3201/68 permits, and EN 10204 3.1 steel.",
+      "body": [
+        "Data center projects across Bangkok and the Eastern Economic Corridor (EEC) require tight synchronization between deep soft-clay pile verification, statutory Thai building-permit adaptation, and long-span structural steel or MEP skid deliveries.",
+        "Our new Data Centers engineering page and technical buyer checklist document AN-THAI's verified scope across Unit 01 foundation QA (borehole SPT, high-capacity ASTM D1143 static load testing, ASTM D4945 PDA/CAPWAP, ASTM D6760 CSL, ASTM D5882 PIT), Thai COE 3201/68 Or.1 design adaptation, EN 10204 3.1 structural steel supply, and live-expansion excavation monitoring."
+      ],
+      "evidence": [
+        { "label": "Data Center Infrastructure Service Page", "url": "/data-centers.html" },
+        { "label": "Data Center Substructure QA & Steel Checklist", "url": "/insights/data-center-foundation-geotechnical-structural-steel-thailand-checklist.html" },
+        { "label": "AN-THAI Testing & Inspection Brochure (PDF)", "url": "/brochures.html?doc=anthai-testing-engineering-cn-en" }
+      ],
+      "translations": {
+        "zh": {
+          "reviewed": true,
+          "title": "发布泰国数据中心地基 QA、PE 许可转换与钢结构综合指南",
+          "summary": "安泰发布曼谷及 EEC 数据中心专题，涵盖软土桩基检测（SLT/PDA/CSL）、泰国 COE 3201/68 报建适配与 EN 10204 3.1 钢结构。"
+        },
+        "th": {
+          "reviewed": true,
+          "title": "เผยแพร่แนวทางวิศวกรรมดาต้าเซ็นเตอร์ การทดสอบเสาเข็ม และเหล็กโครงสร้างในไทย",
+          "summary": "AN-THAI เปิดตัวหน้าบริการดาต้าเซ็นเตอร์สำหรับกรุงเทพฯ และ EEC ครอบคลุมงานเสาเข็ม (SLT/PDA/CSL) ใบอนุญาต COE 3201/68 และเหล็ก EN 10204 3.1"
+        }
+      }
+    },
+    {
+      "id": "UPD-202612-02",
+      "slug": "cement-mining-engineering-brochure-and-grinding-rfq-guide-released",
+      "status": "published",
+      "verified": true,
+      "date": "2026-12-04",
+      "location": "Regional / ASEAN",
+      "category": "Cement & Mining",
+      "cta_route": "powder",
+      "unit": "powder",
+      "cta_label": "Submit Grinding or Plant Process Data",
+      "cta_note": "Provide feed assay, Bond Work Index, wet-season moisture, target fineness, and power conditions for scoped equipment or EP/EPC proposals.",
+      "title": "Cement & Mining Brochure & Grinding Circuit Process RFQ Checklist Released",
+      "summary": "Read the 9-page Cement & Mining Brochure online alongside our new process-data checklist covering BWI, drying, VRM/ball mills, and dedusting.",
+      "body": [
+        "AN-THAI has published the interactive 9-page AN-THAI Cement & Mining Engineering Brochure covering crushing & mineral processing, cement grinding circuits, long-distance overland belt conveyors, modular conveyor galleries, industrial steelwork, and spare parts.",
+        "Alongside the PDF viewer release, our technical desk published a detailed grinding RFQ checklist specifying the feed Bond Work Index (BWI), Abrasion Index (Ai), monsoon moisture bounds, ASTM C204 Blaine fineness targets, and baghouse/MV interface parameters needed for accurate plant sizing."
+      ],
+      "evidence": [
+        { "label": "AN-THAI Cement & Mining Brochure (Online Viewer)", "url": "/brochures.html?doc=anthai-cement-mining-en" },
+        { "label": "Cement & Mining Engineering Unit Page", "url": "/cement-mining-equipment.html" },
+        { "label": "Grinding Circuit Process Data RFQ Checklist", "url": "/insights/cement-mining-grinding-circuit-process-data-rfq-checklist.html" }
+      ],
+      "translations": {
+        "zh": {
+          "reviewed": true,
+          "title": "上线水泥与矿山工程宣传册及粉磨工艺 RFQ 参数核查指南",
+          "summary": "现已支持在线阅读 9 页安泰水泥与矿山宣传册，并同步发布涵盖 BWI 功指数、湿季水分与 VRM/球磨选型的询盘核查表。"
+        },
+        "th": {
+          "reviewed": true,
+          "title": "เผยแพร่โบรชัวร์วิศวกรรมปูนซีเมนต์-เหมืองแร่ และคู่มือข้อมูล RFQ ระบบบด",
+          "summary": "อ่านโบรชัวร์ AN-THAI Cement & Mining 9 หน้าแบบออนไลน์ พร้อมรายการข้อมูล Bond Work Index ความชื้น และเกณฑ์เลือกเครื่องบด"
+        }
+      }
+    },
+    {
+      "id": "UPD-202612-03",
+      "slug": "structural-steel-en-10204-3-1-buyer-hold-points-published",
+      "status": "published",
+      "verified": true,
+      "date": "2026-12-04",
+      "location": "Thailand & ASEAN Imports",
+      "category": "Steel Structures",
+      "cta_route": "steel",
+      "unit": "steel",
+      "cta_label": "Send Your Structural Steel Package",
+      "cta_note": "Share IFC structural drawings, BOQ schedule, and coating/HDG specs for direct supply or independent buyer-side factory QA.",
+      "title": "Buyer-Side Structural Steel EN 10204 3.1 & AWS D1.1 Verification Checklist Published",
+      "summary": "Four-gate procurement guide released covering IFC lock, heat-number traceability, cross-code ASTM/EN/GB checks, AWS D1.1 NDT, and container packing.",
+      "body": [
+        "Whether executing direct structural steel supply or acting strictly on the buyer side under independent procurement agreements, traceable mill documentation prevents site rejection after export shipping.",
+        "Our technical guide details heat-number transfer against EN 10204 3.1 certificates, carbon equivalent (CEV) and thickness checks on cross-code substitutions (ASTM A36/A572 vs. EN S275/S355 vs. GB Q235B/Q355B), ASTM F3125 bolt-lot segregation, AWS D1.1 shop NDT hold points, and erection-bay export packing."
+      ],
+      "evidence": [
+        { "label": "Structural Steel Export Procurement Checklist", "url": "/insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html" },
+        { "label": "Steel Structures & Procurement Service Page", "url": "/steel-procurement.html" },
+        { "label": "ASTM A572/A572M-21e01 Reference", "url": "https://store.astm.org/a0572_a0572m-21e01.html" }
+      ],
+      "translations": {
+        "zh": {
+          "reviewed": true,
+          "title": "发布买方视角钢结构 EN 10204 3.1 溯源与 AWS D1.1 检验清单",
+          "summary": "公开四阶段出口采购控制指南：IFC 锁定、炉批号溯源、ASTM/EN/GB 替代核验、AWS D1.1 无损检测与分批装箱。"
+        },
+        "th": {
+          "reviewed": true,
+          "title": "เผยแพร่คู่มือตรวจสอบเหล็กโครงสร้าง EN 10204 3.1 และ AWS D1.1 สำหรับผู้ซื้อ",
+          "summary": "แนวทางตรวจสอบ 4 ขั้นตอนสำหรับการจัดหาเหล็กส่งออก ครอบคลุมการล็อกแบบ IFC เอกสาร EN 10204 3.1 และ NDT ตาม AWS D1.1"
+        }
+      }
+    },
+    {
+      "id": "UPD-202612-04",
+      "slug": "foundation-testing-daq-sensor-calibration-buyer-checklist",
+      "status": "published",
+      "verified": true,
+      "date": "2026-12-04",
+      "location": "Thailand & Regional Lab/Field",
+      "category": "Testing Equipment",
+      "cta_route": "instruments",
+      "unit": "instruments",
+      "cta_label": "Request Equipment & Sensor Configuration",
+      "cta_note": "Share your required ASTM test method, maximum pile load or depth, and power setup for matched calibrated instrumentation.",
+      "title": "Field Testing Sensor, Load Cell & DAQ Calibration Checklist Released",
+      "summary": "Practical specification checklist for matching SLT load cells, LVDT datums, PDA transducers, CSL probes, and 220V/50Hz calibration kits.",
+      "body": [
+        "Reliable foundation test data depends on matching the force or motion transducer, signal cable, acquisition sampling rate, and independent settlement datum as one calibrated measurement system.",
+        "This buyer guide outlines key checks across ASTM D1143 static load tests, ASTM D4945 dynamic testing, ASTM D5882 low-strain integrity screening, and ASTM D6760 crosshole sonic logging—including serial-matched calibration certificates, IP waterproof ratings, battery autonomy, and spare consumables."
+      ],
+      "evidence": [
+        { "label": "Foundation Testing Equipment & DAQ Checklist", "url": "/insights/foundation-testing-daq-load-cell-sensor-selection-calibration-checklist.html" },
+        { "label": "Testing & Measurement Equipment Page", "url": "/testing-instruments.html" },
+        { "label": "AN-THAI Testing & Inspection Brochure (PDF)", "url": "/brochures.html?doc=anthai-testing-engineering-cn-en" }
+      ],
+      "translations": {
+        "zh": {
+          "reviewed": true,
+          "title": "发布桩基检测传感器、荷载箱与 DAQ 校准选型核查清单",
+          "summary": "涵盖静载测力传感器、LVDT 位移基准、高应变传感、CSL 探头与 220V/50Hz 校准交接文件的工程采购实用指南。"
+        },
+        "th": {
+          "reviewed": true,
+          "title": "เผยแพร่คู่มือคัดเลือกเซนเซอร์โหลดเซลล์และระบบ DAQ สำหรับงานทดสอบฐานราก",
+          "summary": "รายการตรวจสอบสเปกโหลดเซลล์ LVDT เซนเซอร์ PDA หัววัด CSL และเอกสารสอบเทียบมาตรฐาน 220V/50Hz ก่อนสั่งซื้อ"
+        }
+      }
+    },
+    {
       "id": "UPD-202611-01",
       "status": "draft",
       "date": "2026-11-20",

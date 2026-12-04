@@ -1,0 +1,90 @@
+{
+  "slug": "structural-steel-rfq-boq-mill-certificate-buyer-checklist",
+  "title": "Structural Steel Export Procurement Checklist: RFQ, BOQ, EN 10204 3.1 & AWS D1.1",
+  "description": "Buyer checklist for structural steel supply and independent procurement covering IFC lock, EN 10204 3.1 MTCs, cross-code grades, AWS D1.1 NDT, and packing.",
+  "author": "AN-THAI Engineering",
+  "date": "2026-12-04",
+  "units": ["steel", "data-center"],
+  "cta_route": "steel",
+  "cta_label": "Send Your Structural Steel Package",
+  "cta_note": "Share IFC structural drawings, BOQ tonnages, target coating system, and destination port to compare direct steel supply or independent buyer-side factory QA.",
+  "image": "assets/images/steel/steel-truss.webp",
+  "image_alt": "Erected long-span industrial structural steel truss and bracing connections",
+  "image_caption": "Representative industrial structural steelwork reference (Illustrative field photo).",
+  "image_width": 850,
+  "image_height": 637,
+  "sections": [
+    {
+      "heading": "Why ambiguous steel RFQs produce costly variations and port holds",
+      "paragraphs": [
+        "International structural steel buyers commissioning PEB warehouses, heavy pipe racks, generator enclosures, or long-span data hall roofs often focus initial bid comparisons on cost per metric ton. When the underlying RFQ omits connection design responsibility, coating DFT systems, or cross-code equivalency rules, post-award variation claims quickly erase apparent mill savings.",
+        "Establishing a four-stage verification gate—from RFQ lock through mill certificates, welding NDT, and container VGM verification—protects project schedules regardless of whether the contract runs as direct supply or independent buyer-side procurement."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/steel-rfq-mtc-holdpoint-workflow.webp",
+          "image_alt": "Four-stage structural steel procurement hold points: RFQ/BOQ lock, EN 10204 3.1 MTC heat traceability, AWS D1.1 welding NDT, and pre-shipment packing tally",
+          "caption": "Four commercial and technical hold points governing export fabrication across industrial and data center steelwork.",
+          "declaration": "Original programmatic AN-THAI Engineering diagram; illustrative procurement workflow.",
+          "width": 1100,
+          "height": 680
+        }
+      ],
+      "links": [
+        { "label": "ASTM A36/A36M-19 Carbon Structural Steel", "url": "https://store.astm.org/a0036_a0036m-19.html" },
+        { "label": "ASTM A572/A572M-21e01 High-Strength Low-Alloy Steel", "url": "https://store.astm.org/a0572_a0572m-21e01.html" }
+      ]
+    },
+    {
+      "heading": "Enforcing EN 10204 3.1 MTC heat traceability and cross-code equivalency",
+      "paragraphs": [
+        "Every primary plate, H-beam, and hollow section must link directly by melt/heat number back to an EN 10204 3.1 Mill Test Certificate recording chemical composition, carbon equivalent value (CEV) for weldability, yield/tensile elongation, and required Charpy V-notch impact energy.",
+        "If a fabricator proposes substituting local mill stock (for example GB Q235B/Q355B or EN S275/S355) against specified ASTM A36 or ASTM A572 Gr.50 sections, check thickness-dependent yield derating, flange geometry tolerances, and through-thickness properties—and document formal written sign-off from the Engineer of Record before cutting."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/steel-mtc-grade-bolting-checklist.webp",
+          "image_alt": "Checklist separating EN 10204 3.1 mill certificate checks, cross-code grade substitution gates, and ASTM F3125 high-strength bolt lot segregation",
+          "caption": "Heat-number transfer and fastener lot controls required before shop fabrication and blast cleaning.",
+          "declaration": "Original programmatic AN-THAI Engineering diagram; illustrative inspection checklist.",
+          "width": 1100,
+          "height": 680
+        }
+      ],
+      "links": [
+        { "label": "ASTM F3125/F3125M-22 High Strength Structural Bolts", "url": "https://store.astm.org/f3125_f3125m-22.html" }
+      ]
+    },
+    {
+      "heading": "Shop welding NDT hold points, PAUT/UT rigor, and export packing sequence",
+      "paragraphs": [
+        "Before prime coating or galvanizing conceals welds, independent QA inspectors should audit WPS/PQR coverage and welder continuity certificates under AWS D1.1, witness 100% visual testing plus required UT/MT percentages on crane girders and moment connections, and verify trial assembly on complex roof truss nodes.",
+        "At completion, inspect blast surface profile and dry film thickness (DFT) or hot-dip galvanizing thickness (ASTM A123) and venting holes on hollow HSS frames, then sequence piece-marked bundles by erection bay so early foundation anchor bolts and column bays arrive first on site."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/paut-weld-flaw-vs-geometric-echo.webp",
+          "image_alt": "Technical illustration contrasting a true full-penetration weld root flaw indication against benign geometric backing echo during ultrasonic NDT",
+          "caption": "Distinguishing genuine lack-of-fusion discontinuities from backing-bar geometry during ultrasonic weld NDT.",
+          "declaration": "Original programmatic AN-THAI Engineering schematic; illustrative NDT training reference.",
+          "width": 1100,
+          "height": 680
+        }
+      ],
+      "links": [
+        { "label": "AWS D1.1 / Standards and Publications", "url": "https://www.aws.org/standards-and-publications/" },
+        { "label": "ASTM A123/A123M-17 Zinc Coatings (HDG)", "url": "https://store.astm.org/a0123_a0123m-17.html" }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should foundation anchor bolts ship separately from main building steelwork?",
+      "answer": "Yes. Anchor bolts, leveling nuts, and steel setting templates belong in an early civil release lot shipped ahead of main frames so concrete pedestal curing does not wait on heavy truss fabrication."
+    },
+    {
+      "question": "How does AN-THAI separate direct steel supply from independent procurement?",
+      "answer": "In direct supply AN-THAI coordinates full fabrication and delivery; in independent procurement AN-THAI acts strictly on the buyer side to audit candidate mills, benchmark quotes, and witness shop NDT before shipment release."
+    }
+  ]
+}

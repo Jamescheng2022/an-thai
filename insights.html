@@ -90,6 +90,10 @@
               <span data-i18n="svcMenu4">Testing &amp; Measurement Equipment</span>
               <span class="nav-drop-sub">/testing-instruments.html</span>
             </a>
+            <a href="/data-centers.html" role="menuitem" data-page-id="data-centers">
+              <span data-i18n="svcMenu5">Data Center Infrastructure</span>
+              <span class="nav-drop-sub">/data-centers.html</span>
+            </a>
           </div>
         </div>
         <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights" aria-current="page">Insights</a>
@@ -120,6 +124,7 @@
         <a href="/steel-procurement.html" data-page-id="steel" data-i18n="svcMenu2">Steel Structures &amp; Procurement</a>
         <a href="/cement-mining-equipment.html" data-page-id="powder" data-i18n="svcMenu3">Cement &amp; Mining Engineering</a>
         <a href="/testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">Testing &amp; Measurement Equipment</a>
+        <a href="/data-centers.html" data-page-id="data-centers" data-i18n="svcMenu5">Data Center Infrastructure</a>
       </div>
       <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights" aria-current="page">Insights</a>
       <a href="/cases/index.html" data-page-id="cases" data-i18n="navCases">Engineering Experience</a>
@@ -135,6 +140,15 @@
           <h1 class="h2" style="font-size:clamp(26px,4vw,38px);" data-i18n="insightsTitle">Engineering Insights</h1>
           <p class="muted" style="margin-top:6px;max-width:760px;" data-i18n="insightsLead">Practical engineering knowledge, industrial technology and professional perspectives from AN-THAI Engineering. Explore technical articles covering engineering testing, geotechnical engineering, structural steel, cement and mining technology, and measurement equipment.</p>
         </div>
+        <div id="insightsFilters" style="display:flex;flex-wrap:wrap;gap:8px;" role="group" aria-label="Filter articles by unit">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true" data-i18n="insFilterAll">All</button>
+          <button type="button" class="filter-btn" data-filter="testing" aria-pressed="false" data-i18n="insFilter01">Testing &amp; Engineering</button>
+          <button type="button" class="filter-btn" data-filter="steel" aria-pressed="false" data-i18n="insFilter02">Steel Structures</button>
+          <button type="button" class="filter-btn" data-filter="powder" aria-pressed="false" data-i18n="insFilter03">Cement &amp; Mining</button>
+          <button type="button" class="filter-btn" data-filter="instruments" aria-pressed="false" data-i18n="insFilter04">Testing Equipment</button>
+          <button type="button" class="filter-btn" data-filter="data-center" aria-pressed="false" data-i18n="insFilterDc">Data Centers</button>
+        </div>
+        <p id="insightsFilterEmpty" class="muted" hidden data-i18n="insFilterEmpty">No articles match the selected topic.</p>
         <!-- insights:start -->
         <div class="insights-empty-wrap"><p class="insights-empty">Articles will appear here once published.</p></div>
         <!-- insights:end -->

@@ -7,7 +7,7 @@ import re
 import os
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ['index', 'testing', 'steel-procurement', 'cement-mining-equipment', 'powder-equipment', 'testing-instruments', 'brochures', 'about', 'contact', 'insights', 'services', 'equipment', 'portfolio', '404']
+PAGES = ['index', 'testing', 'data-centers', 'steel-procurement', 'cement-mining-equipment', 'powder-equipment', 'testing-instruments', 'brochures', 'about', 'contact', 'insights', 'services', 'equipment', 'portfolio', '404']
 
 # Load legacy translations.txt if present
 MAP = {}
@@ -193,6 +193,8 @@ class Localizer(HTMLParser):
                     attrs_dict[key] = f'{p_prefix}insights/index.html{query_part}{hash_part}'
                 elif base_page == 'insights.html':
                     attrs_dict[key] = f'{p_prefix}insights.html{query_part}{hash_part}'
+                elif base_page in ['updates/index.html', 'updates', 'updates/']:
+                    attrs_dict[key] = f'{p_prefix}updates/index.html{query_part}{hash_part}'
                 elif base_page in ['cases/index.html', 'cases', 'cases/']:
                     attrs_dict[key] = f'{p_prefix}cases/index.html{query_part}{hash_part}'
                 elif base_page.endswith('.html'):

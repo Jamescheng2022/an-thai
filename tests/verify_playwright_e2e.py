@@ -126,10 +126,12 @@ def assert_static_release_surface():
         assert '"aiCustomerService":false' in html, f"AI customer service must be disabled in {html_file}"
         for marker in AI_ASSET_MARKERS:
             assert marker not in html, f"Disabled AI asset still referenced in {html_file}: {marker}"
-        if 'id="desktopServicesMenu"' in html:
-            assert "data-centers.html" in html, f"desktopServicesMenu missing data-centers.html in {html_file}"
-        if 'id="mobileServicesPanel"' in html:
-            assert "data-centers.html" in html, f"mobileServicesPanel missing data-centers.html in {html_file}"
+        m_desk = re.search(r'<div id="desktopServicesMenu"[^>]*>.*?</div>', html, re.S)
+        if m_desk:
+            assert "data-centers.html" in m_desk.group(0), f"desktopServicesMenu missing data-centers.html in {html_file}"
+        m_mob = re.search(r'<div id="mobileServicesPanel"[^>]*>.*?</div>', html, re.S)
+        if m_mob:
+            assert "data-centers.html" in m_mob.group(0), f"mobileServicesPanel missing data-centers.html in {html_file}"
         public_emails = set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", html))
         assert public_emails <= allowed_public_emails, f"Unexpected public email in {html_file}: {public_emails}"
         mailto_links = set(re.findall(r"mailto:[^\"'<>\s]+", html))
@@ -364,6 +366,10 @@ def run_tests():
             dc_filter.click()
             visible_cards = page.locator(".insights-grid .insight-card:not([hidden])").count()
             assert visible_cards >= 3, f"Expected >=3 Data Center cards after filter click, got {visible_cards}"
+
+            page.goto(f"{base_url}/contact.html?type=data-center&ref=data-center", wait_until="networkidle")
+            assert page.locator("#cRoute").input_value() == "Data Center Infrastructure"
+            assert "Data Center Infrastructure" in page.locator("#cNotes").input_value()
 
             page.goto(f"{base_url}/index.html", wait_until="networkidle")
             dropdown = page.locator("#desktopServicesBtn")

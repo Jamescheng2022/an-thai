@@ -118,7 +118,7 @@
     },
     {
       "question": "What is the standard curing time before conducting CSL testing in Thailand?",
-      "answer": "Timing is governed by the project specification and Engineer of Record. Where a contract explicitly adopts historical ASTM D6760-16 guidelines (note: ASTM withdrew D6760-16 in 2025 with no replacement), §7.4.2 specifies waiting 3 to 7 days after concrete placement depending on concrete strength and shaft diameter, unless a different timing is agreed with the specifier; testing too early before hydration thermal equilibrium increases the likelihood of false debonding indications."
+      "answer": "Timing is governed by the project specification and Engineer of Record. Where a contract explicitly adopts historical ASTM D6760-16 guidelines (note: ASTM withdrew D6760-16 in 2025 with no replacement), §7.4.2 specifies a minimum waiting period of 3 to 7 days after concrete placement depending on concrete strength and shaft diameter (unless a different timing is agreed with the specifier), while advising that piles fitted with plastic access tubes should be tested as soon as practical because delay can increase debonding and data loss."
     }
   ],
   "cta_route": "engineering",

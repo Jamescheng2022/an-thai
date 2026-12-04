@@ -42,6 +42,7 @@ def main():
         '/docs/owner/ANTHAI_COMPANY_CREDENTIALS.md',
         '/updates/%2e%2e/content/updates.json',
         '/insights\\..\\about.html',
+        '/assets/downloads/an-thai-engineering-profile-th-en-2026.pdf',
     ]:
         try:
             resolve_evidence_url(bad_ev, published_brochures)

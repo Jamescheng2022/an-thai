@@ -57,13 +57,7 @@ def resolve_evidence_url(raw_url, published_brochures):
                 doc_id = param.split('=', 1)[1]
                 assert doc_id in published_brochures, f'Evidence references unpublished or missing brochure doc={doc_id}'
 
-    if norm_path.startswith('insights/') and norm_path.endswith('.html'):
-        slug = Path(norm_path).stem
-        if slug != 'index':
-            assert (ROOT / 'content' / 'insights' / f'{slug}.json').is_file(), f'Missing referenced insight JSON: {norm_path}'
-            return raw_url
-
-    # Validate strictly against published/emitted public routes (never internal ROOT-only folders like docs/ or content/)
+    # Validate strictly against files actually emitted in dist/
     public_prefixes = ('assets/', 'insights/', 'updates/')
     public_root_pages = {
         '', 'index.html', 'testing.html', 'data-centers.html', 'steel-procurement.html',
@@ -79,8 +73,6 @@ def resolve_evidence_url(raw_url, published_brochures):
 
     dist_root = ROOT / 'dist'
     if (dist_root / sub_norm).is_file():
-        return raw_url
-    if (norm_path in public_root_pages or norm_path.startswith('assets/')) and (ROOT / sub_norm).is_file():
         return raw_url
     raise AssertionError(f'Evidence path does not resolve to an emitted public file: {raw_url}')
 

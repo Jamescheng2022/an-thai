@@ -16,7 +16,7 @@
   --warn-bg: #fffbeb;
   --err: #b91c1c;
   --err-bg: #fef2f2;
-  --font-sans: "Inter", "Noto Sans SC", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", "Noto Sans SC", "Noto Sans Thai", "Sarabun", "Leelawadee UI", "Thonburi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --max-w: 1180px;
   --header-h: 54px;
@@ -161,6 +161,12 @@ main { flex: 1; padding-bottom: 64px; }
 @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
 .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
 @media (min-width: 900px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+.grid-5-balanced { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 900px) {
+  .grid-5-balanced { grid-template-columns: repeat(6, 1fr); }
+  .grid-5-balanced > *:nth-child(-n+3) { grid-column: span 2; }
+  .grid-5-balanced > *:nth-child(n+4) { grid-column: span 3; }
+}
 .card { background: #fff; border: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
 .split-box { display: grid; grid-template-columns: 1fr; border: 1px solid var(--line); background: #fff; }
 @media (min-width: 900px) { .split-box { grid-template-columns: 1fr 1fr; } }
@@ -263,7 +269,7 @@ main { flex: 1; padding-bottom: 64px; }
 }
 .nav-drop-menu a:last-child { border-bottom: 0; }
 .nav-drop-menu a:hover, .nav-drop-menu a[aria-current="page"] { background: var(--surface-alt); color: var(--accent); border-bottom-color: var(--line-soft); }
-.nav-drop-sub { font-family: var(--font-mono); font-size: 10px; color: var(--ink-subtle); font-weight: 500; }
+.nav-drop-sub { display: none; }
 
 /* Mobile Services Accordion (keeps mobile menu compact: only 6 top-level rows initially) */
 .mobile-acc-btn {

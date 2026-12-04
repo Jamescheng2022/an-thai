@@ -31,15 +31,15 @@
         }
       ],
       "links": [
-        { "label": "ASTM D1143/D1143M-20 Static Axial Compressive Load Testing", "url": "https://store.astm.org/d1143_d1143m-20.html" },
-        { "label": "ASTM D4945-17 High-Strain Dynamic Testing (PDA)", "url": "https://store.astm.org/d4945-17.html" }
+        { "label": "ASTM D1143/D1143M-26 Static Axial Compressive Load Testing", "url": "https://store.astm.org/d1143_d1143m-26.html" },
+        { "label": "ASTM D4945-26 High-Strain Dynamic Testing (PDA)", "url": "https://store.astm.org/d4945-26.html" }
       ]
     },
     {
       "heading": "Matching sensors and datums across SLT, PDA, PIT, CSL, and monitoring",
       "paragraphs": [
-        "Static Load Testing (ASTM D1143) requires an independent thermal-shielded settlement reference beam mounting LVDTs or high-resolution dial gauges alongside calibrated in-line load cells and synchronized multi-jack hydraulic manifolds.",
-        "For high-strain dynamic testing (ASTM D4945), strain transducers and piezoelectric or piezoresistive accelerometers must survive hard-rock driving shock without saturating, whereas Cross-Hole Sonic Logging (ASTM D6760) demands probe outer-diameter clearance matching Schedule 40 steel or PVC access tubes plus depth encoder calibration over the full waterproof cable length."
+        "Static Load Testing (ASTM D1143/D1143M-26) requires an independent thermal-shielded settlement reference beam mounting LVDTs or high-resolution dial gauges alongside calibrated in-line load cells and synchronized multi-jack hydraulic manifolds.",
+        "For high-strain dynamic testing (ASTM D4945-26), strain transducers and piezoelectric or piezoresistive accelerometers must survive hard-rock driving shock without saturating, whereas Cross-Hole Sonic Logging (historical ASTM D6760-16, withdrawn 2025 with no replacement; referenced when specified by contract) demands probe outer-diameter clearance matching Schedule 40 steel or PVC access tubes plus depth encoder calibration over the full waterproof cable length."
       ],
       "figures": [
         {
@@ -52,8 +52,8 @@
         }
       ],
       "links": [
-        { "label": "ASTM D6760-16 Crosshole Sonic Logging", "url": "https://store.astm.org/d6760-16.html" },
-        { "label": "ASTM D5882-16 Low-Strain Pile Integrity Testing", "url": "https://store.astm.org/d5882-16.html" }
+        { "label": "ASTM D6760-16 Crosshole Sonic Logging (Withdrawn 2025; no replacement)", "url": "https://store.astm.org/d6760-16.html" },
+        { "label": "ASTM D5882-16 Low-Strain Pile Integrity Testing (Withdrawn 2025; no replacement)", "url": "https://store.astm.org/d5882-16.html" }
       ]
     },
     {

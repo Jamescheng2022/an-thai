@@ -3,27 +3,27 @@
   "terms": [
     {
       "id": "slt-astm-d1143",
-      "term": "Static Load Testing (ASTM D1143)",
+      "term": "Static Load Testing (ASTM D1143/D1143M-26)",
       "unit": "testing",
       "definition": "Maintained-load hydraulic jack verification using reaction piles or kentledge to measure pile head settlement vs. applied compression load beneath heavy industrial and data center slabs."
     },
     {
       "id": "pda-astm-d4945",
-      "term": "High-Strain Dynamic Testing / PDA & CAPWAP (ASTM D4945)",
+      "term": "High-Strain Dynamic Testing / PDA & CAPWAP (ASTM D4945-26)",
       "unit": "testing",
       "definition": "Impact-induced strain and acceleration wave measurement analyzed by signal matching to evaluate mobilized shaft friction, end bearing, and driving stresses."
     },
     {
       "id": "csl-astm-d6760",
-      "term": "Cross-Hole Sonic Logging (ASTM D6760)",
+      "term": "Cross-Hole Sonic Logging (ASTM D6760-16; withdrawn 2025)",
       "unit": "testing",
-      "definition": "Ultrasonic pulse transit time and energy attenuation logging across water-filled access tubes embedded in deep bored piles and diaphragm wall panels."
+      "definition": "Ultrasonic pulse transit time and energy attenuation logging across water-filled access tubes embedded in deep bored piles and diaphragm wall panels. Note: ASTM D6760-16 was withdrawn by ASTM in 2025 with no replacement; applied historically where specified by project contracts."
     },
     {
       "id": "pit-astm-d5882",
-      "term": "Low-Strain Pile Integrity Testing (ASTM D5882)",
+      "term": "Low-Strain Pile Integrity Testing (ASTM D5882-16; withdrawn 2025)",
       "unit": "testing",
-      "definition": "Hand-held hammer sonic-echo reflection screening to detect major shaft cross-section reductions, soil inclusions, or early concrete discontinuities."
+      "definition": "Hand-held hammer sonic-echo reflection screening to detect major shaft cross-section reductions, soil inclusions, or early concrete discontinuities. Note: ASTM D5882-16 was withdrawn by ASTM in 2025 with no replacement; applied historically where specified by project contracts."
     },
     {
       "id": "thai-coe-3201-68",

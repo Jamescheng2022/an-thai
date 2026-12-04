@@ -8,11 +8,11 @@
   "cta_route": "data-center",
   "cta_label": "Discuss Data Center Engineering Scope",
   "cta_note": "Share your Thailand or EEC data center soil profile, foreign drawing basis, or structural steel package to coordinate foundation QA, statutory permit adaptation, or shop inspection.",
-  "image": "assets/images/static-load.webp",
-  "image_alt": "Hydraulic reaction beam and kentledge blocks arranged for heavy static pile load testing in Thailand",
+  "image": "assets/images/static-load-clean.webp",
+  "image_alt": "Hydraulic reaction beam and anchor piles arranged for heavy static pile load testing in Thailand",
   "image_caption": "Representative static pile load verification arrangement (Illustrative field reference).",
-  "image_width": 900,
-  "image_height": 389,
+  "image_width": 560,
+  "image_height": 302,
   "sections": [
     {
       "heading": "Why Bangkok and EEC data center schedules slip between substructure and superstructure",
@@ -31,7 +31,7 @@
         }
       ],
       "links": [
-        { "label": "ASTM D1143/D1143M-20 Static Axial Compressive Load Testing", "url": "https://store.astm.org/d1143_d1143m-20.html" },
+        { "label": "ASTM D1143/D1143M-26 Static Axial Compressive Load Testing", "url": "https://store.astm.org/d1143_d1143m-26.html" },
         { "label": "ASTM D1586/D1586M-18e01 Standard Penetration Test (SPT)", "url": "https://store.astm.org/d1586_d1586m-18e01.html" }
       ]
     },
@@ -39,7 +39,7 @@
       "heading": "1. Substructure QA gate: ground model, CSL/PIT screening, and SLT/PDA load verification",
       "paragraphs": [
         "High server-hall floor loadings, battery UPS arrays, and exterior generator/chiller yards require differential settlement control rather than single-pile rule-of-thumb assumptions. Borehole SPT sampling (ASTM D1586) should establish clay thickness, consolidation bounds, and dense sand bearing elevation across every structural block before finalizing pile cut-off schedules.",
-        "During production piling, Cross-Hole Sonic Logging under ASTM D6760 verifies deep bored-pile concrete continuity prior to pile-cap pours, while low-strain integrity screening (ASTM D5882) supports driven or spun pile quality control. Note that PIT is an integrity screening indicator—it does not establish geotechnical bearing capacity on its own, which requires Static Load Testing (ASTM D1143) paired with calibrated in-line load cells and PDA/CAPWAP dynamic analysis (ASTM D4945) across production lots."
+        "During production piling, Cross-Hole Sonic Logging (ASTM D6760-16, withdrawn by ASTM in 2025 with no replacement; applied where specified by contract) verifies deep bored-pile concrete continuity prior to pile-cap pours, while low-strain integrity screening (ASTM D5882-16, withdrawn 2025, no replacement; referenced per contract) supports driven or spun pile quality control. Note that PIT is an integrity screening indicator—it does not establish geotechnical bearing capacity on its own, which requires Static Load Testing (ASTM D1143/D1143M-26) paired with calibrated in-line load cells and PDA/CAPWAP dynamic analysis (ASTM D4945-26) across production lots."
       ],
       "figures": [
         {
@@ -52,9 +52,9 @@
         }
       ],
       "links": [
-        { "label": "ASTM D4945-17 High-Strain Dynamic Testing (PDA)", "url": "https://store.astm.org/d4945-17.html" },
-        { "label": "ASTM D6760-16 Crosshole Sonic Logging (CSL)", "url": "https://store.astm.org/d6760-16.html" },
-        { "label": "ASTM D5882-16 Low-Strain Integrity Testing (PIT)", "url": "https://store.astm.org/d5882-16.html" }
+        { "label": "ASTM D4945-26 High-Strain Dynamic Testing (PDA)", "url": "https://store.astm.org/d4945-26.html" },
+        { "label": "ASTM D6760-16 Crosshole Sonic Logging (Withdrawn 2025; no replacement)", "url": "https://store.astm.org/d6760-16.html" },
+        { "label": "ASTM D5882-16 Low-Strain Integrity Testing (Withdrawn 2025; no replacement)", "url": "https://store.astm.org/d5882-16.html" }
       ]
     },
     {
@@ -67,7 +67,7 @@
     {
       "heading": "3. Superstructure steel, chiller decks, MEP racks, and phased-campus monitoring",
       "paragraphs": [
-        "Long-span data hall roof trusses, generator/chiller skids, and multi-tier pipe/cable racks imported into Thailand require a locked BIM/Tekla interface before cutting—otherwise busway or chilled-water risers clash with primary trusses on site. Enforce EN 10204 3.1 mill heat traceability, written sign-off for any cross-code grade substitution, AWS D1.1 shop NDT (VT/MT/UT), and ASTM A123 hot-dip galvanizing inspection prior to vessel booking.",
+        "Long-span data hall roof trusses, generator/chiller skids, and multi-tier pipe/cable racks imported into Thailand require a locked BIM/Tekla interface before cutting—otherwise busway or chilled-water risers clash with primary trusses on site. Enforce EN 10204 3.1 mill heat traceability, written sign-off for any cross-code grade substitution, AWS D1.1/D1.1M:2025 shop NDT (VT/MT/UT), and ASTM A123/A123M-24 hot-dip galvanizing inspection prior to vessel booking.",
         "On multi-phase campuses where Phase-II piling or excavation borders energized Phase-I data halls, install retaining-wall inclinometers, groundwater piezometers, settlement benchmarks, and triaxial ground vibration sensors connected to calibrated data loggers to document compliance continuously."
       ],
       "figures": [
@@ -81,15 +81,15 @@
         }
       ],
       "links": [
-        { "label": "AWS D1.1 / Standards and Publications", "url": "https://www.aws.org/standards-and-publications/" },
-        { "label": "ASTM A123/A123M-17 Hot-Dip Galvanized Coatings", "url": "https://store.astm.org/a0123_a0123m-17.html" }
+        { "label": "AWS D1.1/D1.1M:2025 (25th ed.) / AWS Codes & Standards", "url": "https://www.aws.org/standards-and-publications/" },
+        { "label": "ASTM A123/A123M-24 Hot-Dip Galvanized Coatings", "url": "https://store.astm.org/a0123_a0123m-24.html" }
       ]
     }
   ],
   "faq": [
     {
       "question": "Can low-strain PIT replace Static Load Testing on a data center pile cap?",
-      "answer": "No. Low-strain PIT (ASTM D5882) screens concrete shaft continuity and defects; geotechnical bearing capacity requires Static Load Testing (ASTM D1143) and/or calibrated High-Strain Dynamic Testing (ASTM D4945) as defined in the project specification."
+      "answer": "No. Low-strain PIT (historical ASTM D5882-16, withdrawn 2025 with no replacement; applied only when specified in project documents) screens concrete shaft continuity indicators; geotechnical bearing capacity requires Static Load Testing (ASTM D1143/D1143M-26) and/or calibrated High-Strain Dynamic Testing (ASTM D4945-26) as defined in the project specification."
     },
     {
       "question": "What documents speed up early AN-THAI coordination on a Thailand data center project?",

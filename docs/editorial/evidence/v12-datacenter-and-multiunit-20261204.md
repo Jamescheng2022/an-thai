@@ -15,22 +15,22 @@
 - No unverified clients, completed project names, pricing, synthetic facility/product photographs, or `OWNER_GATES #7` (PACO/ROGE) entities were included.
 - Legacy unverified draft updates `UPD-202611-01..03` remain strictly `status: "draft"` / `verified: false` in `content/updates.json` and are excluded from `dist/` (`scripts/build-static.cjs` excludes `content/`).
 
-## 2. Live-Verified External Engineering Standard URLs (HTTP 200)
+## 2. Live-Verified Official External Engineering Standards (`store.astm.org` & `aws.org`, verified 2026-12-05)
 
-All 12 cited ASTM & AWS standards were verified live returning HTTP `200 OK` on `2026-12-04`:
+All 12 cited ASTM & AWS standards were verified directly against `store.astm.org` and AWS Codes & Standards for HTTP status, current/withdrawn status, and latest active edition:
 
-1. `https://store.astm.org/d1143_d1143m-20.html` — ASTM D1143/D1143M-20
-2. `https://store.astm.org/d4945-17.html` — ASTM D4945-17 (PDA)
-3. `https://store.astm.org/d5882-16.html` — ASTM D5882-16 (PIT)
-4. `https://store.astm.org/d6760-16.html` — ASTM D6760-16 (CSL)
-5. `https://store.astm.org/d1586_d1586m-18e01.html` — ASTM D1586/D1586M-18e01 (SPT)
-6. `https://store.astm.org/a0036_a0036m-19.html` — ASTM A36/A36M-19
-7. `https://store.astm.org/a0572_a0572m-21e01.html` — ASTM A572/A572M-21e01
-8. `https://store.astm.org/a0123_a0123m-17.html` — ASTM A123/A123M-17 (HDG)
-9. `https://store.astm.org/f3125_f3125m-22.html` — ASTM F3125/F3125M-22 (Structural Bolts)
-10. `https://www.aws.org/standards-and-publications/` — AWS Standards & Publications (D1.1)
-11. `https://store.astm.org/c0150_c0150m-22.html` — ASTM C150/C150M-22 (Portland Cement)
-12. `https://store.astm.org/c0204-23.html` — ASTM C204-23 (Blaine Fineness)
+1. `https://store.astm.org/d1143_d1143m-26.html` — ASTM D1143/D1143M-26 (**Active Standard**, supersedes `-20`)
+2. `https://store.astm.org/d4945-26.html` — ASTM D4945-26 (**Active Standard**, supersedes `-17`)
+3. `https://store.astm.org/d5882-16.html` — ASTM D5882-16 (**Withdrawn 2025; no replacement listed** — qualified as historical/contract-referenced PIT practice across all pages, JSON-LD, articles, updates, glossary, and diagrams)
+4. `https://store.astm.org/d6760-16.html` — ASTM D6760-16 (**Withdrawn 2025; no replacement listed** — qualified as historical/contract-referenced CSL practice across all pages, JSON-LD, articles, updates, glossary, and diagrams)
+5. `https://store.astm.org/d1586_d1586m-18e01.html` — ASTM D1586/D1586M-18e01 (**Active Standard** SPT)
+6. `https://store.astm.org/a0036_a0036m-19.html` — ASTM A36/A36M-19 (**Active Standard**)
+7. `https://store.astm.org/a0572_a0572m-25.html` — ASTM A572/A572M-25 (**Active Standard**, supersedes `-21e01`)
+8. `https://store.astm.org/a0123_a0123m-24.html` — ASTM A123/A123M-24 (**Active Standard**, supersedes `-17`)
+9. `https://store.astm.org/f3125_f3125m-26.html` — ASTM F3125/F3125M-26 (**Active Standard**, supersedes `-22`)
+10. `https://www.aws.org/standards-and-publications/` — AWS D1.1/D1.1M:2025 (**25th ed., ANSI approved Mar 19, 2025**, supersedes `:2020`)
+11. `https://store.astm.org/c0150_c0150m-24.html` — ASTM C150/C150M-24 (**Active Standard**, supersedes `-22`)
+12. `https://store.astm.org/c0204-26.html` — ASTM C204-26 (**Active Standard**, supersedes `-23`)
 
 ## 3. Verified Published Brochures Referenced
 

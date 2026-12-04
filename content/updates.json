@@ -17,7 +17,7 @@
       "summary": "AN-THAI now publishes unified Bangkok & EEC data center scope covering soft-clay pile QA (SLT/PDA/CSL), Thai COE 3201/68 permits, and EN 10204 3.1 steel.",
       "body": [
         "Data center projects across Bangkok and the Eastern Economic Corridor (EEC) require tight synchronization between deep soft-clay pile verification, statutory Thai building-permit adaptation, and long-span structural steel or MEP skid deliveries.",
-        "Our new Data Centers engineering page and technical buyer checklist document AN-THAI's verified scope across Unit 01 foundation QA (borehole SPT, high-capacity ASTM D1143 static load testing, ASTM D4945 PDA/CAPWAP, ASTM D6760 CSL, ASTM D5882 PIT), Thai COE 3201/68 Or.1 design adaptation, EN 10204 3.1 structural steel supply, and live-expansion excavation monitoring."
+        "Our new Data Centers engineering page and technical buyer checklist document AN-THAI's verified scope across Unit 01 foundation QA (borehole SPT under ASTM D1586/D1586M-18e01, high-capacity ASTM D1143/D1143M-26 static load testing, ASTM D4945-26 PDA/CAPWAP, and historical CSL ASTM D6760-16 / PIT ASTM D5882-16 [both withdrawn 2025, no replacement; referenced when specified by contract]), Thai COE 3201/68 Or.1 design adaptation, EN 10204 3.1 structural steel supply, and live-expansion excavation monitoring."
       ],
       "evidence": [
         { "label": "Data Center Infrastructure Service Page", "url": "/data-centers.html" },
@@ -89,12 +89,12 @@
       "summary": "Four-gate procurement guide released covering IFC lock, heat-number traceability, cross-code ASTM/EN/GB checks, AWS D1.1 NDT, and container packing.",
       "body": [
         "Whether executing direct structural steel supply or acting strictly on the buyer side under independent procurement agreements, traceable mill documentation prevents site rejection after export shipping.",
-        "Our technical guide details heat-number transfer against EN 10204 3.1 certificates, carbon equivalent (CEV) and thickness checks on cross-code substitutions (ASTM A36/A572 vs. EN S275/S355 vs. GB Q235B/Q355B), ASTM F3125 bolt-lot segregation, AWS D1.1 shop NDT hold points, and erection-bay export packing."
+        "Our technical guide details heat-number transfer against EN 10204 3.1 certificates, carbon equivalent (CEV) and thickness checks on cross-code substitutions (ASTM A36/A36M-19 and A572/A572M-25 vs. EN S275/S355 vs. GB Q235B/Q355B), ASTM F3125/F3125M-26 bolt-lot segregation, AWS D1.1/D1.1M:2025 shop NDT hold points, and erection-bay export packing."
       ],
       "evidence": [
         { "label": "Structural Steel Export Procurement Checklist", "url": "/insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html" },
         { "label": "Steel Structures & Procurement Service Page", "url": "/steel-procurement.html" },
-        { "label": "ASTM A572/A572M-21e01 Reference", "url": "https://store.astm.org/a0572_a0572m-21e01.html" }
+        { "label": "ASTM A572/A572M-25 Reference", "url": "https://store.astm.org/a0572_a0572m-25.html" }
       ],
       "translations": {
         "zh": {
@@ -125,7 +125,7 @@
       "summary": "Practical specification checklist for matching SLT load cells, LVDT datums, PDA transducers, CSL probes, and 220V/50Hz calibration kits.",
       "body": [
         "Reliable foundation test data depends on matching the force or motion transducer, signal cable, acquisition sampling rate, and independent settlement datum as one calibrated measurement system.",
-        "This buyer guide outlines key checks across ASTM D1143 static load tests, ASTM D4945 dynamic testing, ASTM D5882 low-strain integrity screening, and ASTM D6760 crosshole sonic logging—including serial-matched calibration certificates, IP waterproof ratings, battery autonomy, and spare consumables."
+        "This buyer guide outlines key checks across ASTM D1143/D1143M-26 static load tests, ASTM D4945-26 dynamic testing, historical ASTM D5882-16 low-strain integrity screening (withdrawn 2025, no replacement; referenced per contract), and ASTM D6760-16 crosshole sonic logging (withdrawn 2025, no replacement; referenced per contract)—including serial-matched calibration certificates, IP waterproof ratings, battery autonomy, and spare consumables."
       ],
       "evidence": [
         { "label": "Foundation Testing Equipment & DAQ Checklist", "url": "/insights/foundation-testing-daq-load-cell-sensor-selection-calibration-checklist.html" },

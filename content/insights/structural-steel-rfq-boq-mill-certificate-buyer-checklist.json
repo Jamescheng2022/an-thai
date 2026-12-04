@@ -32,7 +32,7 @@
       ],
       "links": [
         { "label": "ASTM A36/A36M-19 Carbon Structural Steel", "url": "https://store.astm.org/a0036_a0036m-19.html" },
-        { "label": "ASTM A572/A572M-21e01 High-Strength Low-Alloy Steel", "url": "https://store.astm.org/a0572_a0572m-21e01.html" }
+        { "label": "ASTM A572/A572M-25 High-Strength Low-Alloy Steel", "url": "https://store.astm.org/a0572_a0572m-25.html" }
       ]
     },
     {
@@ -52,14 +52,14 @@
         }
       ],
       "links": [
-        { "label": "ASTM F3125/F3125M-22 High Strength Structural Bolts", "url": "https://store.astm.org/f3125_f3125m-22.html" }
+        { "label": "ASTM F3125/F3125M-26 High Strength Structural Bolts", "url": "https://store.astm.org/f3125_f3125m-26.html" }
       ]
     },
     {
       "heading": "Shop welding NDT hold points, PAUT/UT rigor, and export packing sequence",
       "paragraphs": [
-        "Before prime coating or galvanizing conceals welds, independent QA inspectors should audit WPS/PQR coverage and welder continuity certificates under AWS D1.1, witness 100% visual testing plus required UT/MT percentages on crane girders and moment connections, and verify trial assembly on complex roof truss nodes.",
-        "At completion, inspect blast surface profile and dry film thickness (DFT) or hot-dip galvanizing thickness (ASTM A123) and venting holes on hollow HSS frames, then sequence piece-marked bundles by erection bay so early foundation anchor bolts and column bays arrive first on site."
+        "Before prime coating or galvanizing conceals welds, independent QA inspectors should audit WPS/PQR coverage and welder continuity certificates under AWS D1.1/D1.1M:2025, witness 100% visual testing plus required UT/MT percentages on crane girders and moment connections, and verify trial assembly on complex roof truss nodes.",
+        "At completion, inspect blast surface profile and dry film thickness (DFT) or hot-dip galvanizing thickness (ASTM A123/A123M-24) and venting holes on hollow HSS frames, then sequence piece-marked bundles by erection bay so early foundation anchor bolts and column bays arrive first on site."
       ],
       "figures": [
         {
@@ -72,8 +72,8 @@
         }
       ],
       "links": [
-        { "label": "AWS D1.1 / Standards and Publications", "url": "https://www.aws.org/standards-and-publications/" },
-        { "label": "ASTM A123/A123M-17 Zinc Coatings (HDG)", "url": "https://store.astm.org/a0123_a0123m-17.html" }
+        { "label": "AWS D1.1/D1.1M:2025 (25th ed.) / AWS Codes & Standards", "url": "https://www.aws.org/standards-and-publications/" },
+        { "label": "ASTM A123/A123M-24 Zinc Coatings (HDG)", "url": "https://store.astm.org/a0123_a0123m-24.html" }
       ]
     }
   ],

@@ -4,11 +4,11 @@
   "description": "A global engineering practice guide covering deep foundations, superstructures, steel NDT, materials testing, geotechnics and forensic structural inspection.",
   "author": "AN-THAI Engineering",
   "date": "2026-11-24",
-  "image": "assets/images/insights/global-inspection-dual-core-architecture.webp",
-  "image_alt": "AN-THAI Engineering Global Foundation and Full-Spectrum Engineering Inspection Dual-Core Architecture",
-  "image_caption": "AN-THAI Engineering Global Dual-Core Architecture mapping 7 key engineering disciplines across five major global geotechnical zones under international standards. (Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.)",
-  "image_width": 1200,
-  "image_height": 720,
+  "image": "assets/images/hero-engineering.webp",
+  "image_alt": "Foundation piling rig, structural bridge truss spans, and industrial plant structures",
+  "image_caption": "Substructure to superstructure infrastructure scope spanning deep foundation testing, structural steel, and plant inspection.",
+  "image_width": 900,
+  "image_height": 687,
   "sections": [
     {
       "heading": "Strategic positioning: The dual-core architecture for global infrastructure megaprojects",
@@ -18,8 +18,8 @@
       ],
       "links": [
         {
-          "label": "ASTM D1143: Deep Foundation Elements Under Static Axial Compressive Load",
-          "url": "https://store.astm.org/d1143_d1143m-20.html"
+          "label": "ASTM D1143/D1143M-26: Deep Foundation Elements Under Static Axial Compressive Load",
+          "url": "https://store.astm.org/d1143_d1143m-26.html"
         },
         {
           "label": "Deep Foundations Institute (DFI) Quality Assurance Standards",
@@ -31,12 +31,12 @@
       "heading": "Five global geotechnical zones: Adapting testing protocols to regional ground conditions",
       "paragraphs": [
         "A testing protocol developed for dense European glacial gravels will produce distorted data or operational difficulties if applied without adjustment to soft tropical marine clay or Middle Eastern karst formations. AN-THAI structures testing procedures around representative global soil-structure interaction regimes.",
-        "In Southeast Asian alluvial plains (such as Bangkok and the Mekong Delta), thick soft marine clays with undrained shear strength Su < 20 kPa and high groundwater tables demand Cross-Hole Sonic Logging (ASTM D6760) and piezocone (CPTu) pore pressure dissipation tracking to evaluate consolidation and shaft integrity. In Middle Eastern carbonate formations and saline sabkha soils, corrosive groundwater and void cavities require ultrasonic borehole calipers, bi-directional O-Cell testing (ASTM D8169) for high end-bearing verification, and chloride migration testing.",
+        "In Southeast Asian alluvial plains (such as Bangkok and the Mekong Delta), thick soft marine clays with undrained shear strength Su < 20 kPa and high groundwater tables demand Cross-Hole Sonic Logging (ASTM D6760-16, withdrawn 2025 with no replacement; applied where contract-specified) and piezocone (CPTu) pore pressure dissipation tracking to evaluate consolidation and shaft integrity. In Middle Eastern carbonate formations and saline sabkha soils, corrosive groundwater and void cavities require ultrasonic borehole calipers, bi-directional O-Cell testing (ASTM D8169) for high end-bearing verification, and chloride migration testing.",
         "In European and North American glacial tills and overconsolidated clays, high shaft resistance and stiff soil conditions require calibrated high-strain dynamic pile testing (ASTM D4945 / ISO 22477-4) to verify mobilized bearing capacity. In African laterites and expansive black cotton clays, seasonal moisture variation and collapse hazards call for plate load testing (PLT) and multi-depth piezometer arrays. In Latin American high-seismicity alluvium and compressible deposits, lateral load testing (ASTM D3966) is essential to establish lateral soil-pile interaction and p-y resistance curves."
       ],
       "links": [
         {
-          "label": "ASTM D6760: Ultrasonic Crosshole Testing of Deep Foundations",
+          "label": "ASTM D6760-16: Ultrasonic Crosshole Testing (Withdrawn 2025; no replacement)",
           "url": "https://store.astm.org/d6760-16.html"
         },
         {
@@ -49,7 +49,7 @@
       "heading": "Seven engineering inspection disciplines: From deep foundations to forensic diagnosis",
       "paragraphs": [
         "To deliver defensible quality assurance across the entire structural lifecycle, AN-THAI Engineering operates across seven specialized inspection disciplines.",
-        "Discipline I (Deep Foundations) executes low-strain integrity testing (ASTM D5882), high-strain dynamic load testing (ASTM D4945), axial compressive static testing (ASTM D1143), bi-directional O-Cell testing (ASTM D8169), cross-hole sonic logging (ASTM D6760), and thermal integrity profiling (ASTM D7949). Discipline II (Superstructures & Structural Concrete) combines ultrasonic pulse velocity (UPV) with rebound hammer testing via the SonReb method, reinforced by high-frequency ground-penetrating radar cover scanning and structural vibration monitoring.",
+        "Discipline I (Deep Foundations) executes low-strain integrity testing (historical ASTM D5882-16, withdrawn 2025 with no replacement; applied where contract-specified), high-strain dynamic load testing (ASTM D4945-26), axial compressive static testing (ASTM D1143/D1143M-26), bi-directional O-Cell testing (ASTM D8169), cross-hole sonic logging (historical ASTM D6760-16, withdrawn 2025 with no replacement; applied where contract-specified), and thermal integrity profiling (ASTM D7949). Discipline II (Superstructures & Structural Concrete) combines ultrasonic pulse velocity (UPV) with rebound hammer testing via the SonReb method, reinforced by high-frequency ground-penetrating radar cover scanning and structural vibration monitoring.",
         "Discipline III (Steel Structures & Industrial NDT) deploys Phased Array Ultrasonic Testing (PAUT, ISO 13588) and Time-of-Flight Diffraction (TOFD, ISO 16828) for full volumetric weld inspection, alongside magnetic particle (MT), liquid penetrant (PT), calibrated bolt torque audits, and dry film coating adhesion testing. Discipline IV (Civil Materials) covers cementitious fineness and strength, aggregate grading and abrasion, fresh concrete rheology, and hardened concrete durability including rapid chloride permeability (ASTM C1202).",
         "Discipline V (Geotechnical Investigation) conducts digital piezocone (CPTu), energy-calibrated standard penetration tests (SPT), field vane shear, and Menard pressuremeter testing. Discipline VI (Geotechnical & Environmental Monitoring) tracks real-time diaphragm wall inclinometer deflections, vibrating-wire pore water pressure, optical settlement, and anchor load cell retention. Discipline VII (Forensic Structural Diagnosis) investigates differential settlement angular distortion, fire-damaged concrete isotherm penetration, alkali-silica reaction (ASR), and industrial crane runway fatigue life."
       ],
@@ -91,7 +91,7 @@
       ],
       "links": [
         {
-          "label": "ASTM D5882: Low Strain Impact Integrity Testing of Deep Foundations",
+          "label": "ASTM D5882-16: Low Strain Impact Integrity Testing (Withdrawn 2025; no replacement)",
           "url": "https://store.astm.org/d5882-16.html"
         },
         {

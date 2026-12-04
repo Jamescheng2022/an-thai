@@ -180,6 +180,7 @@ def assert_static_release_surface():
     for html_file in html_files:
         html = html_file.read_text(encoding="utf-8")
         assert "window.ANTHAI_FEATURES" in html, f"Missing feature flag in {html_file}"
+        assert "1168/16" not in html, f"Registered address leaked in {html_file}"
         assert '"aiCustomerService":false' in html, f"AI customer service must be disabled in {html_file}"
         for marker in AI_ASSET_MARKERS:
             assert marker not in html, f"Disabled AI asset still referenced in {html_file}: {marker}"
@@ -444,8 +445,40 @@ def run_tests():
             dropdown = page.locator("#desktopServicesBtn")
             dropdown.click()
             assert dropdown.get_attribute("aria-expanded") == "true"
+            sub_Count = page.locator("#desktopServicesMenu .nav-drop-sub").count()
+            assert sub_Count == 5
+            for idx in range(sub_Count):
+                assert not page.locator("#desktopServicesMenu .nav-drop-sub").nth(idx).is_visible(), (
+                    "Technical path .nav-drop-sub must stay hidden in desktop menu"
+                )
             page.keyboard.press("Escape")
             assert dropdown.get_attribute("aria-expanded") == "false"
+
+            # Verify Testing (.grid-4 -> 8 cards) and Cement & Mining (.grid-5-balanced -> 5 cards) leave zero orphan gaps
+            for grid_path, sel in [
+                ("testing.html", "section.section .grid-4 > article.card"),
+                ("cement-mining-equipment.html", "section.section .grid-5-balanced > article.card"),
+            ]:
+                page.goto(f"{base_url}/{grid_path}", wait_until="networkidle")
+                right_aligned = page.evaluate(
+                    """(s) => {
+                        const cards = Array.from(document.querySelectorAll(s));
+                        if (!cards.length) return false;
+                        const firstRowRight = Math.max(...cards.map(c => Math.round(c.getBoundingClientRect().right)));
+                        const lastRight = Math.round(cards[cards.length - 1].getBoundingClientRect().right);
+                        return Math.abs(firstRowRight - lastRight) <= 4;
+                    }""",
+                    sel,
+                )
+                assert right_aligned, f"Trailing orphan grid slot detected on {grid_path}"
+
+            # Verify Brochure PDF viewer & download asset reachability
+            page.goto(f"{base_url}/brochures.html?doc=anthai-testing-engineering-cn-en", wait_until="networkidle")
+            page.locator(".pdf-canvas").first.wait_for(state="visible", timeout=15000)
+            dl_href = page.locator('a[download][href$=".pdf"]').first.get_attribute("href")
+            assert dl_href and "/assets/downloads/" in dl_href
+            pdf_ok = page.evaluate(f"fetch('{dl_href}', {{method: 'HEAD'}}).then(r => r.ok)")
+            assert pdf_ok, f"Brochure download failed: {dl_href}"
 
             page.set_viewport_size({"width": 390, "height": 844})
             page.goto(f"{base_url}/index.html", wait_until="networkidle")

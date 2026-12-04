@@ -7,8 +7,12 @@ Runs production `dist/` across 390, 768, 1024 and 1440 px. The suite verifies:
 - contact-form success and explicit failure behavior through /api/enquiry.
 """
 import json
+import os
 import re
+import shutil
 import socketserver
+import subprocess
+import tempfile
 import threading
 from functools import partial
 from hashlib import sha256
@@ -505,10 +509,21 @@ def run_tests():
                 assert not nojs_page.locator("[data-brochure-unit]").is_visible(), (
                     f"Empty brochure shelf visible without JS on {empty_unit_page}"
                 )
-            for pub_unit_page in ("testing.html", "cement-mining-equipment.html"):
+            for pub_unit_page in (
+                "testing.html",
+                "zh/testing.html",
+                "th/testing.html",
+                "cement-mining-equipment.html",
+                "zh/cement-mining-equipment.html",
+                "th/cement-mining-equipment.html",
+            ):
                 nojs_page.goto(f"{base_url}/{pub_unit_page}", wait_until="domcontentloaded")
-                assert nojs_page.locator("[data-brochure-unit] .brochure-card").count() >= 1, (
-                    f"Published brochure missing without JS on {pub_unit_page}"
+                shelf = nojs_page.locator("[data-brochure-unit]")
+                assert shelf.is_visible(), (
+                    f"Published brochure shelf not visible without JS on {pub_unit_page}"
+                )
+                assert shelf.locator(".brochure-card").count() >= 1, (
+                    f"Published brochure card missing without JS on {pub_unit_page}"
                 )
             nojs_ctx.close()
 
@@ -573,6 +588,103 @@ def run_tests():
             check_credentials_locales(page, base_url)
             page.unroute("**/api/sr-bridge*")
             check_contact_email(page, base_url)
+
+            # 6) EN/ZH/TH GA4 consent-before-tracking verification (pre-consent drop, post-consent flush, revoke, reject)
+            with tempfile.TemporaryDirectory() as tmp_prod_dir:
+                tmp_dist = Path(tmp_prod_dir) / "dist"
+                shutil.copytree(DIST, tmp_dist)
+                inject_script = (
+                    "require('./scripts/inject-analytics.cjs')("
+                    + json.dumps(str(tmp_dist))
+                    + ", { VERCEL_ENV: 'production', NEXT_PUBLIC_GA_MEASUREMENT_ID: 'G-TEST123456', GA4_DEBUG_MODE: 'true' });"
+                )
+                subprocess.run(["node", "-e", inject_script], cwd=str(ROOT), check=True)
+
+                ga_handler = partial(QuietHandler, directory=str(tmp_dist))
+                ga_httpd = socketserver.TCPServer(("127.0.0.1", 0), ga_handler)
+                ga_port = ga_httpd.server_address[1]
+                threading.Thread(target=ga_httpd.serve_forever, daemon=True).start()
+                ga_base = f"http://127.0.0.1:{ga_port}"
+                try:
+                    for ga_route, allow_txt, off_txt, reject_txt in (
+                        ("index.html", "Allow analytics", "Analytics: on — turn off", "Reject analytics"),
+                        ("zh/index.html", "允许分析", "分析统计：已开启 — 点击关闭", "拒绝分析"),
+                        ("th/index.html", "อนุญาตการวิเคราะห์", "การวิเคราะห์: เปิด — คลิกเพื่อปิด", "ปฏิเสธการวิเคราะห์"),
+                    ):
+                        # Accept + revoke flow
+                        ga_ctx = browser.new_context(viewport={"width": 390, "height": 844})
+                        ga_page = ga_ctx.new_page()
+                        ga_reqs = []
+
+                        def handle_ga_route(route_obj):
+                            if "googletagmanager.com" in route_obj.request.url:
+                                ga_reqs.append(route_obj.request.url)
+                                route_obj.fulfill(
+                                    status=200,
+                                    content_type="application/javascript",
+                                    body="window.gtag=window.gtag||function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push(arguments);};",
+                                )
+                            else:
+                                route_obj.continue_()
+
+                        ga_page.route("**/*", handle_ga_route)
+                        ga_page.goto(f"{ga_base}/{ga_route}?utm_source=chatgpt", wait_until="networkidle")
+                        assert not ga_reqs, f"gtag requested before consent on {ga_route}"
+                        assert not ga_page.evaluate("Boolean(document.getElementById('ga4-library'))")
+                        ga_page.evaluate("window.ANTHAI_TRACK('pre_consent_probe', { step: 'before' })")
+                        assert ga_page.evaluate("(window.ANTHAI_PENDING_TRACK || []).length") == 0, (
+                            f"Pre-consent event queued on {ga_route}"
+                        )
+
+                        ga_page.get_by_role("button", name=allow_txt).click()
+                        ga_page.wait_for_function("() => window.ANTHAI_GA_READY === true")
+                        ga_page.evaluate(
+                            """() => {
+                                window.ANTHAI_GA_READY = false;
+                                window.ANTHAI_TRACK('post_consent_queued', { step: 'loading' });
+                                window.ANTHAI_GA_READY = true;
+                                window.ANTHAI_FLUSH_TRACK();
+                                window.ANTHAI_TRACK('post_consent_live', { step: 'after' });
+                            }"""
+                        )
+
+                        events_sent = ga_page.evaluate(
+                            """() => (window.dataLayer || [])
+                                .filter(item => item && item[0] === 'event')
+                                .map(item => item[1])"""
+                        )
+                        assert "ai_referral" not in events_sent and "pre_consent_probe" not in events_sent, (
+                            f"Pre-consent events replayed on {ga_route}: {events_sent}"
+                        )
+                        assert "post_consent_queued" in events_sent and "post_consent_live" in events_sent, (
+                            f"Post-consent events missing on {ga_route}: {events_sent}"
+                        )
+                        assert len(ga_reqs) == 1
+
+                        # Revoke -> reloads & suppresses gtag
+                        ga_page.get_by_role("button", name=off_txt).click()
+                        ga_page.wait_for_load_state("networkidle")
+                        assert not ga_page.evaluate("Boolean(document.getElementById('ga4-library'))")
+                        assert len(ga_reqs) == 1
+                        ga_ctx.close()
+
+                        # Fresh reject flow
+                        rej_ctx = browser.new_context(viewport={"width": 390, "height": 844})
+                        rej_page = rej_ctx.new_page()
+                        rej_reqs = []
+                        rej_page.route("**/*googletagmanager.com*", lambda r: (rej_reqs.append(r.request.url), r.abort()))
+                        rej_page.goto(f"{ga_base}/{ga_route}?utm_source=chatgpt", wait_until="networkidle")
+                        rej_page.get_by_role("button", name=reject_txt).click()
+                        rej_page.wait_for_timeout(150)
+                        rej_page.evaluate("window.ANTHAI_TRACK('post_reject_probe', { step: 'rejected' })")
+                        assert not rej_page.evaluate("Boolean(document.getElementById('ga4-library'))")
+                        assert not rej_reqs
+                        assert rej_page.evaluate("(window.ANTHAI_PENDING_TRACK || []).length") == 0
+                        rej_ctx.close()
+                    print("PASS: EN/ZH/TH GA4 consent gating verified (zero pre-consent replay, post-consent flush, revoke & reject).")
+                finally:
+                    ga_httpd.shutdown()
+
             assert not console_errors, f"Console errors detected: {console_errors}"
             browser.close()
             print(

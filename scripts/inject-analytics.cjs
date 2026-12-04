@@ -12,6 +12,7 @@ module.exports = function injectAnalytics(output, env = process.env) {
     if(location.hostname!=='an-thai.com'&&location.hostname!=='www.an-thai.com'&&!localDebug)return;
     var key='ga4_analytics_consent_v1', choice=null;
     try{choice=localStorage.getItem(key);}catch(e){}
+    window.ANTHAI_GA_CONSENT=choice==='granted'?'granted':(choice==='denied'?'denied':'unset');
     function load(){
       if(document.getElementById('ga4-library'))return;
       window.dataLayer=window.dataLayer||[];
@@ -57,6 +58,8 @@ module.exports = function injectAnalytics(output, env = process.env) {
     box.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;z-index:1000;padding:16px;background:white;color:#17202a;border:1px solid #89939e;border-radius:8px;max-width:560px';
     function choose(value){
       try{localStorage.setItem(key,value);}catch(e){return;}
+      window.ANTHAI_GA_CONSENT=value;
+      if(Array.isArray(window.ANTHAI_PENDING_TRACK))window.ANTHAI_PENDING_TRACK.length=0;
       if(choice==='granted'&&value==='denied'){location.reload();return;}
       choice=value;render();if(value==='granted')load();
     }

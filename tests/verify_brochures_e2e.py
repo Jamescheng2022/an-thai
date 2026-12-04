@@ -233,6 +233,16 @@ def main():
                 page.locator('[data-brochure-open="anthai-cement-mining-en"]').last.click()
                 assert_canvas_painted(page)
                 assert page.locator("[data-pdf-total]").inner_text() == "9"
+                if loc_prefix == "zh/":
+                    page.locator('[data-pdf-close]').click()
+                    page.locator('[data-brochure-unit="cement-mining"]').scroll_into_view_if_needed()
+                    maybe_screenshot(page, screens_dir, "1440_zh_mining_shelf.png")
+                    page.locator('[data-brochure-open="anthai-cement-mining-en"]').last.click()
+                    assert_canvas_painted(page)
+                elif loc_prefix == "th/":
+                    maybe_screenshot(page, screens_dir, "1440_th_mining_modal.png")
+                else:
+                    maybe_screenshot(page, screens_dir, "1440_mining_modal_p1.png")
                 page.locator('.pdf-page-slot[data-pdf-page="9"]').scroll_into_view_if_needed()
                 assert_canvas_painted(page, '.pdf-page-slot[data-pdf-page="9"].is-rendered canvas')
                 if not loc_prefix:
@@ -355,6 +365,7 @@ def main():
                     page.set_viewport_size({"width": 390, "height": 844})
                     page.goto(f"{base}/cement-mining-equipment.html", wait_until="networkidle")
                     assert_no_overflow(page, "390px cement-mining-equipment.html")
+                    page.locator('[data-brochure-unit="cement-mining"]').scroll_into_view_if_needed()
                     maybe_screenshot(page, screens_dir, "390_mining_shelf.png")
                     page.locator('[data-brochure-open="anthai-cement-mining-en"]').last.click()
                     assert_canvas_painted(page)

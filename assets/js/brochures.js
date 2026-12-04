@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var MANIFEST_URL = '/assets/data/brochures.json?v=2026-12-04.1';
+  var MANIFEST_URL = '/assets/data/brochures.json?v=2026-12-04.2';
   var VALID_ID_RE = /^[a-z0-9-]+$/;
   var ZOOM_STEPS = [0.75, 1.0, 1.25, 1.5, 2.0];
 
@@ -182,7 +182,7 @@
       .then(function (data) {
         var base = data && typeof data.pdfjsBase === 'string' && isSafeAssetPath(data.pdfjsBase, '/assets/vendor/pdfjs/', '')
           ? data.pdfjsBase
-          : '/assets/vendor/pdfjs/4.10.38';
+          : '/assets/vendor/pdfjs/6.5.438';
         var items = Array.isArray(data && data.brochures) ? data.brochures : [];
         var valid = [];
         var byId = Object.create(null);

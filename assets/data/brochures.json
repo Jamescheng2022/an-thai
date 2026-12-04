@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-04.1",
-  "pdfjsBase": "/assets/vendor/pdfjs/4.10.38",
+  "version": "2026-12-04.2",
+  "pdfjsBase": "/assets/vendor/pdfjs/6.5.438",
   "brochures": [
     {
       "id": "anthai-testing-engineering-cn-en",
@@ -38,7 +38,7 @@
       "thumbWidth": 420,
       "thumbHeight": 594,
       "pages": 9,
-      "fileSize": "1.8 MB",
+      "fileSize": "1.9 MB",
       "fileLanguage": "English",
       "fileLanguageLabel": {
         "EN": "English",

@@ -460,7 +460,7 @@ window.ANTHAI_I18N = {
     "brochureMiningLang": "English",
     "brochureMiningTitle": "AN-THAI Cement & Mining Engineering Brochure",
     "brochureMiningSummary": "Crushing & mineral processing, cement grinding circuits, long-distance overland belt conveyors, modular conveyor galleries, industrial steelwork and spare parts.",
-    "brochureMiningPages": "9 pages · 1.8 MB"
+    "brochureMiningPages": "9 pages · 1.9 MB"
   },
   "ZH": {
     "brandSub": "泰国工程支持 · 地基至结构",
@@ -923,7 +923,7 @@ window.ANTHAI_I18N = {
     "brochureMiningLang": "英文版",
     "brochureMiningTitle": "安泰水泥与矿山工程宣传册",
     "brochureMiningSummary": "破碎筛分与矿物加工、水泥粉磨系统、长距离带式输送机、模块化钢结构输送廊道、工业钢结构及备品备件供应。",
-    "brochureMiningPages": "9 页 · 1.8 MB"
+    "brochureMiningPages": "9 页 · 1.9 MB"
   },
   "TH": {
     "brandSub": "ประเทศไทย · ฐานรากสู่โครงสร้าง",
@@ -1386,6 +1386,6 @@ window.ANTHAI_I18N = {
     "brochureMiningLang": "ภาษาอังกฤษ",
     "brochureMiningTitle": "โบรชัวร์วิศวกรรมปูนซีเมนต์และเหมืองแร่ AN-THAI",
     "brochureMiningSummary": "ระบบบดย่อยและแต่งแร่ วงจรบดปูนซีเมนต์ สายพานลำเลียงระยะไกล โครงสร้างเหล็กแกลเลอรีแบบโมดูลาร์ โครงสร้างเหล็กอุตสาหกรรม และอะไหล่",
-    "brochureMiningPages": "9 หน้า · 1.8 MB"
+    "brochureMiningPages": "9 หน้า · 1.9 MB"
   }
 };

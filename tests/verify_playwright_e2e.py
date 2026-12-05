@@ -538,8 +538,21 @@ def run_tests():
                     const p = n.parentElement;
                     if (!p) continue;
                     if (p.closest('script, style, template')) continue;
-                    const d = p.closest('details');
-                    if (d && !d.open && !p.closest('summary')) continue;
+                    let hiddenByDetails = false;
+                    let cur = p;
+                    while (cur) {
+                        const d = cur.closest('details');
+                        if (!d) break;
+                        if (!d.open) {
+                            const ownSummary = cur.closest('summary');
+                            if (!ownSummary || ownSummary.parentElement !== d) {
+                                hiddenByDetails = true;
+                                break;
+                            }
+                        }
+                        cur = d.parentElement;
+                    }
+                    if (hiddenByDetails) continue;
                     const txt = n.nodeValue.trim();
                     if (txt) visibleChunks.push(txt);
                 }
@@ -547,7 +560,7 @@ def run_tests():
                 const hiddenDetails = Array.from(document.querySelectorAll('main details.at-disclosure:not([open]) > .at-disclosure__body'))
                     .map(el => el.textContent || '').join(' ');
                 const badAscii = /\\b(ASTM|EN\\s*10204|AWS(?:\\s*D1\\.1(?:\\/D1\\.1M:2025)?)?|AISC|Eurocode|Or\\.1|GB)\\b/;
-                const badThai = /(?<![\\u0E00-\\u0E7F0-9.])อ\\.1(?![0-9])/;
+                const badThai = /(?<![\\u0E00-\\u0E7F0-9.])อ\\.1(?![\\u0E00-\\u0E7F0-9.])/;
                 const faq2SummaryEl = document.querySelector('#dc-faq details:nth-of-type(2) summary');
                 const faq2AnswerEl = document.querySelector('#dc-faq details:nth-of-type(2) .at-disclosure__body');
                 const faq2Summary = faq2SummaryEl ? faq2SummaryEl.textContent.trim() : '';
@@ -567,12 +580,12 @@ def run_tests():
                 const reqChecks = [
                     /\\bASTM\\b/.test(hiddenDetails),
                     /\\bEN\\s*10204\\b/.test(hiddenDetails),
-                    /(?<![A-Za-z0-9.])AWS\\s*D1\\.1(?![0-9])/.test(hiddenDetails),
+                    /(?<![A-Za-z0-9.])AWS\\s*D1\\.1(?![A-Za-z0-9.])/.test(hiddenDetails),
                     /\\bAISC\\b/.test(hiddenDetails),
                     /\\bEurocode\\b/.test(hiddenDetails),
                     permitFormToken === 'Or.1'
                         ? /\\bOr\\.1\\b/.test(hiddenDetails)
-                        : /(?<![\\u0E00-\\u0E7F0-9.])อ\\.1(?![0-9])/.test(hiddenDetails),
+                        : /(?<![\\u0E00-\\u0E7F0-9.])อ\\.1(?![\\u0E00-\\u0E7F0-9.])/.test(hiddenDetails),
                 ];
                 return {
                     openCount,

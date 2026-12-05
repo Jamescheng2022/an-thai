@@ -1513,6 +1513,326 @@
       "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
       "generatedDate": "2026-12-05",
       "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-feature-1229.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "1b9accd1b2c2cf14e81356b69ebaafb374dbf423aed0e339815d8942ba895913",
+      "bytes": 108540,
+      "dimensions": [
+        1229,
+        768
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-feature-1229.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "bd6c790d8ce99bc13ad3ee552495e613139ecb194bd8328a24f4ea2ba63cf41e",
+      "bytes": 198228,
+      "dimensions": [
+        1229,
+        768
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-feature-640.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "5a25035e9edd13d2d27a7548ef29a82ef29fcf2a5baaa9dee7c59b4403ff04d2",
+      "bytes": 33877,
+      "dimensions": [
+        640,
+        400
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-feature-640.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "99c65e941a74d54524e939eec6db54fb4365b331786294eeda9012ca4bee24b4",
+      "bytes": 62182,
+      "dimensions": [
+        640,
+        400
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-feature-960.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "73688a8a04a92bc84a1b8c62e41e46ce765a3fa5399c8a0096f43faee840fc5e",
+      "bytes": 70445,
+      "dimensions": [
+        960,
+        600
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-feature-960.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "50a3811f52e18f6f5cc92b961c29c658914621c6535ea803dd738d5b4d203157",
+      "bytes": 127130,
+      "dimensions": [
+        960,
+        600
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-4x3-1024.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "2ebbb81f76027374a14141d650520b72b8381753eda7776c9caed5098a7c33e3",
+      "bytes": 85845,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-4x3-1024.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "5bbbae33aa010f48e24f48338b80992d6cd5dc6930ba2a1d4318668c7ff079dd",
+      "bytes": 157906,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-4x3-640.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "de5e4afe150a057c4ffb2082c6d4b4411332fbad2bac6035009307486b1db37a",
+      "bytes": 38226,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-4x3-640.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "b4ae234a2c33297531627ffae66cfd3723f7ce0eed9f02fc9fb1f7fdfeae672d",
+      "bytes": 68582,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-4x3-960.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "cba19fd9aa318feff30bfe1ebde9b068746efe7b630623a5587b46224af25642",
+      "bytes": 75670,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-4x3-960.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "02b92f13adcbcb83c1ebac49ef35643c9d8bfcaf74718f4be9fdcbd8ff807e5c",
+      "bytes": 137944,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-1376.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "117a0daa64930dab27cda28f22166ae73ab738827762b0b7d6268e5830c8d01c",
+      "bytes": 107052,
+      "dimensions": [
+        1376,
+        573
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-1376.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "103f7d75667b5cd47ba992946de43f6888756e1834fa5aaac4fd2fd12e755aba",
+      "bytes": 199202,
+      "dimensions": [
+        1376,
+        573
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-1920.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "d8fb914aac51655f2b747f9a97a9d787481f99de0eca5cfbbcc229f4e2446ad9",
+      "bytes": 175099,
+      "dimensions": [
+        1920,
+        800
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-1920.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "00480f0455fe87b5614927843843be4847401417d242d7051290a04da3527013",
+      "bytes": 323620,
+      "dimensions": [
+        1920,
+        800
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-640.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "cb978e08f62611decd47dc110c69b7b6b48942247f47ae8d297c6c96a7044653",
+      "bytes": 27948,
+      "dimensions": [
+        640,
+        267
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-640.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "a1268ddb5fca48d3294cc532177f39c19c5e157a38dc283a9d62f5574af003c3",
+      "bytes": 51632,
+      "dimensions": [
+        640,
+        267
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-960.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "714c4ccbbf4a28fb057f6b2a63fb7ff113e39ce7b4e43fdee09af52af83fa1ac",
+      "bytes": 56848,
+      "dimensions": [
+        960,
+        400
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-960.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "0b9ad248512149a2a8c7ee40214337c97593e33814733a092e8378fac5421c5a",
+      "bytes": 104620,
+      "dimensions": [
+        960,
+        400
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
     }
   ]
 }

@@ -566,7 +566,19 @@ html[lang="th"] .at-h2, html[lang="zh"] .at-h2, html[lang="zh-CN"] .at-h2 {
   .at-plate--21x9 { aspect-ratio: 12 / 5; }
 }
 @media (max-width: 767px) {
-  .at-plate--dc-hero { aspect-ratio: 16 / 10; }
+  .at-hero-stack--dc { padding: 20px 0 40px; }
+  .at-hero-stack--dc > .at-wrap { display: flex; flex-direction: column; }
+  .at-hero-stack--dc .at-crumb { order: 0; margin-bottom: 10px; }
+  .at-hero-stack--dc .at-label { order: 1; margin-bottom: 8px; font-size: 11px; }
+  .at-hero-stack--dc .at-h1 { order: 2; margin-bottom: 0; }
+  .at-hero-stack--dc .at-hero-figure { order: 3; margin: 14px 0 0; }
+  .at-hero-stack--dc .at-lead { order: 4; margin: 16px 0 20px; font-size: 17px; }
+  .at-hero-stack--dc .at-hero-actions { order: 5; }
+  .at-hero-stack--dc .at-plate { margin-top: 0; }
+  .at-plate--dc-hero { aspect-ratio: 4 / 3; }
+}
+@media (min-width: 768px) {
+  .at-hero-stack--dc .at-hero-figure { margin: 0; }
 }
 .at-plate img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .at-plate picture { display: block; width: 100%; height: 100%; }
@@ -746,6 +758,10 @@ html[lang="th"] .at-h2, html[lang="zh"] .at-h2, html[lang="zh-CN"] .at-h2 {
   background: var(--at-mist);
 }
 .at-split__img img { width: 100%; height: 100%; object-fit: cover; }
+.at-split__img--photo {
+  aspect-ratio: 575 / 350;
+  max-width: 575px;
+}
 
 /* Spec Disclosure + Table */
 .at-disclosure {

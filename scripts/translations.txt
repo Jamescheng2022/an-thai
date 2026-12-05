@@ -750,3 +750,5 @@ Laboratory and calibrated measurement equipment || 实验室与现场校准测�
 View Corporate Engineering Practice License No. 3201/68. || 查看第 3201/68 号法人工程执业许可证 || ดูใบอนุญาตประกอบวิชาชีพวิศวกรรมฯ เลขที่ 3201/68
 Static pile load test setup || 静载试桩现场反力布置 || ชุดติดตั้งทดสอบเสาเข็มรับน้ำหนักแบบสถิต
 ENGINEERING || ENGINEERING || ENGINEERING
+Architectural concept rendering of a data center campus with data halls, rooftop chillers, a steel pipe bridge and a generator yard. || 建筑概念效果图：包含主机房大厅、屋面冷机、钢结构管桥与发电机区的示意数据中心园区。 || ภาพเรนเดอร์แนวคิดสถาปัตยกรรมของวิทยาเขตดาต้าเซ็นเตอร์ พร้อมอาคาร Data Hall เครื่องทำความเย็นบนดาดฟ้า สะพานท่อเหล็ก และลานเครื่องกำเนิดไฟฟ้า
+Static pile load test with steel reaction beams over test and anchor piles. || 配备钢反力梁、测试桩与锚桩的桩基静载试验现场。 || การทดสอบเสาเข็มแบบสถิตด้วยคานเหล็กต้านแรงบนเสาเข็มทดสอบและเสาเข็มสมอ

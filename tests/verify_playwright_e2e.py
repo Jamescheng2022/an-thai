@@ -525,6 +525,44 @@ def run_tests():
                 f"TOC jump #sec-2 outside visible viewport below sticky header: {toc_ok}"
             )
 
+            # Verify V1.3 DC visual revision: campus hero image, real 01 photo, closed FAQs & closed technical standards
+            page.goto(f"{base_url}/data-centers.html", wait_until="networkidle")
+            dc_desktop = page.evaluate("""() => {
+                const openCount = document.querySelectorAll('main details[open]').length;
+                const heroImg = document.querySelector('.at-hero-stack--dc .at-plate img');
+                const sec01Img = document.querySelector('#dc-foundations img');
+                const visibleCopy = Array.from(document.querySelectorAll('.at-hero-stack--dc .at-lead, .at-split__copy > .at-p, #dc-faq details > summary, .at-cta .at-brief dd'))
+                    .map(el => el.textContent || '').join(' ');
+                const hiddenDetails = Array.from(document.querySelectorAll('.at-disclosure__body'))
+                    .map(el => el.textContent || '').join(' ');
+                const badTokens = /\\b(ASTM|EN\\s*10204|AWS|AISC|Eurocode|Or\\.1|GB)\\b/;
+                const faq2Summary = document.querySelector('#dc-faq details:nth-of-type(2) summary').textContent || '';
+                return {
+                    openCount,
+                    heroSrc: heroImg ? (heroImg.currentSrc || heroImg.getAttribute('src')) : '',
+                    heroLoaded: heroImg ? (heroImg.complete && heroImg.naturalWidth > 0) : false,
+                    sec01Src: sec01Img ? (sec01Img.currentSrc || sec01Img.getAttribute('src')) : '',
+                    sec01Loaded: sec01Img ? (sec01Img.complete && sec01Img.naturalWidth > 0) : false,
+                    hasConceptHero: heroImg ? heroImg.innerHTML.includes('dc-concept-') : false,
+                    badMatch: visibleCopy.match(badTokens)?.[0] || null,
+                    faq2HasCode: badTokens.test(faq2Summary),
+                    hiddenHasCodes: ['ASTM', 'EN 10204', 'AWS', 'AISC', 'Eurocode', 'Or.1'].every(k => hiddenDetails.includes(k)),
+                };
+            }""")
+            assert dc_desktop["openCount"] == 0, f"Expected 0 open <details> on data-centers load: {dc_desktop}"
+            assert "dc-campus-hero-" in dc_desktop["heroSrc"] and dc_desktop["heroLoaded"], (
+                f"Expected campus concept hero image loaded on DC page: {dc_desktop}"
+            )
+            assert "static-field-photo.webp" in dc_desktop["sec01Src"] and dc_desktop["sec01Loaded"], (
+                f"Expected real static field photo loaded on Section 01: {dc_desktop}"
+            )
+            assert dc_desktop["badMatch"] is None and not dc_desktop["faq2HasCode"], (
+                f"Expected zero exposed standard codes on visible DC copy/summaries: {dc_desktop}"
+            )
+            assert dc_desktop["hiddenHasCodes"], (
+                f"Expected technical standard codes preserved inside collapsed <details>: {dc_desktop}"
+            )
+
             # Verify Brochure PDF viewer & download asset reachability
             page.goto(f"{base_url}/brochures.html?doc=anthai-testing-engineering-cn-en", wait_until="networkidle")
             page.locator(".pdf-canvas").first.wait_for(state="visible", timeout=15000)
@@ -534,6 +572,26 @@ def run_tests():
             assert pdf_ok, f"Brochure download failed: {dl_href}"
 
             page.set_viewport_size({"width": 390, "height": 844})
+            for dc_mob_route in ("data-centers.html", "zh/data-centers.html", "th/data-centers.html"):
+                page.goto(f"{base_url}/{dc_mob_route}", wait_until="networkidle")
+                fold = page.evaluate("""() => {
+                    const plate = document.querySelector('.at-hero-stack--dc .at-plate');
+                    const img = plate ? plate.querySelector('img') : null;
+                    const rect = plate ? plate.getBoundingClientRect() : null;
+                    return {
+                        bottom: rect ? Math.round(rect.bottom) : 9999,
+                        top: rect ? Math.round(rect.top) : 9999,
+                        vh: window.innerHeight,
+                        src: img ? (img.currentSrc || img.getAttribute('src')) : '',
+                        loaded: img ? (img.complete && img.naturalWidth > 0) : false,
+                    };
+                }""")
+                assert "dc-campus-hero-4x3-" in fold["src"] and fold["loaded"], (
+                    f"Expected 4:3 mobile campus hero loaded on {dc_mob_route}: {fold}"
+                )
+                assert fold["bottom"] <= fold["vh"], (
+                    f"Expected DC mobile hero completely inside 390x844 first fold on {dc_mob_route}: {fold}"
+                )
             for nav_route in ("index.html", "zh/index.html", "th/index.html"):
                 page.goto(f"{base_url}/{nav_route}", wait_until="networkidle")
                 mobile_menu = page.locator("#mobileMenuBtn")

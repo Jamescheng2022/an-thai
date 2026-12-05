@@ -349,11 +349,11 @@ def render_updates_index(items, lang, shell):
 
     cards = []
     for item in items:
-        title, summary, copy_translated = _localized_item_copy(item, lang)
+        title, summary, _ = _localized_item_copy(item, lang)
         unit = item.get('unit') or unit_from_route(item.get('cta_route', 'engineering'))
         unit_label = UNIT_LABELS.get(lang, UNIT_LABELS['en']).get(unit, item['category'])
-        loc_label, loc_translated = localize_location(item['location'], lang)
-        orig = orig_badge_html(lang, copy_translated and loc_translated)
+        loc_label, _ = localize_location(item['location'], lang)
+        orig = orig_badge_html(lang, False)
         cards.append(
             '<article class="insight-card" data-update-id="' + e(item['id'], quote=True) + '">'
             '<div class="insight-card__body">'
@@ -441,10 +441,10 @@ def build_home_updates_cards(items, lang='en'):
     cta_map = {'en': 'Read update →', 'zh': '阅读动态 →', 'th': 'อ่านรายละเอียด →'}
     rows = []
     for item in items[:3]:
-        title, summary, copy_translated = _localized_item_copy(item, lang)
+        title, summary, _ = _localized_item_copy(item, lang)
         unit = item.get('unit') or unit_from_route(item.get('cta_route', 'engineering'))
         unit_label = UNIT_LABELS.get(lang, UNIT_LABELS['en']).get(unit, item['category'])
-        orig = orig_badge_html(lang, copy_translated)
+        orig = orig_badge_html(lang, False)
         href = f'/updates/{e(item["slug"], quote=True)}.html'
         rows.append(
             f'<article class="d2-row" data-update-id="{e(item["id"], quote=True)}"><div>'

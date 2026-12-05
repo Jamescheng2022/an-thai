@@ -15,6 +15,7 @@
   --accent: #24443b;
   --accent-hover: #17302a;
   --brass: #98734e;
+  --brass-text: #846039;
   --tint: #eaf0e8;
   --header-h: 72px;
   --max-w: 1180px;
@@ -224,7 +225,7 @@ html[lang="zh-CN"] .d2-hero h1 { font-size: clamp(30px, 3.2vw, 46px); }
 .unit-link, .insight-card__cta { font-size: 13px; font-weight: 600; color: var(--ink); }
 .unit-link:hover, .insight-card__cta:hover { text-decoration: underline; text-underline-offset: 3px; }
 .section .card a[data-i18n="tPermitCta"] { color: var(--ink); min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.section .card a[data-i18n="tPermitCta"]:hover { color: var(--brass); }
+.section .card a[data-i18n="tPermitCta"]:hover { color: var(--brass-text); }
 @media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
 
 .hero, .hero.hero-unit, .hero--content-sized {
@@ -261,13 +262,13 @@ html[lang="zh-CN"] .hero-title { font-size: clamp(28px, 3vw, 42px); }
 }
 
 .diagram-box { background: #fff; color: var(--ink); border-color: var(--line); border-radius: 6px; padding: 20px; }
-.diagram-head .mono, .diagram-head span { color: var(--brass) !important; font-size: 13px !important; text-transform: none !important; font-weight: 700; }
+.diagram-head .mono, .diagram-head span { color: var(--brass-text) !important; font-size: 13px !important; text-transform: none !important; font-weight: 700; }
 .flow-pipeline { border-left-color: var(--line); }
 .flow-step { background: var(--bg); border-color: var(--line); border-top: 3px solid var(--line); border-radius: 4px; color: var(--ink); }
 .flow-step.is-anchor { border-top-color: var(--ink); }
 .flow-step::before { background: var(--line); border-color: #fff; }
 .flow-step.is-anchor::before { background: var(--ink); }
-.flow-step-code { color: var(--brass); font-family: var(--font-sans); }
+.flow-step-code { color: var(--brass-text); font-family: var(--font-sans); }
 .flow-step-dir { color: var(--ink-muted); }
 .flow-step.is-anchor .flow-step-dir { color: var(--ink); }
 .flow-step-title { color: var(--ink); }
@@ -290,7 +291,7 @@ html[lang="zh-CN"] .hero-title { font-size: clamp(28px, 3vw, 42px); }
 .d2-hub-card p { margin: 0; color: var(--ink-muted); font-size: 15px; line-height: 1.5; }
 .d2-hub-head { display: flex; align-items: center; gap: 12px; min-height: 48px; color: var(--ink); }
 .d2-hub-name { font-size: 19px; font-weight: 800; flex: 1; }
-.d2-hub-arrow { width: 20px; height: 20px; color: var(--brass); flex: none; }
+.d2-hub-arrow { width: 20px; height: 20px; color: var(--brass-text); flex: none; }
 .d2-hub-head:hover .d2-ico { background: var(--ink); color: #fff; }
 .d2-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .d2-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; background: var(--tint); border-radius: 22px; font-size: 13px; font-weight: 600; color: var(--ink); }
@@ -342,11 +343,11 @@ html[lang="zh-CN"] .hero-title { font-size: clamp(28px, 3vw, 42px); }
 .insight-title { font-size: clamp(26px, 3.6vw, 40px); line-height: 1.2; letter-spacing: 0; font-weight: 800; color: var(--ink); }
 .insight-meta { justify-content: flex-start; font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--ink-muted); border-bottom-color: var(--line); }
 .insight-byline, .insight-date { color: var(--ink); }
-.insight-meta__sep { color: var(--brass); }
-.eyebrow { font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--brass); }
+.insight-meta__sep { color: var(--brass-text); }
+.eyebrow { font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--brass-text); }
 .insight-breadcrumb { color: var(--ink-muted); }
 .insight-breadcrumb a { color: var(--ink); }
-.insight-breadcrumb a:hover { color: var(--brass); }
+.insight-breadcrumb a:hover { color: var(--brass-text); }
 .insight-breadcrumb__current { color: var(--ink-muted); }
 .insight-lead-figure, .insight-body-figure { border: 1px solid var(--line); border-radius: 6px; background: #fff; overflow: hidden; }
 .insight-lead-caption, .insight-body-figure figcaption { background: var(--surface-alt); border-top-color: var(--line); color: var(--ink-muted); }
@@ -365,9 +366,9 @@ html[lang="zh-CN"] .hero-title { font-size: clamp(28px, 3vw, 42px); }
 .insight-related h2 { color: var(--ink); letter-spacing: 0; text-transform: none; font-weight: 800; }
 .insight-related-list li a { border-color: var(--line); border-radius: 6px; color: var(--ink); }
 .insight-related-list li a:hover { border-color: var(--ink); color: var(--ink); }
-.insight-related-list .arrow { color: var(--brass); }
+.insight-related-list .arrow { color: var(--brass-text); }
 .insight-cta { background: #fff; color: var(--ink); border: 1px solid var(--line); border-left: 3px solid var(--brass); border-radius: 6px; }
-.insight-cta__eyebrow { color: var(--brass); letter-spacing: .04em; text-transform: none; }
+.insight-cta__eyebrow { color: var(--brass-text); letter-spacing: .04em; text-transform: none; }
 .insight-cta h2 { color: var(--ink); letter-spacing: 0; font-weight: 800; }
 .insight-cta p { color: var(--ink-muted); }
 .insight-cta .btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
@@ -389,13 +390,13 @@ main .team-extension-box { border: 1px solid var(--line); border-radius: 6px; ba
 .contact-direct-row { border-bottom-color: var(--line); font-size: 14px; }
 .contact-direct-label { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--ink-muted); }
 .contact-direct-val { font-family: var(--font-sans); font-size: 14px; color: var(--ink); }
-a.contact-direct-val:hover { color: var(--brass); }
+a.contact-direct-val:hover { color: var(--brass-text); }
 .qr-card { background: var(--tint); border-color: var(--line); color: var(--ink); }
 a.qr-card:hover { border-color: var(--ink); background: var(--tint); }
 .qr-frame { border-color: var(--line); }
 .qr-card-title { font-family: var(--font-sans); color: var(--ink); }
 .qr-card-hint { color: var(--ink-muted); }
-a.qr-card .qr-card-hint { color: var(--brass); }
+a.qr-card .qr-card-hint { color: var(--brass-text); }
 .contact-channels-pane .mono { color: var(--ink-muted) !important; font-size: 14px !important; }
 .d2-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 

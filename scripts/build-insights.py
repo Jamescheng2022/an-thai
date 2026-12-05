@@ -308,6 +308,7 @@ ORIG_BADGE = _SHARED_UPDATES_MOD.ORIG_BADGE if _SHARED_UPDATES_MOD else {'en': '
 
 
 def orig_badge_html(lang, is_fully_localized):
+    # Detail pages (/insights/*, /updates/*) are English-only, so every ZH/TH card that opens one carries the badge.
     if _SHARED_UPDATES_MOD:
         return _SHARED_UPDATES_MOD.orig_badge_html(lang, is_fully_localized)
     lbl = ORIG_BADGE.get(lang, '')
@@ -332,16 +333,16 @@ UPDATE_UI = {
 
 def build_update_card(item, mod, lang='en'):
     ui = UPDATE_UI.get(lang, UPDATE_UI['en'])
-    title, summary, copy_translated = mod._localized_item_copy(item, lang)
+    title, summary, _ = mod._localized_item_copy(item, lang)
     unit = item.get('unit') or mod.unit_from_route(item.get('cta_route', 'engineering'))
     unit_label = UNIT_LABELS.get(lang, UNIT_LABELS['en']).get(unit, item['category'])
     href = f'/updates/{item["slug"]}.html'
     kicker = ui['type'] + (' · ' + unit_label)
-    loc_label, loc_translated = mod.localize_location(item['location'], lang)
-    orig = orig_badge_html(lang, copy_translated and loc_translated)
+    loc_label, _ = mod.localize_location(item['location'], lang)
+    orig = orig_badge_html(lang, False)
     return (
         f'<article class="insight-card" data-type="update" data-article-units="{e(unit, quote=True)}" data-update-id="{e(item["id"], quote=True)}" '
-        f'data-search="{e((title + " " + summary + " " + kicker + " " + loc_label + " " + item["category"]).lower(), quote=True)}">'
+        f'data-search="{e((title + " " + summary + " " + kicker + " " + loc_label + " " + item["category"] + (" testing equipment" if unit == "instruments" else "")).lower(), quote=True)}">'
         '<div class="insight-card__body">'
         f'<span class="d2-type">{e(kicker)}</span>'
         f'<h2 class="insight-card__title"><a href="{href}">{e(title)}</a></h2>'
@@ -370,16 +371,13 @@ def build_cards(articles, lang='en', updates=None, updates_mod=None):
         if kind == 1:
             cards.append(build_update_card(a, updates_mod, lang))
             continue
-        has_title = bool(copy_suffix and a.get('title' + copy_suffix))
-        has_desc = bool(copy_suffix and a.get('description' + copy_suffix))
-        copy_translated = (lang == 'en') or (has_title and has_desc)
         title = a.get('title' + copy_suffix, a['title'])
         description = a.get('description' + copy_suffix, a['description'])
         units = derive_units(a)
         primary = units.split()[0] if units else 'testing'
         kicker = type_lbl + (' · ' + labels[primary] if labels.get(primary) else '')
         href = f'/insights/{a["slug"]}.html'
-        orig = orig_badge_html(lang, copy_translated)
+        orig = orig_badge_html(lang, False)
         media = (f'<a class="insight-card__media" href="{href}" tabindex="-1" aria-hidden="true">'
                  f'<img src="/{e(a["image"])}" alt="{e(a["image_alt"])}" width="{a["image_width"]}" height="{a["image_height"]}" loading="lazy" decoding="async"></a>'
                  if a.get('image') else '')
@@ -416,16 +414,13 @@ def build_latest_home_cards(articles, lang='en'):
     def fields(a):
         units = derive_units(a)
         primary_unit = units.split()[0] if units else 'testing'
-        has_title = bool(copy_suffix and a.get('title' + copy_suffix))
-        has_desc = bool(copy_suffix and a.get('description' + copy_suffix))
-        copy_translated = (lang == 'en') or (has_title and has_desc)
         title = a.get('title' + copy_suffix, a['title'])
         description = a.get('description' + copy_suffix, a['description'])
         label = unit_labels.get(primary_unit, '')
         kicker = e(ui['type'] + (' · ' + label if label else ''))
         img = (f'<span class="d2-visual"><img src="/{e(a["image"])}" alt="{e(a["image_alt"])}" width="{a["image_width"]}" height="{a["image_height"]}" loading="lazy" decoding="async"></span>'
                if a.get('image') else '')
-        orig = orig_badge_html(lang, copy_translated)
+        orig = orig_badge_html(lang, False)
         meta = f'<span class="d2-meta"><span>{e(a["author"])}</span><span aria-hidden="true">·</span><time datetime="{a["date"]}">{a["date"]}</time>{orig}</span>'
         return primary_unit, title, description, kicker, img, meta
 

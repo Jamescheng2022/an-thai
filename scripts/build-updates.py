@@ -274,7 +274,8 @@ def render_update_detail(item, all_items, shell_en):
         + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('<', '\\u003c')
         + '</script>'
     )
-    return out.replace('</head>', head_meta + '</head>')
+    out = out.replace('</head>', head_meta + '</head>')
+    return '\n'.join(ln.rstrip() for ln in out.splitlines()) + '\n'
 
 
 def _localized_item_copy(item, lang):
@@ -397,7 +398,8 @@ def render_updates_index(items, lang, shell):
         + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('<', '\\u003c')
         + '</script>'
     )
-    return out.replace('</head>', head_meta + '</head>')
+    out = out.replace('</head>', head_meta + '</head>')
+    return '\n'.join(ln.rstrip() for ln in out.splitlines()) + '\n'
 
 
 def build_home_updates_cards(items, lang='en'):

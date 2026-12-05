@@ -276,7 +276,8 @@ def render(a, articles, shell):
     ]:
         head += '<meta '+attr+'="'+key+'" content="'+e(value, quote=True)+'">'
     head += '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph}, ensure_ascii=False).replace('<','\\u003c')+'</script>'
-    return shell.replace('</head>', head+'</head>')
+    rendered = shell.replace('</head>', head+'</head>')
+    return '\n'.join(ln.rstrip() for ln in rendered.splitlines()) + '\n'
 
 def derive_units(a):
     raw_units = a.get('units')
@@ -347,6 +348,9 @@ def build_latest_home_cards(articles, lang='en'):
         cards.append(
             '<div class="col-md-6 col-lg-4">'
             f'<article class="at-post insight-card" data-article-unit="{e(primary_unit, quote=True)}">'
+            f'<a class="at-post__media" href="/insights/{a["slug"]}.html" tabindex="-1" aria-hidden="true">'
+            f'<img src="/{e(a["image"], quote=True)}" alt="{e(a["image_alt"], quote=True)}" width="{a["image_width"]}" height="{a["image_height"]}" loading="lazy" decoding="async">'
+            '</a>'
             f'<div class="at-post__meta"><span>{unit_label}</span><span>{a["date"]}</span></div>'
             f'<h3 class="at-post__title">{e(title)}</h3>'
             f'<p class="at-post__desc">{e(description)}</p>'

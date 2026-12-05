@@ -222,9 +222,7 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
 
       <div class="at-header__right">
         <nav class="lang-switch" aria-label="{lang_label}">{lang_btns}</nav>
-        <a class="header-contact at-nav-cta" href="{prefix}/contact.html#enquiry-form">
-          <span id="headerDeskLabel" data-i18n="navContactCta">{tr("navContactCta", "Contact us")}</span>
-        </a>
+        <a class="header-contact at-nav-cta" href="{prefix}/contact.html#enquiry-form" data-i18n="navContactCta">{tr("navContactCta", "Contact us")}</a>
         <button id="mobileMenuBtn" type="button" class="at-menu-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></svg></button>
       </div>
     </div>

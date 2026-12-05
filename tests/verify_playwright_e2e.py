@@ -136,7 +136,7 @@ def _extract_menu_hrefs(html):
             ad = dict(attrs)
             tid = ad.get("id", "")
             cls = ad.get("class", "").split()
-            if tag == "nav" and "nav-desktop" in cls:
+            if tag == "nav" and ("nav-desktop" in cls or "at-nav" in cls):
                 self.has["nav_desktop"] = True
             if tid == "mobileServicesBtn":
                 self.has["mob_btn"] = True
@@ -458,22 +458,48 @@ def run_tests():
             page.keyboard.press("Escape")
             assert dropdown.get_attribute("aria-expanded") == "false"
 
-            # Verify Testing & Cement & Mining V1.3 split sections align cleanly with zero blueprint cyan grid
+            # Verify Testing, Cement & Mining, and Data Centers V1.3 split sections align cleanly side-by-side at 1440px
             for split_path, sel in [
                 ("testing.html", "article.at-split .at-split__grid"),
                 ("cement-mining-equipment.html", "article.at-split .at-split__grid"),
+                ("data-centers.html", "article.at-split .at-split__grid"),
             ]:
                 page.goto(f"{base_url}/{split_path}", wait_until="networkidle")
                 aligned = page.evaluate(
                     """(s) => {
                         const bgImg = getComputedStyle(document.body).backgroundImage;
                         if (bgImg && bgImg !== 'none') return false;
-                        const rows = Array.from(document.querySelectorAll(s));
-                        return rows.length >= 3 && rows.every(r => r.getBoundingClientRect().height > 80);
+                        const grids = Array.from(document.querySelectorAll(s));
+                        if (grids.length < 3) return false;
+                        return grids.every(g => {
+                            const m = g.querySelector('.at-split__media');
+                            const c = g.querySelector('.at-split__copy');
+                            if (!m || !c) return g.getBoundingClientRect().height > 80;
+                            const mr = m.getBoundingClientRect();
+                            const cr = c.getBoundingClientRect();
+                            const noOverlap = (mr.right <= cr.left + 2) || (cr.right <= mr.left + 2);
+                            const rowAligned = Math.abs(mr.top - cr.top) < 160;
+                            return noOverlap && rowAligned && mr.height > 80 && cr.height > 80;
+                        });
                     }""",
                     sel,
                 )
-                assert aligned, f"V1.3 split layout or clean background check failed on {split_path}"
+                assert aligned, f"V1.3 split side-by-side alignment or clean background check failed on {split_path}"
+
+            # Verify Article prose 720px column & sticky-header scroll offset on #sec-2 TOC jump
+            page.goto(f"{base_url}/insights/data-center-foundation-geotechnical-structural-steel-thailand-checklist.html", wait_until="networkidle")
+            prose_w = page.evaluate("() => Math.round(document.querySelector('.insight-prose').getBoundingClientRect().width)")
+            assert prose_w >= 680, f"Expected ~720px article prose at 1440px, got {prose_w}px"
+            page.locator('.at-toc a[href="#sec-2"]').click()
+            page.wait_for_timeout(150)
+            toc_ok = page.evaluate("""() => {
+                const hdr = document.querySelector('header.at-header').getBoundingClientRect();
+                const h2 = document.getElementById('sec-2').getBoundingClientRect();
+                return { hdrBottom: Math.round(hdr.bottom), h2Top: Math.round(h2.top) };
+            }""")
+            assert toc_ok["h2Top"] >= toc_ok["hdrBottom"] - 2, (
+                f"TOC jump #sec-2 landed behind sticky header: h2Top={toc_ok['h2Top']} < hdrBottom={toc_ok['hdrBottom']}"
+            )
 
             # Verify Brochure PDF viewer & download asset reachability
             page.goto(f"{base_url}/brochures.html?doc=anthai-testing-engineering-cn-en", wait_until="networkidle")

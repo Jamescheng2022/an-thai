@@ -285,67 +285,94 @@ def derive_units(a):
     }.get(route, 'testing')
 
 
+UNIT_LABELS = {
+    'en': {'testing': 'Testing & Engineering', 'steel': 'Steel Structures', 'powder': 'Cement & Mining', 'instruments': 'Instruments', 'data-center': 'Data Centers'},
+    'zh': {'testing': '工程检测', 'steel': '钢结构', 'powder': '水泥矿山', 'instruments': '检测仪器', 'data-center': '数据中心'},
+    'th': {'testing': 'ทดสอบวิศวกรรม', 'steel': 'โครงสร้างเหล็ก', 'powder': 'ปูนซีเมนต์และเหมือง', 'instruments': 'เครื่องมือทดสอบ', 'data-center': 'ดาต้าเซ็นเตอร์'},
+}
+
+
 def build_cards(articles, lang='en'):
-    cta = CTA_LABELS.get(lang, 'Read article')
+    """D2 Discover list: finite rows (text + thumbnail). Keeps .insights-grid/.insight-card hooks used by filters and tests."""
     copy_suffix = '' if lang == 'en' else f'_{lang}'
-    lang_badge = '' if lang == 'en' else ('<span class="lang-pill" style="margin-left:8px;font-size:11px;font-weight:600;background:var(--surface-alt);border:1px solid var(--line-soft);padding:2px 6px;border-radius:4px;">' + ('EN 英文原稿' if lang == 'zh' else 'EN ต้นฉบับ') + '</span>')
-    cta_suffix = '' if lang == 'en' else (' (' + ('英文原稿' if lang == 'zh' else 'ต้นฉบับ EN') + ')')
+    type_lbl = {'en': 'Technical insight', 'zh': '技术洞察', 'th': 'บทความเทคนิค'}.get(lang, 'Technical insight')
+    orig_lbl = {'en': '', 'zh': '英文原稿', 'th': 'ต้นฉบับ EN'}.get(lang, '')
+    labels = UNIT_LABELS.get(lang, {})
+    cta = CTA_LABELS.get(lang, 'Read article')
     cards = []
     for a in articles:
         title = a.get('title' + copy_suffix, a['title'])
         description = a.get('description' + copy_suffix, a['description'])
+        units = derive_units(a)
+        primary = units.split()[0] if units else 'testing'
+        kicker = type_lbl + (' · ' + labels[primary] if labels.get(primary) else '')
+        href = f'/insights/{a["slug"]}.html'
+        orig = f'<span class="d2-orig">{e(orig_lbl)}</span>' if orig_lbl else ''
+        media = (f'<a class="insight-card__media" href="{href}" tabindex="-1" aria-hidden="true">'
+                 f'<img src="/{e(a["image"])}" alt="{e(a["image_alt"])}" width="{a["image_width"]}" height="{a["image_height"]}" loading="lazy" decoding="async"></a>'
+                 if a.get('image') else '')
         cards.append(
-            f'<article class="insight-card" data-article-units="{e(derive_units(a), quote=True)}">'
-            f'<a class="insight-card__media" href="/insights/{a["slug"]}.html" tabindex="-1" aria-hidden="true">'
-            f'<img src="/{e(a["image"])}" alt="{e(a["image_alt"])}" width="{a["image_width"]}" height="{a["image_height"]}" loading="lazy" decoding="async">'
-            '</a>'
+            f'<article class="insight-card" data-article-units="{e(units, quote=True)}" data-search="{e((title + " " + description + " " + kicker).lower(), quote=True)}">'
             '<div class="insight-card__body">'
-            '<div class="insight-card__meta">'
-            f'<time datetime="{a["date"]}">{a["date"]}</time>'
-            '<span class="insight-card__sep" aria-hidden="true">·</span>'
-            f'<span class="insight-card__author">{e(a["author"])}</span>'
-            f'{lang_badge}'
-            '</div>'
-            f'<h2 class="insight-card__title"><a href="/insights/{a["slug"]}.html">{e(title)}</a></h2>'
+            f'<span class="d2-type">{e(kicker)}</span>'
+            f'<h2 class="insight-card__title"><a href="{href}">{e(title)}</a></h2>'
             f'<p class="insight-card__desc">{e(description)}</p>'
-            f'<a class="insight-card__cta" href="/insights/{a["slug"]}.html">{cta}{cta_suffix} <span aria-hidden="true">→</span></a>'
+            '<div class="insight-card__meta">'
+            f'<span class="insight-card__author">{e(a["author"])}</span>'
+            '<span class="insight-card__sep" aria-hidden="true">·</span>'
+            f'<time datetime="{a["date"]}">{a["date"]}</time>'
+            f'{orig}'
             '</div>'
+            f'<a class="insight-card__cta" href="{href}">{e(cta)} <span aria-hidden="true">→</span></a>'
+            '</div>'
+            f'{media}'
             '</article>'
         )
     return ''.join(cards)
 
 
 def build_latest_home_cards(articles, lang='en'):
-    cta_map = {
-        'en': 'Read Article →',
-        'zh': '阅读文章（英文原稿）→',
-        'th': 'อ่านบทความ (ต้นฉบับ EN) →',
-    }
-    cta = cta_map.get(lang, 'Read Article →')
-    unit_labels = {
-        'en': {'testing': '01 Testing & Engineering', 'steel': '02 Steel Structures', 'powder': '03 Cement & Mining', 'instruments': '04 Testing Equipment', 'data-center': 'Data Centers'},
-        'zh': {'testing': '01 检测与工程', 'steel': '02 钢结构', 'powder': '03 水泥与矿山', 'instruments': '04 检测设备', 'data-center': '数据中心'},
-        'th': {'testing': '01 ทดสอบและวิศวกรรม', 'steel': '02 โครงสร้างเหล็ก', 'powder': '03 ปูนซีเมนต์และเหมือง', 'instruments': '04 เครื่องมือทดสอบ', 'data-center': 'ดาต้าเซ็นเตอร์'},
-    }.get(lang, {})
+    """D2 home feed: one image-led lead article plus compact rows. Real published articles only."""
+    ui = {
+        'en': {'type': 'Technical insight', 'read': 'Read article', 'orig': ''},
+        'zh': {'type': '技术洞察', 'read': '阅读文章', 'orig': '（英文原稿）'},
+        'th': {'type': 'บทความเทคนิค', 'read': 'อ่านบทความ', 'orig': ' (ต้นฉบับ EN)'},
+    }.get(lang) or {'type': 'Technical insight', 'read': 'Read article', 'orig': ''}
+    unit_labels = UNIT_LABELS.get(lang, {})
     copy_suffix = '' if lang == 'en' else f'_{lang}'
-    cards = []
-    for a in articles[:3]:
+
+    def fields(a):
         units = derive_units(a)
         primary_unit = units.split()[0] if units else 'testing'
-        unit_label = unit_labels.get(primary_unit, '01 Testing & Engineering')
         title = a.get('title' + copy_suffix, a['title'])
         description = a.get('description' + copy_suffix, a['description'])
-        cards.append(
-            f'<article class="insight-card" data-article-unit="{e(primary_unit, quote=True)}">'
-            '<div>'
-            f'<div class="insight-meta"><span>{unit_label}</span><span>{a["date"]}</span></div>'
-            f'<h3 class="h3" style="margin-top:6px;">{e(title)}</h3>'
-            f'<p class="muted" style="margin-top:6px;font-size:12px;">{e(description)}</p>'
-            '</div>'
-            f'<a href="/insights/{a["slug"]}.html" class="unit-link" data-i18n="insReadOrig">{cta}</a>'
-            '</article>'
-        )
-    return '<div class="grid-3">' + ''.join(cards) + '</div>'
+        label = unit_labels.get(primary_unit, '')
+        kicker = e(ui['type'] + (' · ' + label if label else ''))
+        img = (f'<span class="d2-visual"><img src="/{e(a["image"])}" alt="{e(a["image_alt"])}" width="{a["image_width"]}" height="{a["image_height"]}" loading="lazy" decoding="async"></span>'
+               if a.get('image') else '')
+        meta = f'<span class="d2-meta"><span>{e(a["author"])}</span><span aria-hidden="true">·</span><time datetime="{a["date"]}">{a["date"]}</time></span>'
+        return primary_unit, title, description, kicker, img, meta
+
+    shown = articles[:4]
+    if not shown:
+        return ''
+    unit, title, desc, kicker, img, meta = fields(shown[0])
+    href = f'/insights/{shown[0]["slug"]}.html'
+    lead = (f'<article class="d2-lead" data-article-unit="{e(unit, quote=True)}">'
+            f'<a href="{href}" tabindex="-1" aria-hidden="true">{img}</a>'
+            f'<span class="d2-type">{kicker}</span>'
+            f'<h3><a href="{href}">{e(title)}</a></h3>'
+            f'<p>{e(desc)}</p>{meta}</article>')
+    rows = []
+    for a in shown[1:]:
+        unit, title, desc, kicker, img, meta = fields(a)
+        href = f'/insights/{a["slug"]}.html'
+        rows.append(f'<article class="d2-row" data-article-unit="{e(unit, quote=True)}"><div>'
+                    f'<span class="d2-type">{kicker}</span>'
+                    f'<h3><a href="{href}">{e(title)}</a></h3>'
+                    f'<p>{e(desc)}</p>{meta}</div>'
+                    f'<a href="{href}" tabindex="-1" aria-hidden="true">{img}</a></article>')
+    return f'<div class="d2-editorial">{lead}<div class="d2-list">{"".join(rows)}</div></div>'
 
 
 def _load_i18n_dict():
@@ -447,11 +474,15 @@ def generate():
         llms += '- ['+a['title']+']('+url+')\n'
 
     i18n = _load_i18n_dict()
-    if (dist/'insights/index.html').exists():
-        base_idx = (dist/'insights/index.html').read_text(encoding='utf-8')
-        for l_sub, p_sub in [('en', dist/'insights/index.html'), ('zh', dist/'zh/insights/index.html'), ('th', dist/'th/insights/index.html')]:
+    # /insights/ index per locale is derived from the fully localized insights.html shell (single source of truth).
+    for l_sub, shell_page, p_sub in [
+        ('en', dist/'insights.html', dist/'insights/index.html'),
+        ('zh', dist/'zh/insights.html', dist/'zh/insights/index.html'),
+        ('th', dist/'th/insights.html', dist/'th/insights/index.html'),
+    ]:
+        if shell_page.exists():
             p_sub.parent.mkdir(parents=True, exist_ok=True)
-            p_sub.write_text(_localize_insights_subdir(base_idx, l_sub, i18n), encoding='utf-8')
+            p_sub.write_text(_localize_insights_subdir(shell_page.read_text(encoding='utf-8'), l_sub, i18n), encoding='utf-8')
 
     if articles:
         for page, lang in [
@@ -475,6 +506,8 @@ def generate():
                     latest_block = '<!-- latest-insights:start -->\n        ' + build_latest_home_cards(articles, lang=lang) + '\n        <!-- latest-insights:end -->'
                     home_path.write_text(re.sub(r'<!-- latest-insights:start -->.*?<!-- latest-insights:end -->', lambda _: latest_block, home_html, flags=re.S), encoding='utf-8')
 
+    if (dist/'insights/index.html').is_file():
+        (root_insights/'index.html').write_text((dist/'insights/index.html').read_text(encoding='utf-8'), encoding='utf-8')
     if (dist/'sitemap.xml').is_file(): (dist/'sitemap.xml').write_text(sitemap, encoding='utf-8')
     if (dist/'llms.txt').is_file(): (dist/'llms.txt').write_text(llms, encoding='utf-8')
     locs = {x.text for x in ET.fromstring(sitemap).iter() if x.tag.endswith('}loc')}

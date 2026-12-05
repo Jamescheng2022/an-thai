@@ -354,24 +354,35 @@
       if (filterBtns.length) {
         var cards = document.querySelectorAll('.insights-grid .insight-card[data-article-units]');
         var emptyNote = document.getElementById('insightsFilterEmpty');
+        var searchBox = document.getElementById('insightsSearch');
+        var selected = 'all';
+        var applyFilter = function () {
+          var q = searchBox ? searchBox.value.trim().toLowerCase() : '';
+          var shown = 0;
+          cards.forEach(function (card) {
+            var units = (card.getAttribute('data-article-units') || '').toLowerCase().split(/\s+/);
+            var hay = card.getAttribute('data-search') || '';
+            var match = (selected === 'all' || units.indexOf(selected) !== -1) && (!q || hay.indexOf(q) !== -1);
+            card.hidden = !match;
+            if (match) shown += 1;
+          });
+          if (emptyNote) emptyNote.hidden = shown > 0;
+        };
         filterBtns.forEach(function (btn) {
           btn.addEventListener('click', function () {
-            var selected = (btn.getAttribute('data-filter') || 'all').toLowerCase();
+            selected = (btn.getAttribute('data-filter') || 'all').toLowerCase();
             filterBtns.forEach(function (b) {
               var active = b === btn;
               b.classList.toggle('is-active', active);
               b.setAttribute('aria-pressed', active ? 'true' : 'false');
             });
-            var shown = 0;
-            cards.forEach(function (card) {
-              var units = (card.getAttribute('data-article-units') || '').toLowerCase().split(/\s+/);
-              var match = selected === 'all' || units.indexOf(selected) !== -1;
-              card.hidden = !match;
-              if (match) shown += 1;
-            });
-            if (emptyNote) emptyNote.hidden = shown > 0;
+            applyFilter();
           });
         });
+        if (searchBox) {
+          searchBox.addEventListener('input', applyFilter);
+          if (location.hash === '#search') { try { searchBox.focus({ preventScroll: true }); } catch (e) {} }
+        }
       }
     }
   }

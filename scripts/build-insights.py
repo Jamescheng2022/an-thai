@@ -285,47 +285,69 @@ def derive_units(a):
     }.get(route, 'testing')
 
 
-UNIT_LABELS = {
+def _load_updates_helpers():
+    import importlib.util
+    upd_path = Path(__file__).resolve().parent / 'build-updates.py'
+    if not upd_path.is_file():
+        return None
+    spec = importlib.util.spec_from_file_location('build_updates_shared', upd_path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_SHARED_UPDATES_MOD = _load_updates_helpers()
+
+UNIT_LABELS = _SHARED_UPDATES_MOD.UNIT_LABELS if _SHARED_UPDATES_MOD else {
     'en': {'testing': 'Testing & Engineering', 'steel': 'Steel Structures', 'powder': 'Cement & Mining', 'instruments': 'Instruments', 'data-center': 'Data Centers'},
     'zh': {'testing': '工程检测', 'steel': '钢结构', 'powder': '水泥矿山', 'instruments': '检测仪器', 'data-center': '数据中心'},
     'th': {'testing': 'ทดสอบวิศวกรรม', 'steel': 'โครงสร้างเหล็ก', 'powder': 'ปูนซีเมนต์และเหมือง', 'instruments': 'เครื่องมือทดสอบ', 'data-center': 'ดาต้าเซ็นเตอร์'},
 }
 
+ORIG_BADGE = _SHARED_UPDATES_MOD.ORIG_BADGE if _SHARED_UPDATES_MOD else {'en': '', 'zh': '英文原稿', 'th': 'ต้นฉบับ EN'}
+
+
+def orig_badge_html(lang, is_fully_localized):
+    if _SHARED_UPDATES_MOD:
+        return _SHARED_UPDATES_MOD.orig_badge_html(lang, is_fully_localized)
+    lbl = ORIG_BADGE.get(lang, '')
+    if not lbl or is_fully_localized:
+        return ''
+    return f'<span class="d2-orig">{e(lbl)}</span>'
+
 
 def load_updates_for_discover():
     """Verified, published updates (shared loader/validation with build-updates.py)."""
-    import importlib.util
-    if not (ROOT / 'scripts' / 'build-updates.py').is_file() or not (ROOT / 'content' / 'updates.json').is_file():
+    if _SHARED_UPDATES_MOD is None or not (ROOT / 'content' / 'updates.json').is_file():
         return [], None  # isolated sample renders have no updates source
-    spec = importlib.util.spec_from_file_location('build_updates_mod', ROOT / 'scripts' / 'build-updates.py')
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod.load_verified_updates(), mod
+    return _SHARED_UPDATES_MOD.load_verified_updates(), _SHARED_UPDATES_MOD
 
 
 UPDATE_UI = {
-    'en': {'type': 'Verified update', 'read': 'Read update', 'orig': ''},
-    'zh': {'type': '已核验动态', 'read': '阅读动态', 'orig': '英文原稿'},
-    'th': {'type': 'อัปเดตที่ตรวจสอบแล้ว', 'read': 'อ่านรายละเอียด', 'orig': 'ต้นฉบับ EN'},
+    'en': {'type': 'Verified update', 'read': 'Read update'},
+    'zh': {'type': '已核验动态', 'read': '阅读动态'},
+    'th': {'type': 'อัปเดตที่ตรวจสอบแล้ว', 'read': 'อ่านรายละเอียด'},
 }
 
 
 def build_update_card(item, mod, lang='en'):
     ui = UPDATE_UI.get(lang, UPDATE_UI['en'])
-    title, summary, translated = mod._localized_item_copy(item, lang)
-    unit = mod.unit_from_route(item.get('cta_route', 'engineering'))
+    title, summary, copy_translated = mod._localized_item_copy(item, lang)
+    unit = item.get('unit') or mod.unit_from_route(item.get('cta_route', 'engineering'))
+    unit_label = UNIT_LABELS.get(lang, UNIT_LABELS['en']).get(unit, item['category'])
     href = f'/updates/{item["slug"]}.html'
-    kicker = ui['type'] + (' · ' + UNIT_LABELS.get(lang, {}).get(unit, item['category']))
-    orig = f'<span class="d2-orig">{e(ui["orig"])}</span>' if (ui['orig'] and not translated) else ''
+    kicker = ui['type'] + (' · ' + unit_label)
+    loc_label, loc_translated = mod.localize_location(item['location'], lang)
+    orig = orig_badge_html(lang, copy_translated and loc_translated)
     return (
         f'<article class="insight-card" data-type="update" data-article-units="{e(unit, quote=True)}" data-update-id="{e(item["id"], quote=True)}" '
-        f'data-search="{e((title + " " + summary + " " + kicker + " " + item["category"]).lower(), quote=True)}">'
+        f'data-search="{e((title + " " + summary + " " + kicker + " " + loc_label + " " + item["category"]).lower(), quote=True)}">'
         '<div class="insight-card__body">'
         f'<span class="d2-type">{e(kicker)}</span>'
         f'<h2 class="insight-card__title"><a href="{href}">{e(title)}</a></h2>'
         f'<p class="insight-card__desc">{e(summary)}</p>'
         '<div class="insight-card__meta">'
-        f'<span class="insight-card__author">{e(item["location"])}</span>'
+        f'<span class="insight-card__author">{e(loc_label)}</span>'
         '<span class="insight-card__sep" aria-hidden="true">·</span>'
         f'<time datetime="{item["date"]}">{item["date"]}</time>'
         f'{orig}'
@@ -339,7 +361,6 @@ def build_cards(articles, lang='en', updates=None, updates_mod=None):
     """D2 Discover list: finite rows (text + thumbnail). Keeps .insights-grid/.insight-card hooks used by filters and tests."""
     copy_suffix = '' if lang == 'en' else f'_{lang}'
     type_lbl = {'en': 'Technical insight', 'zh': '技术洞察', 'th': 'บทความเทคนิค'}.get(lang, 'Technical insight')
-    orig_lbl = {'en': '', 'zh': '英文原稿', 'th': 'ต้นฉบับ EN'}.get(lang, '')
     labels = UNIT_LABELS.get(lang, {})
     cta = CTA_LABELS.get(lang, 'Read article')
     cards = []
@@ -349,13 +370,16 @@ def build_cards(articles, lang='en', updates=None, updates_mod=None):
         if kind == 1:
             cards.append(build_update_card(a, updates_mod, lang))
             continue
+        has_title = bool(copy_suffix and a.get('title' + copy_suffix))
+        has_desc = bool(copy_suffix and a.get('description' + copy_suffix))
+        copy_translated = (lang == 'en') or (has_title and has_desc)
         title = a.get('title' + copy_suffix, a['title'])
         description = a.get('description' + copy_suffix, a['description'])
         units = derive_units(a)
         primary = units.split()[0] if units else 'testing'
         kicker = type_lbl + (' · ' + labels[primary] if labels.get(primary) else '')
         href = f'/insights/{a["slug"]}.html'
-        orig = f'<span class="d2-orig">{e(orig_lbl)}</span>' if orig_lbl else ''
+        orig = orig_badge_html(lang, copy_translated)
         media = (f'<a class="insight-card__media" href="{href}" tabindex="-1" aria-hidden="true">'
                  f'<img src="/{e(a["image"])}" alt="{e(a["image_alt"])}" width="{a["image_width"]}" height="{a["image_height"]}" loading="lazy" decoding="async"></a>'
                  if a.get('image') else '')
@@ -382,23 +406,27 @@ def build_cards(articles, lang='en', updates=None, updates_mod=None):
 def build_latest_home_cards(articles, lang='en'):
     """D2 home feed: one image-led lead article plus compact rows. Real published articles only."""
     ui = {
-        'en': {'type': 'Technical insight', 'read': 'Read article', 'orig': ''},
-        'zh': {'type': '技术洞察', 'read': '阅读文章', 'orig': '（英文原稿）'},
-        'th': {'type': 'บทความเทคนิค', 'read': 'อ่านบทความ', 'orig': ' (ต้นฉบับ EN)'},
-    }.get(lang) or {'type': 'Technical insight', 'read': 'Read article', 'orig': ''}
+        'en': {'type': 'Technical insight', 'read': 'Read article'},
+        'zh': {'type': '技术洞察', 'read': '阅读文章'},
+        'th': {'type': 'บทความเทคนิค', 'read': 'อ่านบทความ'},
+    }.get(lang) or {'type': 'Technical insight', 'read': 'Read article'}
     unit_labels = UNIT_LABELS.get(lang, {})
     copy_suffix = '' if lang == 'en' else f'_{lang}'
 
     def fields(a):
         units = derive_units(a)
         primary_unit = units.split()[0] if units else 'testing'
+        has_title = bool(copy_suffix and a.get('title' + copy_suffix))
+        has_desc = bool(copy_suffix and a.get('description' + copy_suffix))
+        copy_translated = (lang == 'en') or (has_title and has_desc)
         title = a.get('title' + copy_suffix, a['title'])
         description = a.get('description' + copy_suffix, a['description'])
         label = unit_labels.get(primary_unit, '')
         kicker = e(ui['type'] + (' · ' + label if label else ''))
         img = (f'<span class="d2-visual"><img src="/{e(a["image"])}" alt="{e(a["image_alt"])}" width="{a["image_width"]}" height="{a["image_height"]}" loading="lazy" decoding="async"></span>'
                if a.get('image') else '')
-        meta = f'<span class="d2-meta"><span>{e(a["author"])}</span><span aria-hidden="true">·</span><time datetime="{a["date"]}">{a["date"]}</time></span>'
+        orig = orig_badge_html(lang, copy_translated)
+        meta = f'<span class="d2-meta"><span>{e(a["author"])}</span><span aria-hidden="true">·</span><time datetime="{a["date"]}">{a["date"]}</time>{orig}</span>'
         return primary_unit, title, description, kicker, img, meta
 
     shown = articles[:4]

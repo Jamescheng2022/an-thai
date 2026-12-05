@@ -555,7 +555,8 @@ window.ANTHAI_I18N = {
     "d2TypeInsights": "Insights",
     "d2TypeUpdates": "Updates",
     "d2TypeUpdate": "Verified update",
-    "d2TypeFilterAria": "Filter by content type"
+    "d2TypeFilterAria": "Filter by content type",
+    "d2NoMatches": "Nothing matches your search or filters."
   },
   "ZH": {
     "brandSub": "泰国工程支持 · 地基至结构",
@@ -1113,7 +1114,8 @@ window.ANTHAI_I18N = {
     "d2TypeInsights": "技术洞察",
     "d2TypeUpdates": "技术动态",
     "d2TypeUpdate": "已核验动态",
-    "d2TypeFilterAria": "按内容类型筛选"
+    "d2TypeFilterAria": "按内容类型筛选",
+    "d2NoMatches": "没有符合搜索或筛选条件的内容。"
   },
   "TH": {
     "brandSub": "ประเทศไทย · ฐานรากสู่โครงสร้าง",
@@ -1671,6 +1673,7 @@ window.ANTHAI_I18N = {
     "d2TypeInsights": "บทความ",
     "d2TypeUpdates": "ข่าวสาร",
     "d2TypeUpdate": "อัปเดตที่ตรวจสอบแล้ว",
-    "d2TypeFilterAria": "กรองตามประเภทเนื้อหา"
+    "d2TypeFilterAria": "กรองตามประเภทเนื้อหา",
+    "d2NoMatches": "ไม่พบรายการที่ตรงกับการค้นหาหรือตัวกรอง"
   }
 };

@@ -396,7 +396,10 @@
         if (searchBox) {
           searchBox.addEventListener('input', applyFilter);
           var focusSearch = function () { try { searchBox.focus({ preventScroll: true }); } catch (e) {} };
-          if (location.hash === '#search') focusSearch();
+          if (location.hash === '#search') {
+            focusSearch();
+            window.addEventListener('load', function () { setTimeout(focusSearch, 60); });
+          }
           window.addEventListener('hashchange', function () { if (location.hash === '#search') focusSearch(); });
           document.querySelectorAll('a[href$="#search"]').forEach(function (a) {
             a.addEventListener('click', function () { setTimeout(focusSearch, 0); });

@@ -274,7 +274,7 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
             <strong style="font-size:13px;">AN-THAI ENGINEERING COMPANY LIMITED</strong>
           </span>
           <div class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;">
-            <a href="{prefix}/insights/index.html" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
+            <a href="{prefix}/insights/index.html" data-i18n="d2NavDiscover">{tr("d2NavDiscover", "Discover")}</a>
             <a href="tel:+66902921749">+66 90 292 1749</a>
             <a href="mailto:info@an-thai.com">info@an-thai.com</a>
             <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -393,7 +393,7 @@ def _d2_shell(html, lang, lang_btns, lang_label):
     html = re.sub(r'<header class="site-header">.*?</header>', lambda _: header_html, html, count=1, flags=re.S)
     nl = chr(10) + '  '
     html = re.sub(r"\s*<script>\(function\(\)\{try\{var d=document;d\.documentElement\.setAttribute\('data-theme','blueprint'\).*?</script>", '', html, count=1, flags=re.S)
-    css_old = '<link rel="stylesheet" href="/assets/css/styles.css" />'
+    css_old = '<link rel="stylesheet" href="/assets/css/portfolio-v1.css" />'
     html = html.replace(css_old, css_old + nl + '<link rel="stylesheet" href="/assets/css/d2.css" />', 1)
     html = html.replace('<div class="bottom-bar"', fab.group(0) + nl + tabs.group(0) + nl + '<div class="bottom-bar"', 1)
     return html

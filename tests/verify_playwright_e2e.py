@@ -459,46 +459,70 @@ def run_tests():
             assert dropdown.get_attribute("aria-expanded") == "false"
 
             # Verify Testing, Cement & Mining, and Data Centers V1.3 split sections align cleanly side-by-side at 1440px
-            for split_path, sel in [
-                ("testing.html", "article.at-split .at-split__grid"),
-                ("cement-mining-equipment.html", "article.at-split .at-split__grid"),
-                ("data-centers.html", "article.at-split .at-split__grid"),
-            ]:
+            split_expectations = [
+                ("testing.html", "article.at-split .at-split__grid", [["media", "copy"]] * 4),
+                (
+                    "cement-mining-equipment.html",
+                    "article.at-split .at-split__grid",
+                    [["media", "copy"], ["media", "copy"], ["copy", "copy"]],
+                ),
+                ("data-centers.html", "article.at-split .at-split__grid", [["media", "copy"]] * 4),
+            ]
+            for split_path, sel, expected_cols in split_expectations:
                 page.goto(f"{base_url}/{split_path}", wait_until="networkidle")
                 aligned = page.evaluate(
-                    """(s) => {
+                    """({ selector, expected }) => {
                         const bgImg = getComputedStyle(document.body).backgroundImage;
                         if (bgImg && bgImg !== 'none') return false;
-                        const grids = Array.from(document.querySelectorAll(s));
-                        if (grids.length < 3) return false;
-                        return grids.every(g => {
-                            const m = g.querySelector('.at-split__media');
-                            const c = g.querySelector('.at-split__copy');
-                            if (!m || !c) return g.getBoundingClientRect().height > 80;
-                            const mr = m.getBoundingClientRect();
-                            const cr = c.getBoundingClientRect();
-                            const noOverlap = (mr.right <= cr.left + 2) || (cr.right <= mr.left + 2);
-                            const rowAligned = Math.abs(mr.top - cr.top) < 160;
-                            return noOverlap && rowAligned && mr.height > 80 && cr.height > 80;
+                        const grids = Array.from(document.querySelectorAll(selector));
+                        if (grids.length !== expected.length) return false;
+                        return grids.every((g, idx) => {
+                            const children = Array.from(g.children);
+                            if (children.length !== 2) return false;
+                            const [expA, expB] = expected[idx];
+                            if (!children[0].classList.contains(`at-split__${expA}`)) return false;
+                            if (!children[1].classList.contains(`at-split__${expB}`)) return false;
+                            const r0 = children[0].getBoundingClientRect();
+                            const r1 = children[1].getBoundingClientRect();
+                            const sideBySide = (r0.right <= r1.left + 2) || (r1.right <= r0.left + 2);
+                            const rowAligned = Math.abs(r0.top - r1.top) < 160;
+                            return sideBySide && rowAligned && r0.width > 200 && r1.width > 200 && r0.height > 80 && r1.height > 80;
                         });
                     }""",
-                    sel,
+                    {"selector": sel, "expected": expected_cols},
                 )
-                assert aligned, f"V1.3 split side-by-side alignment or clean background check failed on {split_path}"
+                assert aligned, f"V1.3 split side-by-side alignment or expected children check failed on {split_path}"
 
             # Verify Article prose 720px column & sticky-header scroll offset on #sec-2 TOC jump
             page.goto(f"{base_url}/insights/data-center-foundation-geotechnical-structural-steel-thailand-checklist.html", wait_until="networkidle")
             prose_w = page.evaluate("() => Math.round(document.querySelector('.insight-prose').getBoundingClientRect().width)")
             assert prose_w >= 680, f"Expected ~720px article prose at 1440px, got {prose_w}px"
             page.locator('.at-toc a[href="#sec-2"]').click()
-            page.wait_for_timeout(150)
+            page.wait_for_function(
+                """() => {
+                    if (window.location.hash !== '#sec-2') return false;
+                    const hdr = document.querySelector('header.at-header').getBoundingClientRect();
+                    const h2 = document.getElementById('sec-2').getBoundingClientRect();
+                    return window.scrollY > 200 && h2.top >= hdr.bottom && h2.bottom <= window.innerHeight;
+                }""",
+                timeout=3000,
+            )
             toc_ok = page.evaluate("""() => {
                 const hdr = document.querySelector('header.at-header').getBoundingClientRect();
                 const h2 = document.getElementById('sec-2').getBoundingClientRect();
-                return { hdrBottom: Math.round(hdr.bottom), h2Top: Math.round(h2.top) };
+                return {
+                    hash: window.location.hash,
+                    scrollY: Math.round(window.scrollY),
+                    hdrBottom: Math.round(hdr.bottom),
+                    h2Top: Math.round(h2.top),
+                    h2Bottom: Math.round(h2.bottom),
+                    vh: window.innerHeight,
+                };
             }""")
-            assert toc_ok["h2Top"] >= toc_ok["hdrBottom"] - 2, (
-                f"TOC jump #sec-2 landed behind sticky header: h2Top={toc_ok['h2Top']} < hdrBottom={toc_ok['hdrBottom']}"
+            assert toc_ok["hash"] == "#sec-2", f"Expected #sec-2 hash after TOC click, got {toc_ok}"
+            assert toc_ok["scrollY"] > 200, f"Expected viewport scroll after TOC click, got {toc_ok}"
+            assert toc_ok["hdrBottom"] <= toc_ok["h2Top"] and toc_ok["h2Bottom"] <= toc_ok["vh"], (
+                f"TOC jump #sec-2 outside visible viewport below sticky header: {toc_ok}"
             )
 
             # Verify Brochure PDF viewer & download asset reachability

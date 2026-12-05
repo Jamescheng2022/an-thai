@@ -354,24 +354,57 @@
       if (filterBtns.length) {
         var cards = document.querySelectorAll('.insights-grid .insight-card[data-article-units]');
         var emptyNote = document.getElementById('insightsFilterEmpty');
+        var searchBox = document.getElementById('insightsSearch');
+        var selected = 'all';
+        var selectedType = 'all';
+        var typeBtns = document.querySelectorAll('#insightsTypes .filter-btn[data-type-filter]');
+        var applyFilter = function () {
+          var q = searchBox ? searchBox.value.trim().toLowerCase() : '';
+          var shown = 0;
+          cards.forEach(function (card) {
+            var units = (card.getAttribute('data-article-units') || '').toLowerCase().split(/\s+/);
+            var hay = card.getAttribute('data-search') || '';
+            var type = card.getAttribute('data-type') || 'insight';
+            var match = (selected === 'all' || units.indexOf(selected) !== -1) && (selectedType === 'all' || type === selectedType) && (!q || hay.indexOf(q) !== -1);
+            card.hidden = !match;
+            if (match) shown += 1;
+          });
+          if (emptyNote) emptyNote.hidden = shown > 0;
+        };
         filterBtns.forEach(function (btn) {
           btn.addEventListener('click', function () {
-            var selected = (btn.getAttribute('data-filter') || 'all').toLowerCase();
+            selected = (btn.getAttribute('data-filter') || 'all').toLowerCase();
             filterBtns.forEach(function (b) {
               var active = b === btn;
               b.classList.toggle('is-active', active);
               b.setAttribute('aria-pressed', active ? 'true' : 'false');
             });
-            var shown = 0;
-            cards.forEach(function (card) {
-              var units = (card.getAttribute('data-article-units') || '').toLowerCase().split(/\s+/);
-              var match = selected === 'all' || units.indexOf(selected) !== -1;
-              card.hidden = !match;
-              if (match) shown += 1;
-            });
-            if (emptyNote) emptyNote.hidden = shown > 0;
+            applyFilter();
           });
         });
+        typeBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedType = (btn.getAttribute('data-type-filter') || 'all').toLowerCase();
+            typeBtns.forEach(function (b) {
+              var active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            applyFilter();
+          });
+        });
+        if (searchBox) {
+          searchBox.addEventListener('input', applyFilter);
+          var focusSearch = function () { try { searchBox.focus({ preventScroll: true }); } catch (e) {} };
+          if (location.hash === '#search') {
+            focusSearch();
+            window.addEventListener('load', function () { setTimeout(focusSearch, 60); });
+          }
+          window.addEventListener('hashchange', function () { if (location.hash === '#search') focusSearch(); });
+          document.querySelectorAll('a[href$="#search"]').forEach(function (a) {
+            a.addEventListener('click', function () { setTimeout(focusSearch, 0); });
+          });
+        }
       }
     }
   }
@@ -922,12 +955,6 @@
     if (e.key === 'Escape') {
       if (state.drawerMenuOpen) { setDrawerMenuOpen(false); return; }
       closeDrawer();
-      var mNav = document.getElementById('mobileNav');
-      var mBtn = document.getElementById('mobileMenuBtn');
-      if (mNav && mNav.classList.contains('is-open')) {
-        mNav.classList.remove('is-open');
-        if (mBtn) mBtn.setAttribute('aria-expanded', 'false');
-      }
       return;
     }
     if (e.key === 'Tab' && drawer && drawer.classList.contains('is-open')) {
@@ -960,7 +987,8 @@
     }
     if (menuBtn && menuBtn.setAttribute) {
       menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.setAttribute('aria-label', open ? (menuBtn.getAttribute('data-close-label') || 'Close menu') : (menuBtn.getAttribute('data-open-label') || 'Open menu'));
+      var stateLabel = open ? menuBtn.getAttribute('data-close-label') : menuBtn.getAttribute('data-open-label');
+      if (stateLabel) menuBtn.setAttribute('aria-label', stateLabel); // otherwise keep the localized static label; aria-expanded carries the state
     }
     if (open && navLinks && navLinks.querySelector) {
       var firstA = navLinks.querySelector('a');

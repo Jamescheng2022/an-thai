@@ -338,12 +338,9 @@ def render_updates_index(items, lang, shell):
 
     main_html = (
         '<main id="main-content">'
-        '<section class="page-hero"><div class="container">'
-        '<div class="eyebrow">AN-THAI Operations Log</div>'
-        f'<h1 class="h1">{e(ui["h1"])}</h1>'
-        f'<p class="lead">{e(ui["lead"])}</p>'
-        '</div></section>'
-        '<section class="section"><div class="container">'
+        '<section class="d2-discover"><div class="container">'
+        f'<h1>{e(ui["h1"])}</h1>'
+        f'<p class="d2-discover-lead">{e(ui["lead"])}</p>'
         '<div class="insights-grid">' + ''.join(cards) + '</div>'
         '</div></section>'
         '</main>'
@@ -407,21 +404,20 @@ def render_updates_index(items, lang, shell):
 
 def build_home_updates_cards(items, lang='en'):
     cta_map = {'en': 'Read update →', 'zh': '阅读动态 →', 'th': 'อ่านรายละเอียด →'}
-    cards = []
+    rows = []
     for item in items[:3]:
         title, summary, is_translated = _localized_item_copy(item, lang)
         cta_lbl = cta_map[lang] if (is_translated or lang == 'en') else (cta_map[lang] + ' (EN)')
-        cards.append(
-            f'<article class="insight-card" data-update-id="{e(item["id"], quote=True)}">'
-            '<div>'
-            f'<div class="insight-meta"><span>{e(item["category"])}</span><span>{e(item["date"])}</span></div>'
-            f'<h3 class="h3" style="margin-top:6px;">{e(title)}</h3>'
-            f'<p class="muted" style="margin-top:6px;font-size:12px;">{e(summary)}</p>'
-            '</div>'
-            f'<a href="/updates/{e(item["slug"], quote=True)}.html" class="unit-link">{e(cta_lbl)}</a>'
-            '</article>'
+        href = f'/updates/{e(item["slug"], quote=True)}.html'
+        rows.append(
+            f'<article class="d2-row" data-update-id="{e(item["id"], quote=True)}"><div>'
+            f'<span class="d2-type">{e(item["category"])}</span>'
+            f'<h3><a href="{href}">{e(title)}</a></h3>'
+            f'<p>{e(summary)}</p>'
+            f'<span class="d2-meta"><time datetime="{e(item["date"], quote=True)}">{e(item["date"])}</time><span aria-hidden="true">·</span><a href="{href}">{e(cta_lbl)}</a></span>'
+            '</div></article>'
         )
-    return '<div class="grid-3">' + ''.join(cards) + '</div>'
+    return '<div class="d2-list d2-list--cols">' + ''.join(rows) + '</div>'
 
 
 def generate():

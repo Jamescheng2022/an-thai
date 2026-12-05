@@ -190,23 +190,27 @@ def assert_static_release_surface():
             assert marker not in html, f"Disabled AI asset still referenced in {html_file}: {marker}"
         has, hrefs = _extract_menu_hrefs(html)
         if has["nav_desktop"]:
-            assert has["desktop"] and any(_is_dc_href(h) for h in hrefs["desktop"]), (
-                f"desktopServicesMenu missing targeted data-centers.html anchor in {html_file}"
-            )
+            # D2 contract: 3 desktop links (Home/Services/Discover); the five service pages live in the menu panel.
             assert has["mobile"], f"mobileNav missing alongside nav-desktop in {html_file}"
-            if has["mob_btn"]:
-                assert has["panel"] and any(_is_dc_href(h) for h in hrefs["panel"]), (
-                    f"mobileServicesPanel missing or lacking targeted data-centers.html anchor in {html_file}"
-                )
-            else:
-                assert any(_is_dc_href(h) for h in hrefs["mobile"]), (
-                    f"mobileNav missing targeted data-centers.html anchor in {html_file}"
+            assert any(_is_dc_href(h) for h in hrefs["mobile"]), (
+                f"mobileNav missing targeted data-centers.html anchor in {html_file}"
+            )
+            if has["panel"]:
+                assert any(_is_dc_href(h) for h in hrefs["panel"]), (
+                    f"mobileServicesPanel lacking targeted data-centers.html anchor in {html_file}"
                 )
         public_emails = set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", html))
         assert public_emails <= allowed_public_emails, f"Unexpected public email in {html_file}: {public_emails}"
         mailto_links = set(re.findall(r"mailto:[^\"'<>\s]+", html))
         assert mailto_links <= expected_mailto, f"Unexpected mailto target in {html_file}: {mailto_links}"
     print(f"PASS: {len(html_files)} HTML pages contain the release flag and no AI bridge script tags.")
+
+
+def _click_lang(page, lang):
+    """D2 keeps the language switch inside the menu panel: open it first if needed."""
+    if not page.locator("#mobileNav.is-open").count():
+        page.locator("#mobileMenuBtn").click()
+    page.locator(f'.lang-switch [data-language="{lang}"]').click()
 
 
 def check_credentials_locales(page, base_url):
@@ -217,7 +221,7 @@ def check_credentials_locales(page, base_url):
         "th": ("th", "ชื่อนิติบุคคล"),
     }
     for lang, (html_lang, name_label) in fields.items():
-        page.locator(f'.lang-switch [data-language="{lang}"]').click()
+        _click_lang(page, lang)
         assert page.locator("html").get_attribute("lang") == html_lang
         dbd = page.locator(".credential-panel--dbd")
         definitions = dbd.locator("dl").inner_text()
@@ -234,7 +238,7 @@ def check_credentials_locales(page, base_url):
     response = page.request.get(f"{base_url}{certificate_path}")
     assert response.ok
     assert sha256(response.body()).hexdigest() == "5821c75b1aafdd74bf674fb6254ca52cfce667bbc940ca46fc771c692a7dd806"
-    page.locator('.lang-switch [data-language="en"]').click()
+    _click_lang(page, "en")
     assert page.locator("html").get_attribute("lang") == "en"
     print("PASS: About language controls, EN/ZH/TH DBD text and the original COE certificate bytes.")
 
@@ -446,17 +450,14 @@ def run_tests():
             assert "Data Center Infrastructure" in page.locator("#cNotes").input_value()
 
             page.goto(f"{base_url}/index.html", wait_until="networkidle")
-            dropdown = page.locator("#desktopServicesBtn")
-            dropdown.click()
-            assert dropdown.get_attribute("aria-expanded") == "true"
-            sub_Count = page.locator("#desktopServicesMenu .nav-drop-sub").count()
-            assert sub_Count == 5
-            for idx in range(sub_Count):
-                assert not page.locator("#desktopServicesMenu .nav-drop-sub").nth(idx).is_visible(), (
-                    "Technical path .nav-drop-sub must stay hidden in desktop menu"
-                )
+            desk_links = page.locator("nav.nav-desktop > a")
+            assert desk_links.count() == 3, "D2 desktop nav must expose exactly Home / Services / Discover"
+            menu_btn = page.locator("#mobileMenuBtn")
+            menu_btn.click()
+            assert menu_btn.get_attribute("aria-expanded") == "true"
+            assert page.locator("#mobileServicesPanel a").count() == 5
             page.keyboard.press("Escape")
-            assert dropdown.get_attribute("aria-expanded") == "false"
+            assert menu_btn.get_attribute("aria-expanded") == "false"
 
             # Verify Testing (.grid-4 -> 8 cards) and Cement & Mining (.grid-5-balanced -> 5 cards) leave zero orphan gaps
             for grid_path, sel in [
@@ -490,10 +491,9 @@ def run_tests():
                 mobile_menu = page.locator("#mobileMenuBtn")
                 mobile_menu.click()
                 assert mobile_menu.get_attribute("aria-expanded") == "true", f"Mobile menu failed on {nav_route}"
-                page.locator("#mobileServicesBtn").click()
                 assert page.locator("#mobileServicesPanel").is_visible(), f"Mobile services panel failed on {nav_route}"
                 assert page.locator("#mobileServicesPanel a").count() == 5, f"Expected 5 mobile services on {nav_route}"
-            print("PASS: desktop services dropdown and EN/ZH/TH mobile navigation remain functional.")
+            print("PASS: D2 desktop nav and EN/ZH/TH menu navigation remain functional.")
 
             # V1.2.1 Regression Checks:
             # 1) SSR no-JS check: zero inactive chat markup & empty brochure hidden without JS
@@ -563,7 +563,7 @@ def run_tests():
                 ("insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html", ".insight-cta a[href*='contact.html']", "02 Steel Structures & Procurement"),
             ]:
                 page.goto(f"{base_url}/{src_page}", wait_until="networkidle")
-                page.locator(link_sel).first.click()
+                page.locator(link_sel).locator("visible=true").first.click()
                 page.wait_for_url("**/contact.html*", timeout=10000)
                 page.wait_for_load_state("networkidle")
                 assert page.locator("#cRoute").input_value() == expected_val, (
@@ -588,7 +588,7 @@ def run_tests():
             assert redir_map.get("/th/powder-equipment.html") == "/th/cement-mining-equipment.html"
             assert redir_map.get("/equipment.html") == "/cement-mining-equipment.html"
             sitemap_locs = re.findall(r"<loc>([^<]+)</loc>", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
-            assert len(sitemap_locs) == 49, f"Expected 49 sitemap URLs, got {len(sitemap_locs)}"
+            assert len(sitemap_locs) == 50, f"Expected 50 sitemap URLs (52 minus the two legacy zh/th Discover .html URLs), got {len(sitemap_locs)}"
             print("PASS: V1.2.1 SSR/no-JS, steel outline, 5-route prefill, footer credentials, redirects & sitemap checks passed.")
 
             check_credentials_locales(page, base_url)

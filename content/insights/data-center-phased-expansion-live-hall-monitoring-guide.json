@@ -35,7 +35,7 @@
           "height": 680,
           "mobile_image": "assets/images/insights/dc-brownfield-instrumentation-layout-mobile.webp",
           "mobile_width": 400,
-          "mobile_height": 532
+          "mobile_height": 536
         }
       ],
       "links": [
@@ -73,7 +73,7 @@
           "height": 680,
           "mobile_image": "assets/images/insights/dc-vibration-ppv-vs-equipment-thresholds-mobile.webp",
           "mobile_width": 400,
-          "mobile_height": 507
+          "mobile_height": 528
         }
       ]
     },
@@ -94,7 +94,7 @@
           "height": 680,
           "mobile_image": "assets/images/insights/dc-soft-clay-inclinometer-piezometer-coupling-mobile.webp",
           "mobile_width": 400,
-          "mobile_height": 547
+          "mobile_height": 551
         }
       ],
       "links": [
@@ -137,7 +137,7 @@
           "height": 680,
           "mobile_image": "assets/images/insights/dc-monitoring-trigger-action-escalation-matrix-mobile.webp",
           "mobile_width": 400,
-          "mobile_height": 564
+          "mobile_height": 585
         }
       ]
     },
@@ -154,7 +154,7 @@
   "faq": [
     {
       "question": "Are DIN 4150-3 or ISO 4866 vibration frameworks sufficient on their own to protect an operating data center hall?",
-      "answer": "Not on their own. ISO 4866:2010 provides vibration measurement and evaluation principles without prescribing numerical damage thresholds, while DIN 4150-3:2016-12 assesses structural and architectural damage risk to buildings. Energized data center IT racks, rotating drives, optical interconnects, UPS relays, and chiller vibration switches can be more sensitive than the building frame, so project limits must enforce the stricter envelope between adopted structural limits, ambient baseline measurements, and verified OEM equipment tolerances."
+      "answer": "Not on their own. ISO 4866:2010 provides vibration measurement and evaluation principles without prescribing numerical damage thresholds, while DIN 4150-3:2016-12 assesses structural and architectural damage risk to buildings. Energized data center IT racks, rotating drives, optical interconnects, UPS relays, and chiller vibration switches can be more sensitive than the building frame, so project limits must enforce the stricter envelope between adopted structural limits and verified OEM equipment tolerances, with operational alert thresholds informed by ambient baseline measurements."
     },
     {
       "question": "Why are both inclinometers and piezometers needed when Phase-I sits on deep piles?",

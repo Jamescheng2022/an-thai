@@ -26,10 +26,10 @@
 ## 3. Visual Assets & Provenance (100% Programmatic, Desktop + Dedicated 400px Mobile Redraws)
 Generated via `scripts/generate_dc_monitoring_visuals.py` and visually inspected pixel-by-pixel for contrast, alignment, and mobile legibility:
 1. Cover: `assets/images/insights/dc-live-campus-monitoring-cover.webp` (`1200x670`)
-2. Inline 1: `assets/images/insights/dc-brownfield-instrumentation-layout.webp` (`1100x680`) + mobile redraw `dc-brownfield-instrumentation-layout-mobile.webp` (`400x532`)
-3. Inline 2: `assets/images/insights/dc-vibration-ppv-vs-equipment-thresholds.webp` (`1100x680`) + mobile redraw `dc-vibration-ppv-vs-equipment-thresholds-mobile.webp` (`400x507`)
-4. Inline 3: `assets/images/insights/dc-soft-clay-inclinometer-piezometer-coupling.webp` (`1100x680`) + mobile redraw `dc-soft-clay-inclinometer-piezometer-coupling-mobile.webp` (`400x547`)
-5. Inline 4: `assets/images/insights/dc-monitoring-trigger-action-escalation-matrix.webp` (`1100x680`) + mobile redraw `dc-monitoring-trigger-action-escalation-matrix-mobile.webp` (`400x564`)
+2. Inline 1: `assets/images/insights/dc-brownfield-instrumentation-layout.webp` (`1100x680`) + mobile redraw `dc-brownfield-instrumentation-layout-mobile.webp` (`400x536`)
+3. Inline 2: `assets/images/insights/dc-vibration-ppv-vs-equipment-thresholds.webp` (`1100x680`) + mobile redraw `dc-vibration-ppv-vs-equipment-thresholds-mobile.webp` (`400x528`)
+4. Inline 3: `assets/images/insights/dc-soft-clay-inclinometer-piezometer-coupling.webp` (`1100x680`) + mobile redraw `dc-soft-clay-inclinometer-piezometer-coupling-mobile.webp` (`400x551`)
+5. Inline 4: `assets/images/insights/dc-monitoring-trigger-action-escalation-matrix.webp` (`1100x680`) + mobile redraw `dc-monitoring-trigger-action-escalation-matrix-mobile.webp` (`400x585`)
 
 ## 4. Claim & Capability Boundaries
 - Zero invented case studies, zero synthetic facility photos, zero fabricated PPV/settlement thresholds presented as universal standards, zero unverified client or certification claims.

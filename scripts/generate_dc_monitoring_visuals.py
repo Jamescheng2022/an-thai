@@ -54,10 +54,10 @@ def draw_header(draw, W, title, subtitle):
 
 
 def draw_mobile_header(draw, W, title, subtitle):
-    draw.rectangle([0, 0, W, 108], fill='#0f172a')
+    draw.rectangle([0, 0, W, 114], fill='#0f172a')
     draw.text((20, 12), 'AN-THAI ENGINEERING · ILLUSTRATIVE', font=get_font(12, bold=True), fill='#fb923c')
     y = draw_wrapped_text(draw, title, (20, 34), W - 40, get_font(17, bold=True), '#f8fafc', line_gap=3)
-    draw_wrapped_text(draw, subtitle, (20, y + 2), W - 40, get_font(12), '#cbd5e1', line_gap=2)
+    draw_wrapped_text(draw, subtitle, (20, y + 6), W - 40, get_font(12), '#cbd5e1', line_gap=2)
 
 
 def gen_grid_4_cards(out_name, W, H, title, subtitle, cards):
@@ -193,7 +193,7 @@ def gen_mobile_cards(out_name, title, subtitle, cards):
     # Pre-measure exact vertical height dynamically so cards fit tightly with zero overflow
     tmp = Image.new('RGB', (W, 100), '#f1f5f9')
     td = ImageDraw.Draw(tmp)
-    y = 124
+    y = 128
     measured = []
     for c_title, color, body_lines in cards:
         ty_end = draw_wrapped_text(td, c_title, (28, y + 14), W - 56, get_font(15, bold=True), color, line_gap=4)
@@ -237,7 +237,7 @@ if __name__ == '__main__':
             ('3. WALL DEFLECTION & PORE-PRESSURE', '#b45309', [
                 'Track retaining-wall bulge via inclinometers (ASTM D6230-21e01 / ISO 18674-3).',
                 'Monitor clay/sand aquifer heads via VW piezometers (ISO 18674-4:2020).',
-                'Protect Phase-I chilled-water headers, fuel lines & apron slabs from drag.'
+                'Protect Phase-I chilled-water headers, fuel lines & apron slabs from downdrag.'
             ]),
             ('4. TRIGGER-ACTION PLAN (TARP) & DAQ', '#1d4ed8', [
                 'Lock Green / Amber / Red alert limits across owner, designer & piling contractor.',
@@ -313,7 +313,7 @@ if __name__ == '__main__':
             ]),
             ('LIVE DATA HALL OEM TOLERANCES', '#dc2626', [
                 'Storage drives, optical interconnects, UPS relays & chillers can trip well below structural limits.',
-                'Rule: Enforce the stricter envelope between structural code limits and verified OEM + ambient baselines.'
+                'Rule: Enforce the stricter envelope between structural limits and verified OEM tolerances, using ambient baselines to inform alert levels.'
             ])
         ]
     )
@@ -364,7 +364,7 @@ if __name__ == '__main__':
         ('AMBER (REVIEW / ALERT) — STEPPED FREQUENCY & METHOD ADJUSTMENT', '#d97706',
          'Approaching project-defined alert limits triggers immediate engineering review, increased reading cadence, reduced hammer energy / pre-boring, or additional strut preloading.'),
         ('RED (ACTION / STOP-WORK) — HALT TRIGGERING WORK & PROTECT STABILITY', '#dc2626',
-         'Suspends triggering piling or open-cut excavation immediately; keep dewatering and pressure-relief controls under the geotechnical engineer approved stability procedure until safety is verified.')
+         'Suspends triggering piling or open-cut excavation immediately; keep dewatering & pressure-relief controls under the geotechnical engineer approved emergency stability procedure until safety is verified.')
     ]
     gen_stacked_rows(
         'dc-monitoring-trigger-action-escalation-matrix.webp', 1100, 680,
@@ -387,7 +387,7 @@ if __name__ == '__main__':
                 'Increase reading cadence, lower hammer energy / pre-bore, or install supplemental struts.'
             ]),
             ('RED: STOP TRIGGERING WORK', '#dc2626', [
-                'Halt triggering piling/excavation at once; keep dewatering & pressure relief under the geotechnical engineer stability procedure.'
+                'Halt triggering piling or open-cut excavation at once; keep dewatering & pressure relief under the geotechnical engineer approved emergency stability procedure.'
             ])
         ]
     )

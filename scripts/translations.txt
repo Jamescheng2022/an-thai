@@ -687,7 +687,7 @@ English || 英文版 || ภาษาอังกฤษ
 # 404 & Data Centers Navigation
 404 · PAGE NOT FOUND || 404 · 页面未找到 || 404 · ไม่พบหน้านี้
 This page is not here. || 未找到该页面。 || ไม่พบหน้าที่คุณต้องการ
-Return to the homepage or continue to Testing & Engineering Services, Steel Structures & Procurement, Insights or Contact. || 请返回首页，或继续浏览检测与工程技术服务、钢结构与采购、技术洞察或联系页面。 || กลับไปยังหน้าแรก หรือเลือกดูบริการทดสอบและวิศวกรรม โครงสร้างเหล็ก บทความ หรือติดต่อเรา
+Return to the homepage or continue to Testing & Engineering Services, Steel Structures & Procurement, Discover or Contact. || 请返回首页，或继续浏览检测与工程技术服务、钢结构与采购、发现或联系页面。 || กลับไปยังหน้าแรก หรือเลือกดูบริการทดสอบและวิศวกรรม โครงสร้างเหล็ก สำรวจ หรือติดต่อเรา
 Return Home || 返回首页 || กลับหน้าแรก
 Data Center Infrastructure || 数据中心基础设施 || โครงสร้างพื้นฐานดาต้าเซ็นเตอร์
 Data Center Infrastructure Engineering, Testing & Structural Steel Thailand | AN-THAI || 泰国数据中心工程、地基检测与钢结构解决方案 | 安泰工程 || วิศวกรรมดาต้าเซ็นเตอร์ การทดสอบเสาเข็ม และโครงสร้างเหล็กในไทย | AN-THAI

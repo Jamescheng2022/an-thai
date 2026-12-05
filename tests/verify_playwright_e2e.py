@@ -458,23 +458,22 @@ def run_tests():
             page.keyboard.press("Escape")
             assert dropdown.get_attribute("aria-expanded") == "false"
 
-            # Verify Testing (.grid-4 -> 8 cards) and Cement & Mining (.grid-5-balanced -> 5 cards) leave zero orphan gaps
-            for grid_path, sel in [
-                ("testing.html", "section.section .grid-4 > article.card"),
-                ("cement-mining-equipment.html", "section.section .grid-5-balanced > article.card"),
+            # Verify Testing & Cement & Mining V1.3 split sections align cleanly with zero blueprint cyan grid
+            for split_path, sel in [
+                ("testing.html", "article.at-split .at-split__grid"),
+                ("cement-mining-equipment.html", "article.at-split .at-split__grid"),
             ]:
-                page.goto(f"{base_url}/{grid_path}", wait_until="networkidle")
-                right_aligned = page.evaluate(
+                page.goto(f"{base_url}/{split_path}", wait_until="networkidle")
+                aligned = page.evaluate(
                     """(s) => {
-                        const cards = Array.from(document.querySelectorAll(s));
-                        if (!cards.length) return false;
-                        const firstRowRight = Math.max(...cards.map(c => Math.round(c.getBoundingClientRect().right)));
-                        const lastRight = Math.round(cards[cards.length - 1].getBoundingClientRect().right);
-                        return Math.abs(firstRowRight - lastRight) <= 4;
+                        const bgImg = getComputedStyle(document.body).backgroundImage;
+                        if (bgImg && bgImg !== 'none') return false;
+                        const rows = Array.from(document.querySelectorAll(s));
+                        return rows.length >= 3 && rows.every(r => r.getBoundingClientRect().height > 80);
                     }""",
                     sel,
                 )
-                assert right_aligned, f"Trailing orphan grid slot detected on {grid_path}"
+                assert aligned, f"V1.3 split layout or clean background check failed on {split_path}"
 
             # Verify Brochure PDF viewer & download asset reachability
             page.goto(f"{base_url}/brochures.html?doc=anthai-testing-engineering-cn-en", wait_until="networkidle")

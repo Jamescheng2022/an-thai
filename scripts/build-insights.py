@@ -177,8 +177,11 @@ def render(a, articles, shell):
         graph.append({'@type':'FAQPage', 'mainEntity':[{'@type':'Question', 'name':f['question'],
             'acceptedAnswer':{'@type':'Answer', 'text':f['answer']}} for f in faq]})
 
-    def render_section(s):
-        h = '<h2>' + e(s['heading']) + '</h2>'
+    toc_items = []
+    def render_section(idx, s):
+        sec_id = f'sec-{idx}'
+        toc_items.append(f'<a href="#{sec_id}">{e(s["heading"])}</a>')
+        h = f'<h2 id="{sec_id}">' + e(s['heading']) + '</h2>'
         p = ''.join('<p>' + e(para) + '</p>' for para in s['paragraphs'])
         figs = s.get('figures', [])
         if 'figure' in s and isinstance(s['figure'], dict):
@@ -209,7 +212,13 @@ def render(a, articles, shell):
             ) + '</ul>'
         return f'<section class="insight-section">{h}{p}{figures_html}{links_html}</section>'
 
-    sections = ''.join(render_section(s) for s in a['sections'])
+    sections = ''.join(render_section(i + 1, s) for i, s in enumerate(a['sections']))
+    toc_html = (
+        '<aside class="at-toc" aria-label="On this page">'
+        '<div class="at-toc__title">On this page</div>'
+        + ''.join(toc_items)
+        + '</aside>'
+    ) if toc_items else ''
     faqs = '<section class="insight-faq"><h2>Frequently asked questions</h2><div class="faq-list">'+''.join('<details open><summary>'+e(f['question'])+'</summary><p>'+e(f['answer'])+'</p></details>' for f in faq)+'</div></section>' if faq else ''
     related = [x for x in articles if x['slug'] != a['slug']][:3]
     related_html = ''.join('<li><a href="/insights/'+x['slug']+'.html"><span>'+e(x['title'])+'</span><span class="arrow" aria-hidden="true">→</span></a></li>' for x in related)
@@ -231,7 +240,7 @@ def render(a, articles, shell):
         'cta_href':e(cta_href, quote=True), 'cta_label':e(cta_label), 'cta_note':e(cta_note),
         'image':e('/'+a['image']), 'image_alt':e(a['image_alt']), 'image_caption':caption,
         'width':str(a['image_width']), 'height':str(a['image_height']),
-        'sections':sections, 'faq':faqs, 'related':related_html}
+        'sections':sections, 'toc':toc_html, 'faq':faqs, 'related':related_html}
     body = (ROOT/'templates/article.html').read_text(encoding='utf-8')
     for key, value in values.items(): body = body.replace('{{'+key+'}}', value)
     shell = re.sub(r'<main.*?</main>', lambda _:body, shell, flags=re.S)
@@ -336,16 +345,16 @@ def build_latest_home_cards(articles, lang='en'):
         title = a.get('title' + copy_suffix, a['title'])
         description = a.get('description' + copy_suffix, a['description'])
         cards.append(
-            f'<article class="insight-card" data-article-unit="{e(primary_unit, quote=True)}">'
-            '<div>'
-            f'<div class="insight-meta"><span>{unit_label}</span><span>{a["date"]}</span></div>'
-            f'<h3 class="h3" style="margin-top:6px;">{e(title)}</h3>'
-            f'<p class="muted" style="margin-top:6px;font-size:12px;">{e(description)}</p>'
-            '</div>'
+            '<div class="col-md-6 col-lg-4">'
+            f'<article class="at-post insight-card" data-article-unit="{e(primary_unit, quote=True)}">'
+            f'<div class="at-post__meta"><span>{unit_label}</span><span>{a["date"]}</span></div>'
+            f'<h3 class="at-post__title">{e(title)}</h3>'
+            f'<p class="at-post__desc">{e(description)}</p>'
             f'<a href="/insights/{a["slug"]}.html" class="unit-link" data-i18n="insReadOrig">{cta}</a>'
             '</article>'
+            '</div>'
         )
-    return '<div class="grid-3">' + ''.join(cards) + '</div>'
+    return '<div class="row g-4">' + ''.join(cards) + '</div>'
 
 
 def _load_i18n_dict():

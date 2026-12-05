@@ -5,18 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Testing &amp; Engineering Services | AN-THAI Engineering</title>
   <meta name="description" content="Foundation pile testing (SLT, PDA, PIT, CSL), geotechnical investigation, Thai PE permit adaptation, and owner-side structural QA across Thailand." />
-  <link rel="canonical" href="https://an-thai.com/testing.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Testing &amp; Engineering Services | AN-THAI Engineering" />
   <meta property="og:description" content="Foundation pile testing (SLT, PDA, PIT, CSL), geotechnical investigation, Thai PE permit adaptation, and owner-side structural QA across Thailand." />
   <meta property="og:url" content="https://an-thai.com/testing.html" />
   <meta property="og:image" content="https://an-thai.com/assets/images/static-load-clean.webp" />
+  <link rel="canonical" href="https://an-thai.com/testing.html" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="/assets/images/brand-logo.png" />
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
   <script>(function(){try{var d=document;d.documentElement.setAttribute('data-theme','blueprint');if(location.protocol!=='file:'){var l=function(){var s=d.createElement('script');s.src='/assets/themes/motion-core.js';d.head.appendChild(s);};if(d.readyState!=='loading')l();else d.addEventListener('DOMContentLoaded',l);}}catch(e){}})();</script>
-  <link rel="stylesheet" href="./assets/css/styles.css" />
-    <script type="application/ld+json">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-5.3.9/bootstrap.min.css" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/anthai-v13.css" />
+  
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -55,392 +58,331 @@
   </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="./index.html" data-page-id="home" class="brand">
-        <span class="brand-mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="34" height="34" decoding="async" /></span>
+  <a href="#main-content" class="skip-link at-skip" data-i18n="skipToMain">Skip to main content</a>
+  <header class="site-header at-header">
+    <div class="at-wrap at-header__inner">
+      <a href="/index.html" data-page-id="home" class="at-brand">
+        <span class="at-brand__mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="34" height="34" decoding="async" /></span>
         <span>
-          <span class="brand-name">AN-THAI ENGINEERING</span>
-          <span class="brand-sub" data-i18n="brandSub">THAILAND · SUBSTRUCTURE TO SUPERSTRUCTURE</span>
+          <span class="at-brand__name">AN-THAI<span class="at-brand__ext"> ENGINEERING</span></span>
+          <span class="at-brand__sub" data-i18n="brandSub">THAILAND · SUBSTRUCTURE TO SUPERSTRUCTURE</span>
         </span>
       </a>
 
-      <nav class="nav-desktop" aria-label="Main navigation">
-        <a href="./index.html" data-page-id="home" data-i18n="navHome">Home</a>
-        <div class="nav-dropdown" data-services-dropdown>
-          <button type="button" class="nav-drop-btn is-active" id="desktopServicesBtn" aria-expanded="false" aria-controls="desktopServicesMenu" aria-haspopup="true">
+      <nav class="at-nav" aria-label="Main navigation">
+        <div class="at-dropdown-wrap" data-services-dropdown>
+          <button type="button" class="at-nav__trigger" id="desktopServicesBtn" data-active="true" aria-expanded="false" aria-controls="desktopServicesMenu" aria-haspopup="true">
             <span data-i18n="navServices">Services</span>
-            <span class="nav-drop-caret" aria-hidden="true">▾</span>
+            <svg class="at-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></svg>
           </button>
-          <div id="desktopServicesMenu" class="nav-drop-menu" hidden role="menu">
-            <a href="./testing.html" role="menuitem" data-page-id="testing" aria-current="page">
+          <div id="desktopServicesMenu" class="at-dropdown-menu" hidden role="menu">
+            <a href="/testing.html" role="menuitem" data-page-id="testing" aria-current="page">
               <span data-i18n="svcMenu1">Testing &amp; Engineering Services</span>
               <span class="nav-drop-sub">/testing.html</span>
             </a>
-            <a href="./steel-procurement.html" role="menuitem" data-page-id="steel">
+            <a href="/steel-procurement.html" role="menuitem" data-page-id="steel">
               <span data-i18n="svcMenu2">Steel Structures &amp; Procurement</span>
               <span class="nav-drop-sub">/steel-procurement.html</span>
             </a>
-            <a href="./cement-mining-equipment.html" role="menuitem" data-page-id="powder">
+            <a href="/cement-mining-equipment.html" role="menuitem" data-page-id="powder">
               <span data-i18n="svcMenu3">Cement &amp; Mining Engineering</span>
               <span class="nav-drop-sub">/cement-mining-equipment.html</span>
             </a>
-            <a href="./testing-instruments.html" role="menuitem" data-page-id="instruments">
+            <a href="/testing-instruments.html" role="menuitem" data-page-id="instruments">
               <span data-i18n="svcMenu4">Testing &amp; Measurement Equipment</span>
               <span class="nav-drop-sub">/testing-instruments.html</span>
             </a>
-            <a href="./data-centers.html" role="menuitem" data-page-id="data-centers">
+            <a href="/data-centers.html" role="menuitem" data-page-id="data-centers">
               <span data-i18n="svcMenu5">Data Center Infrastructure</span>
               <span class="nav-drop-sub">/data-centers.html</span>
             </a>
           </div>
         </div>
-        <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Insights</a>
-        <a href="./about.html" data-page-id="about" data-i18n="navAbout">About</a>
-        <a href="./contact.html" data-page-id="contact" data-i18n="navContact">Contact</a>
+        <a href="/data-centers.html" class="at-nav__link" data-page-id="data-centers" data-i18n="navDataCenters">Data centers</a>
+        <a href="/insights/index.html" class="at-nav__link" data-page-id="insights" data-i18n="navInsights">Insights</a>
+        <a href="/about.html" class="at-nav__link" data-page-id="about" data-i18n="navAbout">About</a>
+        <a href="/contact.html" class="at-nav__link" data-page-id="contact" data-i18n="navContact">Contact</a>
       </nav>
 
-      <div class="header-controls">
+      <div class="at-header__right">
         <nav class="lang-switch" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="EN" data-language="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" data-lang="ZH" data-language="zh" aria-pressed="false">中文</button>
           <button type="button" class="lang-btn" data-lang="TH" data-language="th" aria-pressed="false">ไทย</button>
         </nav>
-        <a class="header-contact" href="/contact.html#enquiry-form"><span id="headerDeskLabel" data-i18n="deskBtnOffline">Contact Our Team</span></a>
-        <button id="mobileMenuBtn" type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <a class="header-contact at-nav-cta" href="/contact.html#enquiry-form"><span id="headerDeskLabel" data-i18n="navContactCta">Contact us</span></a>
+        <button id="mobileMenuBtn" type="button" class="at-menu-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg class="at-icon" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></svg></button>
       </div>
     </div>
 
-    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
-      <a href="./index.html" data-page-id="home" data-i18n="navHome">Home</a>
-      <button type="button" id="mobileServicesBtn" class="mobile-acc-btn is-active" aria-expanded="false" aria-controls="mobileServicesPanel">
+    <nav id="mobileNav" class="at-mobile-nav mobile-nav" aria-label="Mobile navigation">
+      <a href="/index.html" class="at-mobile-nav__link" data-page-id="home" data-i18n="navHome">Home</a>
+      <button type="button" id="mobileServicesBtn" class="at-mobile-nav__link" aria-expanded="false" aria-controls="mobileServicesPanel">
         <span data-i18n="navServices">Services</span>
-        <span class="nav-drop-caret" aria-hidden="true">▾</span>
+        <svg class="at-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></svg>
       </button>
-      <div id="mobileServicesPanel" class="mobile-acc-panel" hidden>
-        <a href="./testing.html" data-page-id="testing" data-i18n="svcMenu1" aria-current="page">Testing &amp; Engineering Services</a>
-        <a href="./steel-procurement.html" data-page-id="steel" data-i18n="svcMenu2">Steel Structures &amp; Procurement</a>
-        <a href="./cement-mining-equipment.html" data-page-id="powder" data-i18n="svcMenu3">Cement &amp; Mining Engineering</a>
-        <a href="./testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">Testing &amp; Measurement Equipment</a>
-        <a href="./data-centers.html" data-page-id="data-centers" data-i18n="svcMenu5">Data Center Infrastructure</a>
+      <div id="mobileServicesPanel" class="at-mobile-sub" hidden>
+        <a href="/testing.html" data-page-id="testing" data-i18n="svcMenu1" aria-current="page">Testing &amp; Engineering Services</a>
+        <a href="/steel-procurement.html" data-page-id="steel" data-i18n="svcMenu2">Steel Structures &amp; Procurement</a>
+        <a href="/cement-mining-equipment.html" data-page-id="powder" data-i18n="svcMenu3">Cement &amp; Mining Engineering</a>
+        <a href="/testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">Testing &amp; Measurement Equipment</a>
+        <a href="/data-centers.html" data-page-id="data-centers" data-i18n="svcMenu5">Data Center Infrastructure</a>
       </div>
-      <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Insights</a>
-      <a href="./about.html" data-page-id="about" data-i18n="navAbout">About</a>
-      <a href="./contact.html" data-page-id="contact" data-i18n="navContact">Contact</a>
+      <a href="/data-centers.html" class="at-mobile-nav__link" data-page-id="data-centers" data-i18n="navDataCenters">Data centers</a>
+      <a href="/insights/index.html" class="at-mobile-nav__link" data-page-id="insights" data-i18n="navInsights">Insights</a>
+      <a href="/about.html" class="at-mobile-nav__link" data-page-id="about" data-i18n="navAbout">About</a>
+      <a href="/contact.html" class="at-mobile-nav__link" data-page-id="contact" data-i18n="navContact">Contact</a>
     </nav>
   </header>
 
   <main id="main-content">
-<section class="hero hero-unit hero--content-sized">
-      <img src="/assets/images/static-load-clean.webp" alt="Static pile load test with reaction beams, hydraulic jack, and anchor piles" width="560" height="302" class="hero-img" fetchpriority="high" />
-      <div class="hero-scrim"></div>
-      <div class="container hero-content" style="justify-content:flex-end;">
-        <div>
-          <h1 class="hero-title" data-i18n="testTitle">Testing &amp; Engineering Services</h1>
-          <div class="hero-actions"><a href="/contact.html?route=01%20Testing%20%26%20Engineering%20Services#enquiry-form" class="btn btn-accent" data-i18n="testHeroCta">Discuss Your Project</a></div>
+    <section class="at-hero-stack">
+      <div class="at-wrap">
+        <nav aria-label="Breadcrumb" class="at-crumb">
+          <a href="/index.html" data-i18n="crumbHome">Home</a>
+          <span aria-hidden="true">/</span>
+          <span data-i18n="navServices">Services</span>
+          <span aria-hidden="true">/</span>
+          <span data-i18n="testTitle">Testing &amp; Engineering Services</span>
+        </nav>
+        <span class="at-label">01 · COE 3201/68</span>
+        <h1 class="at-h1" data-i18n="testTitle">Testing &amp; Engineering Services</h1>
+        <p class="at-lead" data-i18n="u1Sub">Foundation testing, geotechnical investigation, structural inspection, engineering monitoring, design adaptation, statutory submission support and owner-side quality assurance.</p>
+        <div class="at-hero-actions">
+          <a href="/contact.html?route=01%20Testing%20%26%20Engineering%20Services#enquiry-form" class="at-btn" data-i18n="testHeroCta">Discuss Your Project</a>
+          <a href="#testing-brochures" class="at-textlink" data-i18n="brochureSectionTitle">Brochures &amp; Catalogues</a>
+        </div>
+        <div class="at-plate at-plate--16x9">
+          <img src="/assets/images/static-load-clean.webp" alt="Static pile load test with reaction beams, hydraulic jack, and anchor piles" width="560" height="302" fetchpriority="high" decoding="async" />
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container" style="display:flex;flex-direction:column;gap:20px;">
-        <div class="grid-4">
-          <article class="card">
-            <div style="margin-bottom:8px;"><span class="tag-pill tag-accent" data-i18n="tMethodSlt">ASTM D1143/D1143M-26 · STATIC LOAD</span></div>
-            <h2 class="h3" data-i18n="t1Title">Static Load Testing (SLT)</h2>
-            <p class="muted" style="font-size:13px;margin-top:6px;" data-i18n="t1Desc">Static load testing for axial compression, uplift or lateral pile capacity using an approved reaction system, calibrated hydraulic jacks, load measurement and settlement records.</p>
-          </article>
+    <section class="at-sec" style="padding-top:32px;padding-bottom:32px;">
+      <div class="at-wrap">
+        <nav class="at-jump" aria-label="Section index">
+          <a href="#testing-pile" data-i18n="t1Title">Static Load Testing (SLT)</a>
+          <a href="#testing-dynamic" data-i18n="t2Title">High-Strain Dynamic Testing (PDA)</a>
+          <a href="#testing-geotech" data-i18n="t5Title">Geotechnical Engineering</a>
+          <a href="#testing-permits" data-i18n="tPermitTitle">Design Adaptation &amp; Permits</a>
+          <a href="#testing-workflow" data-i18n="svcJumpWorkflow">Workflow</a>
+          <a href="#testing-brochures" data-i18n="svcJumpBrochures">Brochures</a>
+        </nav>
 
-          <article class="card">
-            <div style="margin-bottom:8px;"><span class="tag-pill tag-accent" data-i18n="tMethodPda">ASTM D4945-26 · DYNAMIC</span></div>
-            <h2 class="h3" data-i18n="t2Title">High-Strain Dynamic Testing (PDA)</h2>
-            <p class="muted" style="font-size:13px;margin-top:6px;" data-i18n="t2Desc">High-strain dynamic pile testing with force and velocity measurements, wave-equation analysis and engineering interpretation of pile capacity and driving response.</p>
-          </article>
-
-          <article class="card">
-            <div style="margin-bottom:8px;"><span class="tag-pill tag-accent" data-i18n="tMethodPit">PILE INTEGRITY · SCREENING</span></div>
-            <h2 class="h3" data-i18n="t3Title">Low-Strain Integrity Testing (PIT)</h2>
-            <p class="muted" style="font-size:13px;margin-top:6px;" data-i18n="t3Desc">PIT screens pile continuity and integrity indicators. It does not by itself establish geotechnical bearing capacity; the project test programme and engineering interpretation define its role.</p>
-          </article>
-
-          <article class="card">
-            <div style="margin-bottom:8px;"><span class="tag-pill tag-accent" data-i18n="tMethodCsl">CSL · ASTM D6760-16 (WITHDRAWN 2025)</span></div>
-            <h2 class="h3" data-i18n="t4Title">Crosshole Sonic Logging (CSL)</h2>
-            <p class="muted" style="font-size:13px;margin-top:6px;" data-i18n="t4Desc">Crosshole acoustic testing through access tubes to assess concrete uniformity and identify potential defects along the tested paths.</p>
-          </article>
-
-          <article class="card">
-            <div style="margin-bottom:8px;"><span class="tag-pill tag-accent" data-i18n="tMethodGi">GROUND INVESTIGATION</span></div>
-            <h2 class="h3" data-i18n="t5Title">Geotechnical Engineering</h2>
-            <p class="muted" style="font-size:13px;margin-top:6px;" data-i18n="t5Desc">Borehole drilling, soil sampling, Standard Penetration Tests, groundwater observation, laboratory soil testing and geotechnical reporting for foundation design.</p>
-          </article>
-
-          <article class="card">
-            <div style="margin-bottom:8px;"><span class="tag-pill tag-accent" data-i18n="tMethodMon">MONITORING</span></div>
-            <h2 class="h3" data-i18n="t6Title">Engineering Monitoring</h2>
-            <p class="muted" style="font-size:13px;margin-top:6px;" data-i18n="t6Desc">Excavation and retaining-structure monitoring, settlement and displacement monitoring, groundwater and structural monitoring, and construction vibration monitoring.</p>
-          </article>
-
-          <article class="card">
-            <div style="margin-bottom:8px;"><span class="tag-pill tag-accent" data-i18n="tMethodStruct">STRUCTURAL QA</span></div>
-            <h2 class="h3" data-i18n="t7Title">Structural &amp; Material Inspection</h2>
-            <p class="muted" style="font-size:13px;margin-top:6px;" data-i18n="t7Desc">Concrete and construction material testing, structural steel inspection and NDT, existing-facility condition assessment, construction quality inspection and technical reporting.</p>
-          </article>
-
-          <article class="card">
-            <div style="margin-bottom:8px;"><span class="tag-pill tag-accent" data-i18n="tMethodQa">OWNER QA</span></div>
-            <h2 class="h3" data-i18n="t8Title">Engineering Consultancy &amp; Owner-Side QA</h2>
-            <p class="muted" style="font-size:13px;margin-top:6px;" data-i18n="t8Desc">Independent technical review, construction quality supervision, inspection planning, engineering assessment and technical support throughout project development and construction.</p>
-          </article>
-        </div>
-
-        <!-- Cross-Cutting Highlight: Thai Drawing Conversion, PE Review & Statutory Submission -->
-        <div class="card" style="padding:22px;border-left:4px solid var(--accent);background:var(--surface);">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-            <div>
-              <h2 class="h2" style="font-size:20px;" data-i18n="tPermitTitle">Design Adaptation, Engineering Review &amp; Building Permit Support</h2>
-              <p class="muted" style="margin-top:6px;max-width:760px;font-size:13px;" data-i18n="tPermitDesc">Drawing adaptation across architectural, structural, mechanical, electrical and plumbing disciplines, aligned with Thai engineering standards and local statutory submission requirements.</p>
+        <article id="testing-pile" class="at-split" style="padding-top:24px;">
+          <div class="at-split__grid">
+            <div class="at-split__media">
+              <div class="at-split__img"><img src="/assets/images/static-load.webp" srcset="/assets/images/static-load-small.webp 520w, /assets/images/static-load.webp 900w" sizes="(max-width: 991px) 100vw, 580px" alt="Static pile load test setup" width="900" height="491" loading="lazy" decoding="async" /></div>
             </div>
-            <a class="btn btn-accent" style="padding:8px 14px;font-size:12px;white-space:normal;max-width:100%;text-align:center;"  data-i18n="tPermitCta" href="/contact.html?route=01%20Testing%20%26%20Engineering%20Services#enquiry-form">Discuss Design &amp; Permit Support</a>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:12px;">
-            <div><strong data-i18n="tPermitD1">Deliverable:</strong> <span class="muted" data-i18n="tPermitD1V">Adapted drawing set and engineering documentation</span></div>
-            <div><strong data-i18n="tPermitD2">Review:</strong> <span class="muted" data-i18n="tPermitD2V">Technical review with qualified Thai engineering professionals</span></div>
-            <div><strong data-i18n="tPermitD3">Coverage:</strong> <span class="muted" data-i18n="tPermitD3V">Bangkok · EEC Industrial Estates · Provincial Projects</span></div>
-          </div>
-        </div>
-
-        <div class="diagram-box">
-          <div class="diagram-head">
-            <span class="mono" style="font-size:11px;font-weight:700;color:#fb923c;text-transform:uppercase;" data-i18n="testFlowTitle">Engineering Workflow</span>
-            <a class="btn btn-accent" style="padding:7px 13px;font-size:11px;"  data-i18n="testCta" href="/contact.html?route=01%20Testing%20%26%20Engineering%20Services#enquiry-form">Request a Testing Proposal</a>
-          </div>
-          <ol class="flow-pipeline" aria-label="Field testing workflow" data-i18n-aria="flowTestAria">
-            <li class="flow-step is-anchor">
-              <div class="flow-step-head"><span class="flow-step-code" data-i18n="wfTest1Code">01 · BRIEF</span><span class="flow-step-dir" aria-hidden="true">→</span></div>
-              <p class="flow-step-title" data-i18n="wfTest1Title">Project Brief</p>
-              <p class="flow-step-sub" data-i18n="wfTest1Sub">Decision · drawings · standards</p>
-            </li>
-            <li class="flow-step">
-              <div class="flow-step-head"><span class="flow-step-code" data-i18n="wfTest2Code">02 · METHOD</span><span class="flow-step-dir" aria-hidden="true">→</span></div>
-              <p class="flow-step-title" data-i18n="wfTest2Title">Approved Method</p>
-              <p class="flow-step-sub" data-i18n="wfTest2Sub">Methods · quantities · access</p>
-            </li>
-            <li class="flow-step">
-              <div class="flow-step-head"><span class="flow-step-code" data-i18n="wfTest3Code">03 · FIELD</span><span class="flow-step-dir" aria-hidden="true">→</span></div>
-              <p class="flow-step-title" data-i18n="wfTest3Title">Field Data</p>
-              <p class="flow-step-sub" data-i18n="wfTest3Sub">Measurements · observations</p>
-            </li>
-            <li class="flow-step is-anchor">
-              <div class="flow-step-head"><span class="flow-step-code" data-i18n="wfTest4Code">04 · REPORT</span><span class="flow-step-dir" aria-hidden="true">✓</span></div>
-              <p class="flow-step-title" data-i18n="wfTest4Title">Engineering Report</p>
-              <p class="flow-step-sub" data-i18n="wfTest4Sub">Interpretation · handover</p>
-            </li>
-          </ol>
-        </div>
-
-        <div class="receive-box">
-          <div><h2 class="h3" data-i18n="testRecvTitle">Project Deliverables</h2><p class="muted" style="margin-top:6px;" data-i18n="testRecvBody">Approved method or test plan, field records, load-movement curves or waveforms, engineering interpretation and the agreed reporting package.</p></div>
-          <div><h2 class="h3" data-i18n="testBoundTitle">Engineering Delivery</h2><p class="muted" style="margin-top:6px;" data-i18n="testBoundBody">We align methods, field records, interpretation and reporting with the approved project scope and applicable technical requirements.</p></div>
-        </div>
-
-        <div class="split-box" style="align-items:center;">
-          <div class="split-pane" style="padding:18px;">
-            <h2 class="h3" style="margin-top:0;" data-i18n="testLabTitle">Geotechnical &amp; Material Testing Coordination</h2>
-            <p class="muted" style="font-size:13px;margin-top:6px;" data-i18n="testLabDesc">Laboratory soil mechanics, permeability and concrete testing can be incorporated with field work when required by the project scope.</p>
-          </div>
-          <div class="split-pane" style="padding:12px;background:var(--surface-alt);">
-            <img src="/assets/images/lab-equipment.webp" srcset="/assets/images/lab-equipment-small.webp 520w, /assets/images/lab-equipment.webp 900w" sizes="(max-width: 640px) calc(100vw - 40px), 440px" alt="Geotechnical and materials testing instruments with Bangkok engineering coordination room" width="900" height="491" loading="lazy" style="width:100%;height:auto;display:block;border-radius:4px;" />
-          </div>
-        </div>
-
-        <div class="accordion-group">
-          <details class="acc-item"><summary><span data-i18n="testAcc1Sum">Required Enquiry Information</span><span class="acc-icon" aria-hidden="true">+</span></summary><div class="acc-panel" data-i18n="testAcc1Body">Project location · pile or structure type and quantity · design or test load · inspection objective · construction schedule · drawings, specifications and available ground information.</div></details>
-        </div>
-
-        <section class="brochure-shelf" data-brochure-unit="testing" aria-labelledby="testingBrochuresHeading">
-          <div class="brochure-shelf-head">
-            <h2 id="testingBrochuresHeading" class="h2" data-i18n="brochureSectionTitle">Brochures &amp; Catalogues</h2>
-          </div>
-          <div class="brochure-grid" data-brochure-grid="">
-            <article class="brochure-card" data-brochure-card="anthai-testing-engineering-cn-en">
-              <a href="/assets/downloads/an-thai-engineering-brochure-cn-en.pdf" class="brochure-thumb" data-brochure-open="anthai-testing-engineering-cn-en" aria-label="Read AN-THAI Engineering Testing &amp; Inspection Brochure online">
-                <img src="/assets/images/brochures/anthai-testing-brochure-cover.webp" alt="AN-THAI Engineering Testing &amp; Inspection Brochure cover" width="420" height="594" loading="lazy" decoding="async" />
-              </a>
-              <div class="brochure-card-body">
-                <div class="brochure-meta">
-                  <span class="tag-pill">EN / 中文</span>
-                  <span class="mono brochure-meta-size" data-i18n="brochureTestPages">10 pages · 0.7 MB</span>
+            <div class="at-split__copy">
+              <span class="at-label" data-i18n="tMethodSlt">ASTM D1143/D1143M-26 · STATIC LOAD</span>
+              <h2 class="at-h2" data-i18n="t1Title">Static Load Testing (SLT)</h2>
+              <p class="at-p" data-i18n="t1Desc">Static load testing for axial compression, uplift or lateral pile capacity using an approved reaction system, calibrated hydraulic jacks, load measurement and settlement records.</p>
+              <details class="at-disclosure">
+                <summary><span data-i18n="t3Title">Low-Strain Integrity Testing (PIT)</span> &amp; <span data-i18n="t4Title">Crosshole Sonic Logging (CSL)</span><svg class="at-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></svg></summary>
+                <div class="at-disclosure__body">
+                  <p class="at-p"><strong data-i18n="t3Title">Low-Strain Integrity Testing (PIT)</strong> — <span data-i18n="t3Desc">PIT screens pile continuity and integrity indicators. It does not by itself establish geotechnical bearing capacity; the project test programme and engineering interpretation define its role.</span></p>
+                  <p class="at-p" style="margin-bottom:0;"><strong data-i18n="t4Title">Crosshole Sonic Logging (CSL)</strong> — <span data-i18n="t4Desc">Crosshole acoustic testing through access tubes to assess concrete uniformity and identify potential defects along the tested paths.</span></p>
                 </div>
-                <h3 class="h3" data-i18n="brochureTestTitle">AN-THAI Engineering Testing &amp; Inspection Brochure</h3>
-                <p class="muted brochure-summary" data-i18n="brochureTestSummary">Company overview, foundation testing (SLT, PDA, PIT, CSL), geotechnical investigation, material and structural inspection.</p>
-                <div class="brochure-actions">
-                  <a href="/assets/downloads/an-thai-engineering-brochure-cn-en.pdf" class="btn btn-accent" data-brochure-open="anthai-testing-engineering-cn-en" data-i18n="brochureViewBtn">View Brochure</a>
-                  <a href="/assets/downloads/an-thai-engineering-brochure-cn-en.pdf" download class="btn btn-outline" data-brochure-download="anthai-testing-engineering-cn-en" data-i18n="brochureDownloadBtn">Download PDF</a>
-                  <a href="/brochures.html?doc=anthai-testing-engineering-cn-en" class="brochure-ext-link mono" data-i18n="brochureStandaloneBtn">Standalone Link →</a>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article id="testing-dynamic" class="at-split at-split--flip">
+          <div class="at-split__grid">
+            <div class="at-split__media">
+              <div class="at-split__img"><img src="/assets/images/high-strain.webp" srcset="/assets/images/high-strain-small.webp 520w, /assets/images/high-strain.webp 900w" sizes="(max-width: 991px) 100vw, 580px" alt="High-strain dynamic pile testing equipment" width="900" height="538" loading="lazy" decoding="async" /></div>
+            </div>
+            <div class="at-split__copy">
+              <span class="at-label" data-i18n="tMethodPda">ASTM D4945-26 · DYNAMIC</span>
+              <h2 class="at-h2" data-i18n="t2Title">High-Strain Dynamic Testing (PDA)</h2>
+              <p class="at-p" data-i18n="t2Desc">High-strain dynamic pile testing with force and velocity measurements, wave-equation analysis and engineering interpretation of pile capacity and driving response.</p>
+              <details class="at-disclosure">
+                <summary><span data-i18n="tMethodCsl">CSL · ASTM D6760-16 (WITHDRAWN 2025)</span><svg class="at-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></svg></summary>
+                <div class="at-disclosure__body">
+                  <p class="at-p" style="margin-bottom:0;" data-i18n="t4Desc">Crosshole acoustic testing through access tubes to assess concrete uniformity and identify potential defects along the tested paths.</p>
                 </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article id="testing-geotech" class="at-split">
+          <div class="at-split__grid">
+            <div class="at-split__media">
+              <div class="at-split__img"><img src="/assets/images/capabilities.webp" srcset="/assets/images/capabilities-small.webp 405w, /assets/images/capabilities.webp 810w" sizes="(max-width: 991px) 100vw, 580px" alt="Illustration of investigation and testing methods from ground to structure" width="810" height="840" loading="lazy" decoding="async" /></div>
+            </div>
+            <div class="at-split__copy">
+              <span class="at-label" data-i18n="tMethodGi">GROUND INVESTIGATION</span>
+              <h2 class="at-h2" data-i18n="t5Title">Geotechnical Engineering</h2>
+              <p class="at-p" data-i18n="t5Desc">Borehole drilling, soil sampling, Standard Penetration Tests, groundwater observation, laboratory soil testing and geotechnical reporting for foundation design.</p>
+              <p class="at-p"><strong data-i18n="t6Title">Engineering Monitoring</strong> — <span data-i18n="t6Desc">Excavation and retaining-structure monitoring, settlement and displacement monitoring, groundwater and structural monitoring, and construction vibration monitoring.</span></p>
+              <details class="at-disclosure">
+                <summary><span data-i18n="t7Title">Structural &amp; Material Inspection</span> &amp; <span data-i18n="t8Title">Engineering Consultancy &amp; Owner-Side QA</span><svg class="at-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></svg></summary>
+                <div class="at-disclosure__body">
+                  <p class="at-p"><strong data-i18n="t7Title">Structural &amp; Material Inspection</strong> — <span data-i18n="t7Desc">Concrete and construction material testing, structural steel inspection and NDT, existing-facility condition assessment, construction quality inspection and technical reporting.</span></p>
+                  <p class="at-p" style="margin-bottom:0;"><strong data-i18n="t8Title">Engineering Consultancy &amp; Owner-Side QA</strong> — <span data-i18n="t8Desc">Independent technical review, construction quality supervision, inspection planning, engineering assessment and technical support throughout project development and construction.</span></p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article id="testing-permits" class="at-split at-split--flip">
+          <div class="at-split__grid">
+            <div class="at-split__media">
+              <div class="at-split__img"><img src="/assets/images/plate-load.webp" srcset="/assets/images/plate-load-small.webp 520w, /assets/images/plate-load.webp 900w" sizes="(max-width: 991px) 100vw, 580px" alt="Plate load test and field verification arrangements" width="900" height="522" loading="lazy" decoding="async" /></div>
+            </div>
+            <div class="at-split__copy">
+              <span class="at-label">COE 3201/68</span>
+              <h2 class="at-h2" data-i18n="tPermitTitle">Design Adaptation, Engineering Review &amp; Building Permit Support</h2>
+              <p class="at-p" data-i18n="tPermitDesc">Drawing adaptation across architectural, structural, mechanical, electrical and plumbing disciplines, aligned with Thai engineering standards and local statutory submission requirements.</p>
+              <dl class="credential-list">
+                <dt data-i18n="tPermitD1">Deliverable:</dt><dd data-i18n="tPermitD1V">Adapted drawing set and engineering documentation</dd>
+                <dt data-i18n="tPermitD2">Review:</dt><dd data-i18n="tPermitD2V">Technical review with qualified Thai engineering professionals</dd>
+                <dt data-i18n="tPermitD3">Coverage:</dt><dd data-i18n="tPermitD3V">Bangkok · EEC Industrial Estates · Provincial Projects</dd>
+              </dl>
+              <a class="at-btn" data-i18n="tPermitCta" href="/contact.html?route=01%20Testing%20%26%20Engineering%20Services#enquiry-form">Discuss Design &amp; Permit Support</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="testing-workflow" class="at-sec at-sec--bone">
+      <div class="at-wrap">
+        <div class="at-head">
+          <div class="at-head__copy">
+            <span class="at-label" data-i18n="testFlowTitle">Engineering Workflow</span>
+            <h2 class="at-h2" data-i18n="testCta">Request a Testing Proposal</h2>
+          </div>
+        </div>
+        <div class="at-steps">
+          <div class="at-step">
+            <div class="at-step__num" data-i18n="wfTest1Code">01 · BRIEF</div>
+            <h3 class="at-step__title" data-i18n="wfTest1Title">Project Brief</h3>
+            <p class="at-step__body" data-i18n="wfTest1Sub">Decision · drawings · standards</p>
+          </div>
+          <div class="at-step">
+            <div class="at-step__num" data-i18n="wfTest2Code">02 · METHOD</div>
+            <h3 class="at-step__title" data-i18n="wfTest2Title">Approved Method</h3>
+            <p class="at-step__body" data-i18n="wfTest2Sub">Methods · quantities · access</p>
+          </div>
+          <div class="at-step">
+            <div class="at-step__num" data-i18n="wfTest3Code">03 · FIELD</div>
+            <h3 class="at-step__title" data-i18n="wfTest3Title">Field &amp; Report</h3>
+            <p class="at-step__body" data-i18n="wfTest3Sub">Calibration · test logs · handover</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testing-brochures" class="at-sec brochure-shelf" data-brochure-unit="testing" aria-labelledby="testingBrochuresHeading">
+      <div class="at-wrap">
+        <div class="at-head">
+          <h2 id="testingBrochuresHeading" class="at-h2" data-i18n="brochureSectionTitle">Brochures &amp; Catalogues</h2>
+        </div>
+        <div class="brochure-grid" data-brochure-grid="">
+          <article class="brochure-card" data-brochure-card="anthai-testing-engineering-cn-en">
+            <a href="/assets/downloads/an-thai-engineering-brochure-cn-en.pdf" class="brochure-thumb" data-brochure-open="anthai-testing-engineering-cn-en" aria-label="Read AN-THAI Engineering Testing &amp; Inspection Brochure online">
+              <img src="/assets/images/brochures/anthai-testing-brochure-cover.webp" alt="AN-THAI Engineering Testing &amp; Inspection Brochure cover" width="420" height="594" loading="lazy" decoding="async" />
+            </a>
+            <div class="brochure-card-body">
+              <div class="brochure-meta">
+                <span>EN / 中文</span>
+                <span data-i18n="brochureTestPages">10 pages · 0.7 MB</span>
               </div>
-            </article>
-          </div>
-        </section>
-
-        <div>
-          <h2 class="h2" style="margin-bottom:12px;" data-i18n="relInsightsTitle">Related Insights</h2>
-          <div class="grid-3">          <article class="insight-card" data-article-unit="testing">
-            <div>
-              <div class="insight-meta"><span>01 Testing</span><span>2026-11-17</span></div>
-              <h3 class="h3" style="margin-top:6px;">Why CSL Sonic Logging Can Show False Defects in Bangkok Bored Piles</h3>
-              <p class="muted" style="margin-top:6px;font-size:12px;">How thermal contraction can cause tube-debonding anomalies in CSL records, and how engineers distinguish them from genuine defects.</p>
+              <h3 data-i18n="brochureTestTitle">AN-THAI Engineering Testing &amp; Inspection Brochure</h3>
+              <p class="brochure-summary" data-i18n="brochureTestSummary">Company overview, foundation testing (SLT, PDA, PIT, CSL), geotechnical investigation, material and structural inspection.</p>
+              <div class="brochure-actions">
+                <a href="/assets/downloads/an-thai-engineering-brochure-cn-en.pdf" class="btn btn-accent" data-brochure-open="anthai-testing-engineering-cn-en" data-i18n="brochureViewBtn">View Brochure</a>
+                <a href="/assets/downloads/an-thai-engineering-brochure-cn-en.pdf" download class="btn btn-outline" data-brochure-download="anthai-testing-engineering-cn-en" data-i18n="brochureDownloadBtn">Download PDF</a>
+              </div>
             </div>
-            <a href="/insights/bored-pile-csl-testing-tube-debonding-anomaly-thailand.html" class="unit-link" data-i18n="insReadOrig">Read Article →</a>
           </article>
-          <article class="insight-card" data-article-unit="testing">
-            <div>
-              <div class="insight-meta"><span>01 Testing</span><span>2026-11-09</span></div>
-              <h3 class="h3" style="margin-top:6px;">Before Booking a Pile Integrity Test in Thailand: The Owner's Site-Readiness Pack</h3>
-              <p class="muted" style="margin-top:6px;font-size:12px;">A practical pre-test checklist covering pile records, access, engineering scope and data handover before mobilization.</p>
-            </div>
-            <a href="/insights/pit-pretest-site-readiness-owner-checklist.html" class="unit-link" data-i18n="insReadOrig">Read Article →</a>
-          </article>
-          <article class="insight-card" data-article-unit="testing">
-            <div>
-              <div class="insight-meta"><span>01 Testing</span><span>2026-11-01</span></div>
-              <h3 class="h3" style="margin-top:6px;">Static Load Test vs PDA in Thailand: Building Trustworthy Pile Capacity Evidence</h3>
-              <p class="muted" style="margin-top:6px;font-size:12px;">How Thai engineering teams can combine static load testing, PDA/CAPWAP and auditable field records to support better pile acceptance decisions.</p>
-            </div>
-            <a href="/insights/static-load-vs-pda-thailand-pile-capacity.html" class="unit-link" data-i18n="insReadOrig">Read Article →</a>
-          </article></div>
         </div>
       </div>
     </section>
 
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-row">
-          <span class="footer-brand">
-            <span class="brand-mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="28" height="28" loading="lazy" decoding="async" /></span>
-            <strong style="font-size:13px;">AN-THAI ENGINEERING COMPANY LIMITED</strong>
-          </span>
-          <div class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;">
-            <a href="/insights/index.html" data-i18n="navInsights">Insights</a>
-            <a href="tel:+66902921749">+66 90 292 1749</a>
-            <a href="mailto:info@an-thai.com">info@an-thai.com</a>
-            <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow">LINE</a>
-            <a href="./contact.html#direct-qr" data-i18n="navWeChatQr">WeChat</a>
+    <section class="at-cta">
+      <div class="at-wrap">
+        <span class="at-label" data-i18n="ctaBriefEyebrow">Project inquiry</span>
+        <h2 class="at-h2" data-i18n="ctaBriefHeading">Discuss your scope with our Bangkok team</h2>
+        <p class="at-lead" data-i18n="ctaBriefLead">Send your site location, structural or foundation drawings, applicable standards, and target dates.</p>
+        <div class="at-hero-actions">
+          <a href="/contact.html?route=01%20Testing%20%26%20Engineering%20Services#enquiry-form" class="at-btn at-btn--light" data-i18n="navContactCta">Contact us</a>
+          <a href="/brochures.html?doc=anthai-testing-engineering-cn-en" class="at-btn at-btn--ghost-light" data-i18n="brochureViewBtn">View Brochure</a>
+        </div>
+        <dl class="at-brief">
+          <div>
+            <dt data-i18n="ctaBriefLocLbl">Site location</dt>
+            <dd data-i18n="ctaBriefLocVal">Bangkok, EEC Industrial Estates, Thailand</dd>
           </div>
-        </div>
-        <div class="footer-summary" data-i18n="footerBusinessSummary">Engineering services, structural steel, industrial equipment and engineering project delivery.</div>
-        <div class="footer-bottom">
-          <span data-i18n="footerCopy">© 2026 AN-THAI Engineering Company Limited</span>
-          <span class="footer-meta-links">
-            <span data-i18n="footerOfficeAddr">1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800, Thailand</span>
-            <span aria-hidden="true">·</span>
-            <a href="/about.html#credentials" data-i18n="footerCredLink">COE 3201/68 · DBD 0105568029775</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://coe.or.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerCoeLink">COE Portal</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://datawarehouse2.dbd.go.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerDbdLink">DBD Portal</a>
-          </span>
-        </div>
+          <div>
+            <dt data-i18n="ctaBriefScopeLbl">Engineering route</dt>
+            <dd data-i18n="ctaBriefScopeVal">Geotech / pile testing, steel, equipment, or DC</dd>
+          </div>
+          <div>
+            <dt data-i18n="ctaBriefStdLbl">Documentation</dt>
+            <dd data-i18n="ctaBriefStdVal">BOQ, ASTM / EIT / AISC / EN spec, schedule</dd>
+          </div>
+        </dl>
       </div>
-    </footer>
+    </section>
   </main>
 
-  <div class="bottom-bar" role="region" aria-label="Direct inquiry bar">
-    <div class="container bottom-bar-inner">
-      <div class="bottom-bar-text">
-        <span id="bottomBarStatusText" data-i18n="bottomBarOffline">Direct Engineering Inquiry · info@an-thai.com · +66 90 292 1749</span>
-      </div>
-      <button id="bottomBarDeskBtn" type="button" class="btn btn-dark" style="padding:7px 14px;font-size:11px;flex-shrink:0;" data-open-desk="" data-i18n="bottomBarBtnOffline">Request a Quote / Inquiry →</button>
-    </div>
-  </div>
-
-  <div id="deskDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerHeading" aria-hidden="true">
-    <div class="drawer-panel">
-      <div class="drawer-header">
+  <footer class="site-footer at-footer">
+    <div class="at-wrap">
+      <div class="at-footer__grid">
         <div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span id="drawerHeading" style="font-weight:800;font-size:14px;" data-i18n="drawerTitle">AN-THAI</span>
-          </div>
-          <div id="drawerStatusText" class="drawer-subtitle" data-i18n="drawerStatusOffline">Direct Structured Inquiry · Bangkok Engineering Team</div>
+          <p class="at-footer__head">AN-THAI ENGINEERING COMPANY LIMITED</p>
+          <p style="margin:0 0 12px;color:#cbd5e1;" data-i18n="footerBusinessSummary">Engineering services, structural steel, industrial equipment and engineering project delivery.</p>
+          <p style="margin:0;color:#94a3b8;font-size:13px;" data-i18n="footerOfficeAddr">1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800, Thailand</p>
         </div>
-        <div class="drawer-header-actions">
-          <button id="drawerMenuBtn" type="button" class="drawer-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="drawerMenu" data-i18n-aria="drawerMenuAria" aria-label="Conversation options" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
-          <div id="drawerMenu" class="drawer-menu-popover" role="menu" hidden>
-            <button id="liveClearBtn" type="button" role="menuitem" class="drawer-menu-item" data-i18n="liveClearBtn">New Session</button>
-          </div>
-          <button id="drawerCloseBtn" type="button" class="drawer-close" data-i18n-aria="drawerCloseAria" aria-label="Close drawer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        <div>
+          <p class="at-footer__head" data-i18n="footerColServices">Services</p>
+          <ul>
+            <li><a href="/testing.html" data-i18n="svcMenu1">Testing &amp; Engineering Services</a></li>
+            <li><a href="/steel-procurement.html" data-i18n="svcMenu2">Steel Structures &amp; Procurement</a></li>
+            <li><a href="/cement-mining-equipment.html" data-i18n="svcMenu3">Cement &amp; Mining Engineering</a></li>
+            <li><a href="/testing-instruments.html" data-i18n="svcMenu4">Testing &amp; Measurement Equipment</a></li>
+            <li><a href="/data-centers.html" data-i18n="svcMenu5">Data Center Infrastructure</a></li>
+          </ul>
         </div>
-      </div>
-      <div class="drawer-body">
-        <div id="drawerOfflineView" class="drawer-stack">
-          <div class="notice-box is-neutral">
-            <strong style="display:block;margin-bottom:4px;" data-i18n="drawerOfflineTitle">Send a Structured Technical Brief</strong>
-            <span data-i18n="drawerOfflineBody">Complete this structured brief to open an email to info@an-thai.com, reach us via WhatsApp (+66 90 292 1749), or copy your specification brief.</span>
-          </div>
-          <div class="field">
-            <label for="drawerRoute" data-i18n="fRoute">Business Unit</label>
-            <select id="drawerRoute">
-              <option value="01 Testing & Engineering Services" data-i18n="fRoute1">01 Testing &amp; Engineering Services</option>
-              <option value="02 Steel Structures &amp; Procurement" data-i18n="fRoute2">02 Steel Structures &amp; Procurement</option>
-              <option value="03 Cement & Mining Engineering" data-i18n="fRoute3">03 Cement &amp; Mining Engineering</option>
-              <option value="04 Testing &amp; Measurement Equipment" data-i18n="fRoute4">04 Testing &amp; Measurement Equipment</option>
-              <option value="Data Center Infrastructure" data-i18n="fRoute5">Data Center Infrastructure</option>
-            </select>
-          </div>
-          <div class="field"><label for="drawerLoc" data-i18n="fLoc">Project Location</label><input id="drawerLoc" type="text" data-i18n-ph="fLocPh" placeholder="Rayong EEC / Bangkok / Port" /></div>
-          <div class="field"><label for="drawerContact" data-i18n="fContact">Email or Phone / WhatsApp *</label><input id="drawerContact" type="text" data-i18n-ph="fContactPh" placeholder="name@company.com / +66..." /></div>
-          <div class="field"><label for="drawerNotes" data-i18n="fNotes">Technical Requirements &amp; Schedule *</label><textarea id="drawerNotes" rows="3" data-i18n-ph="fNotesPh" placeholder="Standards, drawing status, or target timeline..."></textarea></div>
-          <div id="drawerFeedback" class="notice-box" hidden role="status" aria-live="polite"></div>
-          <button id="drawerEmailBtn" type="button" class="btn btn-accent btn-full" data-i18n="drawerSendEmail">Open Email (info@an-thai.com) →</button>
-          <button id="drawerCopyBtn" type="button" class="btn btn-outline btn-full" data-i18n="drawerCopyBrief">Copy Structured Brief</button>
-          <div class="drawer-channels">
-            <div class="drawer-channels-label" data-i18n="drawerChannelsTitle">Direct Channels · Scan or Tap</div>
-            <div class="drawer-msg-links">
-              <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="padding:7px 10px;font-size:11px;">WhatsApp</a>
-              <a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-line" style="padding:7px 10px;font-size:11px;">LINE</a>
-            </div>
-            <div class="drawer-qr-grid">
-              <a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow" class="qr-mini-card">
-                <div class="qr-mini-frame"><img src="/assets/images/contact-line-qr.webp" alt="LINE QR code for AN-THAI Engineering" width="600" height="600" loading="lazy" /></div>
-                <span class="qr-mini-title">LINE</span>
-                <span class="qr-mini-sub" data-i18n="lineActionLabel">Open LINE →</span>
-              </a>
-              <a href="/assets/images/contact-wechat-qr.webp" target="_blank" rel="noopener noreferrer" class="qr-mini-card">
-                <div class="qr-mini-frame"><img src="/assets/images/contact-wechat-qr.webp" alt="WeChat QR code for AN-THAI Engineering (James2021)" width="600" height="600" loading="lazy" /></div>
-                <span class="qr-mini-title"><span data-i18n="wechatLabel">WeChat</span> · James2021</span>
-                <span class="qr-mini-sub" data-i18n="qrWechatHint">Scan QR in WeChat</span>
-              </a>
-            </div>
-          </div>
+        <div>
+          <p class="at-footer__head" data-i18n="footerColResources">Resources</p>
+          <ul>
+            <li><a href="/insights/index.html" data-i18n="navInsights">Insights</a></li>
+            <li><a href="/updates/index.html" data-i18n="navUpdates">Verified updates</a></li>
+            <li><a href="/brochures.html" data-i18n="navBrochures">Brochures</a></li>
+            <li><a href="/cases/index.html" data-i18n="navCases">Engineering Experience</a></li>
+            <li><a href="/about.html" data-i18n="navAbout">About</a></li>
+          </ul>
         </div>
-
-        <div id="drawerLiveView" class="drawer-stack" hidden>
-          <div id="liveMessagesMount" class="live-messages"></div>
-          <div id="liveFeedback" class="notice-box" hidden role="status" aria-live="polite"></div>
-          <form id="liveClaimForm" style="display:flex;gap:6px;">
-            <label for="liveClaimEmail" class="sr-only">Email</label>
-            <input id="liveClaimEmail" type="email" style="flex:1;padding:8px 10px;border:1px solid var(--line-soft);font-size:12px;background:#fff;" data-i18n-ph="liveClaimPh" placeholder="Email to save history (optional)" />
-            <button type="submit" class="btn btn-outline" style="padding:8px 12px;font-size:11px;" data-i18n="liveClaimBtn">Save Thread</button>
-          </form>
+        <div>
+          <p class="at-footer__head" data-i18n="footerColContact">Direct contact</p>
+          <ul>
+            <li><a href="tel:+66902921749">+66 90 292 1749</a></li>
+            <li><a href="mailto:info@an-thai.com">info@an-thai.com</a></li>
+            <li><a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow">LINE</a></li>
+            <li><a href="/contact.html#direct-qr" data-i18n="navWeChatQr">WeChat</a></li>
+          </ul>
         </div>
       </div>
-      <div id="drawerLiveFooter" class="drawer-footer" hidden>
-        <form id="liveMessageForm" style="display:flex;gap:8px;">
-          <label for="liveMsgInput" class="sr-only">Message</label>
-          <input id="liveMsgInput" type="text" style="flex:1;padding:9px 12px;border:1px solid var(--line-soft);font-size:13px;" data-i18n-ph="liveInputPh" placeholder="Write a message..." />
-          <button type="submit" class="btn btn-dark" style="padding:9px 14px;" data-i18n="liveSendBtn">Send</button>
-        </form>
+      <div class="at-footer__legal">
+        <span data-i18n="footerCopy">© 2026 AN-THAI Engineering Company Limited</span>
+        <span style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="/about.html#credentials" data-i18n="footerCredLink">COE 3201/68 · DBD 0105568029775</a>
+          <a href="https://coe.or.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerCoeLink">COE Portal</a>
+          <a href="https://datawarehouse2.dbd.go.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerDbdLink">DBD Portal</a>
+        </span>
       </div>
     </div>
-  </div>
-
-  <script src="./assets/js/i18n-data.js"></script>
-  <script src="./assets/js/sr-bridge-mock.js"></script>
-  <script src="./assets/js/sourcerating-embed-adapter.js"></script>
-  <script src="./assets/js/site.js"></script>
-  <script src="./assets/js/brochures.js" defer></script>
+  </footer>
+  <script src="/assets/js/i18n-data.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/brochures.js"></script>
 </body>
 </html>

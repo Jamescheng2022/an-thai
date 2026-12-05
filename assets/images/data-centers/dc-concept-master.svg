@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1000" width="2400" height="1000" role="img" aria-label="Architectural illustration: cutaway of a data center campus showing soil strata and bored piles, steel data hall frame, pipe racks and generator skids, design drawing overlay, and monitoring beside a phase two excavation">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d7e2ea"/>
+      <stop offset="1" stop-color="#f3f5f4"/>
+    </linearGradient>
+    <linearGradient id="hall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f6f7"/>
+      <stop offset="1" stop-color="#dde3e7"/>
+    </linearGradient>
+    <linearGradient id="interior" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26394b"/>
+      <stop offset="1" stop-color="#1a2836"/>
+    </linearGradient>
+    <linearGradient id="pit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c705f"/>
+      <stop offset="1" stop-color="#5f5547"/>
+    </linearGradient>
+    <pattern id="sand" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="1.1" fill="#a8925f" opacity=".55"/>
+      <circle cx="10" cy="10" r="1" fill="#a8925f" opacity=".45"/>
+    </pattern>
+    <pattern id="clay" width="40" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 6 H18 M24 6 H36" stroke="#6f7c84" stroke-width="1" opacity=".35"/>
+    </pattern>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0 H0 V16" fill="none" stroke="#7fb3dc" stroke-width=".6" opacity=".55"/>
+    </pattern>
+    <g id="sensor">
+      <circle r="13" fill="none" stroke="#e08a1e" stroke-width="2" opacity=".35"/>
+      <circle r="6" fill="#e08a1e"/>
+      <circle r="2.2" fill="#fff"/>
+    </g>
+    <g id="pile">
+      <rect x="-11" y="0" width="22" height="300" fill="#d9dcda" stroke="#8d9491" stroke-width="1.5"/>
+      <path d="M-4 6 V292 M4 6 V292" stroke="#9aa09d" stroke-width="1" stroke-dasharray="3 9"/>
+      <path d="M-11 300 L0 312 L11 300" fill="#d9dcda" stroke="#8d9491" stroke-width="1.5"/>
+    </g>
+  </defs>
+
+  <!-- Sky + horizon -->
+  <rect width="2400" height="604" fill="url(#sky)"/>
+  <g fill="#cfd9e1">
+    <rect x="40" y="540" width="70" height="64"/><rect x="120" y="512" width="44" height="92"/>
+    <rect x="1760" y="548" width="90" height="56"/><rect x="1860" y="530" width="38" height="74"/>
+    <rect x="2240" y="520" width="60" height="84"/><rect x="2310" y="552" width="80" height="52"/>
+  </g>
+
+  <!-- ===== DESIGN / PERMIT DRAWING OVERLAY (above Hall A) ===== -->
+  <g opacity=".95">
+    <g transform="translate(1010 64) skewX(-14)">
+      <rect x="22" y="-18" width="470" height="236" fill="#eaf3fa" stroke="#7fb3dc" stroke-width="1.5" opacity=".7"/>
+    </g>
+    <g transform="translate(980 80) skewX(-14)">
+      <rect width="470" height="236" fill="#f5f9fc" opacity=".92"/>
+      <rect width="470" height="236" fill="url(#grid)"/>
+      <rect width="470" height="236" fill="none" stroke="#1f6fb2" stroke-width="2"/>
+      <!-- frame elevation drawn on the sheet -->
+      <g stroke="#1f6fb2" stroke-width="2" fill="none">
+        <path d="M40 200 V96 L235 54 L430 96 V200"/>
+        <path d="M40 96 L430 96" stroke-dasharray="6 6" stroke-width="1.2"/>
+        <path d="M105 200 V82 M170 200 V68 M235 200 V54 M300 200 V68 M365 200 V82" stroke-width="1.2"/>
+        <path d="M40 96 L105 82 L170 96 L235 82 L300 96 L365 82 L430 96" stroke-width="1.2"/>
+        <path d="M24 200 H446" stroke-width="2.4"/>
+      </g>
+      <!-- grid bubbles -->
+      <g fill="#fff" stroke="#1f6fb2" stroke-width="1.6">
+        <circle cx="40" cy="222" r="8"/><circle cx="105" cy="222" r="8"/><circle cx="170" cy="222" r="8"/>
+        <circle cx="235" cy="222" r="8"/><circle cx="300" cy="222" r="8"/><circle cx="365" cy="222" r="8"/><circle cx="430" cy="222" r="8"/>
+      </g>
+      <!-- title block + approval stamp (no text) -->
+      <rect x="350" y="14" width="104" height="40" fill="#fff" stroke="#1f6fb2" stroke-width="1.4"/>
+      <path d="M356 26 H446 M356 36 H420 M356 46 H436" stroke="#9cc3e3" stroke-width="2"/>
+      <circle cx="58" cy="34" r="18" fill="none" stroke="#c2410c" stroke-width="2.4" opacity=".85"/>
+      <circle cx="58" cy="34" r="11" fill="none" stroke="#c2410c" stroke-width="1.4" opacity=".85"/>
+    </g>
+    <!-- projection lines from sheet to hall -->
+    <g stroke="#1f6fb2" stroke-width="1.2" stroke-dasharray="4 8" opacity=".55">
+      <path d="M1000 318 L990 362"/><path d="M1185 318 L1190 362"/><path d="M1370 318 L1400 362"/>
+    </g>
+  </g>
+
+  <!-- ===== PHASE II CONSTRUCTION ZONE (left) ===== -->
+  <!-- crawler crane -->
+  <g stroke="#3a4a58" stroke-width="3" fill="none">
+    <path d="M250 560 L330 190" stroke-width="4"/>
+    <path d="M268 560 L338 200"/>
+    <path d="M254 540 L334 196 M262 500 L270 470 M276 440 L284 410 M290 380 L298 350 M304 320 L312 290 M318 260 L326 230" stroke-width="1.5"/>
+    <path d="M330 190 L430 300" stroke-width="1.5"/>
+    <path d="M430 300 V430" stroke-width="1.5"/>
+  </g>
+  <rect x="418" y="430" width="24" height="18" fill="#e08a1e"/>
+  <rect x="200" y="548" width="120" height="34" fill="#e08a1e"/>
+  <rect x="214" y="526" width="56" height="26" fill="#cf7a12"/>
+  <rect x="190" y="580" width="140" height="18" rx="8" fill="#2f3b45"/>
+  <!-- piling rig -->
+  <g>
+    <rect x="560" y="300" width="14" height="278" fill="#3a4a58"/>
+    <path d="M567 300 V588" stroke="#e08a1e" stroke-width="2"/>
+    <rect x="532" y="548" width="74" height="34" fill="#e08a1e"/>
+    <rect x="526" y="580" width="90" height="16" rx="7" fill="#2f3b45"/>
+    <path d="M574 330 L612 548" stroke="#3a4a58" stroke-width="4"/>
+  </g>
+
+  <!-- ===== GROUND + STRATA ===== -->
+  <rect x="0" y="600" width="2400" height="400" fill="#b3a189"/>
+  <path d="M0 640 C400 632 800 648 1200 640 S2000 632 2400 642 V800 C2000 792 1600 806 1200 798 S400 790 0 800 Z" fill="#8d999f"/>
+  <path d="M0 640 C400 632 800 648 1200 640 S2000 632 2400 642 V800 C2000 792 1600 806 1200 798 S400 790 0 800 Z" fill="url(#clay)"/>
+  <path d="M0 800 C400 790 800 806 1200 798 S2000 792 2400 800 V872 C2000 866 1600 878 1200 870 S400 862 0 872 Z" fill="#a38c6c"/>
+  <path d="M0 872 C400 862 800 878 1200 870 S2000 866 2400 872 V1000 H0 Z" fill="#cdb98f"/>
+  <path d="M0 872 C400 862 800 878 1200 870 S2000 866 2400 872 V1000 H0 Z" fill="url(#sand)"/>
+  <rect x="0" y="596" width="2400" height="10" fill="#6e786f"/>
+  <!-- groundwater line -->
+  <path d="M0 662 H2400" stroke="#2b7bbf" stroke-width="1.6" stroke-dasharray="10 8" opacity=".7"/>
+  <path d="M1840 650 l9 12 l9 -12 z" fill="#2b7bbf" opacity=".8"/>
+
+  <!-- excavation pit (Phase II) -->
+  <path d="M110 606 H770 V770 H110 Z" fill="url(#pit)"/>
+  <path d="M110 770 H770" stroke="#4d4539" stroke-width="3"/>
+  <!-- retaining walls -->
+  <rect x="96" y="600" width="16" height="230" fill="#5b6670"/>
+  <rect x="768" y="600" width="16" height="230" fill="#5b6670"/>
+  <!-- struts -->
+  <g stroke="#3a4a58" stroke-width="7">
+    <path d="M112 650 H768"/><path d="M112 718 H768"/>
+  </g>
+  <g fill="#3a4a58"><rect x="300" y="642" width="10" height="16"/><rect x="560" y="642" width="10" height="16"/><rect x="300" y="710" width="10" height="16"/><rect x="560" y="710" width="10" height="16"/></g>
+  <!-- phase II piles below pit -->
+  <use href="#pile" transform="translate(220 770) scale(1 .62)"/>
+  <use href="#pile" transform="translate(380 770) scale(1 .62)"/>
+  <use href="#pile" transform="translate(540 770) scale(1 .62)"/>
+  <use href="#pile" transform="translate(690 770) scale(1 .62)"/>
+  <!-- inclinometer in wall + piezometers -->
+  <path d="M800 600 V900" stroke="#e08a1e" stroke-width="2.4" stroke-dasharray="2 10"/>
+  <use href="#sensor" x="800" y="700"/>
+  <use href="#sensor" x="800" y="840"/>
+  <path d="M828 600 V735" stroke="#e08a1e" stroke-width="1.6"/>
+  <use href="#sensor" x="828" y="738"/>
+  <!-- settlement markers -->
+  <g fill="#e08a1e"><path d="M790 596 l10 -16 l10 16 z"/><path d="M930 596 l10 -16 l10 16 z"/></g>
+
+  <!-- ===== HALL A (Phase I, live) ===== -->
+  <!-- pile caps + piles -->
+  <g>
+    <use href="#pile" transform="translate(900 630)"/>
+    <use href="#pile" transform="translate(990 630)"/>
+    <use href="#pile" transform="translate(1080 630)"/>
+    <use href="#pile" transform="translate(1170 630)"/>
+    <use href="#pile" transform="translate(1260 630)"/>
+    <use href="#pile" transform="translate(1350 630)"/>
+    <use href="#pile" transform="translate(1440 630)"/>
+    <use href="#pile" transform="translate(1530 630)"/>
+    <use href="#pile" transform="translate(1620 630)"/>
+    <rect x="868" y="604" width="784" height="30" fill="#c9cdcb" stroke="#8d9491" stroke-width="1.5"/>
+  </g>
+  <!-- hall body -->
+  <rect x="860" y="404" width="800" height="196" fill="url(#hall)" stroke="#9aa6af" stroke-width="2"/>
+  <g stroke="#c7d0d7" stroke-width="1.4">
+    <path d="M900 404 V600 M940 404 V600 M980 404 V600 M1020 404 V600 M1060 404 V600 M1100 404 V600 M1140 404 V600 M1180 404 V600 M1220 404 V600 M1260 404 V600 M1300 404 V600 M1340 404 V600 M1380 404 V600"/>
+  </g>
+  <rect x="860" y="398" width="800" height="10" fill="#8f9ba5"/>
+  <rect x="1060" y="540" width="70" height="60" fill="#9fb0bd"/>
+  <!-- cutaway interior (right third) -->
+  <path d="M1400 408 H1660 V600 H1400 Z" fill="url(#interior)"/>
+  <g stroke="#7d93a6" stroke-width="5">
+    <path d="M1420 600 V420 M1500 600 V420 M1580 600 V420 M1650 600 V420"/>
+  </g>
+  <path d="M1412 424 H1656" stroke="#7d93a6" stroke-width="6"/>
+  <path d="M1412 424 L1450 446 L1490 424 L1530 446 L1570 424 L1610 446 L1650 424 M1412 446 H1656" stroke="#7d93a6" stroke-width="2" fill="none"/>
+  <!-- server rows -->
+  <g fill="#3d5468">
+    <rect x="1428" y="500" width="58" height="96"/><rect x="1510" y="500" width="58" height="96"/><rect x="1590" y="500" width="52" height="96"/>
+  </g>
+  <g stroke="#5fb0e8" stroke-width="2" opacity=".8">
+    <path d="M1436 512 V588 M1446 512 V588 M1518 512 V588 M1528 512 V588 M1598 512 V588 M1608 512 V588" stroke-dasharray="3 7"/>
+  </g>
+  <path d="M1412 470 H1656" stroke="#e0b44c" stroke-width="3" opacity=".8"/>
+  <path d="M1412 480 H1656" stroke="#9fb0bd" stroke-width="3" opacity=".8"/>
+  <!-- cut edge -->
+  <path d="M1400 404 V600" stroke="#c2410c" stroke-width="2.4" stroke-dasharray="10 6"/>
+  <!-- rooftop chillers -->
+  <g>
+    <rect x="890" y="368" width="96" height="30" fill="#b8c3cb" stroke="#8796a1" stroke-width="1.5"/>
+    <rect x="1000" y="368" width="96" height="30" fill="#b8c3cb" stroke="#8796a1" stroke-width="1.5"/>
+    <rect x="1110" y="368" width="96" height="30" fill="#b8c3cb" stroke="#8796a1" stroke-width="1.5"/>
+    <rect x="1220" y="368" width="96" height="30" fill="#b8c3cb" stroke="#8796a1" stroke-width="1.5"/>
+    <rect x="1330" y="368" width="96" height="30" fill="#b8c3cb" stroke="#8796a1" stroke-width="1.5"/>
+    <g fill="#5c6f7e"><circle cx="915" cy="376" r="7"/><circle cx="960" cy="376" r="7"/><circle cx="1025" cy="376" r="7"/><circle cx="1070" cy="376" r="7"/><circle cx="1135" cy="376" r="7"/><circle cx="1180" cy="376" r="7"/><circle cx="1245" cy="376" r="7"/><circle cx="1290" cy="376" r="7"/><circle cx="1355" cy="376" r="7"/><circle cx="1400" cy="376" r="7"/></g>
+    <path d="M880 398 H1440" stroke="#3a4a58" stroke-width="4"/>
+  </g>
+  <!-- vibration sensor on Hall A slab + ripples -->
+  <use href="#sensor" x="880" y="592"/>
+  <g fill="none" stroke="#e08a1e" stroke-width="1.6" opacity=".55"><path d="M850 560 a40 40 0 0 0 0 64"/><path d="M836 548 a58 58 0 0 0 0 88"/></g>
+
+  <!-- ===== PIPE RACK ===== -->
+  <g>
+    <g fill="#3d5a73"><rect x="1690" y="440" width="10" height="160"/><rect x="1780" y="440" width="10" height="160"/><rect x="1870" y="440" width="10" height="160"/><rect x="1960" y="440" width="10" height="160"/><rect x="2050" y="440" width="10" height="160"/></g>
+    <path d="M1660 446 H2070 M1660 500 H2070" stroke="#3d5a73" stroke-width="7"/>
+    <g stroke-width="7" stroke-linecap="round">
+      <path d="M1660 434 H2070" stroke="#7d93a6"/>
+      <path d="M1660 488 H2070" stroke="#4b7ea8"/>
+      <path d="M1660 476 H2070" stroke="#9fb0bd" stroke-width="5"/>
+    </g>
+    <path d="M1660 426 H2070" stroke="#e0b44c" stroke-width="4"/>
+    <g stroke="#3d5a73" stroke-width="2"><path d="M1700 446 L1780 500 M1790 446 L1870 500 M1880 446 L1960 500 M1970 446 L2050 500"/></g>
+    <g fill="#b9bfbc" stroke="#8d9491"><rect x="1680" y="598" width="30" height="12"/><rect x="1770" y="598" width="30" height="12"/><rect x="1860" y="598" width="30" height="12"/><rect x="1950" y="598" width="30" height="12"/><rect x="2040" y="598" width="30" height="12"/></g>
+  </g>
+
+  <!-- ===== GENERATOR / SKID YARD ===== -->
+  <g>
+    <rect x="2090" y="508" width="130" height="74" fill="#e4e8ea" stroke="#8796a1" stroke-width="2"/>
+    <rect x="2234" y="508" width="130" height="74" fill="#e4e8ea" stroke="#8796a1" stroke-width="2"/>
+    <g stroke="#a7b3bc" stroke-width="2"><path d="M2104 522 H2206 M2104 532 H2206 M2104 542 H2206 M2248 522 H2350 M2248 532 H2350 M2248 542 H2350"/></g>
+    <rect x="2160" y="488" width="12" height="22" fill="#5c6f7e"/><rect x="2304" y="488" width="12" height="22" fill="#5c6f7e"/>
+    <rect x="2080" y="582" width="294" height="14" fill="#3d5a73"/>
+    <g stroke="#3d5a73" stroke-width="3" fill="none"><path d="M2090 596 L2110 582 L2130 596 L2150 582 L2170 596 L2190 582 L2210 596 L2230 582 L2250 596 L2270 582 L2290 596 L2310 582 L2330 596 L2350 582 L2370 596"/></g>
+  </g>
+
+  <!-- foreground ground line -->
+  <path d="M0 600 H2400" stroke="#4d5a52" stroke-width="2"/>
+</svg>

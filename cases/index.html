@@ -17,143 +17,147 @@
   <link rel="icon" type="image/png" href="/assets/images/brand-logo.png" />
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
   <script>(function(){try{var d=document;d.documentElement.setAttribute('data-theme','blueprint');if(location.protocol!=='file:'){var l=function(){var s=d.createElement('script');s.src='/assets/themes/motion-core.js';d.head.appendChild(s);};if(d.readyState!=='loading')l();else d.addEventListener('DOMContentLoaded',l);}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-5.3.9/bootstrap.min.css" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
-  <link rel="stylesheet" href="/assets/css/portfolio-v1.css" />
+  <link rel="stylesheet" href="/assets/css/anthai-v13.css" />
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "AN-THAI Engineering Company Limited", "url": "https://an-thai.com/", "email": "info@an-thai.com", "telephone": "+66-90-292-1749"}, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Experience, Technology & Project Solutions", "inLanguage": "en", "url": "https://an-thai.com/cases/"}]</script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="/index.html" data-page-id="home" class="brand">
-        <span class="brand-mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="34" height="34" decoding="async" /></span>
+  <a href="#main-content" class="skip-link at-skip">Skip to main content</a>
+  <header class="site-header at-header">
+    <div class="at-wrap at-header__inner">
+      <a href="/index.html" data-page-id="home" class="at-brand">
+        <span class="at-brand__mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="34" height="34" decoding="async" /></span>
         <span>
-          <span class="brand-name">AN-THAI ENGINEERING</span>
-          <span class="brand-sub" data-i18n="brandSub">THAILAND · SUBSTRUCTURE TO SUPERSTRUCTURE</span>
+          <span class="at-brand__name">AN-THAI<span class="at-brand__ext"> ENGINEERING</span></span>
+          <span class="at-brand__sub" data-i18n="brandSub">THAILAND · SUBSTRUCTURE TO SUPERSTRUCTURE</span>
         </span>
       </a>
 
-      <nav class="nav-desktop" aria-label="Main navigation">
-        <a href="/index.html" data-page-id="home" data-i18n="navHome">Home</a>
-        <div class="nav-dropdown" data-services-dropdown>
-          <button type="button" class="nav-drop-btn" id="desktopServicesBtn" aria-expanded="false" aria-controls="desktopServicesMenu" aria-haspopup="true">
+      <nav class="at-nav" aria-label="Main navigation">
+        <div class="at-dropdown-wrap" data-services-dropdown>
+          <button type="button" class="at-nav__trigger" id="desktopServicesBtn" aria-expanded="false" aria-controls="desktopServicesMenu" aria-haspopup="true">
             <span data-i18n="navServices">Services</span>
-            <span class="nav-drop-caret" aria-hidden="true">▼</span>
           </button>
-          <div id="desktopServicesMenu" class="nav-drop-menu" hidden role="menu">
-            <a href="/testing.html" role="menuitem" data-page-id="testing">
-              <span data-i18n="svcMenu1">Testing &amp; Engineering Services</span>
-              <span class="nav-drop-sub">/testing.html</span>
-            </a>
-            <a href="/steel-procurement.html" role="menuitem" data-page-id="steel">
-              <span data-i18n="svcMenu2">Steel Structures &amp; Procurement</span>
-              <span class="nav-drop-sub">/steel-procurement.html</span>
-            </a>
-            <a href="/cement-mining-equipment.html" role="menuitem" data-page-id="powder">
-              <span data-i18n="svcMenu3">Cement &amp; Mining Engineering</span>
-              <span class="nav-drop-sub">/cement-mining-equipment.html</span>
-            </a>
-            <a href="/testing-instruments.html" role="menuitem" data-page-id="instruments">
-              <span data-i18n="svcMenu4">Testing &amp; Measurement Equipment</span>
-              <span class="nav-drop-sub">/testing-instruments.html</span>
-            </a>
-            <a href="/data-centers.html" role="menuitem" data-page-id="data-centers">
-              <span data-i18n="svcMenu5">Data Center Infrastructure</span>
-              <span class="nav-drop-sub">/data-centers.html</span>
-            </a>
+          <div id="desktopServicesMenu" class="at-dropdown-menu" hidden role="menu">
+            <a href="/testing.html" role="menuitem" data-page-id="testing"><span data-i18n="svcMenu1">Testing &amp; Engineering Services</span><span class="nav-drop-sub">/testing.html</span></a>
+            <a href="/steel-procurement.html" role="menuitem" data-page-id="steel"><span data-i18n="svcMenu2">Steel Structures &amp; Procurement</span><span class="nav-drop-sub">/steel-procurement.html</span></a>
+            <a href="/cement-mining-equipment.html" role="menuitem" data-page-id="powder"><span data-i18n="svcMenu3">Cement &amp; Mining Engineering</span><span class="nav-drop-sub">/cement-mining-equipment.html</span></a>
+            <a href="/testing-instruments.html" role="menuitem" data-page-id="instruments"><span data-i18n="svcMenu4">Testing &amp; Measurement Equipment</span><span class="nav-drop-sub">/testing-instruments.html</span></a>
+            <a href="/data-centers.html" role="menuitem" data-page-id="data-centers"><span data-i18n="svcMenu5">Data Center Infrastructure</span><span class="nav-drop-sub">/data-centers.html</span></a>
           </div>
         </div>
-        <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Insights</a>
-        <a href="/about.html" data-page-id="about" data-i18n="navAbout">About</a>
-        <a href="/contact.html" data-page-id="contact" data-i18n="navContact">Contact</a>
+        <a href="/data-centers.html" class="at-nav__link" data-page-id="data-centers" data-i18n="navDataCenters">Data centers</a>
+        <a href="/insights/index.html" class="at-nav__link" data-page-id="insights" data-i18n="navInsights">Insights</a>
+        <a href="/about.html" class="at-nav__link" data-page-id="about" data-i18n="navAbout">About</a>
+        <a href="/contact.html" class="at-nav__link" data-page-id="contact" data-i18n="navContact">Contact</a>
       </nav>
 
-      <div class="header-controls">
+      <div class="at-header__right">
         <nav class="lang-switch" aria-label="Language"><a href="/cases/index.html" class="lang-btn" data-language="en" data-lang="EN" lang="en" hreflang="en" aria-current="true" aria-pressed="true">EN</a><a href="/zh/cases/index.html" class="lang-btn" data-language="zh" data-lang="ZH" lang="zh-CN" hreflang="zh-CN" aria-pressed="false">中文</a><a href="/th/cases/index.html" class="lang-btn" data-language="th" data-lang="TH" lang="th" hreflang="th" aria-pressed="false">ไทย</a></nav>
-        <a class="header-contact" href="/contact.html#enquiry-form">
-          <span id="headerDeskLabel" data-i18n="deskBtnOffline">Contact Our Team</span>
+        <a class="header-contact at-nav-cta" href="/contact.html#enquiry-form">
+          <span id="headerDeskLabel" data-i18n="navContactCta">Contact us</span>
         </a>
-        <button id="mobileMenuBtn" type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <button id="mobileMenuBtn" type="button" class="at-menu-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></svg></button>
       </div>
     </div>
 
-    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
-      <a href="/index.html" data-page-id="home" data-i18n="navHome">Home</a>
-      <button type="button" id="mobileServicesBtn" class="mobile-acc-btn" aria-expanded="false" aria-controls="mobileServicesPanel">
+    <nav id="mobileNav" class="at-mobile-nav mobile-nav" aria-label="Mobile navigation">
+      <a href="/index.html" class="at-mobile-nav__link" data-page-id="home" data-i18n="navHome">Home</a>
+      <button type="button" id="mobileServicesBtn" class="at-mobile-nav__link" aria-expanded="false" aria-controls="mobileServicesPanel">
         <span data-i18n="navServices">Services</span>
-        <span class="nav-drop-caret" aria-hidden="true">▼</span>
       </button>
-      <div id="mobileServicesPanel" class="mobile-acc-panel" hidden>
+      <div id="mobileServicesPanel" class="at-mobile-sub" hidden>
         <a href="/testing.html" data-page-id="testing" data-i18n="svcMenu1">Testing &amp; Engineering Services</a>
         <a href="/steel-procurement.html" data-page-id="steel" data-i18n="svcMenu2">Steel Structures &amp; Procurement</a>
         <a href="/cement-mining-equipment.html" data-page-id="powder" data-i18n="svcMenu3">Cement &amp; Mining Engineering</a>
         <a href="/testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">Testing &amp; Measurement Equipment</a>
         <a href="/data-centers.html" data-page-id="data-centers" data-i18n="svcMenu5">Data Center Infrastructure</a>
       </div>
-      <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Insights</a>
-      <a href="/about.html" data-page-id="about" data-i18n="navAbout">About</a>
-      <a href="/contact.html" data-page-id="contact" data-i18n="navContact">Contact</a>
+      <a href="/data-centers.html" class="at-mobile-nav__link" data-page-id="data-centers" data-i18n="navDataCenters">Data centers</a>
+      <a href="/insights/index.html" class="at-mobile-nav__link" data-page-id="insights" data-i18n="navInsights">Insights</a>
+      <a href="/about.html" class="at-mobile-nav__link" data-page-id="about" data-i18n="navAbout">About</a>
+      <a href="/contact.html" class="at-mobile-nav__link" data-page-id="contact" data-i18n="navContact">Contact</a>
     </nav>
   </header>
 
   <main id="main-content">
-    <section class="section">
-      <div class="container cases-shell">
-        <div style="max-width:780px;">
-          <h1 class="h2" style="font-size:clamp(26px,4vw,38px);margin-top:0;">Experience, Technology &amp; Project Solutions</h1>
-          <p class="muted" style="margin-top:8px;">Explore our engineering disciplines, field testing capabilities, industrial equipment solutions and technical resources. Contact our team to discuss relevant project experience, technical documentation and solutions for your specific requirements.</p>
-        </div>
-
-        <div>
-          <h2 class="h3" style="margin-bottom:12px;">Engineering Disciplines</h2>
-          <div class="grid-2"><article class="case-card"><div><div class="case-card-media"><img src="/assets/images/hero-field-clean.webp" alt="01 · Testing &amp; Engineering Services" width="530" height="318" loading="lazy" /></div><div class="case-card-body"><h3 class="h3" style="margin:0;"><a href="/testing.html">01 · Testing &amp; Engineering Services</a></h3><p class="muted" style="font-size:13px;margin:0;line-height:1.55;">Foundation testing, geotechnical investigation, structural and material inspection, monitoring, design adaptation and owner-side quality assurance.</p></div></div><div class="case-card-footer"><a href="/testing.html" class="unit-link">Explore Testing Services →</a></div></article><article class="case-card"><div><div class="case-card-media"><img src="/assets/images/steel/steel-hero.webp" alt="02 · Steel Structures &amp; Procurement" width="1200" height="670" loading="lazy" /></div><div class="case-card-body"><h3 class="h3" style="margin:0;"><a href="/steel-procurement.html">02 · Steel Structures &amp; Procurement</a></h3><p class="muted" style="font-size:13px;margin:0;line-height:1.55;">Direct structural steel supply and independent procurement, including detailing, fabrication coordination, inspection, traceability and international delivery.</p></div></div><div class="case-card-footer"><a href="/steel-procurement.html" class="unit-link">Explore Steel Solutions →</a></div></article><article class="case-card"><div><div class="case-card-media"><img src="/assets/images/cement-mining.webp" alt="03 · Cement &amp; Mining Engineering" width="1200" height="670" loading="lazy" /></div><div class="case-card-body"><h3 class="h3" style="margin:0;"><a href="/cement-mining-equipment.html">03 · Cement &amp; Mining Engineering</a></h3><p class="muted" style="font-size:13px;margin:0;line-height:1.55;">Equipment, complete production systems, EP/EPC delivery, installation, commissioning, modernization and process optimization.</p></div></div><div class="case-card-footer"><a href="/cement-mining-equipment.html" class="unit-link">Explore Industrial Projects →</a></div></article><article class="case-card"><div><div class="case-card-media"><img src="/assets/images/field-instruments.webp" alt="04 · Testing &amp; Measurement Equipment" width="1200" height="670" loading="lazy" /></div><div class="case-card-body"><h3 class="h3" style="margin:0;"><a href="/testing-instruments.html">04 · Testing &amp; Measurement Equipment</a></h3><p class="muted" style="font-size:13px;margin:0;line-height:1.55;">Professional testing instruments, measurement systems, monitoring equipment and technical support.</p></div></div><div class="case-card-footer"><a href="/testing-instruments.html" class="unit-link">Explore Equipment →</a></div></article></div>
-        </div>
-
-        <div class="team-extension-box">
-          <h2 class="h3">Technical Documentation</h2>
-          <p class="muted" style="font-size:13px;margin:0;">Project-specific method statements, technical documentation and scope information are available through direct discussion with the AN-THAI team.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
-            <a href="/contact.html" class="btn btn-accent">Discuss Project Scope →</a>
-            <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp +66 90 292 1749</a>
-            <a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-line">LINE</a>
-            <a href="/contact.html#direct-qr" class="btn btn-outline">WeChat QR</a>
-          </div>
-        </div>
+    <section class="at-hero-stack" style="padding-bottom:44px;">
+      <div class="at-wrap">
+        <span class="at-label">ENGINEERING EXPERIENCE</span>
+        <h1 class="at-h1">Experience, Technology &amp; Project Solutions</h1>
+        <p class="at-lead" style="margin-bottom:0;">Explore our engineering disciplines, field testing capabilities, industrial equipment solutions and technical resources. Contact our team to discuss relevant project experience, technical documentation and solutions for your specific requirements.</p>
       </div>
     </section>
 
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-row">
-          <span class="footer-brand">
-            <span class="brand-mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="28" height="28" loading="lazy" decoding="async" /></span>
-            <strong style="font-size:13px;">AN-THAI ENGINEERING COMPANY LIMITED</strong>
-          </span>
-          <div class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;">
-            <a href="/insights/index.html" data-i18n="navInsights">Insights</a>
-            <a href="tel:+66902921749">+66 90 292 1749</a>
-            <a href="mailto:info@an-thai.com">info@an-thai.com</a>
-            <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow">LINE</a>
-            <a href="/contact.html#direct-qr" data-i18n="navWeChatQr">WeChat</a>
-          </div>
-        </div>
-        <div class="footer-summary" data-i18n="footerBusinessSummary">Engineering services, structural steel, industrial equipment and engineering project delivery.</div>
-        <div class="footer-bottom">
-          <span data-i18n="footerCopy">© 2026 AN-THAI Engineering Company Limited</span>
-          <span class="footer-meta-links">
-            <span data-i18n="footerOfficeAddr">1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800, Thailand</span>
-            <span aria-hidden="true">·</span>
-            <a href="/about.html#credentials" data-i18n="footerCredLink">COE 3201/68 · DBD 0105568029775</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://coe.or.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerCoeLink">COE Portal</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://datawarehouse2.dbd.go.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerDbdLink">DBD Portal</a>
-          </span>
+    <section class="at-sec">
+      <div class="at-wrap">
+        <div class="at-head"><h2 class="at-h2">Engineering Disciplines</h2></div>
+        <div class="row g-4"><div class="col-md-6"><a href="/testing.html" class="at-tile"><div class="at-tile__media"><img src="/assets/images/hero-field-clean.webp" alt="01 · Testing &amp; Engineering Services" width="530" height="318" loading="lazy" /></div><h3 class="at-tile__title">01 · Testing &amp; Engineering Services</h3><p class="at-tile__desc">Foundation testing, geotechnical investigation, structural and material inspection, monitoring, design adaptation and owner-side quality assurance.</p><span class="at-tile__more">Explore Testing Services →</span></a></div><div class="col-md-6"><a href="/steel-procurement.html" class="at-tile"><div class="at-tile__media"><img src="/assets/images/steel/steel-hero.webp" alt="02 · Steel Structures &amp; Procurement" width="1200" height="670" loading="lazy" /></div><h3 class="at-tile__title">02 · Steel Structures &amp; Procurement</h3><p class="at-tile__desc">Direct structural steel supply and independent procurement, including detailing, fabrication coordination, inspection, traceability and international delivery.</p><span class="at-tile__more">Explore Steel Solutions →</span></a></div><div class="col-md-6"><a href="/cement-mining-equipment.html" class="at-tile"><div class="at-tile__media"><img src="/assets/images/cement-mining.webp" alt="03 · Cement &amp; Mining Engineering" width="1200" height="670" loading="lazy" /></div><h3 class="at-tile__title">03 · Cement &amp; Mining Engineering</h3><p class="at-tile__desc">Equipment, complete production systems, EP/EPC delivery, installation, commissioning, modernization and process optimization.</p><span class="at-tile__more">Explore Industrial Projects →</span></a></div><div class="col-md-6"><a href="/testing-instruments.html" class="at-tile"><div class="at-tile__media"><img src="/assets/images/field-instruments.webp" alt="04 · Testing &amp; Measurement Equipment" width="1200" height="670" loading="lazy" /></div><h3 class="at-tile__title">04 · Testing &amp; Measurement Equipment</h3><p class="at-tile__desc">Professional testing instruments, measurement systems, monitoring equipment and technical support.</p><span class="at-tile__more">Explore Equipment →</span></a></div></div>
+      </div>
+    </section>
+
+    <section class="at-cta">
+      <div class="at-wrap">
+        <h2 class="at-h2">Technical Documentation</h2>
+        <p class="at-lead">Project-specific method statements, technical documentation and scope information are available through direct discussion with the AN-THAI team.</p>
+        <div class="at-hero-actions">
+          <a href="/contact.html" class="at-btn at-btn--light">Discuss Project Scope →</a>
+          <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer" class="at-btn at-btn--ghost-light">WhatsApp +66 90 292 1749</a>
+          <a href="/contact.html#direct-qr" class="at-btn at-btn--ghost-light">WeChat QR</a>
         </div>
       </div>
-    </footer>
+    </section>
   </main>
+
+  <footer class="site-footer at-footer">
+    <div class="at-wrap">
+      <div class="at-footer__grid">
+        <div>
+          <p class="at-footer__head">AN-THAI ENGINEERING COMPANY LIMITED</p>
+          <p style="margin:0 0 12px;color:#cbd5e1;" data-i18n="footerBusinessSummary">Engineering services, structural steel, industrial equipment and engineering project delivery.</p>
+          <p style="margin:0;color:#94a3b8;font-size:13px;" data-i18n="footerOfficeAddr">1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800, Thailand</p>
+        </div>
+        <div>
+          <p class="at-footer__head" data-i18n="footerColServices">Services</p>
+          <ul>
+            <li><a href="/testing.html" data-i18n="svcMenu1">Testing &amp; Engineering Services</a></li>
+            <li><a href="/steel-procurement.html" data-i18n="svcMenu2">Steel Structures &amp; Procurement</a></li>
+            <li><a href="/cement-mining-equipment.html" data-i18n="svcMenu3">Cement &amp; Mining Engineering</a></li>
+            <li><a href="/testing-instruments.html" data-i18n="svcMenu4">Testing &amp; Measurement Equipment</a></li>
+            <li><a href="/data-centers.html" data-i18n="svcMenu5">Data Center Infrastructure</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="at-footer__head" data-i18n="footerColResources">Resources</p>
+          <ul>
+            <li><a href="/insights/index.html" data-i18n="navInsights">Insights</a></li>
+            <li><a href="/updates/index.html" data-i18n="navUpdates">Verified updates</a></li>
+            <li><a href="/brochures.html" data-i18n="navBrochures">Brochures</a></li>
+            <li><a href="/about.html" data-i18n="navAbout">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="at-footer__head" data-i18n="footerColContact">Direct contact</p>
+          <ul>
+            <li><a href="tel:+66902921749">+66 90 292 1749</a></li>
+            <li><a href="mailto:info@an-thai.com">info@an-thai.com</a></li>
+            <li><a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow">LINE</a></li>
+            <li><a href="/contact.html#direct-qr" data-i18n="navWeChatQr">WeChat</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="at-footer__legal">
+        <span data-i18n="footerCopy">© 2026 AN-THAI Engineering Company Limited</span>
+        <span style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="/about.html#credentials" data-i18n="footerCredLink">COE 3201/68 · DBD 0105568029775</a>
+          <a href="https://coe.or.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerCoeLink">COE Portal</a>
+          <a href="https://datawarehouse2.dbd.go.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerDbdLink">DBD Portal</a>
+        </span>
+      </div>
+    </div>
+  </footer>
 
   <div class="bottom-bar" role="region" aria-label="Direct inquiry bar">
     <div class="container bottom-bar-inner">

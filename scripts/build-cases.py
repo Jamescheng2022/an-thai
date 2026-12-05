@@ -184,120 +184,122 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
   <link rel="icon" type="image/png" href="/assets/images/brand-logo.png" />
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
   <script>(function(){{try{{var d=document;d.documentElement.setAttribute('data-theme','blueprint');if(location.protocol!=='file:'){{var l=function(){{var s=d.createElement('script');s.src='/assets/themes/motion-core.js';d.head.appendChild(s);}};if(d.readyState!=='loading')l();else d.addEventListener('DOMContentLoaded',l);}}}}catch(e){{}}}})();</script>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-5.3.9/bootstrap.min.css" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
-  <link rel="stylesheet" href="/assets/css/portfolio-v1.css" />
+  <link rel="stylesheet" href="/assets/css/anthai-v13.css" />
   <script type="application/ld+json">{schemas_json}</script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="{prefix}/index.html" data-page-id="home" class="brand">
-        <span class="brand-mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="34" height="34" decoding="async" /></span>
+  <a href="#main-content" class="skip-link at-skip">Skip to main content</a>
+  <header class="site-header at-header">
+    <div class="at-wrap at-header__inner">
+      <a href="{prefix}/index.html" data-page-id="home" class="at-brand">
+        <span class="at-brand__mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="34" height="34" decoding="async" /></span>
         <span>
-          <span class="brand-name">AN-THAI ENGINEERING</span>
-          <span class="brand-sub" data-i18n="brandSub">{tr("brandSub", "THAILAND · SUBSTRUCTURE TO SUPERSTRUCTURE")}</span>
+          <span class="at-brand__name">AN-THAI<span class="at-brand__ext"> ENGINEERING</span></span>
+          <span class="at-brand__sub" data-i18n="brandSub">{tr("brandSub", "THAILAND · SUBSTRUCTURE TO SUPERSTRUCTURE")}</span>
         </span>
       </a>
 
-      <nav class="nav-desktop" aria-label="Main navigation">
-        <a href="{prefix}/index.html" data-page-id="home" data-i18n="navHome">{tr("navHome", "Home")}</a>
-        <div class="nav-dropdown" data-services-dropdown>
-          <button type="button" class="nav-drop-btn" id="desktopServicesBtn" aria-expanded="false" aria-controls="desktopServicesMenu" aria-haspopup="true">
+      <nav class="at-nav" aria-label="Main navigation">
+        <div class="at-dropdown-wrap" data-services-dropdown>
+          <button type="button" class="at-nav__trigger" id="desktopServicesBtn" aria-expanded="false" aria-controls="desktopServicesMenu" aria-haspopup="true">
             <span data-i18n="navServices">{tr("navServices", "Services")}</span>
-            <span class="nav-drop-caret" aria-hidden="true">▼</span>
           </button>
-          <div id="desktopServicesMenu" class="nav-drop-menu" hidden role="menu">
-            <a href="{prefix}/testing.html" role="menuitem" data-page-id="testing">
-              <span data-i18n="svcMenu1">{tr("svcMenu1", "Testing & Engineering Services")}</span>
-              <span class="nav-drop-sub">/testing.html</span>
-            </a>
-            <a href="{prefix}/steel-procurement.html" role="menuitem" data-page-id="steel">
-              <span data-i18n="svcMenu2">{tr("svcMenu2", "Steel Structures & Procurement")}</span>
-              <span class="nav-drop-sub">/steel-procurement.html</span>
-            </a>
-            <a href="{prefix}/cement-mining-equipment.html" role="menuitem" data-page-id="powder">
-              <span data-i18n="svcMenu3">{tr("svcMenu3", "Cement & Mining Engineering")}</span>
-              <span class="nav-drop-sub">/cement-mining-equipment.html</span>
-            </a>
-            <a href="{prefix}/testing-instruments.html" role="menuitem" data-page-id="instruments">
-              <span data-i18n="svcMenu4">{tr("svcMenu4", "Testing & Measurement Equipment")}</span>
-              <span class="nav-drop-sub">/testing-instruments.html</span>
-            </a>
-            <a href="{prefix}/data-centers.html" role="menuitem" data-page-id="data-centers">
-              <span data-i18n="svcMenu5">{tr("svcMenu5", "Data Center Infrastructure")}</span>
-              <span class="nav-drop-sub">/data-centers.html</span>
-            </a>
+          <div id="desktopServicesMenu" class="at-dropdown-menu" hidden role="menu">
+            <a href="{prefix}/testing.html" role="menuitem" data-page-id="testing"><span data-i18n="svcMenu1">{tr("svcMenu1", "Testing & Engineering Services")}</span><span class="nav-drop-sub">/testing.html</span></a>
+            <a href="{prefix}/steel-procurement.html" role="menuitem" data-page-id="steel"><span data-i18n="svcMenu2">{tr("svcMenu2", "Steel Structures & Procurement")}</span><span class="nav-drop-sub">/steel-procurement.html</span></a>
+            <a href="{prefix}/cement-mining-equipment.html" role="menuitem" data-page-id="powder"><span data-i18n="svcMenu3">{tr("svcMenu3", "Cement & Mining Engineering")}</span><span class="nav-drop-sub">/cement-mining-equipment.html</span></a>
+            <a href="{prefix}/testing-instruments.html" role="menuitem" data-page-id="instruments"><span data-i18n="svcMenu4">{tr("svcMenu4", "Testing & Measurement Equipment")}</span><span class="nav-drop-sub">/testing-instruments.html</span></a>
+            <a href="{prefix}/data-centers.html" role="menuitem" data-page-id="data-centers"><span data-i18n="svcMenu5">{tr("svcMenu5", "Data Center Infrastructure")}</span><span class="nav-drop-sub">/data-centers.html</span></a>
           </div>
         </div>
-        <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
-        <a href="{prefix}/about.html" data-page-id="about" data-i18n="navAbout">{tr("navAbout", "About")}</a>
-        <a href="{prefix}/contact.html" data-page-id="contact" data-i18n="navContact">{tr("navContact", "Contact")}</a>
+        <a href="{prefix}/data-centers.html" class="at-nav__link" data-page-id="data-centers" data-i18n="navDataCenters">{tr("navDataCenters", "Data centers")}</a>
+        <a href="{prefix}/insights/index.html" class="at-nav__link" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
+        <a href="{prefix}/about.html" class="at-nav__link" data-page-id="about" data-i18n="navAbout">{tr("navAbout", "About")}</a>
+        <a href="{prefix}/contact.html" class="at-nav__link" data-page-id="contact" data-i18n="navContact">{tr("navContact", "Contact")}</a>
       </nav>
 
-      <div class="header-controls">
+      <div class="at-header__right">
         <nav class="lang-switch" aria-label="{lang_label}">{lang_btns}</nav>
-        <a class="header-contact" href="{prefix}/contact.html#enquiry-form">
-          <span id="headerDeskLabel" data-i18n="deskBtnOffline">{tr("deskBtnOffline", "Contact Our Team")}</span>
+        <a class="header-contact at-nav-cta" href="{prefix}/contact.html#enquiry-form">
+          <span id="headerDeskLabel" data-i18n="navContactCta">{tr("navContactCta", "Contact us")}</span>
         </a>
-        <button id="mobileMenuBtn" type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <button id="mobileMenuBtn" type="button" class="at-menu-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></svg></button>
       </div>
     </div>
 
-    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
-      <a href="{prefix}/index.html" data-page-id="home" data-i18n="navHome">{tr("navHome", "Home")}</a>
-      <button type="button" id="mobileServicesBtn" class="mobile-acc-btn" aria-expanded="false" aria-controls="mobileServicesPanel">
+    <nav id="mobileNav" class="at-mobile-nav mobile-nav" aria-label="Mobile navigation">
+      <a href="{prefix}/index.html" class="at-mobile-nav__link" data-page-id="home" data-i18n="navHome">{tr("navHome", "Home")}</a>
+      <button type="button" id="mobileServicesBtn" class="at-mobile-nav__link" aria-expanded="false" aria-controls="mobileServicesPanel">
         <span data-i18n="navServices">{tr("navServices", "Services")}</span>
-        <span class="nav-drop-caret" aria-hidden="true">▼</span>
       </button>
-      <div id="mobileServicesPanel" class="mobile-acc-panel" hidden>
+      <div id="mobileServicesPanel" class="at-mobile-sub" hidden>
         <a href="{prefix}/testing.html" data-page-id="testing" data-i18n="svcMenu1">{tr("svcMenu1", "Testing & Engineering Services")}</a>
         <a href="{prefix}/steel-procurement.html" data-page-id="steel" data-i18n="svcMenu2">{tr("svcMenu2", "Steel Structures & Procurement")}</a>
         <a href="{prefix}/cement-mining-equipment.html" data-page-id="powder" data-i18n="svcMenu3">{tr("svcMenu3", "Cement & Mining Engineering")}</a>
         <a href="{prefix}/testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">{tr("svcMenu4", "Testing & Measurement Equipment")}</a>
         <a href="{prefix}/data-centers.html" data-page-id="data-centers" data-i18n="svcMenu5">{tr("svcMenu5", "Data Center Infrastructure")}</a>
       </div>
-      <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
-      <a href="{prefix}/about.html" data-page-id="about" data-i18n="navAbout">{tr("navAbout", "About")}</a>
-      <a href="{prefix}/contact.html" data-page-id="contact" data-i18n="navContact">{tr("navContact", "Contact")}</a>
+      <a href="{prefix}/data-centers.html" class="at-mobile-nav__link" data-page-id="data-centers" data-i18n="navDataCenters">{tr("navDataCenters", "Data centers")}</a>
+      <a href="{prefix}/insights/index.html" class="at-mobile-nav__link" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
+      <a href="{prefix}/about.html" class="at-mobile-nav__link" data-page-id="about" data-i18n="navAbout">{tr("navAbout", "About")}</a>
+      <a href="{prefix}/contact.html" class="at-mobile-nav__link" data-page-id="contact" data-i18n="navContact">{tr("navContact", "Contact")}</a>
     </nav>
   </header>
 
   <main id="main-content">
     {body_html}
+  </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-row">
-          <span class="footer-brand">
-            <span class="brand-mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="28" height="28" loading="lazy" decoding="async" /></span>
-            <strong style="font-size:13px;">AN-THAI ENGINEERING COMPANY LIMITED</strong>
-          </span>
-          <div class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;">
-            <a href="{prefix}/insights/index.html" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
-            <a href="tel:+66902921749">+66 90 292 1749</a>
-            <a href="mailto:info@an-thai.com">info@an-thai.com</a>
-            <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow">LINE</a>
-            <a href="{prefix}/contact.html#direct-qr" data-i18n="navWeChatQr">{tr("navWeChatQr", "WeChat")}</a>
-          </div>
+  <footer class="site-footer at-footer">
+    <div class="at-wrap">
+      <div class="at-footer__grid">
+        <div>
+          <p class="at-footer__head">AN-THAI ENGINEERING COMPANY LIMITED</p>
+          <p style="margin:0 0 12px;color:#cbd5e1;" data-i18n="footerBusinessSummary">{tr("footerBusinessSummary", "Engineering services, structural steel, industrial equipment and engineering project delivery.")}</p>
+          <p style="margin:0;color:#94a3b8;font-size:13px;" data-i18n="footerOfficeAddr">{tr("footerOfficeAddr", "1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800, Thailand")}</p>
         </div>
-        <div class="footer-summary" data-i18n="footerBusinessSummary">{tr("footerBusinessSummary", "Engineering services, structural steel, industrial equipment and engineering project delivery.")}</div>
-        <div class="footer-bottom">
-          <span data-i18n="footerCopy">{tr("footerCopy", "© 2026 AN-THAI Engineering Company Limited")}</span>
-          <span class="footer-meta-links">
-            <span data-i18n="footerOfficeAddr">{tr("footerOfficeAddr", "1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800, Thailand")}</span>
-            <span aria-hidden="true">·</span>
-            <a href="{prefix}/about.html#credentials" data-i18n="footerCredLink">{tr("footerCredLink", "COE 3201/68 · DBD 0105568029775")}</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://coe.or.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerCoeLink">{tr("footerCoeLink", "COE Portal")}</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://datawarehouse2.dbd.go.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerDbdLink">{tr("footerDbdLink", "DBD Portal")}</a>
-          </span>
+        <div>
+          <p class="at-footer__head" data-i18n="footerColServices">{tr("footerColServices", "Services")}</p>
+          <ul>
+            <li><a href="{prefix}/testing.html" data-i18n="svcMenu1">{tr("svcMenu1", "Testing & Engineering Services")}</a></li>
+            <li><a href="{prefix}/steel-procurement.html" data-i18n="svcMenu2">{tr("svcMenu2", "Steel Structures & Procurement")}</a></li>
+            <li><a href="{prefix}/cement-mining-equipment.html" data-i18n="svcMenu3">{tr("svcMenu3", "Cement & Mining Engineering")}</a></li>
+            <li><a href="{prefix}/testing-instruments.html" data-i18n="svcMenu4">{tr("svcMenu4", "Testing & Measurement Equipment")}</a></li>
+            <li><a href="{prefix}/data-centers.html" data-i18n="svcMenu5">{tr("svcMenu5", "Data Center Infrastructure")}</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="at-footer__head" data-i18n="footerColResources">{tr("footerColResources", "Resources")}</p>
+          <ul>
+            <li><a href="{prefix}/insights/index.html" data-i18n="navInsights">{tr("navInsights", "Insights")}</a></li>
+            <li><a href="{prefix}/updates/index.html" data-i18n="navUpdates">{tr("navUpdates", "Verified updates")}</a></li>
+            <li><a href="{prefix}/brochures.html" data-i18n="navBrochures">{tr("navBrochures", "Brochures")}</a></li>
+            <li><a href="{prefix}/about.html" data-i18n="navAbout">{tr("navAbout", "About")}</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="at-footer__head" data-i18n="footerColContact">{tr("footerColContact", "Direct contact")}</p>
+          <ul>
+            <li><a href="tel:+66902921749">+66 90 292 1749</a></li>
+            <li><a href="mailto:info@an-thai.com">info@an-thai.com</a></li>
+            <li><a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow">LINE</a></li>
+            <li><a href="{prefix}/contact.html#direct-qr" data-i18n="navWeChatQr">{tr("navWeChatQr", "WeChat")}</a></li>
+          </ul>
         </div>
       </div>
-    </footer>
-  </main>
+      <div class="at-footer__legal">
+        <span data-i18n="footerCopy">{tr("footerCopy", "© 2026 AN-THAI Engineering Company Limited")}</span>
+        <span style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="{prefix}/about.html#credentials" data-i18n="footerCredLink">{tr("footerCredLink", "COE 3201/68 · DBD 0105568029775")}</a>
+          <a href="https://coe.or.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerCoeLink">{tr("footerCoeLink", "COE Portal")}</a>
+          <a href="https://datawarehouse2.dbd.go.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerDbdLink">{tr("footerDbdLink", "DBD Portal")}</a>
+        </span>
+      </div>
+    </div>
+  </footer>
 
   <div class="bottom-bar" role="region" aria-label="Direct inquiry bar">
     <div class="container bottom-bar-inner">
@@ -379,44 +381,39 @@ def build_capabilities_body(lang):
     ui = LOCALE_UI[lang]
     prefix = '' if lang == 'en' else f'/{lang}'
     cards = ''.join(
-        f'<article class="case-card">'
-        f'<div>'
-        f'<div class="case-card-media">'
-        f'<img src="{img}" alt="{e(title)}" width="{w}" height="{h}" loading="lazy" />'
-        f'</div>'
-        f'<div class="case-card-body">'
-        f'<h3 class="h3" style="margin:0;"><a href="{href}">{e(title)}</a></h3>'
-        f'<p class="muted" style="font-size:13px;margin:0;line-height:1.55;">{e(summary)}</p>'
-        + f'</div>'
-        f'</div>'
-        f'<div class="case-card-footer">'
-        f'<a href="{href}" class="unit-link">{e(cta)}</a>'
-        f'</div>'
-        f'</article>'
+        '<div class="col-md-6">'
+        '<a href="{href}" class="at-tile">'
+        f'<div class="at-tile__media"><img src="{img}" alt="{e(title)}" width="{w}" height="{h}" loading="lazy" /></div>'
+        f'<h3 class="at-tile__title">{e(title)}</h3>'
+        f'<p class="at-tile__desc">{e(summary)}</p>'
+        f'<span class="at-tile__more">{e(cta)}</span>'
+        '</a></div>'.replace('{href}', href)
         for href, img, w, h, title, summary, cta, note in ui['disciplines']
     )
 
-    return f'''<section class="section">
-      <div class="container cases-shell">
-        <div style="max-width:780px;">
-          <h1 class="h2" style="font-size:clamp(26px,4vw,38px);margin-top:0;">{e(ui["h1"])}</h1>
-          <p class="muted" style="margin-top:8px;">{e(ui["lead"])}</p>
-        </div>
+    return f'''<section class="at-hero-stack" style="padding-bottom:44px;">
+      <div class="at-wrap">
+        <span class="at-label">{e(ui["eyebrow"])}</span>
+        <h1 class="at-h1">{e(ui["h1"])}</h1>
+        <p class="at-lead" style="margin-bottom:0;">{e(ui["lead"])}</p>
+      </div>
+    </section>
 
-        <div>
-          <h2 class="h3" style="margin-bottom:12px;">{e(ui["disciplinesTitle"])}</h2>
-          <div class="grid-2">{cards}</div>
-        </div>
+    <section class="at-sec">
+      <div class="at-wrap">
+        <div class="at-head"><h2 class="at-h2">{e(ui["disciplinesTitle"])}</h2></div>
+        <div class="row g-4">{cards}</div>
+      </div>
+    </section>
 
-        <div class="team-extension-box">
-          <h2 class="h3">{e(ui["credTitle"])}</h2>
-          <p class="muted" style="font-size:13px;margin:0;">{e(ui["credBody"])}</p>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
-            <a href="{prefix}/contact.html" class="btn btn-accent">{e(ui["credBtn"])}</a>
-            <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">{e(ui["credWa"])}</a>
-            <a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-line">LINE</a>
-            <a href="{prefix}/contact.html#direct-qr" class="btn btn-outline">{e(ui["credWeChat"])}</a>
-          </div>
+    <section class="at-cta">
+      <div class="at-wrap">
+        <h2 class="at-h2">{e(ui["credTitle"])}</h2>
+        <p class="at-lead">{e(ui["credBody"])}</p>
+        <div class="at-hero-actions">
+          <a href="{prefix}/contact.html" class="at-btn at-btn--light">{e(ui["credBtn"])}</a>
+          <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer" class="at-btn at-btn--ghost-light">{e(ui["credWa"])}</a>
+          <a href="{prefix}/contact.html#direct-qr" class="at-btn at-btn--ghost-light">{e(ui["credWeChat"])}</a>
         </div>
       </div>
     </section>'''

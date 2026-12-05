@@ -321,30 +321,25 @@ def render_updates_index(items, lang, shell):
         title, summary, is_translated = _localized_item_copy(item, lang)
         read_lbl = ui['read'] if (is_translated or lang == 'en') else (ui['read'].replace(' →', '') + ui['orig_badge'] + ' →')
         cards.append(
-            '<article class="insight-card" data-update-id="' + e(item['id'], quote=True) + '">'
-            '<div class="insight-card__body">'
-            '<div class="insight-card__meta">'
-            f'<time datetime="{item["date"]}">{item["date"]}</time>'
-            '<span class="insight-card__sep" aria-hidden="true">·</span>'
-            f'<span>{e(item["location"])}</span>'
-            '<span class="insight-card__sep" aria-hidden="true">·</span>'
-            f'<span>{e(item["category"])}</span>'
+            '<a class="at-update-row" data-update-id="' + e(item['id'], quote=True) + f'" href="/updates/{e(item["slug"], quote=True)}.html">'
+            f'<time class="at-update-row__date" datetime="{item["date"]}">{item["date"]}</time>'
+            '<div>'
+            f'<h2 class="at-update-row__title">{e(title)}</h2>'
+            f'<p class="at-update-row__summary">{e(summary)}</p>'
             '</div>'
-            f'<h2 class="insight-card__title"><a href="/updates/{e(item["slug"], quote=True)}.html">{e(title)}</a></h2>'
-            f'<p class="insight-card__desc">{e(summary)}</p>'
-            f'<a class="insight-card__cta" href="/updates/{e(item["slug"], quote=True)}.html">{e(read_lbl)}</a>'
-            '</div></article>'
+            f'<span class="at-textlink" style="white-space:nowrap;">{e(read_lbl)}</span>'
+            '</a>'
         )
 
     main_html = (
         '<main id="main-content">'
-        '<section class="page-hero"><div class="container">'
-        '<div class="eyebrow">AN-THAI Operations Log</div>'
-        f'<h1 class="h1">{e(ui["h1"])}</h1>'
-        f'<p class="lead">{e(ui["lead"])}</p>'
+        '<section class="at-hero-stack" style="padding-bottom:44px;"><div class="at-wrap">'
+        '<span class="at-label">AN-THAI Operations Log</span>'
+        f'<h1 class="at-h1">{e(ui["h1"])}</h1>'
+        f'<p class="at-lead" style="margin-bottom:0;">{e(ui["lead"])}</p>'
         '</div></section>'
-        '<section class="section"><div class="container">'
-        '<div class="insights-grid">' + ''.join(cards) + '</div>'
+        '<section class="at-sec"><div class="at-wrap">'
+        '<div class="at-update-list">' + ''.join(cards) + '</div>'
         '</div></section>'
         '</main>'
     )
@@ -412,16 +407,16 @@ def build_home_updates_cards(items, lang='en'):
         title, summary, is_translated = _localized_item_copy(item, lang)
         cta_lbl = cta_map[lang] if (is_translated or lang == 'en') else (cta_map[lang] + ' (EN)')
         cards.append(
-            f'<article class="insight-card" data-update-id="{e(item["id"], quote=True)}">'
+            f'<a class="at-update-row" data-update-id="{e(item["id"], quote=True)}" href="/updates/{e(item["slug"], quote=True)}.html">'
+            f'<time class="at-update-row__date" datetime="{e(item["date"])}">{e(item["date"])}</time>'
             '<div>'
-            f'<div class="insight-meta"><span>{e(item["category"])}</span><span>{e(item["date"])}</span></div>'
-            f'<h3 class="h3" style="margin-top:6px;">{e(title)}</h3>'
-            f'<p class="muted" style="margin-top:6px;font-size:12px;">{e(summary)}</p>'
+            f'<h3 class="at-update-row__title">{e(title)}</h3>'
+            f'<p class="at-update-row__summary">{e(summary)}</p>'
             '</div>'
-            f'<a href="/updates/{e(item["slug"], quote=True)}.html" class="unit-link">{e(cta_lbl)}</a>'
-            '</article>'
+            f'<span class="at-textlink" style="white-space:nowrap;">{e(cta_lbl)}</span>'
+            '</a>'
         )
-    return '<div class="grid-3">' + ''.join(cards) + '</div>'
+    return '<div class="at-update-list">' + ''.join(cards) + '</div>'
 
 
 def generate():

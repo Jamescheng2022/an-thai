@@ -525,9 +525,8 @@ def run_tests():
                 f"TOC jump #sec-2 outside visible viewport below sticky header: {toc_ok}"
             )
 
-            # Verify V1.3 DC visual revision: campus hero image, real 01 photo, closed FAQs & closed technical standards
-            page.goto(f"{base_url}/data-centers.html", wait_until="networkidle")
-            dc_desktop = page.evaluate("""() => {
+            # Verify V1.3 DC visual revision: campus hero image, real 01 photo, closed FAQs, JSON-LD sync & closed standards
+            dc_check_js = """(permitFormToken) => {
                 const openCount = document.querySelectorAll('main details[open]').length;
                 const heroImg = document.querySelector('.at-hero-stack--dc .at-plate img');
                 const sec01Img = document.querySelector('#dc-foundations img');
@@ -535,20 +534,42 @@ def run_tests():
                     .map(el => el.textContent || '').join(' ');
                 const hiddenDetails = Array.from(document.querySelectorAll('.at-disclosure__body'))
                     .map(el => el.textContent || '').join(' ');
-                const badTokens = /\\b(ASTM|EN\\s*10204|AWS|AISC|Eurocode|Or\\.1|GB)\\b/;
-                const faq2Summary = document.querySelector('#dc-faq details:nth-of-type(2) summary').textContent || '';
+                const badTokens = /\\b(ASTM|EN\\s*10204|AWS(\\s*D1\\.1)?|AISC|Eurocode|Or\\.1|GB)\\b/;
+                const faq2SummaryEl = document.querySelector('#dc-faq details:nth-of-type(2) summary');
+                const faq2AnswerEl = document.querySelector('#dc-faq details:nth-of-type(2) .at-disclosure__body');
+                const faq2Summary = faq2SummaryEl ? faq2SummaryEl.textContent.trim() : '';
+                const faq2Answer = faq2AnswerEl ? faq2AnswerEl.textContent.trim() : '';
+                let ldQ2 = null;
+                let ldA2 = null;
+                for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {
+                    try {
+                        const data = JSON.parse(s.textContent);
+                        const faqNode = (data['@graph'] || []).find(n => n['@type'] === 'FAQPage');
+                        if (faqNode && faqNode.mainEntity && faqNode.mainEntity[1]) {
+                            ldQ2 = (faqNode.mainEntity[1].name || '').trim();
+                            ldA2 = ((faqNode.mainEntity[1].acceptedAnswer || {}).text || '').trim();
+                        }
+                    } catch (e) {}
+                }
+                const reqCodes = ['ASTM', 'EN 10204', 'AWS D1.1', 'AISC', 'Eurocode', permitFormToken];
                 return {
                     openCount,
                     heroSrc: heroImg ? (heroImg.currentSrc || heroImg.getAttribute('src')) : '',
                     heroLoaded: heroImg ? (heroImg.complete && heroImg.naturalWidth > 0) : false,
                     sec01Src: sec01Img ? (sec01Img.currentSrc || sec01Img.getAttribute('src')) : '',
                     sec01Loaded: sec01Img ? (sec01Img.complete && sec01Img.naturalWidth > 0) : false,
-                    hasConceptHero: heroImg ? heroImg.innerHTML.includes('dc-concept-') : false,
                     badMatch: visibleCopy.match(badTokens)?.[0] || null,
                     faq2HasCode: badTokens.test(faq2Summary),
-                    hiddenHasCodes: ['ASTM', 'EN 10204', 'AWS', 'AISC', 'Eurocode', 'Or.1'].every(k => hiddenDetails.includes(k)),
+                    hiddenHasCodes: reqCodes.every(k => hiddenDetails.includes(k)),
+                    ldSynced: faq2Summary === ldQ2 && faq2Answer === ldA2 && ldA2.includes('AISC'),
+                    faq2Summary,
+                    ldQ2,
+                    faq2Answer,
+                    ldA2,
                 };
-            }""")
+            }"""
+            page.goto(f"{base_url}/data-centers.html", wait_until="networkidle")
+            dc_desktop = page.evaluate(dc_check_js, "Or.1")
             assert dc_desktop["openCount"] == 0, f"Expected 0 open <details> on data-centers load: {dc_desktop}"
             assert "dc-campus-hero-" in dc_desktop["heroSrc"] and dc_desktop["heroLoaded"], (
                 f"Expected campus concept hero image loaded on DC page: {dc_desktop}"
@@ -560,7 +581,10 @@ def run_tests():
                 f"Expected zero exposed standard codes on visible DC copy/summaries: {dc_desktop}"
             )
             assert dc_desktop["hiddenHasCodes"], (
-                f"Expected technical standard codes preserved inside collapsed <details>: {dc_desktop}"
+                f"Expected exact technical standard codes preserved inside collapsed <details>: {dc_desktop}"
+            )
+            assert dc_desktop["ldSynced"], (
+                f"Expected EN JSON-LD FAQ Q2/A2 to match visible FAQ summary and answer: {dc_desktop}"
             )
 
             # Verify Brochure PDF viewer & download asset reachability
@@ -572,7 +596,11 @@ def run_tests():
             assert pdf_ok, f"Brochure download failed: {dl_href}"
 
             page.set_viewport_size({"width": 390, "height": 844})
-            for dc_mob_route in ("data-centers.html", "zh/data-centers.html", "th/data-centers.html"):
+            for dc_mob_route, permit_tok in [
+                ("data-centers.html", "Or.1"),
+                ("zh/data-centers.html", "Or.1"),
+                ("th/data-centers.html", "อ.1"),
+            ]:
                 page.goto(f"{base_url}/{dc_mob_route}", wait_until="networkidle")
                 fold = page.evaluate("""() => {
                     const plate = document.querySelector('.at-hero-stack--dc .at-plate');
@@ -591,6 +619,17 @@ def run_tests():
                 )
                 assert fold["bottom"] <= fold["vh"], (
                     f"Expected DC mobile hero completely inside 390x844 first fold on {dc_mob_route}: {fold}"
+                )
+                dc_loc = page.evaluate(dc_check_js, permit_tok)
+                assert dc_loc["openCount"] == 0, f"Expected 0 open <details> on {dc_mob_route}: {dc_loc}"
+                assert dc_loc["badMatch"] is None and not dc_loc["faq2HasCode"], (
+                    f"Expected zero exposed standard codes on visible copy/summaries on {dc_mob_route}: {dc_loc}"
+                )
+                assert dc_loc["hiddenHasCodes"], (
+                    f"Expected exact standard codes preserved inside collapsed <details> on {dc_mob_route}: {dc_loc}"
+                )
+                assert dc_loc["ldSynced"], (
+                    f"Expected JSON-LD FAQ Q2/A2 to match rendered FAQ Q2/A2 on {dc_mob_route}: {dc_loc}"
                 )
             for nav_route in ("index.html", "zh/index.html", "th/index.html"):
                 page.goto(f"{base_url}/{nav_route}", wait_until="networkidle")

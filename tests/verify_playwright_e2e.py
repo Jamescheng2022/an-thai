@@ -527,14 +527,27 @@ def run_tests():
 
             # Verify V1.3 DC visual revision: campus hero image, real 01 photo, closed FAQs, JSON-LD sync & closed standards
             dc_check_js = """(permitFormToken) => {
+                const mainEl = document.querySelector('main');
                 const openCount = document.querySelectorAll('main details[open]').length;
                 const heroImg = document.querySelector('.at-hero-stack--dc .at-plate img');
                 const sec01Img = document.querySelector('#dc-foundations img');
-                const visibleCopy = Array.from(document.querySelectorAll('.at-hero-stack--dc .at-lead, .at-split__copy > .at-p, #dc-faq details > summary, .at-cta .at-brief dd'))
+                const visibleChunks = [];
+                const walker = document.createTreeWalker(mainEl, NodeFilter.SHOW_TEXT);
+                let n;
+                while ((n = walker.nextNode())) {
+                    const p = n.parentElement;
+                    if (!p) continue;
+                    if (p.closest('script, style, template')) continue;
+                    const d = p.closest('details');
+                    if (d && !d.open && !p.closest('summary')) continue;
+                    const txt = n.nodeValue.trim();
+                    if (txt) visibleChunks.push(txt);
+                }
+                const visibleCopy = visibleChunks.join(' ');
+                const hiddenDetails = Array.from(document.querySelectorAll('main details.at-disclosure:not([open]) > .at-disclosure__body'))
                     .map(el => el.textContent || '').join(' ');
-                const hiddenDetails = Array.from(document.querySelectorAll('.at-disclosure__body'))
-                    .map(el => el.textContent || '').join(' ');
-                const badTokens = /\\b(ASTM|EN\\s*10204|AWS(\\s*D1\\.1)?|AISC|Eurocode|Or\\.1|GB)\\b/;
+                const badAscii = /\\b(ASTM|EN\\s*10204|AWS(?:\\s*D1\\.1(?:\\/D1\\.1M:2025)?)?|AISC|Eurocode|Or\\.1|GB)\\b/;
+                const badThai = /(?<![\\u0E00-\\u0E7F0-9.])อ\\.1(?![0-9])/;
                 const faq2SummaryEl = document.querySelector('#dc-faq details:nth-of-type(2) summary');
                 const faq2AnswerEl = document.querySelector('#dc-faq details:nth-of-type(2) .at-disclosure__body');
                 const faq2Summary = faq2SummaryEl ? faq2SummaryEl.textContent.trim() : '';
@@ -544,23 +557,33 @@ def run_tests():
                 for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {
                     try {
                         const data = JSON.parse(s.textContent);
-                        const faqNode = (data['@graph'] || []).find(n => n['@type'] === 'FAQPage');
+                        const faqNode = (data['@graph'] || []).find(node => node['@type'] === 'FAQPage');
                         if (faqNode && faqNode.mainEntity && faqNode.mainEntity[1]) {
                             ldQ2 = (faqNode.mainEntity[1].name || '').trim();
                             ldA2 = ((faqNode.mainEntity[1].acceptedAnswer || {}).text || '').trim();
                         }
                     } catch (e) {}
                 }
-                const reqCodes = ['ASTM', 'EN 10204', 'AWS D1.1', 'AISC', 'Eurocode', permitFormToken];
+                const reqChecks = [
+                    /\\bASTM\\b/.test(hiddenDetails),
+                    /\\bEN\\s*10204\\b/.test(hiddenDetails),
+                    /(?<![A-Za-z0-9.])AWS\\s*D1\\.1(?![0-9])/.test(hiddenDetails),
+                    /\\bAISC\\b/.test(hiddenDetails),
+                    /\\bEurocode\\b/.test(hiddenDetails),
+                    permitFormToken === 'Or.1'
+                        ? /\\bOr\\.1\\b/.test(hiddenDetails)
+                        : /(?<![\\u0E00-\\u0E7F0-9.])อ\\.1(?![0-9])/.test(hiddenDetails),
+                ];
                 return {
                     openCount,
                     heroSrc: heroImg ? (heroImg.currentSrc || heroImg.getAttribute('src')) : '',
                     heroLoaded: heroImg ? (heroImg.complete && heroImg.naturalWidth > 0) : false,
                     sec01Src: sec01Img ? (sec01Img.currentSrc || sec01Img.getAttribute('src')) : '',
                     sec01Loaded: sec01Img ? (sec01Img.complete && sec01Img.naturalWidth > 0) : false,
-                    badMatch: visibleCopy.match(badTokens)?.[0] || null,
-                    faq2HasCode: badTokens.test(faq2Summary),
-                    hiddenHasCodes: reqCodes.every(k => hiddenDetails.includes(k)),
+                    badMatch: (visibleCopy.match(badAscii) || visibleCopy.match(badThai) || [null])[0],
+                    faq2HasCode: badAscii.test(faq2Summary) || badThai.test(faq2Summary),
+                    hiddenHasCodes: reqChecks.every(Boolean),
+                    reqChecks,
                     ldSynced: faq2Summary === ldQ2 && faq2Answer === ldA2 && ldA2.includes('AISC'),
                     faq2Summary,
                     ldQ2,

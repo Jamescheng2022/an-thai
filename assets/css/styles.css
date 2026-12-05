@@ -194,7 +194,10 @@ main { flex: 1; padding-bottom: 64px; }
 .site-footer { margin-top: 32px; border-top: 1px solid var(--line); padding: 24px 0 20px; font-size: 12px; }
 .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); }
 .footer-summary { margin-top: 12px; color: var(--ink-muted); line-height: 1.55; max-width: 720px; }
-.footer-bottom { padding-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--ink-muted); font-size: 11px; }
+.footer-bottom { padding-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; color: var(--ink-muted); font-size: 11px; }
+.footer-meta-links { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.footer-meta-links a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.footer-meta-links a:hover { color: var(--ink); }
 
 /* Bottom Bar & Drawer */
 .bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: rgba(243,242,239,0.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); }
@@ -688,6 +691,7 @@ a.qr-mini-card .qr-mini-sub{color:var(--accent-hover);font-weight:700}
 
 /* Brochures & Catalogues Shelf + Self-Hosted PDF.js Reader */
 .brochure-shelf{display:flex;flex-direction:column;gap:12px}
+.brochure-shelf[hidden],.brochure-shelf:has([data-brochure-grid]:empty){display:none !important}
 .brochure-shelf-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
 .brochure-shelf-eyebrow{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-hover)}
 .brochure-grid{display:grid;grid-template-columns:1fr;gap:16px}

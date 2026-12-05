@@ -12,6 +12,7 @@ module.exports = function injectAnalytics(output, env = process.env) {
     if(location.hostname!=='an-thai.com'&&location.hostname!=='www.an-thai.com'&&!localDebug)return;
     var key='ga4_analytics_consent_v1', choice=null;
     try{choice=localStorage.getItem(key);}catch(e){}
+    window.ANTHAI_GA_CONSENT=choice==='granted'?'granted':(choice==='denied'?'denied':'unset');
     function load(){
       if(document.getElementById('ga4-library'))return;
       window.dataLayer=window.dataLayer||[];
@@ -26,22 +27,51 @@ module.exports = function injectAnalytics(output, env = process.env) {
       tag.src='https://www.googletagmanager.com/gtag/js?id='+${JSON.stringify(id)};
       document.head.appendChild(tag);
     }
-    var box=document.createElement('section');box.setAttribute('aria-label','Analytics preferences');
+    var isZh=location.pathname.indexOf('/zh/')===0||location.pathname==='/zh'||(document.documentElement&&document.documentElement.lang||'').toLowerCase().indexOf('zh')===0;
+    var isTh=!isZh&&(location.pathname.indexOf('/th/')===0||location.pathname==='/th'||(document.documentElement&&document.documentElement.lang||'').toLowerCase().indexOf('th')===0);
+    var copy=isZh?{
+      aria:'分析偏好设置',
+      prompt:'是否允许使用 Google Analytics Cookie 以帮助我们了解网站访问情况？在您明确允许前，可选分析功能将保持关闭。您随时可以更改此设置。',
+      privacy:'Google 隐私权政策',
+      allow:'允许分析',
+      reject:'拒绝分析',
+      onOff:'分析统计：已开启 — 点击关闭',
+      offOn:'分析统计：已关闭 — 点击开启'
+    }:isTh?{
+      aria:'การตั้งค่าการวิเคราะห์เว็บไซต์',
+      prompt:'อนุญาตให้ใช้คุกกี้ Google Analytics เพื่อช่วยทำความเข้าใจการเยี่ยมชมเว็บไซต์หรือไม่? ระบบวิเคราะห์เสริมจะปิดอยู่จนกว่าคุณจะอนุญาต และคุณสามารถเปลี่ยนตัวเลือกได้ตลอดเวลา',
+      privacy:'นโยบายความเป็นส่วนตัวของ Google',
+      allow:'อนุญาตการวิเคราะห์',
+      reject:'ปฏิเสธการวิเคราะห์',
+      onOff:'การวิเคราะห์: เปิด — คลิกเพื่อปิด',
+      offOn:'การวิเคราะห์: ปิด — คลิกเพื่ออนุญาต'
+    }:{
+      aria:'Analytics preferences',
+      prompt:'Allow Google Analytics cookies to help us understand visits? Optional analytics stays off until you allow it. You can change this choice at any time.',
+      privacy:'Google privacy policy',
+      allow:'Allow analytics',
+      reject:'Reject analytics',
+      onOff:'Analytics: on — turn off',
+      offOn:'Analytics: off — allow'
+    };
+    var box=document.createElement('section');box.setAttribute('aria-label',copy.aria);
     box.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;z-index:1000;padding:16px;background:white;color:#17202a;border:1px solid #89939e;border-radius:8px;max-width:560px';
     function choose(value){
       try{localStorage.setItem(key,value);}catch(e){return;}
+      window.ANTHAI_GA_CONSENT=value;
+      if(Array.isArray(window.ANTHAI_PENDING_TRACK))window.ANTHAI_PENDING_TRACK.length=0;
       if(choice==='granted'&&value==='denied'){location.reload();return;}
       choice=value;render();if(value==='granted')load();
     }
-    function button(label,value){var el=document.createElement('button');el.type='button';el.textContent=label;el.style.cssText='padding:8px 14px;margin-right:12px;border:1px solid currentColor;border-radius:4px';el.onclick=function(){choose(value);};box.appendChild(el);}
+    function button(label,value){var el=document.createElement('button');el.type='button';el.textContent=label;el.setAttribute('data-consent-choice',value);el.style.cssText='padding:8px 14px;margin-right:12px;border:1px solid currentColor;border-radius:4px';el.onclick=function(){choose(value);};box.appendChild(el);}
     function render(){
       box.replaceChildren();
-      if(choice===null){var p=document.createElement('p');p.textContent='Allow Google Analytics cookies to help us understand visits? Optional analytics stays off until you allow it. You can change this choice at any time.';box.appendChild(p);var link=document.createElement('a');link.href='https://policies.google.com/privacy';link.textContent='Google privacy policy';link.style.cssText='display:block;margin-bottom:12px';box.appendChild(link);button('Allow analytics','granted');button('Reject analytics','denied');}
+      if(choice===null){var p=document.createElement('p');p.textContent=copy.prompt;box.appendChild(p);var link=document.createElement('a');link.href='https://policies.google.com/privacy';link.textContent=copy.privacy;link.style.cssText='display:block;margin-bottom:12px';box.appendChild(link);button(copy.allow,'granted');button(copy.reject,'denied');}
       else {
         // Persist the preference control in the document footer instead of
         // covering the article with an always-fixed consent panel.
         box.style.cssText='position:static;display:block;max-width:none;padding:8px 18px;margin:0;text-align:right;background:#f5f7f6;color:#50656c;border:0;box-shadow:none';
-        button(choice==='granted'?'Analytics: on — turn off':'Analytics: off — allow',choice==='granted'?'denied':'granted');
+        button(choice==='granted'?copy.onOff:copy.offOn,choice==='granted'?'denied':'granted');
         var preferenceButton=box.lastElementChild;
         preferenceButton.style.cssText='margin:0;padding:5px 10px;background:white;color:#50656c;border:1px solid #d1dad8;border-radius:20px;font-size:12px;line-height:1.4;cursor:pointer';
       }

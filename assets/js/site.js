@@ -33,8 +33,21 @@
 
   window.ANTHAI_PENDING_TRACK = window.ANTHAI_PENDING_TRACK || [];
 
+  function hasAnalyticsConsent() {
+    if (window.ANTHAI_GA_CONSENT === 'denied') return false;
+    if (window.ANTHAI_GA_CONSENT === 'granted') return true;
+    try {
+      var stored = window.localStorage ? window.localStorage.getItem('ga4_analytics_consent_v1') : null;
+      if (stored === 'granted') return true;
+      if (stored === 'denied') return false;
+    } catch (e) {}
+    var hasLoader = typeof document.getElementById === 'function' && Boolean(document.getElementById('ga4-loader'));
+    return !hasLoader && typeof window.gtag === 'function';
+  }
+
   function dispatchTrackItem(item) {
     if (!item || typeof item.event !== 'string') return true;
+    if (!hasAnalyticsConsent()) return true;
     if (typeof window.gtag !== 'function' || window.ANTHAI_GA_READY === false) return false;
     try {
       window.gtag('event', item.event, item.params || {});
@@ -50,6 +63,10 @@
   window.ANTHAI_FLUSH_TRACK = function () {
     var q = window.ANTHAI_PENDING_TRACK;
     if (!Array.isArray(q) || !q.length) return;
+    if (!hasAnalyticsConsent()) {
+      q.length = 0;
+      return;
+    }
     var batch = q.splice(0, q.length);
     var failed = [];
     for (var i = 0; i < batch.length; i++) {
@@ -62,6 +79,7 @@
   };
 
   window.ANTHAI_TRACK = function (eventName, params, onSent) {
+    if (!hasAnalyticsConsent()) return;
     var item = { event: String(eventName || ''), params: params || {}, onSent: onSent };
     if (!dispatchTrackItem(item)) {
       if (window.ANTHAI_PENDING_TRACK.length < 20) window.ANTHAI_PENDING_TRACK.push(item);

@@ -7,8 +7,12 @@ Runs production `dist/` across 390, 768, 1024 and 1440 px. The suite verifies:
 - contact-form success and explicit failure behavior through /api/enquiry.
 """
 import json
+import os
 import re
+import shutil
 import socketserver
+import subprocess
+import tempfile
 import threading
 from functools import partial
 from hashlib import sha256
@@ -481,17 +485,212 @@ def run_tests():
             assert pdf_ok, f"Brochure download failed: {dl_href}"
 
             page.set_viewport_size({"width": 390, "height": 844})
-            page.goto(f"{base_url}/index.html", wait_until="networkidle")
-            mobile_menu = page.locator("#mobileMenuBtn")
-            mobile_menu.click()
-            assert mobile_menu.get_attribute("aria-expanded") == "true"
-            page.locator("#mobileServicesBtn").click()
-            assert page.locator("#mobileServicesPanel").is_visible()
-            print("PASS: desktop services dropdown and mobile navigation remain functional.")
+            for nav_route in ("index.html", "zh/index.html", "th/index.html"):
+                page.goto(f"{base_url}/{nav_route}", wait_until="networkidle")
+                mobile_menu = page.locator("#mobileMenuBtn")
+                mobile_menu.click()
+                assert mobile_menu.get_attribute("aria-expanded") == "true", f"Mobile menu failed on {nav_route}"
+                page.locator("#mobileServicesBtn").click()
+                assert page.locator("#mobileServicesPanel").is_visible(), f"Mobile services panel failed on {nav_route}"
+                assert page.locator("#mobileServicesPanel a").count() == 5, f"Expected 5 mobile services on {nav_route}"
+            print("PASS: desktop services dropdown and EN/ZH/TH mobile navigation remain functional.")
+
+            # V1.2.1 Regression Checks:
+            # 1) SSR no-JS check: zero inactive chat markup & empty brochure hidden without JS
+            nojs_ctx = browser.new_context(java_script_enabled=False)
+            nojs_page = nojs_ctx.new_page()
+            for ssr_route in ("index.html", "steel-procurement.html", "testing-instruments.html", "zh/contact.html", "th/about.html", "cases/index.html", "insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html"):
+                nojs_page.goto(f"{base_url}/{ssr_route}", wait_until="domcontentloaded")
+                assert nojs_page.locator("#deskDrawer, .bottom-bar, #fieldUpdatesSection, [data-open-desk], .desk-btn").count() == 0, (
+                    f"SSR inactive chat markup leaked in {ssr_route}"
+                )
+            for empty_unit_page in ("steel-procurement.html", "testing-instruments.html"):
+                nojs_page.goto(f"{base_url}/{empty_unit_page}", wait_until="domcontentloaded")
+                assert not nojs_page.locator("[data-brochure-unit]").is_visible(), (
+                    f"Empty brochure shelf visible without JS on {empty_unit_page}"
+                )
+            for pub_unit_page in (
+                "testing.html",
+                "zh/testing.html",
+                "th/testing.html",
+                "cement-mining-equipment.html",
+                "zh/cement-mining-equipment.html",
+                "th/cement-mining-equipment.html",
+            ):
+                nojs_page.goto(f"{base_url}/{pub_unit_page}", wait_until="domcontentloaded")
+                shelf = nojs_page.locator("[data-brochure-unit]")
+                assert shelf.is_visible(), (
+                    f"Published brochure shelf not visible without JS on {pub_unit_page}"
+                )
+                assert shelf.locator(".brochure-card").count() >= 1, (
+                    f"Published brochure card missing without JS on {pub_unit_page}"
+                )
+                primary_action = shelf.locator(".brochure-actions a.btn-accent[data-brochure-open]").first
+                assert primary_action.is_visible(), f"Primary View Brochure link missing without JS on {pub_unit_page}"
+                pdf_href = primary_action.get_attribute("href")
+                assert pdf_href and pdf_href.startswith("/assets/downloads/") and pdf_href.endswith(".pdf"), (
+                    f"Invalid no-JS View Brochure href on {pub_unit_page}: {pdf_href}"
+                )
+            nojs_ctx.close()
+
+            # 2) Steel heading hierarchy & consolidated workflow check
+            page.set_viewport_size({"width": 1440, "height": 900})
+            page.goto(f"{base_url}/steel-procurement.html", wait_until="networkidle")
+            steel_h2s = page.locator("main h2").all_inner_texts()
+            steel_h3s = page.locator("main h3").all_inner_texts()
+            for bad_h2 in ("Project Brief", "Manufacturing Route", "Production Quality", "Delivery", "How We Deliver", "Brochures & Catalogues"):
+                assert bad_h2 not in steel_h2s, f"Unexpected H2 {bad_h2!r} in steel-procurement.html: {steel_h2s}"
+            for expected_h3 in ("Project Brief", "Manufacturing Route", "Production Quality", "Delivery", "Choose Your Manufacturing Route"):
+                assert expected_h3 in steel_h3s, f"Missing expected H3 {expected_h3!r} in steel-procurement.html: {steel_h3s}"
+
+            # 3) Contact form 5 options across EN/ZH/TH + CTA prefill navigation check
+            expected_routes = [
+                "01 Testing & Engineering Services",
+                "02 Steel Structures & Procurement",
+                "03 Cement & Mining Engineering",
+                "04 Testing & Measurement Equipment",
+                "Data Center Infrastructure",
+            ]
+            for cpage in CONTACT_PAGES:
+                page.goto(f"{base_url}/{cpage}", wait_until="networkidle")
+                opts = page.locator("#cRoute option").evaluate_all("els => els.map(o => o.value)")
+                assert opts == expected_routes, f"Contact route options mismatch on {cpage}: {opts}"
+
+            for src_page, link_sel, expected_val in [
+                ("steel-procurement.html", "a[href*='contact.html?route=02']", "02 Steel Structures & Procurement"),
+                ("cement-mining-equipment.html", "a[href*='contact.html?route=03']", "03 Cement & Mining Engineering"),
+                ("testing-instruments.html", "a[href*='contact.html?route=04']", "04 Testing & Measurement Equipment"),
+                ("insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html", ".insight-cta a[href*='contact.html']", "02 Steel Structures & Procurement"),
+            ]:
+                page.goto(f"{base_url}/{src_page}", wait_until="networkidle")
+                page.locator(link_sel).first.click()
+                page.wait_for_url("**/contact.html*", timeout=10000)
+                page.wait_for_load_state("networkidle")
+                assert page.locator("#cRoute").input_value() == expected_val, (
+                    f"CTA prefill failed from {src_page}: expected {expected_val}, got {page.locator('#cRoute').input_value()}"
+                )
+
+            # 4) Footer verified Bangkok address & COE/DBD verification links across EN/ZH/TH & generated pages
+            for fpage in ("index.html", "zh/index.html", "th/index.html", "cases/index.html", "updates/index.html", "insights/index.html"):
+                page.goto(f"{base_url}/{fpage}", wait_until="networkidle")
+                ft = page.locator("footer.site-footer").inner_text()
+                assert "1339" in ft and "10800" in ft, f"Missing Bangkok office address in footer on {fpage}"
+                assert "3201/68" in ft and "0105568029775" in ft, f"Missing COE/DBD IDs in footer on {fpage}"
+                assert page.locator('footer.site-footer a[href*="coe.or.th"]').count() >= 1, f"Missing coe.or.th link on {fpage}"
+                assert page.locator('footer.site-footer a[href*="datawarehouse2.dbd.go.th"]').count() >= 1, f"Missing DBD link on {fpage}"
+                assert page.locator('footer.site-footer a[href*="about.html#credentials"]').count() >= 1, f"Missing about#credentials link on {fpage}"
+
+            # 5) Check vercel.json redirects & 49-URL sitemap integrity
+            vercel_cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+            redir_map = {r["source"]: r["destination"] for r in vercel_cfg.get("redirects", []) if r.get("statusCode") == 301}
+            assert redir_map.get("/powder-equipment.html") == "/cement-mining-equipment.html"
+            assert redir_map.get("/zh/powder-equipment.html") == "/zh/cement-mining-equipment.html"
+            assert redir_map.get("/th/powder-equipment.html") == "/th/cement-mining-equipment.html"
+            assert redir_map.get("/equipment.html") == "/cement-mining-equipment.html"
+            sitemap_locs = re.findall(r"<loc>([^<]+)</loc>", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
+            assert len(sitemap_locs) == 49, f"Expected 49 sitemap URLs, got {len(sitemap_locs)}"
+            print("PASS: V1.2.1 SSR/no-JS, steel outline, 5-route prefill, footer credentials, redirects & sitemap checks passed.")
 
             check_credentials_locales(page, base_url)
             page.unroute("**/api/sr-bridge*")
             check_contact_email(page, base_url)
+
+            # 6) EN/ZH/TH GA4 consent-before-tracking verification (pre-consent drop, post-consent flush, revoke, reject)
+            with tempfile.TemporaryDirectory() as tmp_prod_dir:
+                tmp_dist = Path(tmp_prod_dir) / "dist"
+                shutil.copytree(DIST, tmp_dist)
+                inject_script = (
+                    "require('./scripts/inject-analytics.cjs')("
+                    + json.dumps(str(tmp_dist))
+                    + ", { VERCEL_ENV: 'production', NEXT_PUBLIC_GA_MEASUREMENT_ID: 'G-TEST123456', GA4_DEBUG_MODE: 'true' });"
+                )
+                subprocess.run(["node", "-e", inject_script], cwd=str(ROOT), check=True)
+
+                ga_handler = partial(QuietHandler, directory=str(tmp_dist))
+                ga_httpd = socketserver.TCPServer(("127.0.0.1", 0), ga_handler)
+                ga_port = ga_httpd.server_address[1]
+                threading.Thread(target=ga_httpd.serve_forever, daemon=True).start()
+                ga_base = f"http://127.0.0.1:{ga_port}"
+                try:
+                    for ga_route, allow_txt, off_txt, reject_txt in (
+                        ("index.html", "Allow analytics", "Analytics: on — turn off", "Reject analytics"),
+                        ("zh/index.html", "允许分析", "分析统计：已开启 — 点击关闭", "拒绝分析"),
+                        ("th/index.html", "อนุญาตการวิเคราะห์", "การวิเคราะห์: เปิด — คลิกเพื่อปิด", "ปฏิเสธการวิเคราะห์"),
+                    ):
+                        # Accept + revoke flow
+                        ga_ctx = browser.new_context(viewport={"width": 390, "height": 844})
+                        ga_page = ga_ctx.new_page()
+                        ga_reqs = []
+
+                        def handle_ga_route(route_obj):
+                            if "googletagmanager.com" in route_obj.request.url:
+                                ga_reqs.append(route_obj.request.url)
+                                route_obj.fulfill(
+                                    status=200,
+                                    content_type="application/javascript",
+                                    body="window.gtag=window.gtag||function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push(arguments);};",
+                                )
+                            else:
+                                route_obj.continue_()
+
+                        ga_page.route("**/*", handle_ga_route)
+                        ga_page.goto(f"{ga_base}/{ga_route}?utm_source=chatgpt", wait_until="networkidle")
+                        assert not ga_reqs, f"gtag requested before consent on {ga_route}"
+                        assert not ga_page.evaluate("Boolean(document.getElementById('ga4-library'))")
+                        ga_page.evaluate("window.ANTHAI_TRACK('pre_consent_probe', { step: 'before' })")
+                        assert ga_page.evaluate("(window.ANTHAI_PENDING_TRACK || []).length") == 0, (
+                            f"Pre-consent event queued on {ga_route}"
+                        )
+
+                        ga_page.get_by_role("button", name=allow_txt).click()
+                        ga_page.wait_for_function("() => window.ANTHAI_GA_READY === true")
+                        ga_page.evaluate(
+                            """() => {
+                                window.ANTHAI_GA_READY = false;
+                                window.ANTHAI_TRACK('post_consent_queued', { step: 'loading' });
+                                window.ANTHAI_GA_READY = true;
+                                window.ANTHAI_FLUSH_TRACK();
+                                window.ANTHAI_TRACK('post_consent_live', { step: 'after' });
+                            }"""
+                        )
+
+                        events_sent = ga_page.evaluate(
+                            """() => (window.dataLayer || [])
+                                .filter(item => item && item[0] === 'event')
+                                .map(item => item[1])"""
+                        )
+                        assert "ai_referral" not in events_sent and "pre_consent_probe" not in events_sent, (
+                            f"Pre-consent events replayed on {ga_route}: {events_sent}"
+                        )
+                        assert "post_consent_queued" in events_sent and "post_consent_live" in events_sent, (
+                            f"Post-consent events missing on {ga_route}: {events_sent}"
+                        )
+                        assert len(ga_reqs) == 1
+
+                        # Revoke -> reloads & suppresses gtag
+                        ga_page.get_by_role("button", name=off_txt).click()
+                        ga_page.wait_for_load_state("networkidle")
+                        assert not ga_page.evaluate("Boolean(document.getElementById('ga4-library'))")
+                        assert len(ga_reqs) == 1
+                        ga_ctx.close()
+
+                        # Fresh reject flow
+                        rej_ctx = browser.new_context(viewport={"width": 390, "height": 844})
+                        rej_page = rej_ctx.new_page()
+                        rej_reqs = []
+                        rej_page.route("**/*googletagmanager.com*", lambda r: (rej_reqs.append(r.request.url), r.abort()))
+                        rej_page.goto(f"{ga_base}/{ga_route}?utm_source=chatgpt", wait_until="networkidle")
+                        rej_page.get_by_role("button", name=reject_txt).click()
+                        rej_page.wait_for_timeout(150)
+                        rej_page.evaluate("window.ANTHAI_TRACK('post_reject_probe', { step: 'rejected' })")
+                        assert not rej_page.evaluate("Boolean(document.getElementById('ga4-library'))")
+                        assert not rej_reqs
+                        assert rej_page.evaluate("(window.ANTHAI_PENDING_TRACK || []).length") == 0
+                        rej_ctx.close()
+                    print("PASS: EN/ZH/TH GA4 consent gating verified (zero pre-consent replay, post-consent flush, revoke & reject).")
+                finally:
+                    ga_httpd.shutdown()
+
             assert not console_errors, f"Console errors detected: {console_errors}"
             browser.close()
             print(

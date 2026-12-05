@@ -292,7 +292,50 @@ UNIT_LABELS = {
 }
 
 
-def build_cards(articles, lang='en'):
+def load_updates_for_discover():
+    """Verified, published updates (shared loader/validation with build-updates.py)."""
+    import importlib.util
+    if not (ROOT / 'scripts' / 'build-updates.py').is_file() or not (ROOT / 'content' / 'updates.json').is_file():
+        return [], None  # isolated sample renders have no updates source
+    spec = importlib.util.spec_from_file_location('build_updates_mod', ROOT / 'scripts' / 'build-updates.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.load_verified_updates(), mod
+
+
+UPDATE_UI = {
+    'en': {'type': 'Verified update', 'read': 'Read update', 'orig': ''},
+    'zh': {'type': '已核验动态', 'read': '阅读动态', 'orig': '英文原稿'},
+    'th': {'type': 'อัปเดตที่ตรวจสอบแล้ว', 'read': 'อ่านรายละเอียด', 'orig': 'ต้นฉบับ EN'},
+}
+
+
+def build_update_card(item, mod, lang='en'):
+    ui = UPDATE_UI.get(lang, UPDATE_UI['en'])
+    title, summary, translated = mod._localized_item_copy(item, lang)
+    unit = mod.unit_from_route(item.get('cta_route', 'engineering'))
+    href = f'/updates/{item["slug"]}.html'
+    kicker = ui['type'] + (' · ' + UNIT_LABELS.get(lang, {}).get(unit, item['category']))
+    orig = f'<span class="d2-orig">{e(ui["orig"])}</span>' if (ui['orig'] and not translated) else ''
+    return (
+        f'<article class="insight-card" data-type="update" data-article-units="{e(unit, quote=True)}" data-update-id="{e(item["id"], quote=True)}" '
+        f'data-search="{e((title + " " + summary + " " + kicker + " " + item["category"]).lower(), quote=True)}">'
+        '<div class="insight-card__body">'
+        f'<span class="d2-type">{e(kicker)}</span>'
+        f'<h2 class="insight-card__title"><a href="{href}">{e(title)}</a></h2>'
+        f'<p class="insight-card__desc">{e(summary)}</p>'
+        '<div class="insight-card__meta">'
+        f'<span class="insight-card__author">{e(item["location"])}</span>'
+        '<span class="insight-card__sep" aria-hidden="true">·</span>'
+        f'<time datetime="{item["date"]}">{item["date"]}</time>'
+        f'{orig}'
+        '</div>'
+        f'<a class="insight-card__cta" href="{href}">{e(ui["read"])} <span aria-hidden="true">→</span></a>'
+        '</div></article>'
+    )
+
+
+def build_cards(articles, lang='en', updates=None, updates_mod=None):
     """D2 Discover list: finite rows (text + thumbnail). Keeps .insights-grid/.insight-card hooks used by filters and tests."""
     copy_suffix = '' if lang == 'en' else f'_{lang}'
     type_lbl = {'en': 'Technical insight', 'zh': '技术洞察', 'th': 'บทความเทคนิค'}.get(lang, 'Technical insight')
@@ -300,7 +343,12 @@ def build_cards(articles, lang='en'):
     labels = UNIT_LABELS.get(lang, {})
     cta = CTA_LABELS.get(lang, 'Read article')
     cards = []
-    for a in articles:
+    dated = [(a['date'], 0, a) for a in articles] + [(u['date'], 1, u) for u in (updates or [])]
+    dated.sort(key=lambda t: (t[0], -t[1]), reverse=True)
+    for _d, kind, a in dated:
+        if kind == 1:
+            cards.append(build_update_card(a, updates_mod, lang))
+            continue
         title = a.get('title' + copy_suffix, a['title'])
         description = a.get('description' + copy_suffix, a['description'])
         units = derive_units(a)
@@ -312,7 +360,7 @@ def build_cards(articles, lang='en'):
                  f'<img src="/{e(a["image"])}" alt="{e(a["image_alt"])}" width="{a["image_width"]}" height="{a["image_height"]}" loading="lazy" decoding="async"></a>'
                  if a.get('image') else '')
         cards.append(
-            f'<article class="insight-card" data-article-units="{e(units, quote=True)}" data-search="{e((title + " " + description + " " + kicker).lower(), quote=True)}">'
+            f'<article class="insight-card" data-type="insight" data-article-units="{e(units, quote=True)}" data-search="{e((title + " " + description + " " + kicker).lower(), quote=True)}">'
             '<div class="insight-card__body">'
             f'<span class="d2-type">{e(kicker)}</span>'
             f'<h2 class="insight-card__title"><a href="{href}">{e(title)}</a></h2>'
@@ -484,6 +532,7 @@ def generate():
             p_sub.parent.mkdir(parents=True, exist_ok=True)
             p_sub.write_text(_localize_insights_subdir(shell_page.read_text(encoding='utf-8'), l_sub, i18n), encoding='utf-8')
 
+    updates, updates_mod = load_updates_for_discover()
     if articles:
         for page, lang in [
             (dist/'insights.html', 'en'), (dist/'insights/index.html', 'en'),
@@ -493,7 +542,7 @@ def generate():
             if page.exists():
                 html = page.read_text(encoding='utf-8')
                 assert '<!-- insights:start -->' in html and '<!-- insights:end -->' in html, f'Missing insights markers in {page}'
-                cards_block = '<!-- insights:start -->\n        <div class="insights-grid">' + build_cards(articles, lang=lang) + '</div>\n        <!-- insights:end -->'
+                cards_block = '<!-- insights:start -->\n        <div class="insights-grid">' + build_cards(articles, lang=lang, updates=updates, updates_mod=updates_mod) + '</div>\n        <!-- insights:end -->'
                 page.write_text(re.sub(r'<!-- insights:start -->.*?<!-- insights:end -->', lambda _: cards_block, html, flags=re.S), encoding='utf-8')
 
         # Update Homepage Latest Insights blocks in dist/ (top 3 newest articles across EN/ZH/TH)
@@ -505,6 +554,13 @@ def generate():
                 if '<!-- latest-insights:start -->' in home_html:
                     latest_block = '<!-- latest-insights:start -->\n        ' + build_latest_home_cards(articles, lang=lang) + '\n        <!-- latest-insights:end -->'
                     home_path.write_text(re.sub(r'<!-- latest-insights:start -->.*?<!-- latest-insights:end -->', lambda _: latest_block, home_html, flags=re.S), encoding='utf-8')
+
+    # The .html Discover pages are legacy URLs (301 at the edge); point every canonical/hreflang/og:url at the directory URLs.
+    for legacy in (dist/'insights.html', dist/'zh/insights.html', dist/'th/insights.html'):
+        if legacy.is_file():
+            html = legacy.read_text(encoding='utf-8')
+            html = re.sub(re.escape(BASE) + r'((?:zh/|th/)?)insights\.html', lambda m: BASE + m.group(1) + 'insights/', html)
+            legacy.write_text(html, encoding='utf-8')
 
     if (dist/'insights/index.html').is_file():
         (root_insights/'index.html').write_text((dist/'insights/index.html').read_text(encoding='utf-8'), encoding='utf-8')

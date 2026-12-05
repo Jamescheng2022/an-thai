@@ -550,7 +550,12 @@ window.ANTHAI_I18N = {
     "d2TypeInsight": "Technical insight",
     "d2SearchPh": "Search articles",
     "d2DiscoverLead": "Technical articles on testing, steel, plant engineering, instruments and data centers.",
-    "d2NoResults": "No articles match your search."
+    "d2NoResults": "No articles match your search.",
+    "d2TypeAll": "All types",
+    "d2TypeInsights": "Insights",
+    "d2TypeUpdates": "Updates",
+    "d2TypeUpdate": "Verified update",
+    "d2TypeFilterAria": "Filter by content type"
   },
   "ZH": {
     "brandSub": "泰国工程支持 · 地基至结构",
@@ -1103,7 +1108,12 @@ window.ANTHAI_I18N = {
     "d2TypeInsight": "技术洞察",
     "d2SearchPh": "搜索文章",
     "d2DiscoverLead": "检测、钢结构、工厂工程、仪器和数据中心的技术文章。",
-    "d2NoResults": "没有符合搜索条件的文章。"
+    "d2NoResults": "没有符合搜索条件的文章。",
+    "d2TypeAll": "全部类型",
+    "d2TypeInsights": "技术洞察",
+    "d2TypeUpdates": "技术动态",
+    "d2TypeUpdate": "已核验动态",
+    "d2TypeFilterAria": "按内容类型筛选"
   },
   "TH": {
     "brandSub": "ประเทศไทย · ฐานรากสู่โครงสร้าง",
@@ -1656,6 +1666,11 @@ window.ANTHAI_I18N = {
     "d2TypeInsight": "บทความเทคนิค",
     "d2SearchPh": "ค้นหาบทความ",
     "d2DiscoverLead": "บทความเทคนิคด้านการทดสอบ โครงเหล็ก วิศวกรรมโรงงาน เครื่องมือ และดาต้าเซ็นเตอร์",
-    "d2NoResults": "ไม่พบบทความที่ตรงกับการค้นหา"
+    "d2NoResults": "ไม่พบบทความที่ตรงกับการค้นหา",
+    "d2TypeAll": "ทุกประเภท",
+    "d2TypeInsights": "บทความ",
+    "d2TypeUpdates": "ข่าวสาร",
+    "d2TypeUpdate": "อัปเดตที่ตรวจสอบแล้ว",
+    "d2TypeFilterAria": "กรองตามประเภทเนื้อหา"
   }
 };

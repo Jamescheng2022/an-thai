@@ -588,7 +588,7 @@ def run_tests():
             assert redir_map.get("/th/powder-equipment.html") == "/th/cement-mining-equipment.html"
             assert redir_map.get("/equipment.html") == "/cement-mining-equipment.html"
             sitemap_locs = re.findall(r"<loc>([^<]+)</loc>", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
-            assert len(sitemap_locs) == 52, f"Expected 52 sitemap URLs (49 + 3 services hub), got {len(sitemap_locs)}"
+            assert len(sitemap_locs) == 50, f"Expected 50 sitemap URLs (52 minus the two legacy zh/th Discover .html URLs), got {len(sitemap_locs)}"
             print("PASS: V1.2.1 SSR/no-JS, steel outline, 5-route prefill, footer credentials, redirects & sitemap checks passed.")
 
             check_credentials_locales(page, base_url)

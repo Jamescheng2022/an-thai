@@ -167,7 +167,11 @@ def render(lang):
     # The shell's nav marks Discover as current; this page is the Services section.
     out = re.sub(r'(<a href="/insights/index\.html"[^>]*?) aria-current="page"', r'\1', out)
     out = re.sub(r'(<a href="/(?:zh/|th/)?insights/index\.html"[^>]*?) aria-current="page"', r'\1', out)
-    out = re.sub(r'(<a href="[^"]*services/index\.html"(?![^>]*aria-current)[^>]*?)>', r'\1 aria-current="page">', out)
+    def _mark(m):
+        block = re.sub(r'(<a href="[^"]*services/index\.html"(?![^>]*aria-current)[^>]*?)>', r'\1 aria-current="page">', m.group(0))
+        return block
+    out = re.sub(r'<nav class="nav-desktop".*?</nav>', _mark, out, flags=re.S)
+    out = re.sub(r'<nav class="d2-tabs".*?</nav>', _mark, out, flags=re.S)
 
     alt_links = (
         f'<link rel="alternate" hreflang="en" href="{BASE}services/" />'

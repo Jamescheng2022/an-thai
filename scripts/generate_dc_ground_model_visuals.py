@@ -345,7 +345,7 @@ if __name__ == '__main__':
                 'Run instrumented SLT (D1143-26) or specialist O-cell (D8169-26: upward shaft above jack, combined shaft+toe below; needs cell placement + strain gauges to split lower shaft/toe).'
             ]),
             ('GATE 3: PERMIT CLEARANCE & PILING QA', '#b45309', [
-                'Obtain BMA/IEAT permit clearance before production rig mobilization & piling; acquire D4945-26 data for separately specified CAPWAP/signal-matching analysis plus contract CSL/PIT (D6760-16/D5882-16 withdrawn 2025).'
+                'Obtain BMA/IEAT pre-construction permit clearance before production rig mobilization & piling; acquire D4945-26 data for separately specified CAPWAP/signal-matching analysis plus contract CSL/PIT (D6760-16/D5882-16 withdrawn 2025).'
             ]),
             ('GATE 4: WORKING PROOF SLT & HANDOVER', '#475569', [
                 'Run post-piling working proof SLT (D1143-26) with paired load cells and compile as-built dossiers for final handover.'

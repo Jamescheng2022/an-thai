@@ -444,6 +444,15 @@ def run_tests():
             assert visible_cards >= 3 and hidden_cards >= 1 and (visible_cards + hidden_cards == total_cards), (
                 f"Expected Data Center filter to show >=3 cards and hide non-DC cards, got visible={visible_cards}, hidden={hidden_cards}, total={total_cards}"
             )
+            # Verify dual topic + type filters preserve aria-pressed independently (PR #48 P2 fix)
+            steel_btn = page.locator('#insightsFilters .filter-btn[data-filter="steel"]')
+            update_btn = page.locator('#insightsTypes .filter-btn[data-type-filter="update"]')
+            steel_btn.click()
+            update_btn.click()
+            assert steel_btn.get_attribute("aria-pressed") == "true", "Topic button aria-pressed must stay true after clicking content type"
+            assert update_btn.get_attribute("aria-pressed") == "true", "Content type aria-pressed must be true when selected"
+            assert page.locator('#insightsFilters .filter-btn[data-filter="all"]').get_attribute("aria-pressed") == "false"
+            assert page.locator(".insights-grid .insight-card:not([hidden])").count() == 1
 
             page.goto(f"{base_url}/contact.html?type=data-center&ref=data-center", wait_until="networkidle")
             assert page.locator("#cRoute").input_value() == "Data Center Infrastructure"
@@ -493,6 +502,30 @@ def run_tests():
                 assert mobile_menu.get_attribute("aria-expanded") == "true", f"Mobile menu failed on {nav_route}"
                 assert page.locator("#mobileServicesPanel").is_visible(), f"Mobile services panel failed on {nav_route}"
                 assert page.locator("#mobileServicesPanel a").count() == 5, f"Expected 5 mobile services on {nav_route}"
+            # Verify mobile FAB never overlaps footer links (e.g. DBD Portal) when scrolled to bottom
+            for foot_route in (
+                "services/",
+                "insights/",
+                "updates/",
+                "updates/thailand-data-center-engineering-steel-support-launched.html",
+                "insights/data-center-foundation-geotechnical-structural-steel-thailand-checklist.html",
+            ):
+                page.goto(f"{base_url}/{foot_route}", wait_until="networkidle")
+                page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
+                page.wait_for_timeout(120)
+                overlap = page.evaluate("""() => {
+                    const fab = document.querySelector('.d2-fab');
+                    if (!fab) return null;
+                    const f = fab.getBoundingClientRect();
+                    for (const a of document.querySelectorAll('footer a')) {
+                        const r = a.getBoundingClientRect();
+                        const ix = Math.min(f.right, r.right) - Math.max(f.left, r.left);
+                        const iy = Math.min(f.bottom, r.bottom) - Math.max(f.top, r.top);
+                        if (ix > 1 && iy > 1) return a.textContent.trim();
+                    }
+                    return null;
+                }""")
+                assert overlap is None, f"Mobile FAB overlapped footer link {overlap!r} at bottom of {foot_route}"
             print("PASS: D2 desktop nav and EN/ZH/TH menu navigation remain functional.")
 
             # V1.2.1 Regression Checks:

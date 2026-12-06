@@ -252,17 +252,19 @@
     }
   }
 
-  // Insights category filter (multi-tag via data-article-units / data-article-unit)
-  document.querySelectorAll('.filter-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var unit = btn.getAttribute('data-filter');
-      document.querySelectorAll('.filter-btn').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-      document.querySelectorAll('[data-article-units], [data-article-unit]').forEach(function (card) {
-        var tags = (card.getAttribute('data-article-units') || card.getAttribute('data-article-unit') || '').split(/\s+/).filter(Boolean);
-        card.hidden = !(unit === 'all' || tags.indexOf(unit) !== -1);
+  // Legacy single-group category filter fallback (scoped away from D2 Discover dual-filter groups)
+  if (!document.getElementById('insightsFilters')) {
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var unit = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn[data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        document.querySelectorAll('[data-article-units], [data-article-unit]').forEach(function (card) {
+          var tags = (card.getAttribute('data-article-units') || card.getAttribute('data-article-unit') || '').split(/\s+/).filter(Boolean);
+          card.hidden = !(unit === 'all' || tags.indexOf(unit) !== -1);
+        });
       });
     });
-  });
+  }
 
   // GA4 link hooks (avoid PII and duplicate tracking)
   document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {

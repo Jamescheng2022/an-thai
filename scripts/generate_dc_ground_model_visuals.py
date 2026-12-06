@@ -323,7 +323,7 @@ if __name__ == '__main__':
         ('GATE 2 — PRE-PRODUCTION TRIAL PILE & SHAFT/TOE VERIFICATION', '#1d4ed8',
          'Test sacrificial trial piles via instrumented SLT (D1143-26) or specialist O-cell (D8169-26: measures upward shaft above jack and combined shaft+toe below; needs cell placement + strain gauges to split lower shaft/toe).'),
         ('GATE 3 — PERMIT CLEARANCE, PRODUCTION PILING & SIGNAL/INTEGRITY QA', '#b45309',
-         'After BMA/IEAT pre-construction permit clearance, acquire D4945-26 dynamic data for separately specified CAPWAP/signal-matching analysis calibrated to trial SLT, plus contract CSL/PIT (D6760-16/D5882-16 withdrawn 2025).'),
+         'Obtain BMA/IEAT pre-construction permit clearance before production rig mobilization and piling; then acquire D4945-26 data for separately specified CAPWAP/signal-matching analysis plus contract CSL/PIT (D6760-16/D5882-16 withdrawn 2025).'),
         ('GATE 4 — POST-PILING WORKING PROOF SLT & AS-BUILT HANDOVER', '#475569',
          'Execute post-piling working-pile proof SLT (D1143-26) with paired load cells and shielded beams, compiling certified test records into as-built handover dossiers.')
     ]
@@ -344,8 +344,8 @@ if __name__ == '__main__':
             ('GATE 2: TRIAL PILE VERIFICATION', '#1d4ed8', [
                 'Run instrumented SLT (D1143-26) or specialist O-cell (D8169-26: upward shaft above jack, combined shaft+toe below; needs cell placement + strain gauges to split lower shaft/toe).'
             ]),
-            ('GATE 3: PERMIT CLEARANCE & PRODUCTION QA', '#b45309', [
-                'After BMA/IEAT permit clearance, acquire D4945-26 data for separately specified CAPWAP/signal-matching analysis, plus contract CSL/PIT (D6760-16/D5882-16 withdrawn 2025).'
+            ('GATE 3: PERMIT CLEARANCE & PILING QA', '#b45309', [
+                'Obtain BMA/IEAT permit clearance before production rig mobilization & piling; acquire D4945-26 data for separately specified CAPWAP/signal-matching analysis plus contract CSL/PIT (D6760-16/D5882-16 withdrawn 2025).'
             ]),
             ('GATE 4: WORKING PROOF SLT & HANDOVER', '#475569', [
                 'Run post-piling working proof SLT (D1143-26) with paired load cells and compile as-built dossiers for final handover.'

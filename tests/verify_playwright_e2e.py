@@ -66,6 +66,7 @@ PAGES = [
     "insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html",
     "insights/cement-mining-grinding-circuit-process-data-rfq-checklist.html",
     "insights/foundation-testing-daq-load-cell-sensor-selection-calibration-checklist.html",
+    "insights/data-center-bangkok-eec-soft-clay-ground-model-proof-load-sequencing.html",
 ]
 VIEWPORTS = [390, 768, 1024, 1440]
 CONTACT_PAGES = ["contact.html", "zh/contact.html", "th/contact.html"]
@@ -580,15 +581,25 @@ def run_tests():
                 assert page.locator('footer.site-footer a[href*="datawarehouse2.dbd.go.th"]').count() >= 1, f"Missing DBD link on {fpage}"
                 assert page.locator('footer.site-footer a[href*="about.html#credentials"]').count() >= 1, f"Missing about#credentials link on {fpage}"
 
-            # 5) Check vercel.json redirects & 49-URL sitemap integrity
+            # 5) Check vercel.json redirects & dynamic sitemap integrity
             vercel_cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
             redir_map = {r["source"]: r["destination"] for r in vercel_cfg.get("redirects", []) if r.get("statusCode") == 301}
             assert redir_map.get("/powder-equipment.html") == "/cement-mining-equipment.html"
             assert redir_map.get("/zh/powder-equipment.html") == "/zh/cement-mining-equipment.html"
             assert redir_map.get("/th/powder-equipment.html") == "/th/cement-mining-equipment.html"
             assert redir_map.get("/equipment.html") == "/cement-mining-equipment.html"
+            insight_stems = [p.stem for p in sorted((ROOT / "content/insights").glob("*.json"))]
+            updates_data = json.loads((ROOT / "content/updates.json").read_text(encoding="utf-8"))
+            pub_update_slugs = [u["slug"] for u in updates_data.get("items", []) if u.get("status") == "published" and u.get("verified") is True]
+            expected_sitemap_count = 35 + len(insight_stems) + len(pub_update_slugs)
             sitemap_locs = re.findall(r"<loc>([^<]+)</loc>", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
-            assert len(sitemap_locs) == 49, f"Expected 49 sitemap URLs, got {len(sitemap_locs)}"
+            assert len(sitemap_locs) == len(set(sitemap_locs)), "Duplicate URLs detected in dist/sitemap.xml"
+            assert len(sitemap_locs) == expected_sitemap_count, f"Expected {expected_sitemap_count} sitemap URLs, got {len(sitemap_locs)}"
+            sitemap_set = set(sitemap_locs)
+            for slug in insight_stems:
+                assert f"https://an-thai.com/insights/{slug}.html" in sitemap_set, f"Missing insight in sitemap: {slug}"
+            for slug in pub_update_slugs:
+                assert f"https://an-thai.com/updates/{slug}.html" in sitemap_set, f"Missing update in sitemap: {slug}"
             print("PASS: V1.2.1 SSR/no-JS, steel outline, 5-route prefill, footer credentials, redirects & sitemap checks passed.")
 
             check_credentials_locales(page, base_url)

@@ -70,6 +70,9 @@ require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/
 // Run static verified Updates compiler (dist/updates/ + homepage #latestUpdates)
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/build-updates.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
 
+// D2 Services hub (dist/services/, /zh/services/, /th/services/)
+require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/build-services-hub.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
+
 // Reconcile full dist/sitemap.xml, dist/llms.txt, and client CTA slug allowlist cleanly
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/finalize-seo.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
 
@@ -479,17 +482,6 @@ function verifyPublicParity(dir) {
 
     if (!legacyOrRedirectPages.has(rel) && !rel.endsWith('404.html')) {
       const expectedHrefs = expectedServiceSlugs.map((slug) => langPrefix + slug);
-      const deskIdx = tokens.findIndex((t) => t.type === 'tag' && t.attrs.id === 'desktopServicesMenu');
-      if (deskIdx === -1) throw new Error(`Missing #desktopServicesMenu on ${rel}`);
-      const deskEnd = findMatchingEndIndex(tokens, deskIdx);
-      const deskHrefs = tokens
-        .slice(deskIdx, deskEnd + 1)
-        .filter((t) => t.type === 'tag' && t.tagName === 'a' && t.attrs.role === 'menuitem')
-        .map((t) => resolveLocalServiceHref(t.attrs.href, rel));
-      if (JSON.stringify(deskHrefs) !== JSON.stringify(expectedHrefs)) {
-        throw new Error(`Desktop services menu destinations mismatch on ${rel}: ${JSON.stringify(deskHrefs)}`);
-      }
-
       const mobIdx = tokens.findIndex((t) => t.type === 'tag' && t.attrs.id === 'mobileServicesPanel');
       if (mobIdx === -1) throw new Error(`Missing #mobileServicesPanel on ${rel}`);
       const mobEnd = findMatchingEndIndex(tokens, mobIdx);

@@ -165,7 +165,7 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
     lang_label = {'en': 'Language', 'zh': '语言', 'th': 'ภาษา'}[lang]
     schemas_json = json.dumps(schemas, ensure_ascii=False).replace('<', '\\u003c')
 
-    return f'''<!DOCTYPE html>
+    html = f'''<!DOCTYPE html>
 <html lang="{lang_code}">
 <head>
   <meta charset="UTF-8" />
@@ -274,7 +274,7 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
             <strong style="font-size:13px;">AN-THAI ENGINEERING COMPANY LIMITED</strong>
           </span>
           <div class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;">
-            <a href="{prefix}/insights/index.html" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
+            <a href="{prefix}/insights/index.html" data-i18n="d2NavDiscover">{tr("d2NavDiscover", "Discover")}</a>
             <a href="tel:+66902921749">+66 90 292 1749</a>
             <a href="mailto:info@an-thai.com">info@an-thai.com</a>
             <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -373,6 +373,31 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
   <script src="/assets/js/site.js"></script>
 </body>
 </html>'''
+    return _d2_shell(html, lang, lang_btns, lang_label)
+
+
+def _d2_shell(html, lang, lang_btns, lang_label):
+    """Swap the legacy header for the D2 header/tabs/resident-contact markup taken from the localized insights shell."""
+    dist = ROOT / 'dist'
+    src = dist / ('insights.html' if lang == 'en' else f'{lang}/insights.html')
+    if not src.is_file():
+        return html
+    shell = src.read_text(encoding='utf-8')
+    header = re.search(r'<header class="site-header">.*?</header>', shell, re.S)
+    fab = re.search(r'<a class="d2-fab".*?</a>', shell, re.S)
+    tabs = re.search(r'<nav class="d2-tabs".*?</nav>', shell, re.S)
+    if not (header and fab and tabs):
+        return html
+    header_html = re.sub(r' aria-current="page"', '', header.group(0))
+    header_html = re.sub(r'<nav class="lang-switch"[^>]*>.*?</nav>', lambda _: f'<nav class="lang-switch" aria-label="{lang_label}">{lang_btns}</nav>', header_html, flags=re.S)
+    html = re.sub(r'<header class="site-header">.*?</header>', lambda _: header_html, html, count=1, flags=re.S)
+    nl = chr(10) + '  '
+    html = re.sub(r"\s*<script>\(function\(\)\{try\{var d=document;d\.documentElement\.setAttribute\('data-theme','blueprint'\).*?</script>", '', html, count=1, flags=re.S)
+    css_old = '<link rel="stylesheet" href="/assets/css/portfolio-v1.css" />'
+    html = html.replace(css_old, css_old + nl + '<link rel="stylesheet" href="/assets/css/d2.css" />', 1)
+    html = html.replace('<div class="bottom-bar"', fab.group(0) + nl + tabs.group(0) + nl + '<div class="bottom-bar"', 1)
+    return html
+
 
 
 def build_capabilities_body(lang):

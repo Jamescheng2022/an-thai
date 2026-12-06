@@ -323,8 +323,7 @@ def main():
                 page.goto(f"{base}/testing.html", wait_until="networkidle")
                 page.locator("#mobileMenuBtn").click()
                 assert page.locator("#mobileNav.is-open").is_visible()
-                page.locator("#mobileServicesBtn").click()
-                assert page.locator("#mobileServicesPanel").is_visible()
+                assert page.locator("#mobileServicesPanel").is_visible()  # D2: service links are listed directly in the menu
                 assert_no_overflow(page, f"{vw}px mobile menu open")
 
                 if vw == 390:
@@ -464,7 +463,7 @@ def main():
             )
             page.locator('[data-brochure-download="anthai-testing-engineering-cn-en"]').click()
             page.locator('.site-footer a[href*="wa.me"]').click()
-            page.locator('.header-contact').click()
+            page.locator('.d2-fab').click()
             page.locator('.site-footer a[href^="mailto:"]').click()
             counts = {}
             for ev in page.evaluate("() => window.__gaEvents"):

@@ -203,6 +203,8 @@ class Localizer(HTMLParser):
                     attrs_dict[key] = f'{p_prefix}insights.html{query_part}{hash_part}'
                 elif base_page in ['updates/index.html', 'updates', 'updates/']:
                     attrs_dict[key] = f'{p_prefix}updates/index.html{query_part}{hash_part}'
+                elif base_page in ['services/index.html', 'services', 'services/']:
+                    attrs_dict[key] = f'{p_prefix}services/index.html{query_part}{hash_part}'
                 elif base_page in ['cases/index.html', 'cases', 'cases/']:
                     attrs_dict[key] = f'{p_prefix}cases/index.html{query_part}{hash_part}'
                 elif base_page.endswith('.html'):

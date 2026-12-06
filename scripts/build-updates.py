@@ -14,6 +14,39 @@ e = escape
 
 CTA_ROUTES = {'engineering', 'steel', 'powder', 'instruments', 'data-center'}
 
+UNIT_LABELS = {
+    'en': {'testing': 'Testing & Engineering', 'steel': 'Steel Structures', 'powder': 'Cement & Mining', 'instruments': 'Instruments', 'data-center': 'Data Centers'},
+    'zh': {'testing': '工程检测', 'steel': '钢结构', 'powder': '水泥矿山', 'instruments': '检测仪器', 'data-center': '数据中心'},
+    'th': {'testing': 'ทดสอบวิศวกรรม', 'steel': 'โครงสร้างเหล็ก', 'powder': 'ปูนซีเมนต์และเหมือง', 'instruments': 'เครื่องมือทดสอบ', 'data-center': 'ดาต้าเซ็นเตอร์'},
+}
+
+ORIG_BADGE = {
+    'en': '',
+    'zh': '英文原稿',
+    'th': 'ต้นฉบับ EN',
+}
+
+LOCATION_LABELS = {
+    'zh': {'Bangkok & EEC': '曼谷及 EEC'},
+    'th': {'Bangkok & EEC': 'กรุงเทพฯ และ EEC'},
+}
+
+
+def localize_location(raw_location, lang):
+    if lang == 'en':
+        return raw_location, True
+    mapped = LOCATION_LABELS.get(lang, {}).get(raw_location)
+    if mapped:
+        return mapped, True
+    return raw_location, False
+
+
+def orig_badge_html(lang, is_fully_localized):
+    lbl = ORIG_BADGE.get(lang, '')
+    if not lbl or is_fully_localized:
+        return ''
+    return f'<span class="d2-orig">{e(lbl)}</span>'
+
 
 def valid_https_reference(raw):
     if not isinstance(raw, str) or not raw.startswith('https://'):
@@ -195,11 +228,12 @@ def render_update_detail(item, all_items, shell_en):
     ) if related else '<p><a class="arrow-link" href="/updates/index.html">Browse all Updates <span>→</span></a></p>'
 
     tpl = (ROOT / 'templates' / 'update.html').read_text(encoding='utf-8')
+    cat_display = 'Instruments' if item['category'] == 'Testing Equipment' else item['category']
     values = {
         'home_label': 'Home',
         'updates_index_href': '/updates/index.html',
         'updates_label': 'Updates',
-        'eyebrow': e(f'AN-THAI Verified Update · {item["category"]}'),
+        'eyebrow': e(f'AN-THAI Verified Update · {cat_display}'),
         'title': e(item['title']),
         'location': e(item['location']),
         'date': e(item['date']),
@@ -279,7 +313,7 @@ def render_update_detail(item, all_items, shell_en):
 
 def _localized_item_copy(item, lang):
     if lang == 'en':
-        return item['title'], item['summary'], False
+        return item['title'], item['summary'], True
     tr = (item.get('translations') or {}).get(lang)
     if isinstance(tr, dict) and tr.get('reviewed') is True:
         return tr['title'], tr['summary'], True
@@ -296,7 +330,6 @@ def render_updates_index(items, lang, shell):
             'h1': 'Verified Technical & Operations Updates',
             'lead': 'Published releases verified against AN-THAI technical documentation, engineering brochures, and licensed Thailand workflows.',
             'read': 'Read update →',
-            'orig_badge': '',
         },
         'zh': {
             'title': '技术与运营动态 | 安泰工程 AN-THAI Engineering',
@@ -304,7 +337,6 @@ def render_updates_index(items, lang, shell):
             'h1': '已核验技术与运营动态',
             'lead': '汇总经核验的安泰工程能力发布、多语种技术手册更新、泰国合规流程及工程参考资料。',
             'read': '阅读详情 →',
-            'orig_badge': ' (英文原稿)',
         },
         'th': {
             'title': 'อัปเดตทางเทคนิคและการดำเนินงาน | AN-THAI Engineering',
@@ -312,38 +344,38 @@ def render_updates_index(items, lang, shell):
             'h1': 'อัปเดตทางเทคนิคและการดำเนินงานที่ตรวจสอบแล้ว',
             'lead': 'รวมประกาศความพร้อมทางวิศวกรรม คู่มือเทคนิค และรายการตรวจสอบสำหรับโครงการในประเทศไทยที่ผ่านการตรวจสอบแล้ว',
             'read': 'อ่านรายละเอียด →',
-            'orig_badge': ' (EN)',
         },
     }[lang]
 
     cards = []
     for item in items:
-        title, summary, is_translated = _localized_item_copy(item, lang)
-        read_lbl = ui['read'] if (is_translated or lang == 'en') else (ui['read'].replace(' →', '') + ui['orig_badge'] + ' →')
+        title, summary, _ = _localized_item_copy(item, lang)
+        unit = item.get('unit') or unit_from_route(item.get('cta_route', 'engineering'))
+        unit_label = UNIT_LABELS.get(lang, UNIT_LABELS['en']).get(unit, item['category'])
+        loc_label, _ = localize_location(item['location'], lang)
+        orig = orig_badge_html(lang, False)
         cards.append(
             '<article class="insight-card" data-update-id="' + e(item['id'], quote=True) + '">'
             '<div class="insight-card__body">'
             '<div class="insight-card__meta">'
             f'<time datetime="{item["date"]}">{item["date"]}</time>'
             '<span class="insight-card__sep" aria-hidden="true">·</span>'
-            f'<span>{e(item["location"])}</span>'
+            f'<span>{e(loc_label)}</span>'
             '<span class="insight-card__sep" aria-hidden="true">·</span>'
-            f'<span>{e(item["category"])}</span>'
+            f'<span>{e(unit_label)}</span>'
+            f'{orig}'
             '</div>'
             f'<h2 class="insight-card__title"><a href="/updates/{e(item["slug"], quote=True)}.html">{e(title)}</a></h2>'
             f'<p class="insight-card__desc">{e(summary)}</p>'
-            f'<a class="insight-card__cta" href="/updates/{e(item["slug"], quote=True)}.html">{e(read_lbl)}</a>'
+            f'<a class="insight-card__cta" href="/updates/{e(item["slug"], quote=True)}.html">{e(ui["read"])}</a>'
             '</div></article>'
         )
 
     main_html = (
         '<main id="main-content">'
-        '<section class="page-hero"><div class="container">'
-        '<div class="eyebrow">AN-THAI Operations Log</div>'
-        f'<h1 class="h1">{e(ui["h1"])}</h1>'
-        f'<p class="lead">{e(ui["lead"])}</p>'
-        '</div></section>'
-        '<section class="section"><div class="container">'
+        '<section class="d2-discover"><div class="container">'
+        f'<h1>{e(ui["h1"])}</h1>'
+        f'<p class="d2-discover-lead">{e(ui["lead"])}</p>'
         '<div class="insights-grid">' + ''.join(cards) + '</div>'
         '</div></section>'
         '</main>'
@@ -407,21 +439,22 @@ def render_updates_index(items, lang, shell):
 
 def build_home_updates_cards(items, lang='en'):
     cta_map = {'en': 'Read update →', 'zh': '阅读动态 →', 'th': 'อ่านรายละเอียด →'}
-    cards = []
+    rows = []
     for item in items[:3]:
-        title, summary, is_translated = _localized_item_copy(item, lang)
-        cta_lbl = cta_map[lang] if (is_translated or lang == 'en') else (cta_map[lang] + ' (EN)')
-        cards.append(
-            f'<article class="insight-card" data-update-id="{e(item["id"], quote=True)}">'
-            '<div>'
-            f'<div class="insight-meta"><span>{e(item["category"])}</span><span>{e(item["date"])}</span></div>'
-            f'<h3 class="h3" style="margin-top:6px;">{e(title)}</h3>'
-            f'<p class="muted" style="margin-top:6px;font-size:12px;">{e(summary)}</p>'
-            '</div>'
-            f'<a href="/updates/{e(item["slug"], quote=True)}.html" class="unit-link">{e(cta_lbl)}</a>'
-            '</article>'
+        title, summary, _ = _localized_item_copy(item, lang)
+        unit = item.get('unit') or unit_from_route(item.get('cta_route', 'engineering'))
+        unit_label = UNIT_LABELS.get(lang, UNIT_LABELS['en']).get(unit, item['category'])
+        orig = orig_badge_html(lang, False)
+        href = f'/updates/{e(item["slug"], quote=True)}.html'
+        rows.append(
+            f'<article class="d2-row" data-update-id="{e(item["id"], quote=True)}"><div>'
+            f'<span class="d2-type">{e(unit_label)}</span>'
+            f'<h3><a href="{href}">{e(title)}</a></h3>'
+            f'<p>{e(summary)}</p>'
+            f'<span class="d2-meta"><time datetime="{e(item["date"], quote=True)}">{e(item["date"])}</time>{orig}<span aria-hidden="true">·</span><a href="{href}">{e(cta_map[lang])}</a></span>'
+            '</div></article>'
         )
-    return '<div class="grid-3">' + ''.join(cards) + '</div>'
+    return '<div class="d2-list d2-list--cols">' + ''.join(rows) + '</div>'
 
 
 def generate():

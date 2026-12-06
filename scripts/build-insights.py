@@ -93,6 +93,10 @@ def load_articles(directory):
         for key in ['title', 'description', 'author', 'image_alt']:
             assert isinstance(a[key], str) and a[key].strip(), (source, key)
         assert len(a['description']) <= 160, (source, 'description exceeds 160 characters')
+        for desc_key in ('description_zh', 'description_th'):
+            if desc_key in a:
+                assert isinstance(a[desc_key], str) and a[desc_key].strip(), (source, desc_key)
+                assert len(a[desc_key]) <= 160, (source, f'{desc_key} exceeds 160 characters')
         date.fromisoformat(a['date'])
         assert isinstance(a.get('image'), str) and a['image'].strip(), (source, 'image')
         canonical_cover = normalize_image_path(a['image'])

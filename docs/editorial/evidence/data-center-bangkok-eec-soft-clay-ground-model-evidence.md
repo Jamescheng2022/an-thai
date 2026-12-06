@@ -18,19 +18,19 @@
 - `ASTM D5778-20` (`https://store.astm.org/d5778-20.html`): HTTP 200, **Active Standard** (*Standard Test Method for Electronic Friction Cone and Piezocone Penetration Testing of Soils*).
 - `ASTM D2435/D2435M-25` (`https://store.astm.org/d2435_d2435m-25.html`): HTTP 200, **Active Standard** (*Standard Test Methods for One-Dimensional Consolidation Properties of Soils Using Incremental Loading*).
 - `ASTM D1143/D1143M-26` (`https://store.astm.org/d1143_d1143m-26.html`): HTTP 200, **Active Standard** (*Standard Test Methods for Deep Foundation Elements Under Static Axial Compressive Load*).
-- `ASTM D8169/D8169M-26` (`https://store.astm.org/d8169_d8169m-26.html`): HTTP 200, **Active Standard** (*Standard Test Methods for Deep Foundation Elements Under Bi-Directional Static Axial Compressive Load*; explicitly framed as editorial methodology option typically furnished by specialist bi-directional testing contractors).
-- `ASTM D4945-26` (`https://store.astm.org/d4945-26.html`): HTTP 200, **Active Standard** (*Standard Test Method for High-Strain Dynamic Testing of Deep Foundations*).
+- `ASTM D8169/D8169M-26` (`https://store.astm.org/d8169_d8169m-26.html`): HTTP 200, **Active Standard** (*Standard Test Methods for Deep Foundation Elements Under Bi-Directional Static Axial Compressive Load*; explicitly framed as editorial methodology option typically furnished by specialist bi-directional testing contractors, noting jack placement and strain-gauge requirements to isolate lower-shaft vs. toe resistance).
+- `ASTM D4945-26` (`https://store.astm.org/d4945-26.html`): HTTP 200, **Active Standard** (*Standard Test Method for High-Strain Dynamic Testing of Deep Foundations*; covers field force/velocity measurements only and excludes capacity analysis from its scope, with CAPWAP signal matching framed as separately specified engineering analysis calibrated against trial SLT to reduce non-conservative estimates).
 - `ASTM D4633-16` (`https://store.astm.org/d4633-16.html`): HTTP 200, **Withdrawn 2025; no direct replacement** — explicitly disclosed in prose and link label; referenced alongside active `ISO 22476-3:2005/Amd 1:2011` for SPT hammer energy calibration.
 - `ASTM D6760-16` (`https://store.astm.org/d6760-16.html`): HTTP 200, **Withdrawn 2025; no replacement** — explicitly qualified as contract-referenced historical practice.
 - `ASTM D5882-16` (`https://store.astm.org/d5882-16.html`): HTTP 200, **Withdrawn 2025; no replacement** — explicitly qualified as contract-referenced historical practice.
-- `ISO 22476-1:2022` and `ISO 22476-3:2005/Amd 1:2011`: verified current editions via standards search (`iso.org` returned HTTP 403 to automated scraper, so cited accurately in prose without unverified scraper links).
+- `ISO 22476-1:2022` (`https://www.iso.org/standard/75661.html`) and `ISO 22476-3:2005` + `Amd 1:2011` (`https://www.iso.org/standard/36247.html`): confirmed current via ISO catalog review during independent verification (`iso.org` returned HTTP 403 to automated headless fetch, so kept in prose rather than automated `links` scraper list).
 
 ## 3. Visual Assets & Provenance (100% Programmatic, Desktop + Dedicated 400px Mobile Redraws)
 Generated via `scripts/generate_dc_ground_model_visuals.py` and visually inspected pixel-by-pixel for unobstructed labels, contrast, and mobile legibility:
 1. Cover: `assets/images/insights/dc-soft-clay-ground-model-cover.webp` (`1200x670`)
 2. Inline 1: `assets/images/insights/dc-soft-clay-differential-settlement-zones.webp` (`1100x680`) + mobile redraw `dc-soft-clay-differential-settlement-zones-mobile.webp` (`400x558`)
-3. Inline 2: `assets/images/insights/dc-spt-vs-cptu-stratigraphic-resolution.webp` (`1100x680`) + mobile redraw `dc-spt-vs-cptu-stratigraphic-resolution-mobile.webp` (`400x555`)
-4. Inline 3: `assets/images/insights/dc-prepiling-to-proof-load-sequence.webp` (`1100x680`) + mobile redraw `dc-prepiling-to-proof-load-sequence-mobile.webp` (`400x575`)
+3. Inline 2: `assets/images/insights/dc-spt-vs-cptu-stratigraphic-resolution.webp` (`1100x680`) + mobile redraw `dc-spt-vs-cptu-stratigraphic-resolution-mobile.webp` (`400x572`)
+4. Inline 3: `assets/images/insights/dc-prepiling-to-proof-load-sequence.webp` (`1100x680`) + mobile redraw `dc-prepiling-to-proof-load-sequence-mobile.webp` (`400x591`)
 5. Inline 4: `assets/images/insights/dc-ground-model-permit-handover-checklist.webp` (`1100x680`) + mobile redraw `dc-ground-model-permit-handover-checklist-mobile.webp` (`400x541`)
 
 ## 4. Claim & Capability Boundaries

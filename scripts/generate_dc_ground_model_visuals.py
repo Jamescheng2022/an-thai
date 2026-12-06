@@ -114,7 +114,7 @@ def gen_zones_cross_section(out_name, W, H):
     draw.text((lbl_x, gy + 10), 'FILL SURCHARGE & WEATHERED CLAY CRUST (Consolidation Driver)', font=get_font(11, bold=True), fill='#334155')
     draw.text((lbl_x, 290), 'SOFT MARINE CLAY HORIZON (Compressible · Downdrag / Negative Skin Friction Zone)', font=get_font(12, bold=True), fill='#1e293b')
     draw.text((lbl_x, 355), 'INTERMEDIATE STIFF CLAY / THIN SAND LENS (Premature Refusal Trap)', font=get_font(11, bold=True), fill='#92400e')
-    draw.text((lbl_x, 398), 'DENSE SAND BEARING STRATUM (Target Socket Verified by CPTu + Trial SLT)', font=get_font(12, bold=True), fill='#1e3a8a')
+    draw.text((lbl_x, 398), 'DENSE SAND BEARING STRATUM (Target Tip Zone Verified by CPTu + Trial SLT)', font=get_font(12, bold=True), fill='#1e3a8a')
 
     # Superstructure zones
     draw.rounded_rectangle([66, 130, 396, gy - 4], radius=6, fill='#dbeafe', outline='#1d4ed8', width=2)
@@ -241,10 +241,10 @@ if __name__ == '__main__':
             ]),
             ('03 · TRIAL PILE & PROOF SEQUENCING', '#1d4ed8', [
                 'Sequence pre-production SLT (ASTM D1143-26) / O-cell (D8169-26) before mass piling.',
-                'Calibrate PDA/CAPWAP (ASTM D4945-26) and contract-specified integrity checks.'
+                'Calibrate wave-equation analysis against trial SLT; pair with D4945-26 & contract checks.'
             ]),
             ('04 · THAI PERMIT & QA HANDOVER', '#475569', [
-                'Freeze verified soil & pile cut-off basis prior to COE 3201/68 / Or.1 submissions.',
+                'Freeze verified soil & pile basis prior to Thai BMA/IEAT permit applications.',
                 'Separate editorial methodology research from AN-THAI commercial service scope.'
             ])
         ]
@@ -258,7 +258,7 @@ if __name__ == '__main__':
         'How mixed foundation stiffness & fill surcharge drive distortion',
         [
             ('1. SERVER HALL & UPS BLOCKS', '#1d4ed8', [
-                'Heavy mat and pile-cap loads socketed into dense sand; strict rack/busway angular distortion limits.'
+                'Heavy mat and pile-cap loads founded in dense sand; strict rack/busway angular distortion limits.'
             ]),
             ('2. UTILITY CORRIDOR & APRON', '#b45309', [
                 'Chilled-water headers and HV duct banks crossing from pile-supported frames to settling yard slabs suffer shear.'
@@ -290,7 +290,7 @@ if __name__ == '__main__':
             'CONTINUOUS CPTu PIEZOCONE PROFILING', '#1d4ed8',
             'ASTM D5778-20 · ISO 22476-1:2022',
             [
-                ('20 mm Continuous Stratigraphy', 'Records qt, fs, and u2 pore pressure continuously to pinpoint clay-crust transitions and sand pinch-outs.'),
+                ('Close-Interval Logging & Resolution', 'Logs qt, fs, and u2 pore pressure closely (e.g. ~10-20 mm setup); thin sand seams still smear (~0.1-0.2 m) and need interpretation.'),
                 ('Pore-Pressure Dissipation', 'Pause dissipation tests quantify consolidation drainage behavior and non-hydrostatic aquifer gradients.'),
                 ('No Direct Sample Recovery', 'Requires calibration against adjacent boreholes and lab consolidation tests for final classification.')
             ]
@@ -307,7 +307,7 @@ if __name__ == '__main__':
                 'Limitation: 1.5 m discrete spacing misses thin seams; verify hammer energy (note D4633-16 withdrawn 2025; use ISO 22476-3 calibration).'
             ]),
             ('CONTINUOUS CPTu (ASTM D5778-20)', '#1d4ed8', [
-                'Continuous qt, fs, and u2 pore-pressure logs detect sand lens pinch-outs and sub-hydrostatic clay drainage.',
+                'Closely spaced qt, fs, and u2 logs (~10-20 mm setup) help spot sand seams; thin layers (~0.1-0.2 m) smear and need interpretation.',
                 'Limitation: no physical soil sample recovered; correlate with adjacent boreholes.'
             ]),
             ('COMBINED GROUND MODEL GATE', '#b45309', [
@@ -321,11 +321,11 @@ if __name__ == '__main__':
         ('GATE 1 — GROUND MODEL FREEZE (SPT + CPTu + LAB CONSOLIDATION)', '#0f766e',
          'Reconcile borehole SPT (ASTM D1586-18e01), continuous CPTu (ASTM D5778-20), piezometer heads, and ASTM D2435-25 consolidation logs across all data hall and yard blocks.'),
         ('GATE 2 — PRE-PRODUCTION TRIAL PILE & SHAFT/TOE VERIFICATION', '#1d4ed8',
-         'Test sacrificial trial piles via Static Load Testing (ASTM D1143/D1143M-26) with strain gauges or Bi-Directional O-cell methods (ASTM D8169/D8169M-26, specialist test scope) before mass piling.'),
-        ('GATE 3 — PRODUCTION PILING, PDA CALIBRATION & CONTRACT INTEGRITY SCREENING', '#b45309',
-         'Use trial-calibrated PDA/CAPWAP (ASTM D4945-26) for dynamic lot control alongside contract-specified integrity screening (historical ASTM D6760-16 CSL / D5882-16 PIT, withdrawn 2025).'),
-        ('GATE 4 — WORKING PROOF SLT & THAI PERMIT / AS-BUILT HANDOVER', '#475569',
-         'Execute working-pile proof SLT (ASTM D1143-26) with paired load cells and shielded reference beams, consolidating certified test dossiers for COE 3201/68 / Or.1 review.')
+         'Test sacrificial trial piles via instrumented SLT (D1143-26) or O-cell (D8169-26, specialist scope; isolating lower-shaft vs. toe requires suitable cell placement and strain gauges).'),
+        ('GATE 3 — PRODUCTION PILING, SIGNAL ANALYSIS & INTEGRITY SCREENING', '#b45309',
+         'Acquire high-strain dynamic field data (ASTM D4945-26) for separately specified CAPWAP signal-matching analysis calibrated to trial SLT, plus contract CSL/PIT (D6760-16/D5882-16 withdrawn 2025).'),
+        ('GATE 4 — WORKING PROOF SLT, PERMIT ALIGNMENT & AS-BUILT HANDOVER', '#475569',
+         'Execute working-pile proof SLT (ASTM D1143-26) with paired load cells and shielded reference beams, compiling as-built test dossiers for Thai BMA/IEAT permit & handover review.')
     ]
     gen_stacked_rows(
         'dc-prepiling-to-proof-load-sequence.webp', 1100, 680,
@@ -342,13 +342,13 @@ if __name__ == '__main__':
                 'Co-locate SPT (D1586-18e01), CPTu (D5778-20), piezometers, and lab consolidation (D2435-25).'
             ]),
             ('GATE 2: TRIAL PILE VERIFICATION', '#1d4ed8', [
-                'Verify shaft vs. toe resistance via instrumented SLT (D1143-26) or O-cell (D8169-26, specialist scope) before mass piling.'
+                'Use instrumented SLT (D1143-26) or specialist O-cell (D8169-26; requires proper jack placement/strain gauges to isolate toe vs. lower shaft).'
             ]),
-            ('GATE 3: PRODUCTION PDA & INTEGRITY', '#b45309', [
-                'Apply site-calibrated PDA/CAPWAP (D4945-26) and contract-referenced CSL/PIT (D6760-16 / D5882-16 withdrawn 2025).'
+            ('GATE 3: DYNAMIC & INTEGRITY QA', '#b45309', [
+                'Run D4945-26 dynamic measurements with site-calibrated CAPWAP analysis, plus contract CSL/PIT (D6760-16/D5882-16 withdrawn 2025).'
             ]),
-            ('GATE 4: WORKING PROOF SLT & PERMIT', '#475569', [
-                'Complete working proof SLT with paired load cells and align as-built dossiers for Thai PE / Or.1 review.'
+            ('GATE 4: WORKING PROOF SLT & HANDOVER', '#475569', [
+                'Complete working proof SLT with paired load cells and compile as-built dossiers for BMA/IEAT permit & handover review.'
             ])
         ]
     )
@@ -365,14 +365,14 @@ if __name__ == '__main__':
             ]),
             ('2. TRIAL & PROOF TEST MATRIX', '#1d4ed8', [
                 'Trial pile test plan separating shaft friction from dense-sand end bearing.',
-                'Working proof SLT acceptance criteria & PDA/CAPWAP correlation rules.'
+                'Working proof SLT criteria + separately specified CAPWAP rules (D4945-26 data).'
             ]),
             ('3. DOWNDRAG & UTILITY INTERFACE', '#b45309', [
                 'Grading fill thickness, neutral-plane check, and negative skin friction allowance.',
                 'Flexible couplings or transition slabs at hall-to-chiller-yard MEP entries.'
             ]),
             ('4. THAILAND PERMIT & SCOPE CLARITY', '#475569', [
-                'Foreign AISC/Eurocode/GB basis mapped for Thai COE 3201/68 / Or.1 review.',
+                'Overseas AISC/ACI, Eurocode 7, or GB basis mapped for BMA/IEAT permits (COE 3201/68).',
                 'Clear separation of editorial research vs. AN-THAI verified commercial scope.'
             ])
         ]
@@ -386,13 +386,13 @@ if __name__ == '__main__':
                 'SPT logs with energy notes + continuous CPTu traces + D2435-25 consolidation curves.'
             ]),
             ('2. TRIAL & PROOF TEST MATRIX', '#1d4ed8', [
-                'Pre-production trial pile SLT/O-cell plan + calibrated PDA/CAPWAP + working proof SLT criteria.'
+                'Pre-production trial SLT/O-cell plan + site-calibrated CAPWAP (D4945-26 field data) + proof SLT.'
             ]),
             ('3. DOWNDRAG & UTILITY INTERFACE', '#b45309', [
                 'Fill-surcharge neutral-plane allowance + flexible couplings / transition slabs at utility entries.'
             ]),
             ('4. THAILAND PERMIT & SCOPE', '#475569', [
-                'Map overseas design basis for Thai COE 3201/68 / Or.1 review; confirm licensed EOR sign-off.'
+                'Map AISC/ACI, Eurocode 7, or GB basis for BMA/IEAT permits (COE 3201/68); confirm licensed EOR sign-off.'
             ])
         ]
     )

@@ -109,7 +109,7 @@
           "height": 680,
           "mobile_image": "assets/images/insights/dc-prepiling-to-proof-load-sequence-mobile.webp",
           "mobile_width": 400,
-          "mobile_height": 591
+          "mobile_height": 594
         }
       ],
       "links": [
@@ -167,8 +167,8 @@
       "paragraphs": [
         "1. Lock co-located SPT and CPTu coverage: pair ASTM D1586/D1586M-18e01 boreholes and hammer-energy calibration notes (ISO 22476-3) with continuous ASTM D5778-20 CPTu soundings and dissipation tests across server hall, battery/UPS, and exterior MEP yard footprints.",
         "2. Quantify fill-surcharge consolidation and downdrag: test undisturbed clay specimens under ASTM D2435/D2435M-25, confirm piezometric groundwater gradients, and design flexible joints or transition slabs where buried utilities cross pile-supported and slab-on-grade zones.",
-        "3. Mandate pre-production trial pile verification before mass piling: run instrumented ASTM D1143/D1143M-26 SLT (or specialist ASTM D8169/D8169M-26 bi-directional testing with appropriate jack placement and strain gauges where isolating lower-shaft vs. toe resistance is required) to establish shaft/end-bearing behavior and calibrate separately specified CAPWAP signal-matching analysis applied to ASTM D4945-26 high-strain field measurements.",
-        "4. Qualify contract standards and Thai permit readiness: explicitly note historical contract references for withdrawn 2025 ASTM integrity methods (D5882-16, D6760-16) and D4633-16, and align verified pile parameters with Thai-licensed BMA/IEAT permit calculations and as-built dossiers under corporate engineering coordination (COE 3201/68) prior to production rig mobilization."
+        "3. Mandate pre-production trial pile verification before mass piling: run instrumented ASTM D1143/D1143M-26 SLT—or specialist ASTM D8169/D8169M-26 bi-directional testing (which measures upward shaft resistance above the jack and combined lower-shaft plus toe resistance below it, requiring suitable cell placement and embedded strain gauges where separating lower-shaft vs. toe resistance is required)—to establish shaft/end-bearing behavior and calibrate separately specified CAPWAP or equivalent signal-matching analysis applied to ASTM D4945-26 high-strain field measurements.",
+        "4. Qualify contract standards, pre-construction permits, and post-piling handover: explicitly note historical contract references for withdrawn 2025 ASTM integrity methods (D5882-16, D6760-16) and D4633-16, align verified design pile parameters with Thai-licensed BMA/IEAT pre-construction permit submissions under corporate engineering coordination (COE 3201/68) prior to production rig mobilization, and schedule post-piling working-pile proof SLT and as-built test dossier compilation for final construction handover."
       ]
     }
   ],
@@ -179,7 +179,7 @@
     },
     {
       "question": "Should High-Strain Dynamic Testing (PDA) be calibrated before production piling starts?",
-      "answer": "Yes. While ASTM D4945-26 covers only the high-strain field measurement procedure (excluding capacity analysis from its scope), separately specified CAPWAP or wave-equation analysis derives mobilized static resistance using soil damping and quake assumptions. Pairing an early pre-production static load test (ASTM D1143/D1143M-26) with dynamic measurements on the same site geology helps reduce the risk of non-conservative damping selections or missed setup/relaxation behavior during production lot checks."
+      "answer": "Yes. While ASTM D4945-26 covers only the high-strain field measurement procedure (excluding capacity analysis from its scope), separately specified CAPWAP or equivalent signal-matching analysis derives mobilized static resistance using soil damping and quake assumptions. Pairing an early pre-production static load test (ASTM D1143/D1143M-26) with dynamic measurements on the same site geology helps reduce the risk of non-conservative damping selections or missed setup/relaxation behavior during production lot checks."
     },
     {
       "question": "How do withdrawn 2025 ASTM standards affect data center foundation specifications?",

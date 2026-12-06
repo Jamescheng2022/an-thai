@@ -241,7 +241,7 @@ if __name__ == '__main__':
             ]),
             ('03 · TRIAL PILE & PROOF SEQUENCING', '#1d4ed8', [
                 'Sequence pre-production SLT (ASTM D1143-26) / O-cell (D8169-26) before mass piling.',
-                'Calibrate wave-equation analysis against trial SLT; pair with D4945-26 & contract checks.'
+                'Calibrate CAPWAP/signal-matching analysis against trial SLT; pair with D4945-26 data.'
             ]),
             ('04 · THAI PERMIT & QA HANDOVER', '#475569', [
                 'Freeze verified soil & pile basis prior to Thai BMA/IEAT permit applications.',
@@ -321,34 +321,34 @@ if __name__ == '__main__':
         ('GATE 1 — GROUND MODEL FREEZE (SPT + CPTu + LAB CONSOLIDATION)', '#0f766e',
          'Reconcile borehole SPT (ASTM D1586-18e01), continuous CPTu (ASTM D5778-20), piezometer heads, and ASTM D2435-25 consolidation logs across all data hall and yard blocks.'),
         ('GATE 2 — PRE-PRODUCTION TRIAL PILE & SHAFT/TOE VERIFICATION', '#1d4ed8',
-         'Test sacrificial trial piles via instrumented SLT (D1143-26) or O-cell (D8169-26, specialist scope; isolating lower-shaft vs. toe requires suitable cell placement and strain gauges).'),
+         'Test sacrificial trial piles via instrumented SLT (D1143-26) or specialist O-cell (D8169-26: measures upward shaft above jack and combined shaft+toe below; needs cell placement + strain gauges to split lower shaft/toe).'),
         ('GATE 3 — PRODUCTION PILING, SIGNAL ANALYSIS & INTEGRITY SCREENING', '#b45309',
-         'Acquire high-strain dynamic field data (ASTM D4945-26) for separately specified CAPWAP signal-matching analysis calibrated to trial SLT, plus contract CSL/PIT (D6760-16/D5882-16 withdrawn 2025).'),
-        ('GATE 4 — WORKING PROOF SLT, PERMIT ALIGNMENT & AS-BUILT HANDOVER', '#475569',
-         'Execute working-pile proof SLT (ASTM D1143-26) with paired load cells and shielded reference beams, compiling as-built test dossiers for Thai BMA/IEAT permit & handover review.')
+         'Acquire high-strain dynamic field data (ASTM D4945-26) for separately specified CAPWAP/signal-matching analysis calibrated to trial SLT, plus contract CSL/PIT (D6760-16/D5882-16 withdrawn 2025).'),
+        ('GATE 4 — WORKING PROOF SLT & POST-PILING AS-BUILT HANDOVER', '#475569',
+         'Following pre-construction BMA/IEAT permit clearance, execute working-pile proof SLT (D1143-26) with paired load cells and shielded beams, compiling post-piling as-built test dossiers.')
     ]
     gen_stacked_rows(
         'dc-prepiling-to-proof-load-sequence.webp', 1100, 680,
         'Pre-Piling Ground Model to Proof-Load Sequencing Gate',
-        'Four sequential hold points preventing mid-project pile length changes and capacity disputes',
+        'Four sequential hold points from ground model and pre-piling trial verification to post-piling handover',
         seq_rows
     )
     gen_mobile_cards(
         'dc-prepiling-to-proof-load-sequence-mobile.webp',
         'Pre-Piling to Proof-Load Sequencing',
-        '4 gates before freezing mass production piles',
+        '4 gates from ground model to post-piling handover',
         [
             ('GATE 1: GROUND MODEL FREEZE', '#0f766e', [
                 'Co-locate SPT (D1586-18e01), CPTu (D5778-20), piezometers, and lab consolidation (D2435-25).'
             ]),
             ('GATE 2: TRIAL PILE VERIFICATION', '#1d4ed8', [
-                'Use instrumented SLT (D1143-26) or specialist O-cell (D8169-26; requires proper jack placement/strain gauges to isolate toe vs. lower shaft).'
+                'Run instrumented SLT (D1143-26) or specialist O-cell (D8169-26: upward above jack, shaft+toe below; needs cell placement + strain gauges to split toe/lower shaft).'
             ]),
             ('GATE 3: DYNAMIC & INTEGRITY QA', '#b45309', [
-                'Run D4945-26 dynamic measurements with site-calibrated CAPWAP analysis, plus contract CSL/PIT (D6760-16/D5882-16 withdrawn 2025).'
+                'Acquire D4945-26 dynamic data for separately specified CAPWAP/signal-matching analysis, plus contract CSL/PIT (D6760-16/D5882-16 withdrawn 2025).'
             ]),
             ('GATE 4: WORKING PROOF SLT & HANDOVER', '#475569', [
-                'Complete working proof SLT with paired load cells and compile as-built dossiers for BMA/IEAT permit & handover review.'
+                'After pre-construction BMA/IEAT permit clearance, run working proof SLT with paired load cells and compile post-piling as-built dossiers.'
             ])
         ]
     )

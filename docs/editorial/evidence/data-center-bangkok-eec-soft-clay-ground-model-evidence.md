@@ -30,7 +30,7 @@ Generated via `scripts/generate_dc_ground_model_visuals.py` and visually inspect
 1. Cover: `assets/images/insights/dc-soft-clay-ground-model-cover.webp` (`1200x670`)
 2. Inline 1: `assets/images/insights/dc-soft-clay-differential-settlement-zones.webp` (`1100x680`) + mobile redraw `dc-soft-clay-differential-settlement-zones-mobile.webp` (`400x558`)
 3. Inline 2: `assets/images/insights/dc-spt-vs-cptu-stratigraphic-resolution.webp` (`1100x680`) + mobile redraw `dc-spt-vs-cptu-stratigraphic-resolution-mobile.webp` (`400x572`)
-4. Inline 3: `assets/images/insights/dc-prepiling-to-proof-load-sequence.webp` (`1100x680`) + mobile redraw `dc-prepiling-to-proof-load-sequence-mobile.webp` (`400x591`)
+4. Inline 3: `assets/images/insights/dc-prepiling-to-proof-load-sequence.webp` (`1100x680`) + mobile redraw `dc-prepiling-to-proof-load-sequence-mobile.webp` (`400x594`)
 5. Inline 4: `assets/images/insights/dc-ground-model-permit-handover-checklist.webp` (`1100x680`) + mobile redraw `dc-ground-model-permit-handover-checklist-mobile.webp` (`400x541`)
 
 ## 4. Claim & Capability Boundaries

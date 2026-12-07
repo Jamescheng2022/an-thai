@@ -635,7 +635,16 @@ window.ANTHAI_I18N = {
     "err404Title": "This page is not here.",
     "err404Lead": "Return to the homepage or continue to Testing & Engineering Services, Structural Steel, Data Centers, Insights, or Contact.",
     "err404Home": "Return home",
-    "skipToMain": "Skip to main content"
+    "skipToMain": "Skip to main content",
+    "assetDecisionTitle": "Choose the test by the engineering decision",
+    "assetDecisionLead": "Start with the question the project team needs to answer, then agree the test programme, acceptance criteria and reporting scope before mobilization.",
+    "assetDecision1": "Verify load response",
+    "assetDecision1Body": "Static load testing measures load–displacement response. Dynamic testing provides interpreted resistance estimates; correlation with static testing may be appropriate where required by the project engineer.",
+    "assetDecision2": "Investigate pile integrity",
+    "assetDecision2Body": "PIT and CSL investigate different integrity indicators. Neither alone establishes axial bearing capacity. Select methods according to pile type, access and the suspected issue.",
+    "assetDecision3": "Establish ground conditions",
+    "assetDecision3Body": "Agree borehole locations, sampling, groundwater observations and laboratory testing with the design team. Interpret results against the site conditions and intended foundation system.",
+    "assetDecisionNote": "The project specification and responsible engineer determine the applicable standards, test quantities and acceptance criteria. Historical test results are not project acceptance criteria."
   },
   "ZH": {
     "brandSub": "泰国工程支持 · 地基至结构",
@@ -1273,7 +1282,16 @@ window.ANTHAI_I18N = {
     "err404Title": "无法找到您访问的页面。",
     "err404Lead": "请返回首页，或继续浏览工程检测、钢结构、数据中心工程、技术专栏与联系方式。",
     "err404Home": "返回首页",
-    "skipToMain": "跳至正文"
+    "skipToMain": "跳至正文",
+    "assetDecisionTitle": "根据工程决策选择检测方法",
+    "assetDecisionLead": "先明确项目需要解决的工程问题，再在进场前确认检测方案、验收标准和报告范围。",
+    "assetDecision1": "验证荷载响应",
+    "assetDecision1Body": "静载试验测量荷载与位移关系；高应变检测通过分析估算桩的阻力。必要时可按项目工程师要求与静载试验结果进行对比。",
+    "assetDecision2": "调查桩身完整性",
+    "assetDecision2Body": "低应变与声波透射法反映不同的完整性指标，均不能单独确定轴向承载力。应结合桩型、检测条件和疑似问题选择方法。",
+    "assetDecision3": "查明场地地质条件",
+    "assetDecision3Body": "与设计团队确认钻孔位置、取样、地下水观测和室内试验要求，结合场地条件及拟采用的基础形式解释结果。",
+    "assetDecisionNote": "适用标准、检测数量与验收条件由项目技术要求及负责工程师确定。历史试验结果不得作为当前项目的验收标准。"
   },
   "TH": {
     "brandSub": "ประเทศไทย · ฐานรากสู่โครงสร้าง",
@@ -1911,6 +1929,15 @@ window.ANTHAI_I18N = {
     "err404Title": "ไม่พบหน้าเว็บไซต์ที่คุณต้องการ",
     "err404Lead": "กลับไปยังหน้าแรก หรือเลือกดูบริการทดสอบ โครงสร้างเหล็ก ดาต้าเซ็นเตอร์ บทความ และข้อมูลติดต่อ",
     "err404Home": "กลับสู่หน้าแรก",
-    "skipToMain": "ข้ามไปยังเนื้อหา"
+    "skipToMain": "ข้ามไปยังเนื้อหา",
+    "assetDecisionTitle": "เลือกวิธีทดสอบตามประเด็นทางวิศวกรรม",
+    "assetDecisionLead": "ระบุคำถามทางวิศวกรรมที่โครงการต้องการคำตอบก่อน จากนั้นตกลงแผนการทดสอบ เกณฑ์การยอมรับ และขอบเขตรายงานก่อนเข้าหน้างาน",
+    "assetDecision1": "ตรวจสอบการตอบสนองต่อแรงกระทำ",
+    "assetDecision1Body": "การทดสอบแบบสถิตวัดความสัมพันธ์ระหว่างแรงและการเคลื่อนตัว การทดสอบแบบพลวัตใช้การวิเคราะห์เพื่อประมาณแรงต้านของเสาเข็ม และอาจเปรียบเทียบกับผลทดสอบแบบสถิตตามที่วิศวกรโครงการกำหนด",
+    "assetDecision2": "ตรวจสอบความสมบูรณ์ของเสาเข็ม",
+    "assetDecision2Body": "PIT และ CSL ตรวจสอบตัวบ่งชี้ความสมบูรณ์ที่แตกต่างกัน ทั้งสองวิธีไม่สามารถใช้ยืนยันกำลังรับน้ำหนักตามแนวแกนได้โดยลำพัง ควรเลือกตามชนิดเสาเข็ม สภาพการเข้าถึง และประเด็นที่สงสัย",
+    "assetDecision3": "สำรวจสภาพชั้นดิน",
+    "assetDecision3Body": "ตกลงตำแหน่งหลุมเจาะ การเก็บตัวอย่าง การสังเกตระดับน้ำใต้ดิน และการทดสอบในห้องปฏิบัติการร่วมกับทีมออกแบบ แปลผลโดยพิจารณาสภาพพื้นที่และระบบฐานรากที่วางแผนไว้",
+    "assetDecisionNote": "มาตรฐาน จำนวนการทดสอบ และเกณฑ์การยอมรับขึ้นอยู่กับข้อกำหนดโครงการและวิศวกรผู้รับผิดชอบ ผลทดสอบในอดีตไม่ใช่เกณฑ์การยอมรับของโครงการปัจจุบัน"
   }
 };

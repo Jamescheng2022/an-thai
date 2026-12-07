@@ -31,6 +31,8 @@ def collect_sitemap_urls():
             continue
         if rel in redirect_sources:
             continue
+        if rel in ('insights.html', 'zh/insights.html', 'th/insights.html'):
+            continue  # legacy Discover URLs; canonical is /insights/
         if rel == 'index.html':
             urls.add(BASE)
         elif rel.endswith('/index.html'):

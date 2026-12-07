@@ -185,6 +185,7 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
   <script>(function(){{try{{var d=document;d.documentElement.setAttribute('data-theme','blueprint');if(location.protocol!=='file:'){{var l=function(){{var s=d.createElement('script');s.src='/assets/themes/motion-core.js';d.head.appendChild(s);}};if(d.readyState!=='loading')l();else d.addEventListener('DOMContentLoaded',l);}}}}catch(e){{}}}})();</script>
   <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/mobile-ux.css" />
   <link rel="stylesheet" href="/assets/css/portfolio-v1.css" />
   <script type="application/ld+json">{schemas_json}</script>
 </head>
@@ -195,7 +196,7 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
       <a href="{prefix}/index.html" data-page-id="home" class="brand">
         <span class="brand-mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="34" height="34" decoding="async" /></span>
         <span>
-          <span class="brand-name">AN-THAI ENGINEERING</span>
+          <span class="brand-name">AN-THAI<span class="m-brand-suffix"> ENGINEERING</span></span>
           <span class="brand-sub" data-i18n="brandSub">{tr("brandSub", "THAILAND · SUBSTRUCTURE TO SUPERSTRUCTURE")}</span>
         </span>
       </a>
@@ -240,11 +241,13 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
         <a class="header-contact" href="{prefix}/contact.html#enquiry-form">
           <span id="headerDeskLabel" data-i18n="deskBtnOffline">{tr("deskBtnOffline", "Contact Our Team")}</span>
         </a>
-        <button id="mobileMenuBtn" type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <a class="m-search-btn" href="{prefix}/insights/index.html#search" data-i18n-aria="d2Search" aria-label="{tr("d2Search", "Search insights")}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+        <button id="mobileMenuBtn" type="button" class="menu-toggle" data-i18n-aria="d2Menu" aria-label="{tr("d2Menu", "Menu")}" aria-expanded="false" aria-controls="mobileNav"><svg class="m-bars" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="m-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       </div>
     </div>
 
     <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <div class="m-menu-lang" id="mobileLangMount"><span data-i18n="d2Language">{tr("d2Language", "Language")}</span></div>
       <a href="{prefix}/index.html" data-page-id="home" data-i18n="navHome">{tr("navHome", "Home")}</a>
       <button type="button" id="mobileServicesBtn" class="mobile-acc-btn" aria-expanded="false" aria-controls="mobileServicesPanel">
         <span data-i18n="navServices">{tr("navServices", "Services")}</span>
@@ -260,6 +263,10 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
       <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
       <a href="{prefix}/about.html" data-page-id="about" data-i18n="navAbout">{tr("navAbout", "About")}</a>
       <a href="{prefix}/contact.html" data-page-id="contact" data-i18n="navContact">{tr("navContact", "Contact")}</a>
+      <div class="m-menu-extra">
+        <a href="{prefix}/brochures.html" data-page-id="brochures" data-i18n="d2NavBrochures">{tr("d2NavBrochures", "Brochures")}</a>
+        <a href="{prefix}/updates/index.html" data-page-id="updates" data-i18n="d2NavUpdates">{tr("d2NavUpdates", "Updates")}</a>
+      </div>
     </nav>
   </header>
 
@@ -298,6 +305,14 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
       </div>
     </footer>
   </main>
+
+  <a class="m-fab" href="{prefix}/contact.html#enquiry-form" data-page-id="contact-fab" aria-label="{tr("d2Contact", "Contact AN-THAI")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5h14a1 1 0 011 1v9a1 1 0 01-1 1h-8l-4 4v-4H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg><span data-i18n="d2Contact">{tr("d2Contact", "Contact AN-THAI")}</span></a>
+
+  <nav class="m-tabs" aria-label="Primary">
+    <a href="{prefix}/index.html" data-page-id="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span data-i18n="navHome">{tr("navHome", "Home")}</span></a>
+    <a href="{prefix}/services/index.html" data-page-id="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg><span data-i18n="d2NavServices">{tr("d2NavServices", "Services")}</span></a>
+    <a href="{prefix}/insights/index.html" data-page-id="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="d2NavDiscover">{tr("d2NavDiscover", "Discover")}</span></a>
+  </nav>
 
   <div class="bottom-bar" role="region" aria-label="Direct inquiry bar">
     <div class="container bottom-bar-inner">

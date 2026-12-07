@@ -580,7 +580,7 @@ def run_tests():
                 assert page.locator('footer.site-footer a[href*="datawarehouse2.dbd.go.th"]').count() >= 1, f"Missing DBD link on {fpage}"
                 assert page.locator('footer.site-footer a[href*="about.html#credentials"]').count() >= 1, f"Missing about#credentials link on {fpage}"
 
-            # 5) Check vercel.json redirects & 49-URL sitemap integrity
+            # 5) Check vercel.json redirects & 50-URL sitemap integrity
             vercel_cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
             redir_map = {r["source"]: r["destination"] for r in vercel_cfg.get("redirects", []) if r.get("statusCode") == 301}
             assert redir_map.get("/powder-equipment.html") == "/cement-mining-equipment.html"
@@ -588,12 +588,92 @@ def run_tests():
             assert redir_map.get("/th/powder-equipment.html") == "/th/cement-mining-equipment.html"
             assert redir_map.get("/equipment.html") == "/cement-mining-equipment.html"
             sitemap_locs = re.findall(r"<loc>([^<]+)</loc>", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
-            assert len(sitemap_locs) == 49, f"Expected 49 sitemap URLs, got {len(sitemap_locs)}"
+            assert len(sitemap_locs) == 50, f"Expected 50 sitemap URLs, got {len(sitemap_locs)}"
+            for req_loc in (
+                "https://an-thai.com/services/",
+                "https://an-thai.com/zh/services/",
+                "https://an-thai.com/th/services/",
+            ):
+                assert req_loc in sitemap_locs, f"Missing {req_loc} from sitemap.xml"
+            assert "https://an-thai.com/insights.html" not in sitemap_locs, "Unexpected insights.html in sitemap.xml"
             print("PASS: V1.2.1 SSR/no-JS, steel outline, 5-route prefill, footer credentials, redirects & sitemap checks passed.")
 
             check_credentials_locales(page, base_url)
             page.unroute("**/api/sr-bridge*")
             check_contact_email(page, base_url)
+
+            # 5b) Mobile UX shell parity & layout checks across 320/390/430/768/1024/1440px
+            for vw in (1024, 1440):
+                dt_ctx = browser.new_context(viewport={"width": vw, "height": 900})
+                dt_page = dt_ctx.new_page()
+                dt_page.goto(f"{base_url}/index.html", wait_until="networkidle")
+                dt_hidden = dt_page.evaluate(
+                    """() => ['.m-tabs', '.m-fab', '.m-search-btn'].every(sel => {
+                        const el = document.querySelector(sel);
+                        return !el || getComputedStyle(el).display === 'none';
+                    })"""
+                )
+                assert dt_hidden, f"Mobile-only UI leaked on desktop {vw}px"
+                dt_ctx.close()
+
+            for mw in (320, 390, 430, 768):
+                mob_ctx = browser.new_context(viewport={"width": mw, "height": 844})
+                mob_page = mob_ctx.new_page()
+                mob_page.goto(f"{base_url}/index.html", wait_until="networkidle")
+                metrics = mob_page.evaluate(
+                    """() => {
+                        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+                        const tabs = document.querySelector('.m-tabs');
+                        const fab = document.querySelector('.m-fab');
+                        const footer = document.querySelector('footer.site-footer');
+                        const tRect = tabs ? tabs.getBoundingClientRect() : null;
+                        const fRect = fab ? fab.getBoundingClientRect() : null;
+                        const ftRect = footer ? footer.getBoundingClientRect() : null;
+                        const fabTouchesTabs = fRect && tRect ? !(fRect.bottom <= tRect.top || fRect.top >= tRect.bottom || fRect.right <= tRect.left || fRect.left >= tRect.right) : false;
+                        return {
+                            overflowX: document.documentElement.scrollWidth - window.innerWidth,
+                            tabsVisible: Boolean(tabs && getComputedStyle(tabs).display !== 'none'),
+                            fabVisible: Boolean(fab && getComputedStyle(fab).display !== 'none'),
+                            fabTouchesTabs,
+                            footerBottomClearance: ftRect ? window.innerHeight - ftRect.bottom : 0,
+                        };
+                    }"""
+                )
+                assert metrics["overflowX"] <= 1, f"Horizontal overflow at {mw}px: {metrics}"
+                assert metrics["tabsVisible"] and metrics["fabVisible"], f"Missing .m-tabs/.m-fab at {mw}px: {metrics}"
+                assert not metrics["fabTouchesTabs"], f".m-fab overlaps .m-tabs at {mw}px: {metrics}"
+                assert metrics["footerBottomClearance"] >= 50, f"Footer clipped under bottom chrome at {mw}px: {metrics}"
+                mob_page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
+                mob_page.locator("#mobileMenuBtn").click()
+                mob_page.wait_for_timeout(150)
+                lang_count = mob_page.locator("#mobileLangMount .lang-btn, #mobileLangMount a").count()
+                assert lang_count == 3, f"Expected 3 lang controls inside #mobileLangMount at {mw}px, got {lang_count}"
+                mob_ctx.close()
+
+            ux_ctx = browser.new_context(viewport={"width": 390, "height": 844})
+            ux_page = ux_ctx.new_page()
+            ux_page.goto(f"{base_url}/services/index.html", wait_until="networkidle")
+            assert ux_page.locator(".d2-hub-card").count() >= 5, "Expected >=5 .d2-hub-card on /services/"
+            assert ux_page.locator('a[href*="testing.html#cap-1"]').count() >= 1, "Expected deep-link to testing.html#cap-1 on /services/"
+            ux_page.goto(f"{base_url}/insights/index.html", wait_until="networkidle")
+            total_items = ux_page.locator(".insights-grid .insight-card[data-article-units]").count()
+            assert total_items >= 5, f"Expected Discover items on /insights/, got {total_items}"
+            ux_page.fill("#insightsSearch", "CSL")
+            ux_page.wait_for_timeout(150)
+            vis_after_search = ux_page.evaluate(
+                "() => [...document.querySelectorAll('.insights-grid .insight-card[data-article-units]')].filter(el => !el.hidden).length"
+            )
+            assert 1 <= vis_after_search < total_items, f"Discover #insightsSearch filter failed: {vis_after_search}/{total_items}"
+            ux_page.fill("#insightsSearch", "")
+            ux_page.wait_for_timeout(150)
+            ux_page.locator('#insightsTypes .filter-btn[data-type-filter="update"]').click()
+            ux_page.wait_for_timeout(150)
+            vis_updates = ux_page.evaluate(
+                "() => [...document.querySelectorAll('.insights-grid .insight-card[data-article-units]')].filter(el => !el.hidden).length"
+            )
+            assert 1 <= vis_updates < total_items, f"Discover #insightsTypes filter failed: {vis_updates}/{total_items}"
+            ux_ctx.close()
+            print("PASS: Mobile UX responsive matrix (320-1440px), FAB/tabbar clearance, /services/ hub & Discover search verified.")
 
             # 6) EN/ZH/TH GA4 consent-before-tracking verification (pre-consent drop, post-consent flush, revoke, reject)
             with tempfile.TemporaryDirectory() as tmp_prod_dir:

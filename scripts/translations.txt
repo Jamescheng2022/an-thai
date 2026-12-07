@@ -767,3 +767,13 @@ Plate load test with concrete block reaction load, beam and hydraulic jack || �
 Rotary dryer drum inside an industrial steel building || 钢结构厂房内的回转烘干机筒体 || ถังอบแห้งแบบหมุนภายในอาคารอุตสาหกรรมโครงเหล็ก
 Static load test reaction beams over test piles on site || 现场试桩上方的静载试验反力梁 || คานปฏิกิริยาการทดสอบแรงกดสถิตเหนือเสาเข็มทดสอบหน้างาน
 Concrete cylinder compression test with load cell and extensometers || 装有荷载传感器与引伸计的混凝土圆柱体抗压试验 || การทดสอบแรงอัดคอนกรีตทรงกระบอกพร้อมโหลดเซลล์และเอกซ์เทนโซมิเตอร์
+ENGINEERING || 工程服务 || วิศวกรรม
+Technical insight || 技术洞察 || บทความเทคนิค
+Verified update || 已核验动态 || อัปเดตที่ตรวจสอบแล้ว
+All types || 全部类型 || ทุกประเภท
+Updates || 技术动态 || อัปเดต
+Brochures || 宣传册 || โบรชัวร์
+Search articles || 搜索文章 || ค้นหาบทความ
+Services || 业务 || บริการ
+Discover || 发现 || สำรวจ
+Primary || 主导航 || เมนูหลัก

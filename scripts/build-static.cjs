@@ -70,6 +70,9 @@ require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/
 // Run static verified Updates compiler (dist/updates/ + homepage #latestUpdates)
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/build-updates.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
 
+// Build Services hub (dist/services/, /zh/services/, /th/services/)
+require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/build-services-hub.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
+
 // Reconcile full dist/sitemap.xml, dist/llms.txt, and client CTA slug allowlist cleanly
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/finalize-seo.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
 

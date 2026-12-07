@@ -354,24 +354,59 @@
       if (filterBtns.length) {
         var cards = document.querySelectorAll('.insights-grid .insight-card[data-article-units]');
         var emptyNote = document.getElementById('insightsFilterEmpty');
+        var searchBox = document.getElementById('insightsSearch');
+        var selected = 'all';
+        var selectedType = 'all';
+        var typeBtns = document.querySelectorAll('#insightsTypes .filter-btn[data-type-filter]');
+        var applyFilter = function () {
+          var q = searchBox ? searchBox.value.trim().toLowerCase() : '';
+          var shown = 0;
+          cards.forEach(function (card) {
+            var units = (card.getAttribute('data-article-units') || '').toLowerCase().split(/\s+/);
+            var hay = card.getAttribute('data-search') || (card.textContent || '').toLowerCase();
+            var type = card.getAttribute('data-type') || 'insight';
+            var match = (selected === 'all' || units.indexOf(selected) !== -1)
+              && (selectedType === 'all' || type === selectedType)
+              && (!q || hay.indexOf(q) !== -1);
+            card.hidden = !match;
+            if (match) shown += 1;
+          });
+          if (emptyNote) emptyNote.hidden = shown > 0;
+        };
         filterBtns.forEach(function (btn) {
           btn.addEventListener('click', function () {
-            var selected = (btn.getAttribute('data-filter') || 'all').toLowerCase();
+            selected = (btn.getAttribute('data-filter') || 'all').toLowerCase();
             filterBtns.forEach(function (b) {
               var active = b === btn;
               b.classList.toggle('is-active', active);
               b.setAttribute('aria-pressed', active ? 'true' : 'false');
             });
-            var shown = 0;
-            cards.forEach(function (card) {
-              var units = (card.getAttribute('data-article-units') || '').toLowerCase().split(/\s+/);
-              var match = selected === 'all' || units.indexOf(selected) !== -1;
-              card.hidden = !match;
-              if (match) shown += 1;
-            });
-            if (emptyNote) emptyNote.hidden = shown > 0;
+            applyFilter();
           });
         });
+        typeBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedType = (btn.getAttribute('data-type-filter') || 'all').toLowerCase();
+            typeBtns.forEach(function (b) {
+              var active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            applyFilter();
+          });
+        });
+        if (searchBox) {
+          searchBox.addEventListener('input', applyFilter);
+          var focusSearch = function () { try { searchBox.focus({ preventScroll: true }); } catch (e) {} };
+          if (window.location && window.location.hash === '#search') {
+            focusSearch();
+            if (window.addEventListener) window.addEventListener('load', function () { setTimeout(focusSearch, 60); });
+          }
+          if (window.addEventListener) window.addEventListener('hashchange', function () { if (window.location.hash === '#search') focusSearch(); });
+          document.querySelectorAll('a[href$="#search"]').forEach(function (a) {
+            a.addEventListener('click', function () { setTimeout(focusSearch, 0); });
+          });
+        }
       }
     }
   }
@@ -986,9 +1021,25 @@
   document.addEventListener('click', function (event) {
     if (event.target && event.target.closest && !event.target.closest('.site-header')) setMenu(false);
   });
+  var langSwitchEl = document.querySelector ? document.querySelector('.header-controls .lang-switch, #mobileLangMount .lang-switch') : null;
+  var headerControlsEl = document.querySelector ? document.querySelector('.header-controls') : null;
+  var mobileLangMountEl = document.getElementById ? document.getElementById('mobileLangMount') : null;
+  function syncResponsiveLangPlacement() {
+    if (!langSwitchEl || !headerControlsEl || !mobileLangMountEl) return;
+    var isMobile = window.matchMedia ? window.matchMedia('(max-width: 1023px)').matches : false;
+    if (isMobile) {
+      if (langSwitchEl.parentNode !== mobileLangMountEl) mobileLangMountEl.appendChild(langSwitchEl);
+    } else if (langSwitchEl.parentNode !== headerControlsEl) {
+      headerControlsEl.insertBefore(langSwitchEl, headerControlsEl.firstChild);
+    }
+  }
+  syncResponsiveLangPlacement();
   if (window.matchMedia) {
-    var mql = window.matchMedia('(min-width: 1121px)');
-    if (mql && mql.addEventListener) mql.addEventListener('change', function () { setMenu(false); });
+    var mql = window.matchMedia('(min-width: 1024px)');
+    if (mql && mql.addEventListener) mql.addEventListener('change', function () {
+      setMenu(false);
+      syncResponsiveLangPlacement();
+    });
   }
 
   // Codex P2 #2 Fix: Preserve nested routes (/cases/, /cases/<slug>.html, /insights/, etc.) across EN/ZH/TH

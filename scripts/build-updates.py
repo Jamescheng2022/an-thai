@@ -14,6 +14,39 @@ e = escape
 
 CTA_ROUTES = {'engineering', 'steel', 'powder', 'instruments', 'data-center'}
 
+UNIT_LABELS = {
+    'en': {'testing': 'Testing & Engineering', 'steel': 'Steel Structures', 'powder': 'Cement & Mining', 'instruments': 'Instruments', 'data-center': 'Data Centers'},
+    'zh': {'testing': '工程检测', 'steel': '钢结构', 'powder': '水泥矿山', 'instruments': '检测仪器', 'data-center': '数据中心'},
+    'th': {'testing': 'ทดสอบวิศวกรรม', 'steel': 'โครงสร้างเหล็ก', 'powder': 'ปูนซีเมนต์และเหมือง', 'instruments': 'เครื่องมือทดสอบ', 'data-center': 'ดาต้าเซ็นเตอร์'},
+}
+
+ORIG_BADGE = {
+    'en': '',
+    'zh': '英文原稿',
+    'th': 'ต้นฉบับ EN',
+}
+
+LOCATION_LABELS = {
+    'zh': {'Bangkok & EEC': '曼谷及 EEC'},
+    'th': {'Bangkok & EEC': 'กรุงเทพฯ และ EEC'},
+}
+
+
+def localize_location(raw_location, lang):
+    if lang == 'en':
+        return raw_location, True
+    mapped = LOCATION_LABELS.get(lang, {}).get(raw_location)
+    if mapped:
+        return mapped, True
+    return raw_location, False
+
+
+def orig_badge_html(lang, is_fully_localized):
+    lbl = ORIG_BADGE.get(lang, '')
+    if not lbl or is_fully_localized:
+        return ''
+    return f'<span class="d2-orig">{e(lbl)}</span>'
+
 
 def valid_https_reference(raw):
     if not isinstance(raw, str) or not raw.startswith('https://'):

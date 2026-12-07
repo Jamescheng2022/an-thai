@@ -97,8 +97,34 @@ def sync_site_js_allowlists(published_articles, published_updates, published_bro
     return allowlist
 
 
+def sync_discover_alias_canonicals():
+    """Point built .html Discover aliases cleanly at canonical /insights/ routes."""
+    for rel, canon in (
+        ('insights.html', f'{BASE}insights/'),
+        ('zh/insights.html', f'{BASE}zh/insights/'),
+        ('th/insights.html', f'{BASE}th/insights/'),
+    ):
+        alias_path = DIST / rel
+        if alias_path.is_file():
+            text = alias_path.read_text(encoding='utf-8')
+            text = re.sub(
+                r'<link\s+rel="canonical"\s+href="[^"]*"\s*/?>',
+                f'<link rel="canonical" href="{canon}" />',
+                text,
+                count=1,
+            )
+            text = re.sub(
+                r'<meta\s+property="og:url"\s+content="[^"]*"\s*/?>',
+                f'<meta property="og:url" content="{canon}" />',
+                text,
+                count=1,
+            )
+            alias_path.write_text(text, encoding='utf-8')
+
+
 def main():
     assert DIST.is_dir(), 'dist/ directory missing; run build-static.cjs first'
+    sync_discover_alias_canonicals()
     urls = collect_sitemap_urls()
     urlset_body = ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)
     sitemap_xml = (

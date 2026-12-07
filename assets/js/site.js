@@ -957,12 +957,6 @@
     if (e.key === 'Escape') {
       if (state.drawerMenuOpen) { setDrawerMenuOpen(false); return; }
       closeDrawer();
-      var mNav = document.getElementById('mobileNav');
-      var mBtn = document.getElementById('mobileMenuBtn');
-      if (mNav && mNav.classList.contains('is-open')) {
-        mNav.classList.remove('is-open');
-        if (mBtn) mBtn.setAttribute('aria-expanded', 'false');
-      }
       return;
     }
     if (e.key === 'Tab' && drawer && drawer.classList.contains('is-open')) {

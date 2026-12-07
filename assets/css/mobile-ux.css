@@ -244,10 +244,15 @@
   .media-card,
   .fig-box,
   .tech-table-wrap,
-  .case-card {
+  .case-card,
+  .engineering-editorial-note {
     border-color: var(--line) !important;
     box-shadow: none !important;
     border-radius: 6px;
+  }
+
+  .engineering-editorial-note {
+    background: var(--surface, #fff);
   }
 
   .mono {

@@ -648,13 +648,48 @@ def run_tests():
                 mob_page.wait_for_timeout(150)
                 lang_count = mob_page.locator("#mobileLangMount .lang-btn, #mobileLangMount a").count()
                 assert lang_count == 3, f"Expected 3 lang controls inside #mobileLangMount at {mw}px, got {lang_count}"
+                mob_page.keyboard.press("Escape")
+                mob_page.wait_for_timeout(100)
+                assert mob_page.locator("#mobileMenuBtn").get_attribute("aria-expanded") == "false"
+                assert mob_page.evaluate("document.activeElement && document.activeElement.id") == "mobileMenuBtn", (
+                    f"Escape lost focus from #mobileMenuBtn at {mw}px"
+                )
                 mob_ctx.close()
 
             ux_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             ux_page = ux_ctx.new_page()
+            for svc_route, exp_lang_aria in (
+                ("services/index.html", "Language"),
+                ("zh/services/index.html", "语言选择"),
+                ("th/services/index.html", "เลือกภาษา"),
+            ):
+                ux_page.goto(f"{base_url}/{svc_route}", wait_until="networkidle")
+                assert ux_page.locator(".d2-hub-card").count() >= 5, f"Expected >=5 .d2-hub-card on {svc_route}"
+                assert ux_page.locator("nav.lang-switch").get_attribute("aria-label") == exp_lang_aria, (
+                    f"Wrong lang-switch aria-label on {svc_route}"
+                )
             ux_page.goto(f"{base_url}/services/index.html", wait_until="networkidle")
-            assert ux_page.locator(".d2-hub-card").count() >= 5, "Expected >=5 .d2-hub-card on /services/"
             assert ux_page.locator('a[href*="testing.html#cap-1"]').count() >= 1, "Expected deep-link to testing.html#cap-1 on /services/"
+            for ins_route, exp_canon in (
+                ("insights/index.html", "https://an-thai.com/insights/"),
+                ("zh/insights/index.html", "https://an-thai.com/zh/insights/"),
+                ("th/insights/index.html", "https://an-thai.com/th/insights/"),
+            ):
+                ux_page.goto(f"{base_url}/{ins_route}", wait_until="networkidle")
+                assert ux_page.locator(".engineering-editorial-note").is_visible(), f"Missing editorial notice on {ins_route}"
+                assert ux_page.locator('link[rel="canonical"]').get_attribute("href") == exp_canon
+            for alias_rel, exp_canon in (
+                ("insights.html", "https://an-thai.com/insights/"),
+                ("zh/insights.html", "https://an-thai.com/zh/insights/"),
+                ("th/insights.html", "https://an-thai.com/th/insights/"),
+            ):
+                assert f'href="{exp_canon}"' in (DIST / alias_rel).read_text(encoding="utf-8"), (
+                    f"Discover alias {alias_rel} canonical does not point to {exp_canon}"
+                )
+            perm_redir = {r["source"]: r["destination"] for r in vercel_cfg.get("redirects", []) if r.get("permanent") is True}
+            assert perm_redir.get("/insights.html") == "/insights/"
+            assert perm_redir.get("/zh/insights.html") == "/zh/insights/"
+            assert perm_redir.get("/th/insights.html") == "/th/insights/"
             ux_page.goto(f"{base_url}/insights/index.html", wait_until="networkidle")
             total_items = ux_page.locator(".insights-grid .insight-card[data-article-units]").count()
             assert total_items >= 5, f"Expected Discover items on /insights/, got {total_items}"

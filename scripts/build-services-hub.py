@@ -157,8 +157,9 @@ def render(lang):
         return (f'<a href="{href}" class="lang-btn" data-language="{code}" data-lang="{code.upper()}" '
                 f'lang="{lc}" hreflang="{lc}"{state}>{label}</a>')
 
+    lang_aria = {'en': 'Language', 'zh': '语言选择', 'th': 'เลือกภาษา'}.get(lang, 'Language')
     lang_nav = (
-        '<nav class="lang-switch" aria-label="Language">'
+        f'<nav class="lang-switch" aria-label="{lang_aria}">'
         + lbtn('en', 'EN', 'en', '/services/index.html', lang == 'en')
         + lbtn('zh', '中文', 'zh-CN', '/zh/services/index.html', lang == 'zh')
         + lbtn('th', 'ไทย', 'th', '/th/services/index.html', lang == 'th')

@@ -1833,6 +1833,448 @@
       "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
       "generatedDate": "2026-12-05",
       "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/v14/anthai-office-bangkok.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "c31d6b995619b1bd65fcf9fb0388d9de35bc5ac25740c5cb1122af290c3d1479",
+      "bytes": 84924,
+      "dimensions": [
+        1200,
+        900
+      ],
+      "description": "AN-THAI Engineering Bangkok office workspace and corporate wall emblem",
+      "provenance": "Owner-owned Bangkok office photograph",
+      "kind": "owner office photograph"
+    },
+    {
+      "path": "assets/images/v14/anthai-office-bangkok.avif",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "a73a9f9caff323fb243b341a7cfdf8904cbaaab4f35194a57e59727af1569d95",
+      "bytes": 72129,
+      "dimensions": [
+        1200,
+        900
+      ],
+      "description": "AN-THAI Engineering Bangkok office workspace and corporate wall emblem",
+      "provenance": "Owner-owned Bangkok office photograph",
+      "kind": "owner office photograph (avif)"
+    },
+    {
+      "path": "assets/images/v14/anthai-office-bangkok-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "8ec2241d455b2159bac8afc9385e94f4c205184d4a23627557103a3b02c0589d",
+      "bytes": 32290,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "AN-THAI Engineering Bangkok office workspace and corporate wall emblem (mobile responsive variant)",
+      "provenance": "Owner-owned Bangkok office photograph",
+      "kind": "owner office photograph"
+    },
+    {
+      "path": "assets/images/v14/anthai-office-bangkok-small.avif",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "09fae02f560146e32e2e4ee838f589b96707bd2b418eb4984f969a5708d60d08",
+      "bytes": 26392,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "AN-THAI Engineering Bangkok office workspace and corporate wall emblem (mobile responsive variant)",
+      "provenance": "Owner-owned Bangkok office photograph",
+      "kind": "owner office photograph (avif)"
+    },
+    {
+      "path": "assets/images/v14/owner-kentledge-load-test.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "f24657a34abec2a0af810f3df7b51059e8c1d48005ee8524b0c20e80b79837f1",
+      "bytes": 81398,
+      "dimensions": [
+        920,
+        690
+      ],
+      "description": "Heavy steel reaction girder and weighted kentledge static pile load test setup",
+      "provenance": "Owner-supplied original field photograph reused from assets/images/insights/static-load-vs-pda-thailand-pile-capacity-china-large-bags-field-photo.webp (V1.1-IMAGE-AUDIT #58, not a Thai client contract)",
+      "kind": "owner field photograph"
+    },
+    {
+      "path": "assets/images/v14/owner-kentledge-load-test.avif",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "13fd1cc928131874679fe1121c05adc68f43d39645428a0cc82e4f4e623d0300",
+      "bytes": 85892,
+      "dimensions": [
+        920,
+        690
+      ],
+      "description": "Heavy steel reaction girder and weighted kentledge static pile load test setup",
+      "provenance": "Owner-supplied original field photograph reused from assets/images/insights/static-load-vs-pda-thailand-pile-capacity-china-large-bags-field-photo.webp (V1.1-IMAGE-AUDIT #58)",
+      "kind": "owner field photograph (avif)"
+    },
+    {
+      "path": "assets/images/v14/owner-kentledge-load-test-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "1f9fd71e3d659a2218be5ef6ef24dd4a01f0a3520fb5274f2008aabce697e2c9",
+      "bytes": 39614,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Heavy steel reaction girder and weighted kentledge static pile load test setup (mobile responsive variant)",
+      "provenance": "Owner-supplied original field photograph reused from assets/images/insights/static-load-vs-pda-thailand-pile-capacity-china-large-bags-field-photo.webp (V1.1-IMAGE-AUDIT #58)",
+      "kind": "owner field photograph"
+    },
+    {
+      "path": "assets/images/v14/owner-kentledge-load-test-small.avif",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "23595c3a0b50fe5fd4056d087af4353a601e5c0759cf8d73b27076ffc220b6bc",
+      "bytes": 43565,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Heavy steel reaction girder and weighted kentledge static pile load test setup (mobile responsive variant)",
+      "provenance": "Owner-supplied original field photograph reused from assets/images/insights/static-load-vs-pda-thailand-pile-capacity-china-large-bags-field-photo.webp (V1.1-IMAGE-AUDIT #58)",
+      "kind": "owner field photograph (avif)"
+    },
+    {
+      "path": "assets/images/v14/bored-pile-rebar-cage.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "26417aba414692abed399c0f37dcc5a2e2ba4bd28a28332e8349d045bd568483",
+      "bytes": 133218,
+      "dimensions": [
+        1000,
+        417
+      ],
+      "description": "Cylindrical deep-foundation bored pile reinforcement cage prepared for assembly",
+      "provenance": "Wikimedia Commons photograph by Ermell (CC BY-SA 4.0, reused from V1.1-IMAGE-AUDIT #31 bored-pile-csl-rebar-cage.webp, cropped to 12:5 WebP)",
+      "kind": "CC BY-SA 4.0 open-licensed construction photograph"
+    },
+    {
+      "path": "assets/images/v14/bored-pile-rebar-cage.avif",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "8bd9820c04ad506daa24c9a62f64c07144739eaf1c4fb7bb1e51cf78fdbd9f19",
+      "bytes": 119189,
+      "dimensions": [
+        1000,
+        417
+      ],
+      "description": "Cylindrical deep-foundation bored pile reinforcement cage prepared for assembly",
+      "provenance": "Wikimedia Commons photograph by Ermell (CC BY-SA 4.0, reused from bored-pile-csl-rebar-cage.webp, cropped to 12:5 AVIF)",
+      "kind": "CC BY-SA 4.0 open-licensed construction photograph (avif)"
+    },
+    {
+      "path": "assets/images/v14/bored-pile-rebar-cage-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "994b44a769fb544bc4a48b14f8792b1f0ac62a2f5a8926235edf88eb119fc443",
+      "bytes": 80484,
+      "dimensions": [
+        640,
+        360
+      ],
+      "description": "Cylindrical deep-foundation bored pile reinforcement cage prepared for assembly (mobile responsive variant)",
+      "provenance": "Wikimedia Commons photograph by Ermell (CC BY-SA 4.0, cropped to 16:9 WebP)",
+      "kind": "CC BY-SA 4.0 open-licensed construction photograph"
+    },
+    {
+      "path": "assets/images/v14/bored-pile-rebar-cage-small.avif",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "d2e988b3282c4b187d23e4e9f95e832e118499a1f0c6e161cb2848ada1cebb08",
+      "bytes": 69581,
+      "dimensions": [
+        640,
+        360
+      ],
+      "description": "Cylindrical deep-foundation bored pile reinforcement cage prepared for assembly (mobile responsive variant)",
+      "provenance": "Wikimedia Commons photograph by Ermell (CC BY-SA 4.0, cropped to 16:9 AVIF)",
+      "kind": "CC BY-SA 4.0 open-licensed construction photograph (avif)"
+    },
+    {
+      "path": "assets/images/v14/se-bored-piling-rig.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "a26929a70aed3fd8278a73146c6e199f61c34a5db646bd4155af610f6199a0ef",
+      "bytes": 57222,
+      "dimensions": [
+        563,
+        750
+      ],
+      "description": "Rotary bored piling rig and reinforcement crane operating on an alluvial foundation site",
+      "provenance": "Wikimedia Commons photograph by Iwan Troides (CC BY-SA 4.0, reused from V1.1-IMAGE-AUDIT #30 bored-pile-csl-debonding-cover.webp)",
+      "kind": "CC BY-SA 4.0 open-licensed construction photograph"
+    },
+    {
+      "path": "assets/images/v14/se-bored-piling-rig-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "44f33ecc31c74a12a3864fc784f101e0cf115634c65a3ea14a504ea116726ce8",
+      "bytes": 32390,
+      "dimensions": [
+        420,
+        560
+      ],
+      "description": "Rotary bored piling rig and reinforcement crane operating on an alluvial foundation site (mobile responsive variant)",
+      "provenance": "Wikimedia Commons photograph by Iwan Troides (CC BY-SA 4.0, resized WebP)",
+      "kind": "CC BY-SA 4.0 open-licensed construction photograph"
+    },
+    {
+      "path": "assets/images/v14/core-drilling-barrel.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "88e11cace6cbad97fc63d83fc20159a058d3c886cbd60a372b936ae5f6c410b3",
+      "bytes": 23644,
+      "dimensions": [
+        1000,
+        745
+      ],
+      "description": "Diamond rotary core barrel bit set used for concrete verification coring",
+      "provenance": "Wikimedia Commons photograph by Dmitry G (CC BY-SA 3.0, reused from V1.1-IMAGE-AUDIT #33 bored-pile-core-drilling-verification.webp)",
+      "kind": "CC BY-SA 3.0 open-licensed tooling photograph"
+    },
+    {
+      "path": "assets/images/v14/core-drilling-barrel-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "67d54b62d1e34fae0433aee368d585d72447989bd739a4c9e18c1615f5376729",
+      "bytes": 11314,
+      "dimensions": [
+        640,
+        477
+      ],
+      "description": "Diamond rotary core barrel bit set used for concrete verification coring (mobile responsive variant)",
+      "provenance": "Wikimedia Commons photograph by Dmitry G (CC BY-SA 3.0, resized WebP)",
+      "kind": "CC BY-SA 3.0 open-licensed tooling photograph"
+    },
+    {
+      "path": "assets/images/v14/geotech-cpt-lab.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "43d0148bbe20cf8034aacd23e3844e61d8ece28743abb4011cf26955feda23ae",
+      "bytes": 83676,
+      "dimensions": [
+        1024,
+        801
+      ],
+      "description": "Laboratory cone penetrometer apparatus measuring fine-grained soil consistency",
+      "provenance": "Wikimedia Commons File:Cone_penetrometer_test.jpg (CC0 1.0 Public Domain Dedication, cropped left padding)",
+      "kind": "public domain open-licensed laboratory photograph"
+    },
+    {
+      "path": "assets/images/v14/geotech-cpt-lab-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "34427a67a11991c523b6751cd0f1543291c74b5b7e7d49990b399136bfccd214",
+      "bytes": 42870,
+      "dimensions": [
+        640,
+        501
+      ],
+      "description": "Laboratory cone penetrometer apparatus measuring fine-grained soil consistency (mobile responsive variant)",
+      "provenance": "Wikimedia Commons File:Cone_penetrometer_test.jpg (CC0 1.0 Public Domain Dedication, cropped left padding)",
+      "kind": "public domain open-licensed laboratory photograph"
+    },
+    {
+      "path": "assets/images/v14/triaxial-shear-lab.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "bc1d5fbc7d57523add0834352ec758ba4de84475ff6033104f0481b0ef7ba9fe",
+      "bytes": 41610,
+      "dimensions": [
+        1200,
+        675
+      ],
+      "description": "Triaxial shear test cell and instrumentation measuring soil shear strength under confining pressure",
+      "provenance": "Wikimedia Commons File:Danish_triaxial_shear_test_apparatus,_in_action.jpg by TomasSab (CC BY-SA 4.0)",
+      "kind": "CC BY-SA 4.0 open-licensed laboratory photograph"
+    },
+    {
+      "path": "assets/images/v14/triaxial-shear-lab-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "1a749cf5e79c27d83aae946e426ccff7ef429a9e888ca20cbc884bb81214811f",
+      "bytes": 18928,
+      "dimensions": [
+        640,
+        360
+      ],
+      "description": "Triaxial shear test cell and instrumentation measuring soil shear strength under confining pressure (mobile responsive variant)",
+      "provenance": "Wikimedia Commons File:Danish_triaxial_shear_test_apparatus,_in_action.jpg by TomasSab (CC BY-SA 4.0)",
+      "kind": "CC BY-SA 4.0 open-licensed laboratory photograph"
+    },
+    {
+      "path": "assets/images/v14/cement-grinding-mill-hall.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "e684a7ef782fe7ef101da95736214a37a315eeaef131d767b306090c975b25ae",
+      "bytes": 60450,
+      "dimensions": [
+        636,
+        477
+      ],
+      "description": "Industrial cement grinding hall showing high-pressure roller press and ball mill drive line",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure asset (illustrative industrial equipment setup)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/v14/mining-crushing-silo-plant.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "06863956f01feede7028b953e3e0c058b5cdfe5d591ebbf143041defa93dc592",
+      "bytes": 75318,
+      "dimensions": [
+        1055,
+        470
+      ],
+      "description": "Aggregate and mineral crushing towers, storage silos, and enclosed conveyor bridges",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure asset (illustrative industrial plant setup)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/v14/mining-crushing-silo-plant-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "f4594383622a430b74795d26898d09d038320386cb31531a472a95ba311372e4",
+      "bytes": 41538,
+      "dimensions": [
+        640,
+        285
+      ],
+      "description": "Aggregate and mineral crushing towers, storage silos, and enclosed conveyor bridges (mobile responsive variant)",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure asset (illustrative industrial plant setup)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/v14/conveyor-gallery-erection.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "4f4c20b47c9160bb433bd2f3d016c2c88ebb84a91105ebe744def8ea4a522600",
+      "bytes": 194286,
+      "dimensions": [
+        784,
+        923
+      ],
+      "description": "Twin crawler cranes hoisting pre-assembled structural steel truss conveyor gallery",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure asset (illustrative industrial steel erection)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-pda-analyzer.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "360a4a959548877872035748a305bb672157a4d06a524dd6755759de175dcd8e",
+      "bytes": 43862,
+      "dimensions": [
+        1200,
+        668
+      ],
+      "description": "Rugged high-strain dynamic pile testing tablet analyzer with bolt-on strain transducers and accelerometers",
+      "provenance": "AN-THAI verified equipment catalog reference (compatible with Thailand field dynamic testing specifications)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-pda-analyzer-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "014d92d7d6d54b0b87863cc53686c4b96ca2bb031927ee22373f718cea873c66",
+      "bytes": 14224,
+      "dimensions": [
+        640,
+        356
+      ],
+      "description": "Rugged high-strain dynamic pile testing tablet analyzer with bolt-on strain transducers and accelerometers (mobile responsive variant)",
+      "provenance": "AN-THAI verified equipment catalog reference (compatible with Thailand field dynamic testing specifications)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-pit-tester.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "0c4c6e58d32d91c35d2611117b1df2ea31ee286451bbe8dd6b187f23f0c239e7",
+      "bytes": 27720,
+      "dimensions": [
+        1200,
+        668
+      ],
+      "description": "Portable low-strain pile integrity tester with ICP accelerometer and handheld impact hammer",
+      "provenance": "AN-THAI verified equipment catalog reference (compatible with Thailand field integrity screening specifications)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-pit-tester-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "4e7964bbe98600f431c91786ac17baf57a99f1ae5ebcb5bc59e9095ddb3ddc74",
+      "bytes": 10442,
+      "dimensions": [
+        640,
+        356
+      ],
+      "description": "Portable low-strain pile integrity tester with ICP accelerometer and handheld impact hammer (mobile responsive variant)",
+      "provenance": "AN-THAI verified equipment catalog reference (compatible with Thailand field integrity screening specifications)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-csl-ultrasonic.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "9b55ce514f23f0bd1d57ed32c6ead4e045027652222fc06565262435c7c5184a",
+      "bytes": 57510,
+      "dimensions": [
+        1200,
+        668
+      ],
+      "description": "Multi-channel crosshole ultrasonic logging console with acoustic probe reels and depth encoder",
+      "provenance": "AN-THAI verified equipment catalog reference (crosshole sonic logging instrumentation)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-csl-ultrasonic-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "ab8536df2aed717919828fbc3b605e214c276fc3e09a578d35553fbcb54a8a4a",
+      "bytes": 26264,
+      "dimensions": [
+        640,
+        356
+      ],
+      "description": "Multi-channel crosshole ultrasonic logging console with acoustic probe reels and depth encoder (mobile responsive variant)",
+      "provenance": "AN-THAI verified equipment catalog reference (crosshole sonic logging instrumentation)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-array-inclinometer.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "3618ff57f9b841276fd8105e5b5ce99e9b5f9b3f8b31598b5e165996d7c75b81",
+      "bytes": 30182,
+      "dimensions": [
+        1200,
+        780
+      ],
+      "description": "Segmented stainless borehole array inclinometer chain with waterproof signal cable",
+      "provenance": "AN-THAI geotechnical monitoring instrumentation reference (subsurface lateral displacement monitoring)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-array-inclinometer-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "4952d6d0245e507b61075ca9f796b1e995315d87182237137cd343fb899fd4c9",
+      "bytes": 11154,
+      "dimensions": [
+        640,
+        416
+      ],
+      "description": "Segmented stainless borehole array inclinometer chain with waterproof signal cable (mobile responsive variant)",
+      "provenance": "AN-THAI geotechnical monitoring instrumentation reference (subsurface lateral displacement monitoring)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/diagrams/sanitized-testing-report-chain.svg",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "9331e14e5f230711840d3d993528be305f3739282cd72e7ab8d4e66748fe5901",
+      "bytes": 5649,
+      "dimensions": [
+        1120,
+        420
+      ],
+      "description": "Sanitized four-stage traceable pile testing QA workflow schematic (ATE-QMS-PT-001 / ATE-RPT series)",
+      "provenance": "AN-THAI authored sanitized QA governance SVG schematic (zero client data)",
+      "kind": "sanitized technical diagram (svg)"
+    },
+    {
+      "path": "assets/images/v14/diagrams/cement-grinding-circuit-flow.svg",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "921ea6830887e541ecdd3f69711600cb7fd8707a5029ee89b0999df3c15db80f",
+      "bytes": 6044,
+      "dimensions": [
+        1120,
+        380
+      ],
+      "description": "General cement grinding circuit and overland mineral handling battery-limit SVG schematic",
+      "provenance": "AN-THAI authored sanitized industrial process SVG schematic",
+      "kind": "sanitized technical diagram (svg)"
     }
   ]
 }

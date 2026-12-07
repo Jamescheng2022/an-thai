@@ -873,6 +873,243 @@ def run_tests():
                 finally:
                     ga_httpd.shutdown()
 
+            # V1.4 asset provenance, progressive disclosure, privacy & 320px responsive gate
+            leak_patterns = [
+                r"drive\.google\.com/drive/folders/",
+                r"[A-Za-z]:\\{1,2}(?:Users|AgentWorkspaces)\\{1,2}",
+                r"BEGIN PRIVATE KEY",
+                r"re_[A-Za-z0-9]{20,}",
+            ]
+            denylist_file = os.environ.get("ANTHAI_LEAK_DENYLIST_FILE", "").strip()
+            if denylist_file:
+                dp = Path(denylist_file)
+                assert dp.is_file(), f"Configured ANTHAI_LEAK_DENYLIST_FILE does not exist: {denylist_file}"
+                extra_rules = json.loads(dp.read_text(encoding="utf-8"))
+                assert isinstance(extra_rules, list) and extra_rules, "Configured ANTHAI_LEAK_DENYLIST_FILE must be a non-empty JSON array"
+                leak_patterns.extend(extra_rules)
+            # Synthetic negative self-test for generic leak detector
+            assert any(
+                re.search(pat, "synthetic Z:\\Users\\demo\\file", flags=re.IGNORECASE)
+                for pat in leak_patterns
+            )
+            for dist_html in sorted(DIST.rglob("*.html")):
+                rel_html = dist_html.relative_to(DIST).as_posix()
+                html_text = dist_html.read_text(encoding="utf-8")
+                for idx, pat in enumerate(leak_patterns, start=1):
+                    assert not re.search(pat, html_text, flags=re.IGNORECASE), (
+                        f"Confidential/private denylist rule #{idx} matched in public HTML {rel_html}"
+                    )
+
+            v14_320_routes = [
+                "index.html",
+                "testing.html",
+                "steel-procurement.html",
+                "cement-mining-equipment.html",
+                "testing-instruments.html",
+                "data-centers.html",
+                "cases/index.html",
+                "about.html",
+                "contact.html",
+                "zh/testing.html",
+                "th/testing.html",
+            ]
+            ctx320 = browser.new_context(viewport={"width": 320, "height": 740})
+            ctx320.on("pageerror", lambda err: console_errors.append(f"320px pageerror: {err}"))
+            page320 = ctx320.new_page()
+            for r320 in v14_320_routes:
+                page320.goto(f"{base_url}/{r320}", wait_until="networkidle")
+                page320.evaluate("""async () => {
+                    const imgs = Array.from(document.querySelectorAll('img'));
+                    for (const img of imgs) {
+                        img.scrollIntoView({ block: 'center', behavior: 'instant' });
+                        const deadline = Date.now() + 2500;
+                        while ((!img.complete || img.naturalWidth === 0) && Date.now() < deadline) {
+                            await new Promise(r => setTimeout(r, 40));
+                        }
+                    }
+                    window.scrollTo(0, 0);
+                }""")
+                page320.wait_for_timeout(120)
+                metrics320 = page320.evaluate("""() => {
+                    const imgs = Array.from(document.querySelectorAll('img')).filter(img => {
+                        const cs = getComputedStyle(img);
+                        return cs.display !== 'none' && cs.visibility !== 'hidden' && img.getClientRects().length > 0;
+                    });
+                    const broken = imgs.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src'));
+                    return {
+                        scrollW: document.documentElement.scrollWidth,
+                        innerW: window.innerWidth,
+                        broken,
+                    };
+                }""")
+                assert metrics320["scrollW"] <= metrics320["innerW"] + 1, (
+                    f"320px horizontal overflow on {r320}: {metrics320}"
+                )
+                assert not metrics320["broken"], f"Broken images at 320px on {r320}: {metrics320['broken']}"
+            ctx320.close()
+
+            ctx14 = browser.new_context(viewport={"width": 1440, "height": 900})
+            ctx14.on("pageerror", lambda err: console_errors.append(f"V1.4 1440px pageerror: {err}"))
+            p14 = ctx14.new_page()
+
+            home_img_reqs = []
+            p14.on("request", lambda req: home_img_reqs.append(req.url) if "owner-kentledge-load-test" in req.url else None)
+            p14.goto(f"{base_url}/index.html", wait_until="networkidle")
+            home_check = p14.evaluate("""() => {
+                const heroImg = document.querySelector('.at-hero-plate img');
+                const allSrc = Array.from(document.querySelectorAll('img')).map(i => i.currentSrc || i.getAttribute('src') || '');
+                const preloads = Array.from(document.querySelectorAll('link[rel="preload"][as="image"]')).map(l => ({
+                    type: l.getAttribute('type') || '',
+                    href: l.getAttribute('href') || '',
+                }));
+                return {
+                    heroSrc: heroImg ? (heroImg.currentSrc || heroImg.getAttribute('src') || '') : '',
+                    legacyHits: allSrc.filter(s => /hero-engineering|cement-mining\\.webp|field-instruments\\.webp/.test(s)),
+                    hasCasesLink: Boolean(document.querySelector('a[href$="/cases/index.html"]')),
+                    preloads,
+                };
+            }""")
+            assert "owner-kentledge-load-test" in home_check["heroSrc"], f"Unexpected home hero asset: {home_check}"
+            assert not home_check["legacyHits"], f"Legacy AI covers still rendered on home: {home_check['legacyHits']}"
+            assert home_check["hasCasesLink"], "Home page missing /cases/index.html link"
+            assert home_check["preloads"] and all(p["type"] == "image/avif" and p["href"].endswith(".avif") for p in home_check["preloads"]), (
+                f"Home hero preloads must match AVIF source: {home_check['preloads']}"
+            )
+            assert not any(u.endswith(".webp") for u in home_img_reqs), (
+                f"Expected zero redundant WebP hero download alongside AVIF preload: {home_img_reqs}"
+            )
+
+            for t_route, expected_h2, expected_step1_prefix in [
+                ("testing.html", "Test Methods, Measurements & Key Limitations", "Raw Logs & Calibration:"),
+                ("zh/testing.html", "检测方法、测量目标与关键前置边界", "原始记录与标定："),
+                ("th/testing.html", "ตารางเปรียบเทียบวิธีทดสอบ สิ่งที่วัดได้ และข้อจำกัดหลัก", "บันทึกภาคสนามและการสอบเทียบ:"),
+            ]:
+                p14.goto(f"{base_url}/{t_route}", wait_until="networkidle")
+                p14.locator("#testing-report-examples .at-diagram-frame img").scroll_into_view_if_needed()
+                p14.wait_for_timeout(150)
+                t_state = p14.evaluate("""() => {
+                    const h2 = document.querySelector('#testingMatrixHeading');
+                    const rows = document.querySelectorAll('#testing-methods-matrix tbody tr');
+                    const svgImg = document.querySelector('#testing-report-examples .at-diagram-frame img');
+                    const steps = Array.from(document.querySelectorAll('#testingDiagramSteps li')).map(li => li.innerText.trim());
+                    const ccLink = document.querySelector('#testing-ground-evidence a[href*="creativecommons.org/licenses/by-sa/4.0"]');
+                    const wmLink = document.querySelector('#testing-ground-evidence a[href*="Danish_triaxial_shear_test_apparatus"]');
+                    const tile3Text = document.querySelector('#testing-ground-evidence a[href*="creativecommons.org"]')?.closest('p')?.innerText || '';
+                    return {
+                        hasGroundEvidence: Boolean(document.querySelector('#testing-ground-evidence')),
+                        hasDecision: Boolean(document.querySelector('#testing-decision')),
+                        h2Text: h2 ? h2.textContent.trim() : '',
+                        rowCount: rows.length,
+                        svgSrc: svgImg ? (svgImg.currentSrc || svgImg.getAttribute('src') || '') : '',
+                        svgLoaded: svgImg ? (svgImg.complete && svgImg.naturalWidth > 0) : false,
+                        steps,
+                        hasCcBySaLinks: Boolean(ccLink && wmLink) && /WebP/i.test(tile3Text),
+                    };
+                }""")
+                assert t_state["hasGroundEvidence"] and t_state["hasDecision"], f"Missing testing sections on {t_route}: {t_state}"
+                assert t_state["h2Text"] == expected_h2, f"Locale heading mismatch on {t_route}: {t_state}"
+                assert t_state["rowCount"] == 5 and "sanitized-testing-report-chain.svg" in t_state["svgSrc"] and t_state["svgLoaded"], (
+                    f"Testing matrix or report schematic failed on {t_route}: {t_state}"
+                )
+                assert len(t_state["steps"]) == 4 and expected_step1_prefix in t_state["steps"][0], (
+                    f"Localized testing report text steps missing on {t_route}: {t_state['steps']}"
+                )
+                assert t_state["hasCcBySaLinks"], f"CC BY-SA 4.0 full attribution links/mod notice missing on {t_route}: {t_state}"
+
+            p14.goto(f"{base_url}/steel-procurement.html", wait_until="networkidle")
+            steel_det = p14.locator("#main-content details.at-disclosure").first
+            assert not steel_det.evaluate("el => el.hasAttribute('open')"), "Steel hero disclosure must start closed"
+            steel_det.locator("summary").click()
+            assert steel_det.evaluate("el => el.hasAttribute('open')") and "EN 10204 3.1" in steel_det.inner_text()
+
+            for cm_route, expected_cm_step1 in [
+                ("cement-mining-equipment.html", "Feed & Crush:"),
+                ("zh/cement-mining-equipment.html", "原料喂料与破碎："),
+                ("th/cement-mining-equipment.html", "ป้อนวัตถุดิบและบดย่อย:"),
+            ]:
+                p14.goto(f"{base_url}/{cm_route}", wait_until="networkidle")
+                p14.locator("#cm-process-schematic .at-diagram-frame img").scroll_into_view_if_needed()
+                p14.wait_for_timeout(150)
+                cm_state = p14.evaluate("""() => {
+                    const svgImg = document.querySelector('#cm-process-schematic .at-diagram-frame img');
+                    const srcs = Array.from(document.querySelectorAll('img')).map(i => i.getAttribute('src') || '');
+                    const steps = Array.from(document.querySelectorAll('#cmDiagramSteps li')).map(li => li.innerText.trim());
+                    return {
+                        hasPlant: srcs.some(s => s.includes('mining-crushing-silo-plant')),
+                        hasMill: srcs.some(s => s.includes('cement-grinding-mill-hall')),
+                        hasConveyor: srcs.some(s => s.includes('conveyor-gallery-erection')),
+                        svgOk: svgImg ? (svgImg.getAttribute('src') || '').includes('cement-grinding-circuit-flow.svg') && svgImg.complete && svgImg.naturalWidth > 0 : false,
+                        steps,
+                    };
+                }""")
+                assert cm_state["hasPlant"] and cm_state["hasMill"] and cm_state["hasConveyor"] and cm_state["svgOk"], (
+                    f"Cement & mining V1.4 asset/diagram check failed on {cm_route}: {cm_state}"
+                )
+                assert len(cm_state["steps"]) == 5 and expected_cm_step1 in cm_state["steps"][0], (
+                    f"Localized cement flow text steps missing on {cm_route}: {cm_state['steps']}"
+                )
+
+            p14.goto(f"{base_url}/testing-instruments.html", wait_until="networkidle")
+            p14.locator("#instr-specs-table").scroll_into_view_if_needed()
+            p14.wait_for_timeout(150)
+            ins_state = p14.evaluate("""() => {
+                const text = document.querySelector('#instr-specs-table')?.innerText || '';
+                const srcs = Array.from(document.querySelectorAll('img')).map(i => i.getAttribute('src') || '');
+                return {
+                    hasPda: srcs.some(s => s.includes('instrument-pda-analyzer')),
+                    hasPit: srcs.some(s => s.includes('instrument-pit-tester')),
+                    hasCsl: srcs.some(s => s.includes('instrument-csl-ultrasonic')),
+                    hasInclin: srcs.some(s => s.includes('instrument-array-inclinometer')),
+                    hasModels: text.includes('JCQ-503BS / JCQ-650 / JCQ-780') && text.includes('RS-WP(II)') && text.includes('RS-HPI'),
+                };
+            }""")
+            assert all(ins_state.values()), f"Testing instruments V1.4 check failed: {ins_state}"
+
+            p14.goto(f"{base_url}/about.html", wait_until="networkidle")
+            about_office = p14.evaluate("() => Array.from(document.querySelectorAll('img')).some(i => (i.getAttribute('src') || '').includes('anthai-office-bangkok'))")
+            assert about_office, "About page missing real anthai-office-bangkok image"
+            prov_det = p14.locator("details#asset-provenance").first
+            assert not prov_det.evaluate("el => el.hasAttribute('open')"), "About #asset-provenance disclosure must start closed"
+            prov_det.locator("summary").click()
+            assert prov_det.evaluate("el => el.hasAttribute('open')")
+            assert (
+                p14.locator("details#asset-provenance a[href*='creativecommons.org/licenses/by-sa/4.0']").count() >= 2
+                and p14.locator("details#asset-provenance a[href*='creativecommons.org/licenses/by-sa/3.0']").count() >= 1
+                and p14.locator("details#asset-provenance a[href*='Danish_triaxial_shear_test_apparatus']").count() == 1
+                and p14.locator("details#asset-provenance a[href*='Baustelle-H%C3%B6lzla-Rebar-6228085']").count() == 1
+                and p14.locator("details#asset-provenance a[href*='Rotary_Bored_Piling.jpg']").count() == 1
+                and p14.locator("details#asset-provenance a[href*='Diamond_core_hole_saw']").count() == 1
+                and "WebP" in prov_det.inner_text()
+            )
+
+            for c_route, expected_tier1, expected_case_step1 in [
+                ("cases/index.html", "AN-THAI Direct Contract Deliverables (NDA Protected)", "Raw Logs & Calibration"),
+                ("zh/cases/index.html", "安泰工程直接合同与报告治理（受保密协议保护）", "原始记录与标定"),
+                ("th/cases/index.html", "ระบบกำกับคุณภาพและรายงานทดสอบมาตรฐาน (คุ้มครองภายใต้ NDA)", "บันทึกภาคสนามและการสอบเทียบ"),
+            ]:
+                p14.goto(f"{base_url}/{c_route}", wait_until="networkidle")
+                p14.locator("#case-taxonomy img").first.scroll_into_view_if_needed()
+                p14.wait_for_timeout(150)
+                c_state = p14.evaluate("""() => {
+                    const tax = document.querySelector('#case-taxonomy');
+                    const imgs = tax ? Array.from(tax.querySelectorAll('img')) : [];
+                    const steps = Array.from(document.querySelectorAll('#caseDiagramSteps li')).map(li => li.innerText.trim());
+                    return {
+                        text: tax ? tax.innerText : '',
+                        broken: imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src')),
+                        count: imgs.length,
+                        steps,
+                    };
+                }""")
+                assert expected_tier1 in c_state["text"], f"Case taxonomy Tier 01 missing on {c_route}: {c_state['text'][:200]}"
+                assert c_state["count"] >= 3 and not c_state["broken"], f"Case taxonomy media check failed on {c_route}: {c_state}"
+                assert len(c_state["steps"]) == 4 and expected_case_step1 in c_state["steps"][0], (
+                    f"Cases localized workflow steps missing on {c_route}: {c_state['steps']}"
+                )
+
+            ctx14.close()
+            print("PASS: V1.4 real-asset coverage, trilingual matrices/diagrams, progressive disclosures, 320px responsiveness & privacy checks passed.")
+
             assert not console_errors, f"Console errors detected: {console_errors}"
             browser.close()
             print(

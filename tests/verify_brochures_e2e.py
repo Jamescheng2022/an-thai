@@ -241,6 +241,14 @@ def main():
                 )
                 assert page.locator('[data-brochure-card="sinoma-hefei-mining-a4-en"]').count() == 0
                 assert page.locator(".brochure-disclosure, .pdf-disclosure").count() == 0
+                page.locator('[data-brochure-card="anthai-cement-mining-en"] img').scroll_into_view_if_needed()
+                page.wait_for_function(
+                    """() => {
+                        const img = document.querySelector('[data-brochure-card="anthai-cement-mining-en"] img');
+                        return Boolean(img && img.complete && img.naturalWidth > 0);
+                    }""",
+                    timeout=5000,
+                )
                 cover_ok = page.evaluate(
                     """() => {
                         const img = document.querySelector('[data-brochure-card="anthai-cement-mining-en"] img');

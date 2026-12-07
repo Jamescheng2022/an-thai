@@ -1022,19 +1022,6 @@
       "bytes": 24760
     },
     {
-      "path": "assets/images/enrichment/field-pit-sensor.webp",
-      "zip_source": "anthai-content-enrichment-20261207",
-      "dimensions": [
-        300,
-        206
-      ],
-      "description": "Low-strain sensor on a pile head",
-      "provenance": "Crop of assets/images/insights/pit-field-sensor.webp (AN-THAI brochure field photo)",
-      "kind": "owner brochure field photograph",
-      "sha256": "4d47bc9747efafb1682b431220a4a6245c7e416c426d394361c508d35d271c1f",
-      "bytes": 19594
-    },
-    {
       "path": "assets/images/steel/steel-hero-photo.webp",
       "zip_source": "anthai-content-enrichment-20261207",
       "dimensions": [
@@ -1174,8 +1161,8 @@
       "description": "Localized diagram (th)",
       "provenance": "Translated copy of cement-grinding-circuit-flow.svg",
       "kind": "vector schematic",
-      "sha256": "e9e90812f4b62fff0dea33f4291cc02563a8d7e9aacca46b62b821c9b582ada7",
-      "bytes": 7877
+      "sha256": "e6fea05c9d239ffd10a1691f45f7cf163163012224ea79017de9760a5551fe43",
+      "bytes": 7896
     }
   ]
 }

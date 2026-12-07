@@ -766,3 +766,4 @@ Field engineers carrying out low-strain pile testing || 现场工程师进行低
 Plate load test with concrete block reaction load, beam and hydraulic jack || 平板载荷试验：混凝土块堆载、反力梁与液压千斤顶 || การทดสอบแผ่นรับน้ำหนักด้วยบล็อกคอนกรีต คานปฏิกิริยา และแม่แรงไฮดรอลิก
 Rotary dryer drum inside an industrial steel building || 钢结构厂房内的回转烘干机筒体 || ถังอบแห้งแบบหมุนภายในอาคารอุตสาหกรรมโครงเหล็ก
 Static load test reaction beams over test piles on site || 现场试桩上方的静载试验反力梁 || คานปฏิกิริยาการทดสอบแรงกดสถิตเหนือเสาเข็มทดสอบหน้างาน
+Concrete cylinder compression test with load cell and extensometers || 装有荷载传感器与引伸计的混凝土圆柱体抗压试验 || การทดสอบแรงอัดคอนกรีตทรงกระบอกพร้อมโหลดเซลล์และเอกซ์เทนโซมิเตอร์

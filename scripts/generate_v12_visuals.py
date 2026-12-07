@@ -150,7 +150,8 @@ if __name__ == '__main__':
             ('03 · THAI STATUTORY PERMIT ADAPTATION', '#c2410c', [
                 'AISC / Eurocode / GB package adaptation to Thai EIT rules',
                 'Licensed engineer review where the scope requires it',
-                'Building permit application (or Section 39 bis notice) to BMA, local authority or IEAT',
+                'Permit route: application to BMA, local authority or IEAT; work follows the issued permit',
+                'Section 39 bis notification is a separate route, only where its conditions are met',
             ]),
             ('04 · MONITORING & FIELD INSTRUMENTS', '#6d28d9', [
                 'Settlement, inclinometer & piezometer excavation monitoring',

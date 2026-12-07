@@ -778,7 +778,7 @@ body.pdf-modal-open{overflow:hidden}
 .hero.hero--full .hero-img{position:static;display:block;width:100%;max-width:1124px;height:auto;margin:0 auto}
 .hero.hero--full.hero--content-sized .hero-content{min-height:0;padding-block:16px 22px}
 /* Review fixes: paired reference photos, tappable diagrams, stacked tables on phones. */
-.hero-pair{display:grid;grid-template-columns:504fr 442fr;gap:2px;max-width:948px;margin:0 auto}
+.hero-pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}
 .hero-pair img{width:100%;aspect-ratio:5/3;object-fit:cover;display:block}
 .case-card-media,.steel-product-thumb{position:relative}
 .zoomable{display:block;overflow-x:auto;max-width:100%;contain:inline-size}

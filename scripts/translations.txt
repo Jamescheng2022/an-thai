@@ -691,7 +691,7 @@ Page not found on AN-THAI Engineering. Continue to testing services, steel struc
 Bangkok-based engineering firm for foundation testing, structural steel supply, cement-mining equipment, and testing instruments across Thailand. || 曼谷安泰工程有限公司专注泰国桩基与岩土检测、钢结构供货采购、水泥矿山粉磨设备及工程检测仪器。 || บริษัทวิศวกรรมในกรุงเทพฯ ให้บริการทดสอบฐานราก เหล็กโครงสร้าง เครื่องจักรซีเมนต์และเหมือง และเครื่องมือทดสอบในไทย
 Verified capability updates and bilingual technical brochures appear here. || 已核验的企业能力动态与双语技术手册将展示于此。 || อัปเดตขีดความสามารถที่ตรวจสอบแล้วและโบรชัวร์เทคนิคสองภาษาจะแสดงที่นี่
 Foundation pile testing (SLT, PDA, PIT, CSL), geotechnical investigation, Thai PE permit adaptation, and owner-side structural QA across Thailand. || 泰国地基桩基检测（静载、高应变、低应变、声波透射）、岩土勘察、泰国 PE 许可适配及业主方结构 QA。 || บริการทดสอบเสาเข็ม (SLT, PDA, PIT, CSL) สำรวจปฐพี ปรับแบบขออนุญาตวิศวกรไทย และ QA โครงสร้าง
-Structural steel supply and independent buyer-side procurement, Tekla detailing, AWS D1.1/D1.1M:2025 welding NDT, and EN 10204 3.1 traceable export delivery. || 钢结构直接供货与买方独立采购，涵盖 Tekla 详图、AWS D1.1/D1.1M:2025 焊缝无损检测及 EN 10204 3.1 出口溯源交付。 || บริการจัดหาเหล็กโครงสร้างโดยตรงและจัดหาอิสระ พร้อมงานแบบ Tekla การตรวจ AWS D1.1/D1.1M:2025 และเอกสาร EN 10204 3.1
+Structural steel supply and independent buyer-side procurement, Tekla detailing, AWS D1.1/D1.1M (contract edition) welding NDT, and EN 10204 3.1 traceable export delivery. || 钢结构直接供货与买方独立采购，涵盖 Tekla 详图、AWS D1.1/D1.1M（以合同版本为准）焊缝无损检测及 EN 10204 3.1 出口溯源交付。 || บริการจัดหาเหล็กโครงสร้างโดยตรงและจัดหาอิสระ พร้อมงานแบบ Tekla การตรวจ AWS D1.1/D1.1M (ฉบับตามสัญญา) และเอกสาร EN 10204 3.1
 Cement and mining engineering for grinding circuits, crushing plants, kiln modernization, spares supply, and EP/EPC project delivery. || 水泥与矿山工程：粉磨系统、破碎产线、窑炉改造升级、备品备件供应及 EP/EPC 工程项目交付。 || วิศวกรรมปูนซีเมนต์และเหมืองแร่ ระบบบดย่อย โรงโม่ ปรับปรุงเตาเผา อะไหล่ และการส่งมอบโครงการ EP/EPC
 Professional pile testing, geotechnical, structural, and lab instruments—load cells, PDA, CSL, LVDT, and DAQ systems with setup support. || 供应专业桩基、岩土、结构及实验室检测仪器——荷载传感器、PDA、CSL、LVDT 及 DAQ 数据采集系统与支持。 || จำหน่ายเครื่องมือทดสอบเสาเข็ม ปฐพี โครงสร้าง และห้องปฏิบัติการ โหลดเซลล์ PDA CSL LVDT และระบบ DAQ
 About AN-THAI Engineering (DBD 0105568029775, COE 3201/68) in Bangkok: testing, structural steel, cement-mining engineering, and instruments. || 关于曼谷安泰工程（DBD 0105568029775，COE 3201/68）：提供工程检测、钢结构、水泥矿山工程及检测仪器服务。 || เกี่ยวกับ AN-THAI Engineering (DBD 0105568029775, COE 3201/68) ในกรุงเทพฯ ด้านทดสอบ โครงสร้างเหล็ก ปูนซีเมนต์-เหมือง และเครื่องมือวัด
@@ -746,3 +746,19 @@ Schematic distinguishing weld lack-of-fusion discontinuities from root geometry 
 High-pressure studded grinding rolls (HPGR roller press) for clinker and ore comminution || 用于熟料与矿石粉碎的带柱钉高压辊压机（HPGR）设备 || โรลเลอร์เพรสผิวหมุดความดันสูง (HPGR) สำหรับบดปูนเม็ดและแร่
 High-pressure roller press and closed-circuit ball mill grinding hall || 高压辊压机与闭路球磨联合粉磨车间实景 || โรงบดลูกกลิ้งความดันสูงและบอลมิลล์แบบวงจรปิด
 Kentledge static load test with sandbag ballast stacked on a steel reaction girder carried on concrete block supports || 堆载静载试验实景：钢反力主梁上堆放配重沙袋，由混凝土支墩支承 || การทดสอบรับน้ำหนักสถิต วางกระสอบถ่วงน้ำหนักบนคานเหล็กรับแรงซึ่งรองรับด้วยแท่นคอนกรีต
+Industrial hall steel columns, crane girders and roof trusses || 工业厂房钢柱、吊车梁与屋架 || เสาเหล็ก คานเครน และโครงหลังคาในอาคารอุตสาหกรรม
+Roller press installation with drive units and access platforms || 辊压机安装现场及传动装置与检修平台 || การติดตั้งโรลเลอร์เพรสพร้อมชุดขับและชานทางเดิน
+Concrete cylinder in a compression frame with clip-on extensometers || 加载架上装有夹式引伸计的混凝土圆柱试件 || ตัวอย่างคอนกรีตทรงกระบอกในโครงอัดพร้อมเอ็กซ์เทนโซมิเตอร์
+Illustrative four-stage testing report workflow from field data to engineer review and report || 示意图：从现场数据到工程师审核与报告的四步检测报告流程 || แผนภาพขั้นตอนรายงานผลการทดสอบ 4 ขั้น จากข้อมูลภาคสนามถึงการตรวจโดยวิศวกรและรายงาน
+Large industrial steel building interior with columns and crane runway || 大型钢结构厂房内部立柱与吊车轨道 || ภายในอาคารโครงเหล็กขนาดใหญ่พร้อมเสาและรางเครน
+Cement plant with an inclined steel truss conveyor gallery || 水泥厂倾斜钢桁架输送通廊 || โรงงานปูนซีเมนต์พร้อมทางเดินสายพานโครงถักเหล็กแนวเอียง
+Cement plant with bag filters, process ducting and inclined conveyor || 水泥厂袋式除尘器、工艺风管与倾斜输送机 || โรงงานปูนซีเมนต์พร้อมเครื่องกรองถุง ท่อลม และสายพานแนวเอียง
+Cement plant with storage silos, preheater tower and conveyor galleries || 水泥厂储料库、预热器塔架与输送通廊 || โรงงานปูนซีเมนต์พร้อมไซโล หอพรีฮีตเตอร์ และทางเดินสายพาน
+Combined roller press and ball mill grinding circuit with recycle streams, dedusting and control interfaces || 辊压机与球磨机联合粉磨回路（含回料、除尘与控制接口）示意图 || แผนภาพวงจรโรลเลอร์เพรสร่วมกับบอลมิลล์ พร้อมกระแสวนกลับ ระบบดักฝุ่น และส่วนควบคุม
+Drive-end equipment and local control panels in a grinding plant || 粉磨车间传动端设备与现场控制柜 || อุปกรณ์ด้านชุดขับและตู้ควบคุมในโรงบด
+Low-strain integrity sensor coupled to a pile head || 耦合在桩头上的低应变完整性检测传感器 || เซนเซอร์ทดสอบความสมบูรณ์แบบความเครียดต่ำติดตั้งบนหัวเสาเข็ม
+CC BY-SA 4.0 || CC BY-SA 4.0 || CC BY-SA 4.0
+Rotary Bored Piling || Rotary Bored Piling || Rotary Bored Piling
+· Iwan Troides · || · Iwan Troides · || · Iwan Troides ·
+Danish triaxial shear test apparatus, in action || Danish triaxial shear test apparatus, in action || Danish triaxial shear test apparatus, in action
+· TomasSab · || · TomasSab · || · TomasSab ·

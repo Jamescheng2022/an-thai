@@ -547,11 +547,11 @@
     {
       "path": "assets/images/enrichment/cement-grinding-circuit-flow.svg",
       "zip_source": "anthai-content-enrichment-20261207",
-      "sha256": "921ea6830887e541ecdd3f69711600cb7fd8707a5029ee89b0999df3c15db80f",
-      "bytes": 6044,
+      "sha256": "f896e0a9ac59ebbb9149c62840c52c8c63216936e04697af15b4ec866f8dff53",
+      "bytes": 5927,
       "dimensions": [
         1120,
-        400
+        440
       ],
       "description": "General cement grinding circuit and overland mineral handling battery-limit SVG schematic",
       "provenance": "AN-THAI authored sanitized industrial process SVG schematic",
@@ -569,45 +569,6 @@
       "description": "High-pressure roller press and closed-circuit ball mill grinding hall",
       "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p4 xref60)",
       "kind": "owner brochure industrial photograph"
-    },
-    {
-      "path": "assets/images/enrichment/conveyor-truss-gallery.webp",
-      "zip_source": "anthai-content-enrichment-20261207",
-      "sha256": "5ffb7406d45dc6c8ff9a8d179fde2e67a3ac523f69667da7d5c770c25081a51d",
-      "bytes": 49744,
-      "dimensions": [
-        1000,
-        278
-      ],
-      "description": "Prefabricated structural steel truss overland conveyor gallery bridge",
-      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p6 xref72)",
-      "kind": "owner brochure industrial photograph"
-    },
-    {
-      "path": "assets/images/enrichment/core-drilling-barrel-small.webp",
-      "zip_source": "anthai-content-enrichment-20261207",
-      "sha256": "67d54b62d1e34fae0433aee368d585d72447989bd739a4c9e18c1615f5376729",
-      "bytes": 11314,
-      "dimensions": [
-        640,
-        477
-      ],
-      "description": "Diamond rotary core barrel bit set (mobile variant)",
-      "provenance": "Wikimedia Commons photograph by Dmitry G (CC BY-SA 3.0)",
-      "kind": "CC BY-SA 3.0 open-licensed tooling photograph"
-    },
-    {
-      "path": "assets/images/enrichment/core-drilling-barrel.webp",
-      "zip_source": "anthai-content-enrichment-20261207",
-      "sha256": "88e11cace6cbad97fc63d83fc20159a058d3c886cbd60a372b936ae5f6c410b3",
-      "bytes": 23644,
-      "dimensions": [
-        1000,
-        745
-      ],
-      "description": "Diamond rotary core barrel bit set for concrete verification coring",
-      "provenance": "Wikimedia Commons photograph by Dmitry G (CC BY-SA 3.0)",
-      "kind": "CC BY-SA 3.0 open-licensed tooling photograph"
     },
     {
       "path": "assets/images/enrichment/field-pit-team-wide-small.webp",
@@ -677,8 +638,8 @@
     {
       "path": "assets/images/enrichment/lab-triaxial-shear-small.webp",
       "zip_source": "anthai-content-enrichment-20261207",
-      "sha256": "1a749cf5e79c27d83aae946e426ccff7ef429a9e888ca20cbc884bb81214811f",
-      "bytes": 18928,
+      "sha256": "e13837ba74e06d8c5cc19d030288277e694c3dc18802ccb45951e48a6dabc3e3",
+      "bytes": 21228,
       "dimensions": [
         640,
         360
@@ -690,41 +651,15 @@
     {
       "path": "assets/images/enrichment/lab-triaxial-shear.webp",
       "zip_source": "anthai-content-enrichment-20261207",
-      "sha256": "bc1d5fbc7d57523add0834352ec758ba4de84475ff6033104f0481b0ef7ba9fe",
-      "bytes": 41610,
+      "sha256": "eeb39097a4a25f2cbe052f22a5206bdeb1cdb188fae3c1dedf59df9f384081f0",
+      "bytes": 189526,
       "dimensions": [
-        1200,
-        675
+        1920,
+        1080
       ],
       "description": "Triaxial shear test cell and laboratory transducers measuring soil shear strength",
       "provenance": "Wikimedia Commons File:Danish_triaxial_shear_test_apparatus,_in_action.jpg by TomasSab (CC BY-SA 4.0)",
       "kind": "CC BY-SA 4.0 open-licensed laboratory photograph"
-    },
-    {
-      "path": "assets/images/enrichment/overland-belt-conveyor-small.webp",
-      "zip_source": "anthai-content-enrichment-20261207",
-      "sha256": "0357021af2d19af15724dbad514405dfb33042d82152f3820c4aee946ab21686",
-      "bytes": 39002,
-      "dimensions": [
-        640,
-        193
-      ],
-      "description": "Long-distance troughed overland belt conveyor (mobile responsive variant)",
-      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p5 xref66)",
-      "kind": "owner brochure industrial photograph"
-    },
-    {
-      "path": "assets/images/enrichment/overland-belt-conveyor.webp",
-      "zip_source": "anthai-content-enrichment-20261207",
-      "sha256": "0e26260fa3e07a363fcb8a67200a0cd8d5fc572c80595bd055bd4de0bbb12cd2",
-      "bytes": 76002,
-      "dimensions": [
-        1055,
-        318
-      ],
-      "description": "Long-distance troughed overland belt conveyor transporting bulk crushed ore",
-      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p5 xref66)",
-      "kind": "owner brochure industrial photograph"
     },
     {
       "path": "assets/images/enrichment/owner-kentledge-load-test-small.webp",
@@ -753,32 +688,6 @@
       "kind": "owner field photograph"
     },
     {
-      "path": "assets/images/enrichment/roller-press-hpgr-small.webp",
-      "zip_source": "anthai-content-enrichment-20261207",
-      "sha256": "0308753e79408d3f7ad4246c72ea88c9fcd939cce7e485011d4cf0e9615252eb",
-      "bytes": 32114,
-      "dimensions": [
-        520,
-        326
-      ],
-      "description": "High-pressure studded grinding rolls (HPGR roller press) mobile variant",
-      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p3 xref53)",
-      "kind": "owner brochure industrial photograph"
-    },
-    {
-      "path": "assets/images/enrichment/roller-press-hpgr.webp",
-      "zip_source": "anthai-content-enrichment-20261207",
-      "sha256": "f169b15ae3d1cd092e5edf418ad3edad571879a4cc3190a1739609f58371ac7b",
-      "bytes": 47276,
-      "dimensions": [
-        660,
-        414
-      ],
-      "description": "High-pressure studded grinding rolls (HPGR roller press) for clinker and ore comminution",
-      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p3 xref53)",
-      "kind": "owner brochure industrial photograph"
-    },
-    {
       "path": "assets/images/enrichment/rotary-kiln-dryer-hall.webp",
       "zip_source": "anthai-content-enrichment-20261207",
       "sha256": "c7331beb5c0ef5518b6bcc8ca68196b0d2754cccb7911a17dde625b44355b086",
@@ -794,11 +703,11 @@
     {
       "path": "assets/images/enrichment/sanitized-testing-report-chain.svg",
       "zip_source": "anthai-content-enrichment-20261207",
-      "sha256": "9331e14e5f230711840d3d993528be305f3739282cd72e7ab8d4e66748fe5901",
-      "bytes": 5649,
+      "sha256": "2abbeb42fa34640ca3bbd50f32191dacbee1de16e277915336106ff8ce3f5a6d",
+      "bytes": 5283,
       "dimensions": [
         1120,
-        400
+        360
       ],
       "description": "Sanitized four-stage traceable pile testing QA workflow schematic",
       "provenance": "AN-THAI authored sanitized QA governance SVG schematic",
@@ -1098,6 +1007,136 @@
       "description": "Kentledge static load test (reference field image, China 2023), cropped to remove a third-party phone number",
       "provenance": "Published AN-THAI company profile TH/EN 2026 PDF p1 (xref87), labelled there as reference field image / technical exchange",
       "kind": "owner profile reference field photograph"
+    },
+    {
+      "path": "assets/images/enrichment/cement-plant-bagfilters.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        504,
+        301
+      ],
+      "description": "Cement plant exterior with bag filters and inclined conveyor",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p2 xref46)",
+      "kind": "owner brochure industrial photograph",
+      "sha256": "87799d50f7ca8fd522f077ea30e502117826a86ad06943ebf612a8e7091be2a2",
+      "bytes": 27430
+    },
+    {
+      "path": "assets/images/enrichment/cement-plant-panorama.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        442,
+        264
+      ],
+      "description": "Cement plant panorama with silos and preheater tower",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p2 xref41), side crop",
+      "kind": "owner brochure industrial photograph",
+      "sha256": "8b8a7db7d68be3c1c656cd712ab1347080c6091ae31515b358f5ceb34a424682",
+      "bytes": 20090
+    },
+    {
+      "path": "assets/images/enrichment/roller-press-hall.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        555,
+        510
+      ],
+      "description": "Roller press installation with access platforms",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p7 xref77), left crop",
+      "kind": "owner brochure industrial photograph",
+      "sha256": "93059a320ec5898ec98b30a7b15086c7e4bfab546f2b364fe6707ead62ee7c58",
+      "bytes": 73238
+    },
+    {
+      "path": "assets/images/enrichment/roller-press-hall-small.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        420,
+        386
+      ],
+      "description": "Roller press installation (mobile variant)",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p7 xref77), left crop",
+      "kind": "owner brochure industrial photograph",
+      "sha256": "e760a5c72c2dd13d3e3e29988e1d3c63b84854584897b0888e1d37c166001e4e",
+      "bytes": 46754
+    },
+    {
+      "path": "assets/images/enrichment/cement-plant-conveyor-gallery.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        497,
+        285
+      ],
+      "description": "Cement plant with inclined truss conveyor gallery",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p3 xref54)",
+      "kind": "owner brochure industrial photograph",
+      "sha256": "4c82e64a77d65f4ea1b9605b252442701b84b1b076bc4eb8d4e7fe47cac77426",
+      "bytes": 24760
+    },
+    {
+      "path": "assets/images/enrichment/field-pit-sensor.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        300,
+        206
+      ],
+      "description": "Low-strain sensor on a pile head",
+      "provenance": "Crop of assets/images/insights/pit-field-sensor.webp (AN-THAI brochure field photo)",
+      "kind": "owner brochure field photograph",
+      "sha256": "4d47bc9747efafb1682b431220a4a6245c7e416c426d394361c508d35d271c1f",
+      "bytes": 19594
+    },
+    {
+      "path": "assets/images/steel/steel-hero-photo.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        1440,
+        960
+      ],
+      "description": "Industrial hall steel columns, crane girders and roof trusses",
+      "provenance": "Unsplash photograph by Declan Sun (Unsplash License), see docs/STEEL_PAGE_PHOTO_SOURCES.md",
+      "kind": "licensed reference photograph",
+      "sha256": "6e34aa3ff46fcf875745424b262bfbc257acc2d3f6ca9d55a20982ce7b5862bd",
+      "bytes": 155918
+    },
+    {
+      "path": "assets/images/steel/steel-hero-photo-small.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        640,
+        427
+      ],
+      "description": "Industrial steel hall (mobile variant)",
+      "provenance": "Unsplash photograph by Declan Sun (Unsplash License)",
+      "kind": "licensed reference photograph",
+      "sha256": "80c1c6fe0d99546271ef2fcb9d39037a9998511cb00bc5cf32d3bc80491e2c30",
+      "bytes": 47290
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-1440.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        1440,
+        600
+      ],
+      "description": "Data center campus concept rendering, 1440w variant",
+      "provenance": "ai-concept-rendering-image-generator",
+      "kind": "architectural concept rendering (webp)",
+      "sha256": "cfb92c4bcb9291363405509a8eb61ab4189623e8cf7b1d80e68b726d8e68a38e",
+      "bytes": 189320
+    },
+    {
+      "path": "assets/images/insights/load-frame-extensometer.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        619,
+        400
+      ],
+      "description": "Concrete cylinder in load frame with extensometers",
+      "provenance": "Crop of Wikimedia Commons photograph by Xb-70 (public domain)",
+      "kind": "public domain reference photograph",
+      "sha256": "6524bc98fb67f6c2497481c2db109c945ac4ef35055211c3144e7a43f2a5073a",
+      "bytes": 28252
     }
   ]
 }

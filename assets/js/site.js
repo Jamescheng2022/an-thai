@@ -1383,3 +1383,15 @@
   })();
 
 })();
+
+// Phone layout stacks .tech-table rows; copy each column heading onto its cells.
+if (typeof window.addEventListener === 'function') window.addEventListener('load', function () {
+  document.querySelectorAll('.tech-table').forEach(function (table) {
+    var heads = table.querySelectorAll('thead th');
+    table.querySelectorAll('tbody tr').forEach(function (row) {
+      Array.prototype.forEach.call(row.cells, function (cell, i) {
+        if (heads[i]) cell.setAttribute('data-label', heads[i].textContent.trim());
+      });
+    });
+  });
+});

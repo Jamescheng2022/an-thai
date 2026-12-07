@@ -714,4 +714,72 @@ Excavation, Settlement & Live-Campus Vibration Monitoring || 基坑支护、沉�
 Data Center Engineering, Foundation QA & Structural Steel in Thailand || 泰国数据中心工程、地基 QA 与结构钢解决方案 || วิศวกรรมดาต้าเซ็นเตอร์ งาน QA ฐานราก และเหล็กโครงสร้างในประเทศไทย
 Static pile load test with reaction beams, hydraulic jack, and anchor piles || 配备反力梁、液压千斤顶与锚桩的静载试验现场 || การทดสอบรับน้ำหนักเสาเข็มแบบสถิตด้วยคานรับแรง แม่แรงไฮดรอลิก และเสาเข็มสมอ
 AN-THAI field engineers conducting concrete pile preparation and technical verification on site || 安泰现场工程师在工地开展桩头处理与技术核验作业 || วิศวกรภาคสนามของ AN-THAI ปฏิบัติงานเตรียมหัวเสาเข็มและตรวจรับรองหน้างานจริง
-
+About AN-THAI Engineering | COE 3201/68 | AN-THAI || 关于安泰工程 | 资质 COE 3201/68 | AN-THAI Engineering || เกี่ยวกับ AN-THAI Engineering | ใบอนุญาต COE 3201/68
+Technical & Operations Updates | AN-THAI Engineering || 已核验技术与运营动态 | 安泰工程 AN-THAI Engineering || อัปเดตทางเทคนิคและการดำเนินงาน | AN-THAI Engineering
+Verified capability releases, bilingual technical brochures, statutory engineering updates, and buyer resources from AN-THAI Engineering Thailand. || 汇总经核验的安泰工程能力发布、双语技术手册与泰国工程合规参考。 || รวมประกาศความพร้อมทางวิศวกรรม คู่มือเทคนิคสองภาษา และมาตรฐานการขออนุญาตในไทย
+Bangkok engineering firm for foundation testing, structural steel supply, cement-mining equipment, and testing instruments across Thailand. || 立足泰国曼谷的工程服务公司，提供地基桩基检测、钢结构供应、水泥矿山设备与工程检测仪器。 || บริษัทวิศวกรรมในกรุงเทพฯ ให้บริการทดสอบฐานราก จัดหาโครงสร้างเหล็ก เครื่องจักรซีเมนต์-เหมืองแร่ และเครื่องมือทดสอบทั่วประเทศไทย
+Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus near Bangkok. || 建筑概念示意图：曼谷及周边软黏土地基超大规模数据中心园区全景剖面图。 || ภาพประกอบเชิงสถาปัตยกรรม: ภาพตัดขวางมุมกว้างแสดงแนวคิดโครงการดาต้าเซ็นเตอร์บนชั้นดินอ่อน
+Architectural illustration: borehole piles and soil strata beneath a data hall. || 建筑概念示意图：主机房底板与穿过软黏土进入持力砂层的混凝土灌注桩剖面。 || ภาพประกอบเชิงสถาปัตยกรรม: เสาเข็มเจาะและชั้นดินใต้ฐานรากอาคารดาต้าเซ็นเตอร์
+Architectural illustration: cutaway data hall steel portal frames, pipe rack, and generator skids. || 建筑概念示意图：主机房大跨度钢屋架剖切、三层工业管廊及集装箱发电机撬块。 || ภาพประกอบเชิงสถาปัตยกรรม: โครงสร้างเหล็กช่วงกว้างของอาคาร Data Hall แร็คท่อ และชุดเครื่องกำเนิดไฟฟ้า
+Architectural illustration: structural permit drawing elevation sheet above data hall. || 建筑概念示意图：数据中心屋面之上的结构合规设计与报建审核立面图。 || ภาพประกอบเชิงสถาปัตยกรรม: แบบโครงสร้างและเอกสารขออนุญาตวิศวกรรมควบคุมเหนืออาคาร
+Architectural illustration: Phase-II braced excavation monitoring adjacent to a live data hall. || 建筑概念示意图：紧邻已投运一期机房的二期深基坑支护与监测布点剖面。 || ภาพประกอบเชิงสถาปัตยกรรม: การตรวจวัดงานขุดดินเฟสขยายข้างอาคารดาต้าเซ็นเตอร์ที่ใช้งานอยู่
+Breadcrumb || 面包屑导航 || เส้นทางนำทาง
+Section index || 本页章节索引 || สารบัญหน้านี้
+Company credentials and standards || 企业资质与执行标准 || ใบอนุญาตและมาตรฐานวิศวกรรม
+Brochures & Catalogues || 宣传册与技术目录 || เอกสารแนะนำบริษัทและแคตตาล็อก
+01 · COE 3201/68 || 01 · 泰国工程许可 COE 3201/68 || 01 · ใบอนุญาต COE 3201/68
+COE 3201/68 || COE 3201/68 || COE 3201/68
+COE 3201/68 · DBD 0105568029775 || COE 3201/68 · DBD 0105568029775 || COE 3201/68 · DBD 0105568029775
+02 · EN 10204 3.1 · AWS D1.1 || 02 · EN 10204 3.1 · AWS D1.1 || 02 · EN 10204 3.1 · AWS D1.1
+03 · EP / EPC · GRINDING & CONVEYING || 03 · EP / EPC · 粉磨与输送 || 03 · EP / EPC · ระบบบดและลำเลียง
+04 · SENSORS · DAQ · CALIBRATION || 04 · 传感器 · 数据采集 · 校准 || 04 · เซนเซอร์ · DAQ · สอบเทียบ
+PDF · OFFLINE & VIEWER || PDF 技术手册与在线阅读 || เอกสาร PDF และตัวอ่านออนไลน์
+EN / 中文 / ไทย || EN / 中文 / ไทย || EN / 中文 / ไทย
+LINE · || LINE · || LINE ·
+ASTM D1586/D1586M-18e01 || ASTM D1586/D1586M-18e01 || ASTM D1586/D1586M-18e01
+ASTM D1143/D1143M-26 || ASTM D1143/D1143M-26 || ASTM D1143/D1143M-26
+ASTM D4945-26 || ASTM D4945-26 || ASTM D4945-26
+ASTM D6760-16 / D5882-16 || ASTM D6760-16 / D5882-16 || ASTM D6760-16 / D5882-16
+High-strain dynamic pile testing equipment || 高应变动力试桩现场测试设备 || อุปกรณ์ทดสอบเสาเข็มแบบพลศาสตร์ความเครียดสูง
+Plate load test and field verification arrangements || 平板载荷试验与现场验证布置 || ชุดทดสอบรับน้ำหนักแผ่นเหล็กและงานภาคสนาม
+Fabricated structural steel base plates, splice plates, and fasteners || 钢结构柱脚底板、拼接板与高强紧固件 || แผ่นฐานเสา แผ่นต่อประกับ และสลักเกลียวกำลังสูง
+Cement plant pyro-processing and grinding mill facility || 水泥烧成窑系统与粉磨车间设施 || ระบบเผาและโรงบดปูนซีเมนต์อุตสาหกรรม
+Mineral processing, industrial silos, and site handling installation || 矿山选矿、工业料仓与现场输送安装 || โรงงานแร่ ไซโลอุตสาหกรรม และงานติดตั้งภาคสนาม
+Field testing instruments and DAQ hardware || 现场检测仪器与数据采集硬件系统 || เครื่องมือทดสอบภาคสนามและระบบเก็บข้อมูล DAQ
+Laboratory and calibrated measurement equipment || 实验室与现场校准测量仪器设备 || เครื่องมือวัดและอุปกรณ์ทดสอบที่สอบเทียบแล้ว
+View Corporate Engineering Practice License No. 3201/68. || 查看第 3201/68 号法人工程执业许可证 || ดูใบอนุญาตประกอบวิชาชีพวิศวกรรมฯ เลขที่ 3201/68
+Static pile load test setup || 静载试桩现场反力布置 || ชุดติดตั้งทดสอบเสาเข็มรับน้ำหนักแบบสถิต
+ENGINEERING || ENGINEERING || ENGINEERING
+Architectural concept rendering of a data center campus with data halls, rooftop chillers, a steel pipe bridge and a generator yard. || 建筑概念效果图：包含主机房大厅、屋面冷机、钢结构管桥与发电机区的示意数据中心园区。 || ภาพเรนเดอร์แนวคิดสถาปัตยกรรมของวิทยาเขตดาต้าเซ็นเตอร์ พร้อมอาคาร Data Hall เครื่องทำความเย็นบนดาดฟ้า สะพานท่อเหล็ก และลานเครื่องกำเนิดไฟฟ้า
+Static pile load test with steel reaction beams over test and anchor piles. || 配备钢反力梁、测试桩与锚桩的桩基静载试验现场。 || การทดสอบเสาเข็มแบบสถิตด้วยคานเหล็กต้านแรงบนเสาเข็มทดสอบและเสาเข็มสมอ
+Precast concrete square pile driving rig and installed foundation piles on compacted site ground || 预制混凝土方桩打桩机及已沉设的工程方桩现场 || เครื่องตอกเสาเข็มคอนกรีตสำเร็จรูปและแนวเสาเข็มที่ติดตั้งแล้วบนหน้างาน
+Structural steel fabrication bay with welded steel members and dimensional inspection || 钢结构加工车间内的焊接构件及尺寸检验实景 || โรงงานผลิตโครงสร้างเหล็ก งานเชื่อมประกอบ และการตรวจสอบมิติ
+Industrial cement grinding hall with high-pressure roller press and ball mill line || 配备高压辊磨机与球磨机生产线的工业水泥粉磨车间 || ห้องบดปูนซีเมนต์อุตสาหกรรมพร้อมเครื่องบดแรงดันสูงและหม้อบดลูกเหล็ก
+Portable high-strain dynamic pile testing analyzer with bolted strain and acceleration sensors || 便携式高应变基桩动测仪及螺栓式应变与加速度传感器 || เครื่องวิเคราะห์ทดสอบเสาเข็มแบบพลวัตแบบพกพาพร้อมเซนเซอร์วัดความเครียดและความเร่ง
+Field engineer sighting settlement benchmark through optical level beside a static kentledge reaction frame || 工程师在静载堆载反力架旁使用光学水准仪观测沉降基准点 || วิศวกรภาคสนามส่องกล้องระดับวัดค่าการทรุดตัวข้างโครงต้านทานแบบสถิต
+Static pile load test setup with reaction steel beams || 配备钢反力梁的静载试验现场装置 || ชุดคานเหล็กต้านทานสำหรับการทดสอบเสาเข็มแบบสถิต
+Portable high-strain dynamic pile analyzer and bolted strain transducers || 便携式高应变基桩动测仪与螺栓式应变传感器套件 || เครื่องวิเคราะห์ทดสอบเสาเข็มแบบพลวัตและหัววัดความเครียด
+Rotary bored-pile drilling rig hoisting reinforcement cage || 旋挖成孔钻机吊装灌注桩钢筋笼作业实景 || เครื่องเจาะเสาเข็มเจาะแบบโรตารีกำลังยกโครงเหล็กเสริม
+AN-THAI Engineering Bangkok coordination office interior || 安泰工程曼谷技术协调办公室内部实景 || ภายในสำนักงานประสานงานวิศวกรรม AN-THAI Engineering กรุงเทพฯ
+Numbered borehole and concrete core sample trays with depth markings || 带深度标记的分段岩土钻孔与混凝土芯样箱 || กล่องเก็บตัวอย่างแกนดินและแกนคอนกรีตพร้อมระบุความลึกตามลำดับ
+Laboratory cone penetrometer apparatus measuring fine-grained soil consistency || 测定细粒土稠度指标的室内圆锥贯入仪 || เครื่องทดสอบกรวยเจาะหาค่าความสอดคล้องของดินละเอียดในห้องปฏิบัติการ
+Triaxial shear test cell apparatus measuring soil strength parameters || 测定土体抗剪强度参数的三轴剪切试验仪 || ชุดทดสอบแรงเฉือนสามแกนสำหรับวัดค่ากำลังต้านทานของดิน
+Cylindrical concrete specimen under axial compression test with extensometers || 配备引伸计的混凝土圆柱体轴向抗压试验 || ตัวอย่างแท่งคอนกรีตทรงกระบอกระหว่างการทดสอบแรงอัดพร้อมอุปกรณ์วัดการเสียรูป
+Site engineers reviewing pile-layout drawings beside an optical survey level || 工程师在光学水准仪旁核对现场桩位图纸实景 || วิศวกรหน้างานตรวจสอบแบบวางผังเสาเข็มข้างกล้องระดับสำรวจ
+Heavy steel reaction girder and weighted kentledge static pile load test setup || 重型钢反力主梁与配重袋静载试验装置实景 || ชุดคานเหล็กต้านทานและถ่วงน้ำหนักสำหรับการทดสอบเสาเข็มแบบสถิต
+Cylindrical deep-foundation bored pile reinforcement cage prepared for assembly || 待吊装入孔的深基础灌注桩圆柱形钢筋笼实景 || โครงเหล็กเสริมเสาเข็มเจาะทรงกระบอกสำหรับงานฐานรากลึก
+Rotary bored piling rig and reinforcement crane operating on an alluvial foundation site || 冲积地层地基施工现场的旋挖成孔钻机与吊车实景 || เครื่องเจาะเสาเข็มแบบโรตารีและเครนยกโครงเหล็กบนพื้นที่ดินตะกอน
+Diamond rotary core barrel bit set used for concrete verification coring || 用于混凝土验证取芯的金刚石取芯钻头套件 || ชุดกระบอกเจาะคอร์หัวเพชรสำหรับเก็บตัวอย่างคอนกรีต
+Hydraulic jack, steel reaction beams, and anchor piles during a static pile load test || 静载试验中的液压千斤顶、钢反力梁及锚桩系统实景 || แม่แรงไฮดรอลิก คานเหล็กต้านทาน และเสาเข็มสมอระหว่างการทดสอบแบบสถิต
+Technical diagram showing AN-THAI four-stage traceable pile testing QA workflow from field acquisition to Thai PE report issue || 安泰四阶段可追溯桩基检测质控及泰国 PE 签发报告流程技术示意图 || แผนภาพเทคนิคแสดงขั้นตอน QA การทดสอบเสาเข็ม 4 ระดับตั้งแต่เก็บข้อมูลภาคสนามจนถึงการลงนามโดยวิศวกรไทย
+Long-span fabricated structural steel roof trusses and structural framing || 大跨度预制结构钢屋架与桁架结构体系 || โครงหลังคาทรัสโครงสร้างเหล็กช่วงพาดยาวและโครงสร้างประกอบ
+Structural steel conveyor truss gallery hoisting and field assembly || 结构钢输送桁架廊道吊装与现场装配 || การยกติดตั้งและประกอบโครงสร้างเหล็กแกลเลอรีสายพานลำเลียง
+Aggregate and mineral crushing towers, storage silos, and enclosed conveyor bridges || 骨料与矿石破碎筛分塔楼、储库及封闭式输送廊道 || หอบดย่อยหินแร่ ไซโลเก็บ และสะพานสายพานลำเลียงแบบปิด
+Modular structural steel conveyor gallery hoisting for mineral handling || 用于矿石输送的模块化结构钢输送廊道吊装实景 || การยกติดตั้งแกลเลอรีสายพานลำเลียงโครงสร้างเหล็กโมดูลาร์สำหรับงานขนถ่ายแร่
+Technical schematic showing crushing, roller press pre-grinding, ball mill finishing, dust collection, and conveyor interfaces || 展示破碎、辊压机预粉碎、球磨终粉磨、收尘及输送系统接口的技术示意图 || แผนภาพเทคนิคแสดงจุดเชื่อมต่อระหว่างระบบบดย่อย ลูกกลิ้งบดเบื้องต้น หม้อบดละเอียด ระบบดักฝุ่น และสายพานลำเลียง
+High-strain dynamic pile testing tablet analyzer with bolted strain and acceleration transducers || 高应变基桩动测平板主机及螺栓式应变与加速度传感器 || แท็บเล็ตวิเคราะห์ทดสอบเสาเข็มแบบพลวัตพร้อมเซนเซอร์วัดความเครียดและความเร่ง
+Low-strain pile integrity tester with ICP accelerometer and handheld impact hammer || 低应变基桩完整性测试仪及 ICP 加速度传感器与手锤 || เครื่องทดสอบความสมบูรณ์เสาเข็มความเครียดต่ำพร้อมหัววัด ICP และค้อนทดสอบ
+Multi-channel crosshole ultrasonic logging console with acoustic probes and cable reels || 多通道跨孔超声波检测主机、换能器与测深线盘 || เครื่องบันทึกคลื่นเสียงความถี่สูงข้ามหลุมหลายช่องพร้อมหัววัดและรอกสาย
+Segmented stainless borehole array inclinometer chain with waterproof signal cable || 不锈钢分段阵列式孔内测斜传感器链与防水信号电缆 || ชุดหัววัดเอียงแบบเรียงต่อสเตนเลสสำหรับหลุมเจาะพร้อมสายสัญญาณกันน้ำ
+AN-THAI Engineering Bangkok office workspace and corporate wall emblem || 安泰工程曼谷办公空间与企业墙面标志实景 || พื้นที่สำนักงาน AN-THAI Engineering กรุงเทพมหานครและตราองค์กร
+Danish triaxial shear test apparatus by TomasSab || TomasSab 拍摄的三轴剪切力学试验仪摄影原图（Wikimedia Commons） || ภาพถ่ายชุดทดสอบแรงเฉือนสามแกนโดย TomasSab (Wikimedia Commons)

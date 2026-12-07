@@ -5,18 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Steel Structures &amp; Procurement | AN-THAI Engineering</title>
   <meta name="description" content="Structural steel supply and independent buyer-side procurement, Tekla detailing, AWS D1.1/D1.1M:2025 welding NDT, and EN 10204 3.1 traceable export delivery." />
-  <link rel="canonical" href="https://an-thai.com/steel-procurement.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Steel Structures &amp; Procurement | AN-THAI Engineering" />
   <meta property="og:description" content="Structural steel supply and independent buyer-side procurement, Tekla detailing, AWS D1.1/D1.1M:2025 welding NDT, and EN 10204 3.1 traceable export delivery." />
   <meta property="og:url" content="https://an-thai.com/steel-procurement.html" />
   <meta property="og:image" content="https://an-thai.com/assets/images/steel/steel-hero.webp" />
+  <link rel="canonical" href="https://an-thai.com/steel-procurement.html" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="/assets/images/brand-logo.png" />
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
   <script>(function(){try{var d=document;d.documentElement.setAttribute('data-theme','blueprint');if(location.protocol!=='file:'){var l=function(){var s=d.createElement('script');s.src='/assets/themes/motion-core.js';d.head.appendChild(s);};if(d.readyState!=='loading')l();else d.addEventListener('DOMContentLoaded',l);}}catch(e){}})();</script>
-  <link rel="stylesheet" href="./assets/css/styles.css" />
-    <script type="application/ld+json">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-5.3.9/bootstrap.min.css" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/anthai-v13.css" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-latin-400.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-latin-500.woff2" crossorigin />
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -55,350 +59,330 @@
   </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="./index.html" data-page-id="home" class="brand">
-        <span class="brand-mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="34" height="34" decoding="async" /></span>
+  <a href="#main-content" class="skip-link at-skip" data-i18n="skipToMain">Skip to main content</a>
+  <header class="site-header at-header">
+    <div class="at-wrap at-header__inner">
+      <a href="/index.html" data-page-id="home" class="at-brand">
+        <span class="at-brand__mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="34" height="34" decoding="async" /></span>
         <span>
-          <span class="brand-name">AN-THAI ENGINEERING</span>
-          <span class="brand-sub" data-i18n="brandSub">THAILAND · SUBSTRUCTURE TO SUPERSTRUCTURE</span>
+          <span class="at-brand__name">AN-THAI<span class="at-brand__ext"> ENGINEERING</span></span>
+          <span class="at-brand__sub" data-i18n="brandSub">THAILAND · SUBSTRUCTURE TO SUPERSTRUCTURE</span>
         </span>
       </a>
 
-      <nav class="nav-desktop" aria-label="Main navigation">
-        <a href="./index.html" data-page-id="home" data-i18n="navHome">Home</a>
-        <div class="nav-dropdown" data-services-dropdown>
-          <button type="button" class="nav-drop-btn is-active" id="desktopServicesBtn" aria-expanded="false" aria-controls="desktopServicesMenu" aria-haspopup="true">
+      <nav class="at-nav" aria-label="Main navigation">
+        <div class="at-dropdown-wrap" data-services-dropdown>
+          <button type="button" class="at-nav__trigger" id="desktopServicesBtn" data-active="true" aria-expanded="false" aria-controls="desktopServicesMenu" aria-haspopup="true">
             <span data-i18n="navServices">Services</span>
-            <span class="nav-drop-caret" aria-hidden="true">▾</span>
+            <svg class="at-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></svg>
           </button>
-          <div id="desktopServicesMenu" class="nav-drop-menu" hidden role="menu">
-            <a href="./testing.html" role="menuitem" data-page-id="testing">
+          <div id="desktopServicesMenu" class="at-dropdown-menu" hidden role="menu">
+            <a href="/testing.html" role="menuitem" data-page-id="testing">
               <span data-i18n="svcMenu1">Testing &amp; Engineering Services</span>
               <span class="nav-drop-sub">/testing.html</span>
             </a>
-            <a href="./steel-procurement.html" role="menuitem" data-page-id="steel" aria-current="page">
+            <a href="/steel-procurement.html" role="menuitem" data-page-id="steel" aria-current="page">
               <span data-i18n="svcMenu2">Steel Structures &amp; Procurement</span>
               <span class="nav-drop-sub">/steel-procurement.html</span>
             </a>
-            <a href="./cement-mining-equipment.html" role="menuitem" data-page-id="powder">
+            <a href="/cement-mining-equipment.html" role="menuitem" data-page-id="powder">
               <span data-i18n="svcMenu3">Cement &amp; Mining Engineering</span>
               <span class="nav-drop-sub">/cement-mining-equipment.html</span>
             </a>
-            <a href="./testing-instruments.html" role="menuitem" data-page-id="instruments">
+            <a href="/testing-instruments.html" role="menuitem" data-page-id="instruments">
               <span data-i18n="svcMenu4">Testing &amp; Measurement Equipment</span>
               <span class="nav-drop-sub">/testing-instruments.html</span>
             </a>
-            <a href="./data-centers.html" role="menuitem" data-page-id="data-centers">
+            <a href="/data-centers.html" role="menuitem" data-page-id="data-centers">
               <span data-i18n="svcMenu5">Data Center Infrastructure</span>
               <span class="nav-drop-sub">/data-centers.html</span>
             </a>
           </div>
         </div>
-        <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Insights</a>
-        <a href="./about.html" data-page-id="about" data-i18n="navAbout">About</a>
-        <a href="./contact.html" data-page-id="contact" data-i18n="navContact">Contact</a>
+        <a href="/data-centers.html" class="at-nav__link" data-page-id="data-centers" data-i18n="navDataCenters">Data centers</a>
+        <a href="/insights/index.html" class="at-nav__link" data-page-id="insights" data-i18n="navInsights">Insights</a>
+        <a href="/about.html" class="at-nav__link" data-page-id="about" data-i18n="navAbout">About</a>
+        <a href="/contact.html" class="at-nav__link" data-page-id="contact" data-i18n="navContact">Contact</a>
       </nav>
 
-      <div class="header-controls">
+      <div class="at-header__right">
         <nav class="lang-switch" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="EN" data-language="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" data-lang="ZH" data-language="zh" aria-pressed="false">中文</button>
           <button type="button" class="lang-btn" data-lang="TH" data-language="th" aria-pressed="false">ไทย</button>
         </nav>
-        <a class="header-contact" href="/contact.html#enquiry-form"><span id="headerDeskLabel" data-i18n="deskBtnOffline">Contact Our Team</span></a>
-        <button id="mobileMenuBtn" type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <a class="header-contact at-nav-cta" href="/contact.html#enquiry-form" data-i18n="navContactCta">Contact us</a>
+        <button id="mobileMenuBtn" type="button" class="at-menu-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg class="at-icon" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></svg></button>
       </div>
     </div>
 
-    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
-      <a href="./index.html" data-page-id="home" data-i18n="navHome">Home</a>
-      <button type="button" id="mobileServicesBtn" class="mobile-acc-btn is-active" aria-expanded="false" aria-controls="mobileServicesPanel">
+    <nav id="mobileNav" class="at-mobile-nav mobile-nav" aria-label="Mobile navigation">
+      <a href="/index.html" class="at-mobile-nav__link" data-page-id="home" data-i18n="navHome">Home</a>
+      <button type="button" id="mobileServicesBtn" class="at-mobile-nav__link" aria-expanded="false" aria-controls="mobileServicesPanel">
         <span data-i18n="navServices">Services</span>
-        <span class="nav-drop-caret" aria-hidden="true">▾</span>
+        <svg class="at-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></svg>
       </button>
-      <div id="mobileServicesPanel" class="mobile-acc-panel" hidden>
-        <a href="./testing.html" data-page-id="testing" data-i18n="svcMenu1">Testing &amp; Engineering Services</a>
-        <a href="./steel-procurement.html" data-page-id="steel" data-i18n="svcMenu2" aria-current="page">Steel Structures &amp; Procurement</a>
-        <a href="./cement-mining-equipment.html" data-page-id="powder" data-i18n="svcMenu3">Cement &amp; Mining Engineering</a>
-        <a href="./testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">Testing &amp; Measurement Equipment</a>
-        <a href="./data-centers.html" data-page-id="data-centers" data-i18n="svcMenu5">Data Center Infrastructure</a>
+      <div id="mobileServicesPanel" class="at-mobile-sub" hidden>
+        <a href="/testing.html" data-page-id="testing" data-i18n="svcMenu1">Testing &amp; Engineering Services</a>
+        <a href="/steel-procurement.html" data-page-id="steel" data-i18n="svcMenu2" aria-current="page">Steel Structures &amp; Procurement</a>
+        <a href="/cement-mining-equipment.html" data-page-id="powder" data-i18n="svcMenu3">Cement &amp; Mining Engineering</a>
+        <a href="/testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">Testing &amp; Measurement Equipment</a>
+        <a href="/data-centers.html" data-page-id="data-centers" data-i18n="svcMenu5">Data Center Infrastructure</a>
       </div>
-      <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Insights</a>
-      <a href="./about.html" data-page-id="about" data-i18n="navAbout">About</a>
-      <a href="./contact.html" data-page-id="contact" data-i18n="navContact">Contact</a>
+      <a href="/data-centers.html" class="at-mobile-nav__link" data-page-id="data-centers" data-i18n="navDataCenters">Data centers</a>
+      <a href="/insights/index.html" class="at-mobile-nav__link" data-page-id="insights" data-i18n="navInsights">Insights</a>
+      <a href="/about.html" class="at-mobile-nav__link" data-page-id="about" data-i18n="navAbout">About</a>
+      <a href="/contact.html" class="at-mobile-nav__link" data-page-id="contact" data-i18n="navContact">Contact</a>
     </nav>
   </header>
 
   <main id="main-content">
-<section class="hero hero-unit hero--content-sized">
-      <picture class="hero-pic"><source media="(max-width: 640px)" srcset="/assets/images/steel/steel-hero-small.webp" /><img src="/assets/images/steel/steel-hero.webp" alt="Structural steel H-beams undergoing welding, dimensional check, and coating inspection" width="1200" height="670" class="hero-img" fetchpriority="high" /></picture>
-      <div class="hero-scrim"></div>
-      <div class="container hero-content" style="justify-content:flex-end;">
-        <div>
-          <h1 class="hero-title" data-i18n="steelTitle">Steel Structures &amp; Procurement</h1>
-          <div class="hero-actions"><a href="/contact.html?route=02%20Steel%20Structures%20%26%20Procurement#enquiry-form" class="btn btn-accent" data-i18n="steelCta">Request a Steel Quotation</a></div>
+    <section class="at-hero-stack">
+      <div class="at-wrap">
+        <nav aria-label="Breadcrumb" class="at-crumb">
+          <a href="/index.html" data-i18n="crumbHome">Home</a>
+          <span aria-hidden="true">/</span>
+          <span data-i18n="navServices">Services</span>
+          <span aria-hidden="true">/</span>
+          <span data-i18n="steelTitle">Steel Structures &amp; Procurement</span>
+        </nav>
+        <span class="at-label">02 · EN 10204 3.1 · AWS D1.1</span>
+        <h1 class="at-h1" data-i18n="steelTitle">Steel Structures &amp; Procurement</h1>
+        <p class="at-lead" data-i18n="u2Sub">Structural steel supply, detailing, fabrication coordination, quality inspection and international delivery, with independent procurement services available for buyers.</p>
+        <div class="at-hero-actions">
+          <a href="/contact.html?route=02%20Steel%20Structures%20%26%20Procurement#enquiry-form" class="at-btn" data-i18n="steelCta">Request a Steel Quotation</a>
+          <a href="#steel-process" class="at-textlink" data-i18n="steelProcessTitle">From Drawings to Delivery</a>
+          <a href="/brochures.html?doc=anthai-cement-mining-en" class="at-textlink" data-i18n="brochureViewBtn">View Brochure</a>
+        </div>
+        <figure style="margin:0;">
+          <div class="at-plate at-plate--16x9">
+            <img src="/assets/images/steel/steel-truss.webp" alt="Long-span fabricated structural steel roof trusses and structural framing" width="1000" height="667" fetchpriority="high" decoding="async" />
+          </div>
+          <figcaption class="at-caption" data-i18n="steelHeroCaption">Illustrative industrial photograph · Long-span fabricated structural steel roof trusses</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="at-sec at-sec--bone">
+      <div class="at-wrap">
+        <div class="row g-5">
+          <div class="col-md-6">
+            <h2 class="at-h3" data-i18n="steelMode1Title">Direct Steel Supply</h2>
+            <p class="at-p" data-i18n="steelMode1Body">Send us your drawings and specifications. We organise fabrication, quality inspection, export packaging and international delivery, providing a coordinated supply solution for your project.</p>
+          </div>
+          <div class="col-md-6">
+            <h2 class="at-h3" data-i18n="steelMode2Title">Independent Procurement Services</h2>
+            <p class="at-p" data-i18n="steelMode2Body">Already have a preferred manufacturer, or need help finding the right supplier? We represent your interests through supplier sourcing, quotation comparison, factory assessment, production monitoring, quality inspection and pre-shipment verification.</p>
+          </div>
+        </div>
+        <details class="at-disclosure" style="margin-top:24px;">
+          <summary><span data-i18n="steelSpecDiscTitle">Fabrication traceability, NDT &amp; coating checklist</span><svg class="at-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></svg></summary>
+          <div class="at-disclosure__body">
+            <ul class="at-p" style="padding-left:20px;margin-bottom:0;">
+              <li data-i18n="steelSpec1">Direct mill traceability: EN 10204 3.1 Material Test Certificates mapped to heat and lot numbers</li>
+              <li data-i18n="steelSpec2">Welding QA/QC: AWS D1.1 / D1.1M:2025 ultrasonic (UT), magnetic particle (MT) and visual inspection hold points</li>
+              <li data-i18n="steelSpec3">Protective coatings &amp; export packing: ASTM A123/A123M-24 hot-dip galvanizing checks and piece-marked container manifests</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="steel-process" class="at-sec">
+      <div class="at-wrap">
+        <div class="at-head">
+          <div class="at-head__copy">
+            <span class="at-label" data-i18n="svcJumpWorkflow">Workflow</span>
+            <h2 class="at-h2" data-i18n="steelProcessTitle">From Drawings to Delivery</h2>
+          </div>
+          <a class="at-textlink" data-i18n="steelPackageCta" href="/contact.html?route=02%20Steel%20Structures%20%26%20Procurement#enquiry-form">Send Your Steel Package</a>
+        </div>
+        <div class="row g-4" style="margin-bottom:56px;">
+          <div class="col-md-6 col-lg-3">
+            <div class="at-step">
+              <div class="at-step__num">01</div>
+              <h3 class="at-step__title" data-i18n="s1Title">Project Brief</h3>
+              <p class="at-step__body" data-i18n="s1Desc">Review IFC drawings, BOQ, steel grades, welding requirements, coating and delivery terms to define a coordinated steel package.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="at-step">
+              <div class="at-step__num">02</div>
+              <h3 class="at-step__title" data-i18n="s2Title">Manufacturing Route</h3>
+              <p class="at-step__body" data-i18n="s2Desc">Confirm direct supply or independent procurement, then select suitable manufacturing resources in China or Vietnam.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="at-step">
+              <div class="at-step__num">03</div>
+              <h3 class="at-step__title" data-i18n="s3Title">Production Quality</h3>
+              <p class="at-step__body" data-i18n="s3Desc">Track fabrication, mill certificates, welding and NDT hold points, dimensions, coating and traceability.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="at-step">
+              <div class="at-step__num">04</div>
+              <h3 class="at-step__title" data-i18n="s4Title">Delivery</h3>
+              <p class="at-step__body" data-i18n="s4Desc">Coordinate export packing, inspection records, shipping documents and delivery against the agreed commercial terms.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="at-tile">
+              <div class="at-tile__media"><img src="/assets/images/steel/steel-fabrication.webp" width="800" height="1000" loading="lazy" alt="Structural steel fabrication in a manufacturing workshop" /></div>
+              <h3 class="at-tile__title" data-i18n="steelSol1Title">Choose Your Manufacturing Route</h3>
+              <p class="at-p" data-i18n="steelSol1Body">Work with a manufacturer you already know, or ask AN-THAI to source and evaluate suitable fabrication resources in China or Vietnam against your drawings, standards and schedule.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="at-tile">
+              <div class="at-tile__media"><img src="/assets/images/v14/conveyor-gallery-erection.webp" width="784" height="923" loading="lazy" alt="Structural steel conveyor truss gallery hoisting and field assembly" /></div>
+              <h3 class="at-tile__title" data-i18n="steelSol2Title">Detailing &amp; Technical Support</h3>
+              <p class="at-p" data-i18n="steelSol2Body">Tekla detailing and shop drawings, BIM and material take-off support, RFIs, drawing review and manufacturing coordination.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="at-tile">
+              <div class="at-tile__media"><img src="/assets/images/steel/steel-welding.webp" width="900" height="506" loading="lazy" alt="Welding inspection in a steel fabrication workshop" /></div>
+              <h3 class="at-tile__title" data-i18n="steelSol3Title">Inspection &amp; International Delivery</h3>
+              <p class="at-p" data-i18n="steelSol3Body">Coordinate welding inspection and NDT, material certificate traceability, export packaging and international logistics.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container" style="display:flex;flex-direction:column;gap:20px;">
-        <div class="grid-2">
-          <article class="card">
-            <h2 class="h3" data-i18n="steelMode1Title">Direct Steel Supply</h2>
-            <p class="muted" data-i18n="steelMode1Body">Send us your drawings and specifications. We organise fabrication, quality inspection, export packaging and international delivery, providing a coordinated supply solution for your project.</p>
-          </article>
-          <article class="card">
-            <h2 class="h3" data-i18n="steelMode2Title">Independent Procurement Services</h2>
-            <p class="muted" data-i18n="steelMode2Body">Already have a preferred manufacturer, or need help finding the right supplier? We represent your interests through supplier sourcing, quotation comparison, factory assessment, production monitoring, quality inspection and pre-shipment verification.</p>
-          </article>
+    <section class="at-sec at-sec--border">
+      <div class="at-wrap">
+        <div class="at-head">
+          <h2 class="at-h2" data-i18n="steelProdHeading">Products &amp; Applications</h2>
         </div>
 
-        <div>
-          <h2 class="h2" style="margin-bottom:12px;" data-i18n="steelProcessTitle">From Drawings to Delivery</h2>
-        </div>
-        <div class="grid-4">
-          <article class="card"><h3 class="h3" data-i18n="s1Title">Project Brief</h3><p class="muted" data-i18n="s1Desc">Review IFC drawings, BOQ, steel grades, welding requirements, coating and delivery terms to define a coordinated steel package.</p></article>
-          <article class="card"><h3 class="h3" data-i18n="s2Title">Manufacturing Route</h3><p class="muted" data-i18n="s2Desc">Confirm direct supply or independent procurement, then select suitable manufacturing resources in China or Vietnam.</p></article>
-          <article class="card"><h3 class="h3" data-i18n="s3Title">Production Quality</h3><p class="muted" data-i18n="s3Desc">Track fabrication, mill certificates, welding and NDT hold points, dimensions, coating and traceability.</p></article>
-          <article class="card"><h3 class="h3" data-i18n="s4Title">Delivery</h3><p class="muted" data-i18n="s4Desc">Coordinate export packing, inspection records, shipping documents and delivery against the agreed commercial terms.</p></article>
-        </div>
-
-        <div class="diagram-box">
-          <div class="diagram-head" style="justify-content:flex-end;">
-            <a class="btn btn-accent" style="padding:7px 13px;font-size:11px;"  data-i18n="steelPackageCta" href="/contact.html?route=02%20Steel%20Structures%20%26%20Procurement#enquiry-form">Send Your Steel Package</a>
+        <article class="at-split" style="padding-top:12px;">
+          <div class="at-split__grid">
+            <div class="at-split__media"><div class="at-split__img"><img src="/assets/images/steel/steel-peb.webp" width="960" height="720" loading="lazy" alt="Pre-Engineered Building portal-frame steel industrial warehouse" /></div></div>
+            <div class="at-split__copy">
+              <h3 class="at-h2" data-i18n="steelProd1Title">PEB Buildings &amp; Warehouses</h3>
+              <p class="at-p" data-i18n="steelProd1Desc">Primary frames, secondary members, purlins and cladding-support steelwork for industrial buildings and warehouses.</p>
+            </div>
           </div>
-          <ol class="flow-pipeline" aria-label="Structural steel supply and procurement workflow" data-i18n-aria="flowSteelAria">
-            <li class="flow-step is-anchor">
-              <div class="flow-step-head"><span class="flow-step-code">01</span><span class="flow-step-dir" aria-hidden="true">→</span></div>
-              <p class="flow-step-title" data-i18n="wfSteel1Title">Scope &amp; BOQ Lock</p>
-              <p class="flow-step-sub" data-i18n="wfSteel1Sub">IFC · steel grades · coat</p>
-            </li>
-            <li class="flow-step">
-              <div class="flow-step-head"><span class="flow-step-code">02</span><span class="flow-step-dir" aria-hidden="true">→</span></div>
-              <p class="flow-step-title" data-i18n="wfSteel2Title">Shortlist &amp; Audit</p>
-              <p class="flow-step-sub" data-i18n="wfSteel2Sub">Like-for-like pricing</p>
-            </li>
-            <li class="flow-step">
-              <div class="flow-step-head"><span class="flow-step-code">03</span><span class="flow-step-dir" aria-hidden="true">→</span></div>
-              <p class="flow-step-title" data-i18n="wfSteel3Title">MTC &amp; Fabrication</p>
-              <p class="flow-step-sub" data-i18n="wfSteel3Sub">Heat traceability · NDT</p>
-            </li>
-            <li class="flow-step is-anchor">
-              <div class="flow-step-head"><span class="flow-step-code">04</span><span class="flow-step-dir" aria-hidden="true">✓</span></div>
-              <p class="flow-step-title" data-i18n="wfSteel4Title">Pre-Shipment Pack</p>
-              <p class="flow-step-sub" data-i18n="wfSteel4Sub">Packing · review log</p>
-            </li>
-          </ol>
-        </div>
+        </article>
 
-        <!-- Illustrated manufacturing, detailing & inspection capabilities under From Drawings to Delivery -->
-        <div class="grid-3">
-            <article class="card" style="padding:0;overflow:hidden;">
-              <img src="/assets/images/steel/steel-fabrication.webp" width="800" height="1000" loading="lazy" class="steel-sol-img" alt="Structural steel fabrication in a manufacturing workshop" />
-              <div style="padding:14px 16px;">
-                <h3 class="h3" data-i18n="steelSol1Title">Choose Your Manufacturing Route</h3>
-                <details class="steel-detail"><summary><span data-i18n="steelSol1Summary">See supply and procurement options</span><span>+</span></summary><p data-i18n="steelSol1Body">Work with a manufacturer you already know, or ask AN-THAI to source and evaluate suitable fabrication resources in China or Vietnam against your drawings, standards and schedule.</p></details>
-              </div>
-            </article>
-            <article class="card" style="padding:0;overflow:hidden;">
-              <img src="/assets/images/steel/steel-detailing.webp" width="960" height="540" loading="lazy" class="steel-sol-img" alt="Structural steel 3D connection modeling and shop drawing review" />
-              <div style="padding:14px 16px;">
-                <h3 class="h3" data-i18n="steelSol2Title">Detailing &amp; Technical Support</h3>
-                <details class="steel-detail"><summary><span data-i18n="steelSol2Summary">See detailing support</span><span>+</span></summary><p data-i18n="steelSol2Body">Tekla detailing and shop drawings, BIM and material take-off support, RFIs, drawing review and manufacturing coordination.</p></details>
-              </div>
-            </article>
-            <article class="card" style="padding:0;overflow:hidden;">
-              <img src="/assets/images/steel/steel-welding.webp" width="900" height="506" loading="lazy" class="steel-sol-img" alt="Welding inspection in a steel fabrication workshop" />
-              <div style="padding:14px 16px;">
-                <h3 class="h3" data-i18n="steelSol3Title">Inspection &amp; International Delivery</h3>
-                <details class="steel-detail"><summary><span data-i18n="steelSol3Summary">See quality and delivery scope</span><span>+</span></summary><p data-i18n="steelSol3Body">Coordinate welding inspection and NDT, material certificate traceability, export packaging and international logistics.</p></details>
-              </div>
-            </article>
-        </div>
-
-        <div>
-          <h2 class="h2" style="margin-bottom:12px;" data-i18n="steelProdHeading">Products &amp; Applications</h2>
-          <div class="steel-products-grid">
-            <article class="steel-product-card">
-              <div class="steel-product-thumb"><img src="/assets/images/steel/steel-peb.webp" width="960" height="720" loading="lazy" alt="Pre-Engineered Building portal-frame steel industrial warehouse" /></div>
-              <div class="steel-product-body"><h3 class="h3" data-i18n="steelProd1Title">PEB Buildings &amp; Warehouses</h3><details class="steel-detail"><summary><span data-i18n="steelProdScope">Product scope</span><span>+</span></summary><p data-i18n="steelProd1Desc">Primary frames, secondary members, purlins and cladding-support steelwork for industrial buildings and warehouses.</p></details></div>
-            </article>
-            <article class="steel-product-card">
-              <div class="steel-product-thumb"><img src="/assets/images/steel/steel-heavy.webp" width="960" height="720" loading="lazy" alt="Heavy welded structural steel H-beams and thick-plate box columns" /></div>
-              <div class="steel-product-body"><h3 class="h3" data-i18n="steelProd2Title">Heavy Steel &amp; Equipment Supports</h3><details class="steel-detail"><summary><span data-i18n="steelProdScope">Product scope</span><span>+</span></summary><p data-i18n="steelProd2Desc">Plate girders, built-up columns, machine supports, crane beams, industrial platforms and custom welded structures.</p></details></div>
-            </article>
-            <article class="steel-product-card">
-              <div class="steel-product-thumb"><img src="/assets/images/steel/steel-piperack.webp" width="960" height="720" loading="lazy" alt="Multi-tier petrochemical industrial structural steel pipe rack" /></div>
-              <div class="steel-product-body"><h3 class="h3" data-i18n="steelProd3Title">Pipe Racks &amp; Platforms</h3><details class="steel-detail"><summary><span data-i18n="steelProdScope">Product scope</span><span>+</span></summary><p data-i18n="steelProd3Desc">Fabricated pipe-rack modules, support framing, access platforms and mezzanines for industrial facilities.</p></details></div>
-            </article>
-            <article class="steel-product-card">
-              <div class="steel-product-thumb"><img src="/assets/images/steel/steel-truss.webp" width="850" height="637" loading="lazy" alt="Large span steel roof truss and space frame" /></div>
-              <div class="steel-product-body"><h3 class="h3" data-i18n="steelProd4Title">Space Frames &amp; Long-Span Roofs</h3><details class="steel-detail"><summary><span data-i18n="steelProdScope">Product scope</span><span>+</span></summary><p data-i18n="steelProd4Desc">Long-span roof trusses, bolted-node space frames and structural systems for large covered areas.</p></details></div>
-            </article>
-            <article class="steel-product-card">
-              <div class="steel-product-thumb"><img src="/assets/images/steel/steel-components.webp" width="960" height="720" loading="lazy" alt="Fabricated structural steel base plates, gusset plates, high-strength bolts, and anchor bolts" /></div>
-              <div class="steel-product-body"><h3 class="h3" data-i18n="steelProd5Title">Industrial &amp; Custom Components</h3><details class="steel-detail"><summary><span data-i18n="steelProdScope">Product scope</span><span>+</span></summary><p data-i18n="steelProd5Desc">Connection plates, gussets, base plates, anchors, mining and industrial structures, and fabricated assemblies to approved drawings.</p></details></div>
-            </article>
+        <article class="at-split at-split--flip">
+          <div class="at-split__grid">
+            <div class="at-split__media"><div class="at-split__img"><img src="/assets/images/steel/steel-heavy.webp" width="960" height="720" loading="lazy" alt="Heavy welded structural steel H-beams and thick-plate box columns" /></div></div>
+            <div class="at-split__copy">
+              <h3 class="at-h2" data-i18n="steelProd2Title">Heavy Steel &amp; Equipment Supports</h3>
+              <p class="at-p" data-i18n="steelProd2Desc">Plate girders, built-up columns, machine supports, crane beams, industrial platforms and custom welded structures.</p>
+            </div>
           </div>
-        </div>
+        </article>
 
-        <div>
-          <h2 class="h2" style="margin-bottom:12px;" data-i18n="steelOptHeading">Technical &amp; Delivery Services</h2>
-          <div class="steel-option-grid">
-            <div class="card"><h3 class="h3" data-i18n="steelOpt1Title">Tekla Detailing &amp; Shop Drawings</h3><p class="muted" data-i18n="steelOpt1Body">Tekla detailing, shop drawings, material take-offs and drawing coordination for fabrication.</p></div>
-            <div class="card"><h3 class="h3" data-i18n="steelOpt2Title">BIM &amp; Manufacturing Coordination</h3><p class="muted" data-i18n="steelOpt2Body">BIM support, technical queries and coordination between design intent and manufacturing.</p></div>
-            <div class="card"><h3 class="h3" data-i18n="steelOpt3Title">Welding Inspection &amp; NDT</h3><p class="muted" data-i18n="steelOpt3Body">Welding inspection, NDT, dimensional checks and material certificate traceability.</p></div>
-            <div class="card"><h3 class="h3" data-i18n="steelOpt4Title">Export Packaging &amp; Logistics</h3><p class="muted" data-i18n="steelOpt4Body">Export packing, shipping documentation and international delivery coordination.</p></div>
+        <article class="at-split">
+          <div class="at-split__grid">
+            <div class="at-split__media"><div class="at-split__img"><img src="/assets/images/steel/steel-piperack.webp" width="960" height="720" loading="lazy" alt="Multi-tier petrochemical industrial structural steel pipe rack" /></div></div>
+            <div class="at-split__copy">
+              <h3 class="at-h2" data-i18n="steelProd3Title">Pipe Racks &amp; Platforms</h3>
+              <p class="at-p" data-i18n="steelProd3Desc">Fabricated pipe-rack modules, support framing, access platforms and mezzanines for industrial facilities.</p>
+            </div>
           </div>
-        </div>
+        </article>
 
-        <div class="receive-box">
-          <div><h2 class="h3" data-i18n="steelRecvTitle">Coordinated Steel Delivery</h2><p class="muted" style="margin-top:6px;" data-i18n="steelRecvBody">A coordinated package covering technical review, detailing, fabrication follow-up, inspection, traceability, export packing and international delivery.</p></div>
-          <div><h2 class="h3" data-i18n="steelBoundTitle">Independent Procurement</h2><p class="muted" style="margin-top:6px;" data-i18n="steelBoundBody">For independent procurement engagements, AN-THAI acts for the buyer with transparent fees and no hidden factory commissions.</p></div>
-        </div>
-
-        <div class="accordion-group">
-          <details class="acc-item"><summary><span data-i18n="steelAcc1Sum">Required Enquiry Information</span><span class="acc-icon" aria-hidden="true">+</span></summary><div class="acc-panel" data-i18n="steelAcc1Body">Destination country or port · IFC drawings and BOQ · steel grades and design standards · estimated tonnage · delivery terms and quality requirements.</div></details>
-        </div>
-
-        <section class="brochure-shelf" data-brochure-unit="steel-procurement" hidden aria-labelledby="steelBrochuresHeading">
-          <div class="brochure-shelf-head">
-            <h2 id="steelBrochuresHeading" class="h2" data-i18n="brochureSectionTitle">Brochures &amp; Catalogues</h2>
+        <article class="at-split at-split--flip">
+          <div class="at-split__grid">
+            <div class="at-split__media"><div class="at-split__img"><img src="/assets/images/steel/steel-components.webp" width="960" height="720" loading="lazy" alt="Fabricated structural steel base plates, splice plates, and fasteners" /></div></div>
+            <div class="at-split__copy">
+              <h3 class="at-h2" data-i18n="steelProd4Title">Structural Connections &amp; Fasteners</h3>
+              <p class="at-p" data-i18n="steelProd4Desc">Anchor bolts, base plates, gussets, splice assemblies, and coated high-strength structural fasteners.</p>
+            </div>
           </div>
-          <div class="brochure-grid" data-brochure-grid=""></div>
-        </section>
+        </article>
       </div>
     </section>
 
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-row">
-          <span class="footer-brand">
-            <span class="brand-mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="28" height="28" loading="lazy" decoding="async" /></span>
-            <strong style="font-size:13px;">AN-THAI ENGINEERING COMPANY LIMITED</strong>
-          </span>
-          <div class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;">
-            <a href="/insights/index.html" data-i18n="navInsights">Insights</a>
-            <a href="tel:+66902921749">+66 90 292 1749</a>
-            <a href="mailto:info@an-thai.com">info@an-thai.com</a>
-            <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow">LINE</a>
-            <a href="./contact.html#direct-qr" data-i18n="navWeChatQr">WeChat</a>
+    <section class="brochure-shelf" data-brochure-unit="steel-procurement" hidden aria-label="Brochures &amp; Catalogues">
+      <div class="brochure-grid" data-brochure-grid=""></div>
+    </section>
+
+    <section class="at-cta">
+      <div class="at-wrap">
+        <span class="at-label" data-i18n="ctaBriefEyebrow">Project inquiry</span>
+        <h2 class="at-h2" data-i18n="ctaBriefHeading">Discuss your scope with our Bangkok team</h2>
+        <p class="at-lead" data-i18n="ctaBriefLead">Send your site location, structural or foundation drawings, applicable standards, and target dates.</p>
+        <div class="at-hero-actions">
+          <a href="/contact.html?route=02%20Steel%20Structures%20%26%20Procurement#enquiry-form" class="at-btn at-btn--light" data-i18n="navContactCta">Contact us</a>
+          <a href="/insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html" class="at-btn at-btn--ghost-light" data-i18n="dcCheckArticle">Read technical checklist</a>
+        </div>
+        <dl class="at-brief">
+          <div>
+            <dt data-i18n="ctaBriefLocLbl">Site location</dt>
+            <dd data-i18n="ctaBriefLocVal">Bangkok, EEC Industrial Estates, Thailand</dd>
           </div>
-        </div>
-        <div class="footer-summary" data-i18n="footerBusinessSummary">Engineering services, structural steel, industrial equipment and engineering project delivery.</div>
-        <div class="footer-bottom">
-          <span data-i18n="footerCopy">© 2026 AN-THAI Engineering Company Limited</span>
-          <span class="footer-meta-links">
-            <span data-i18n="footerOfficeAddr">1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800, Thailand</span>
-            <span aria-hidden="true">·</span>
-            <a href="/about.html#credentials" data-i18n="footerCredLink">COE 3201/68 · DBD 0105568029775</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://coe.or.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerCoeLink">COE Portal</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://datawarehouse2.dbd.go.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerDbdLink">DBD Portal</a>
-          </span>
-        </div>
+          <div>
+            <dt data-i18n="ctaBriefScopeLbl">Engineering route</dt>
+            <dd data-i18n="ctaBriefScopeVal">Geotech / pile testing, steel, equipment, or DC</dd>
+          </div>
+          <div>
+            <dt data-i18n="ctaBriefStdLbl">Documentation</dt>
+            <dd data-i18n="ctaBriefStdVal">BOQ, ASTM / EIT / AISC / EN spec, schedule</dd>
+          </div>
+        </dl>
       </div>
-    </footer>
+    </section>
   </main>
 
-  <div class="bottom-bar" role="region" aria-label="Direct inquiry bar">
-    <div class="container bottom-bar-inner">
-      <div class="bottom-bar-text">
-        <span id="bottomBarStatusText" data-i18n="bottomBarOffline">Direct Engineering Inquiry · info@an-thai.com · +66 90 292 1749</span>
-      </div>
-      <button id="bottomBarDeskBtn" type="button" class="btn btn-dark" style="padding:7px 14px;font-size:11px;flex-shrink:0;" data-open-desk="" data-i18n="bottomBarBtnOffline">Request a Quote / Inquiry →</button>
-    </div>
-  </div>
-
-  <div id="deskDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerHeading" aria-hidden="true">
-    <div class="drawer-panel">
-      <div class="drawer-header">
+  <footer class="site-footer at-footer">
+    <div class="at-wrap">
+      <div class="at-footer__grid">
         <div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span id="drawerHeading" style="font-weight:800;font-size:14px;" data-i18n="drawerTitle">AN-THAI</span>
-          </div>
-          <div id="drawerStatusText" class="drawer-subtitle" data-i18n="drawerStatusOffline">Direct Structured Inquiry · Bangkok Engineering Team</div>
+          <p class="at-footer__head">AN-THAI ENGINEERING COMPANY LIMITED</p>
+          <p style="margin:0 0 12px;color:#cbd5e1;" data-i18n="footerBusinessSummary">Engineering services, structural steel, industrial equipment and engineering project delivery.</p>
+          <p style="margin:0;color:#94a3b8;font-size:13px;" data-i18n="footerOfficeAddr">1339 Arwan Building, Pracharat 1 Rd, Wongsawang, Bangsue District, Bangkok 10800, Thailand</p>
         </div>
-        <div class="drawer-header-actions">
-          <button id="drawerMenuBtn" type="button" class="drawer-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="drawerMenu" data-i18n-aria="drawerMenuAria" aria-label="Conversation options" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
-          <div id="drawerMenu" class="drawer-menu-popover" role="menu" hidden>
-            <button id="liveClearBtn" type="button" role="menuitem" class="drawer-menu-item" data-i18n="liveClearBtn">New Session</button>
-          </div>
-          <button id="drawerCloseBtn" type="button" class="drawer-close" data-i18n-aria="drawerCloseAria" aria-label="Close drawer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        <div>
+          <p class="at-footer__head" data-i18n="footerColServices">Services</p>
+          <ul>
+            <li><a href="/testing.html" data-i18n="svcMenu1">Testing &amp; Engineering Services</a></li>
+            <li><a href="/steel-procurement.html" data-i18n="svcMenu2">Steel Structures &amp; Procurement</a></li>
+            <li><a href="/cement-mining-equipment.html" data-i18n="svcMenu3">Cement &amp; Mining Engineering</a></li>
+            <li><a href="/testing-instruments.html" data-i18n="svcMenu4">Testing &amp; Measurement Equipment</a></li>
+            <li><a href="/data-centers.html" data-i18n="svcMenu5">Data Center Infrastructure</a></li>
+          </ul>
         </div>
-      </div>
-      <div class="drawer-body">
-        <div id="drawerOfflineView" class="drawer-stack">
-          <div class="notice-box is-neutral">
-            <strong style="display:block;margin-bottom:4px;" data-i18n="drawerOfflineTitle">Send a Structured Technical Brief</strong>
-            <span data-i18n="drawerOfflineBody">Complete this structured brief to open an email to info@an-thai.com, reach us via WhatsApp (+66 90 292 1749), or copy your specification brief.</span>
-          </div>
-          <div class="field">
-            <label for="drawerRoute" data-i18n="fRoute">Business Unit</label>
-            <select id="drawerRoute">
-              <option value="01 Testing & Engineering Services" data-i18n="fRoute1">01 Testing &amp; Engineering Services</option>
-              <option value="02 Steel Structures &amp; Procurement" data-i18n="fRoute2">02 Steel Structures &amp; Procurement</option>
-              <option value="03 Cement & Mining Engineering" data-i18n="fRoute3">03 Cement &amp; Mining Engineering</option>
-              <option value="04 Testing &amp; Measurement Equipment" data-i18n="fRoute4">04 Testing &amp; Measurement Equipment</option>
-              <option value="Data Center Infrastructure" data-i18n="fRoute5">Data Center Infrastructure</option>
-            </select>
-          </div>
-          <div class="field"><label for="drawerLoc" data-i18n="fLoc">Project Location</label><input id="drawerLoc" type="text" data-i18n-ph="fLocPh" placeholder="Rayong EEC / Bangkok / Port" /></div>
-          <div class="field"><label for="drawerContact" data-i18n="fContact">Email or Phone / WhatsApp *</label><input id="drawerContact" type="text" data-i18n-ph="fContactPh" placeholder="name@company.com / +66..." /></div>
-          <div class="field"><label for="drawerNotes" data-i18n="fNotes">Technical Requirements &amp; Schedule *</label><textarea id="drawerNotes" rows="3" data-i18n-ph="fNotesPh" placeholder="Standards, drawing status, or target timeline..."></textarea></div>
-          <div id="drawerFeedback" class="notice-box" hidden role="status" aria-live="polite"></div>
-          <button id="drawerEmailBtn" type="button" class="btn btn-accent btn-full" data-i18n="drawerSendEmail">Open Email (info@an-thai.com) →</button>
-          <button id="drawerCopyBtn" type="button" class="btn btn-outline btn-full" data-i18n="drawerCopyBrief">Copy Structured Brief</button>
-          <div class="drawer-channels">
-            <div class="drawer-channels-label" data-i18n="drawerChannelsTitle">Direct Channels · Scan or Tap</div>
-            <div class="drawer-msg-links">
-              <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="padding:7px 10px;font-size:11px;">WhatsApp</a>
-              <a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-line" style="padding:7px 10px;font-size:11px;">LINE</a>
-            </div>
-            <div class="drawer-qr-grid">
-              <a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow" class="qr-mini-card">
-                <div class="qr-mini-frame"><img src="/assets/images/contact-line-qr.webp" alt="LINE QR code for AN-THAI Engineering" width="600" height="600" loading="lazy" /></div>
-                <span class="qr-mini-title">LINE</span>
-                <span class="qr-mini-sub" data-i18n="lineActionLabel">Open LINE →</span>
-              </a>
-              <a href="/assets/images/contact-wechat-qr.webp" target="_blank" rel="noopener noreferrer" class="qr-mini-card">
-                <div class="qr-mini-frame"><img src="/assets/images/contact-wechat-qr.webp" alt="WeChat QR code for AN-THAI Engineering (James2021)" width="600" height="600" loading="lazy" /></div>
-                <span class="qr-mini-title"><span data-i18n="wechatLabel">WeChat</span> · James2021</span>
-                <span class="qr-mini-sub" data-i18n="qrWechatHint">Scan QR in WeChat</span>
-              </a>
-            </div>
-          </div>
+        <div>
+          <p class="at-footer__head" data-i18n="footerColResources">Resources</p>
+          <ul>
+            <li><a href="/insights/index.html" data-i18n="navInsights">Insights</a></li>
+            <li><a href="/updates/index.html" data-i18n="navUpdates">Verified updates</a></li>
+            <li><a href="/brochures.html" data-i18n="navBrochures">Brochures</a></li>
+            <li><a href="/cases/index.html" data-i18n="navCases">Engineering Experience</a></li>
+            <li><a href="/about.html" data-i18n="navAbout">About</a></li>
+          </ul>
         </div>
-
-        <div id="drawerLiveView" class="drawer-stack" hidden>
-          <div id="liveMessagesMount" class="live-messages"></div>
-          <div id="liveFeedback" class="notice-box" hidden role="status" aria-live="polite"></div>
-          <form id="liveClaimForm" style="display:flex;gap:6px;">
-            <label for="liveClaimEmail" class="sr-only">Email</label>
-            <input id="liveClaimEmail" type="email" style="flex:1;padding:8px 10px;border:1px solid var(--line-soft);font-size:12px;background:#fff;" data-i18n-ph="liveClaimPh" placeholder="Email to save history (optional)" />
-            <button type="submit" class="btn btn-outline" style="padding:8px 12px;font-size:11px;" data-i18n="liveClaimBtn">Save Thread</button>
-          </form>
+        <div>
+          <p class="at-footer__head" data-i18n="footerColContact">Direct contact</p>
+          <ul>
+            <li><a href="tel:+66902921749">+66 90 292 1749</a></li>
+            <li><a href="mailto:info@an-thai.com">info@an-thai.com</a></li>
+            <li><a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow">LINE</a></li>
+            <li><a href="/contact.html#direct-qr" data-i18n="navWeChatQr">WeChat</a></li>
+          </ul>
         </div>
       </div>
-      <div id="drawerLiveFooter" class="drawer-footer" hidden>
-        <form id="liveMessageForm" style="display:flex;gap:8px;">
-          <label for="liveMsgInput" class="sr-only">Message</label>
-          <input id="liveMsgInput" type="text" style="flex:1;padding:9px 12px;border:1px solid var(--line-soft);font-size:13px;" data-i18n-ph="liveInputPh" placeholder="Write a message..." />
-          <button type="submit" class="btn btn-dark" style="padding:9px 14px;" data-i18n="liveSendBtn">Send</button>
-        </form>
+      <div class="at-footer__legal">
+        <span data-i18n="footerCopy">© 2026 AN-THAI Engineering Company Limited</span>
+        <span style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="/about.html#credentials" data-i18n="footerCredLink">COE 3201/68 · DBD 0105568029775</a>
+          <a href="https://coe.or.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerCoeLink">COE Portal</a>
+          <a href="https://datawarehouse2.dbd.go.th/" target="_blank" rel="noopener noreferrer" data-i18n="footerDbdLink">DBD Portal</a>
+        </span>
       </div>
     </div>
-  </div>
-
-  <script src="./assets/js/i18n-data.js"></script>
-  <script src="./assets/js/sr-bridge-mock.js"></script>
-  <script src="./assets/js/sourcerating-embed-adapter.js"></script>
-  <script src="./assets/js/site.js"></script>
-  <script src="./assets/js/brochures.js" defer></script>
+  </footer>
+  <script src="/assets/js/i18n-data.js"></script>
+  <script src="/assets/js/site.js"></script>
 </body>
 </html>

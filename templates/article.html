@@ -1,5 +1,6 @@
 <main id="main-content">
-<article class="container insight-article">
+<div class="at-wrap">
+<article class="insight-article">
 <nav aria-label="Breadcrumb" class="insight-breadcrumb"><a href="/index.html">Home</a> <span class="insight-breadcrumb__sep" aria-hidden="true">/</span> <a href="/insights/">Insights</a> <span class="insight-breadcrumb__sep" aria-hidden="true">/</span> <span class="insight-breadcrumb__current" aria-current="page">{{title}}</span></nav>
 <header class="insight-header">
 <div class="eyebrow">AN-THAI Engineering Insights</div>
@@ -10,8 +11,11 @@
 <img class="insight-lead-image brochure-image" src="{{image}}" width="{{width}}" height="{{height}}" alt="{{image_alt}}" loading="lazy" decoding="async">
 <figcaption class="insight-lead-caption">{{image_caption}}</figcaption>
 </figure>
+<div class="at-article-layout">
 <div class="insight-prose">
 {{sections}}
+</div>
+{{toc}}
 </div>
 {{faq}}
 <aside class="insight-related"><h2>Related articles</h2>{{related}}</aside>
@@ -22,4 +26,5 @@
 <p><a class="btn primary" href="{{cta_href}}" data-track="content_cta_click" data-track-type="article" data-track-slug="{{slug}}" data-track-unit="{{unit}}" data-track-target="{{cta_target_key}}">{{cta_label}}</a></p><div class="insight-direct-actions"><a class="direct-link direct-link--whatsapp" href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer" aria-label="Contact AN-THAI on WhatsApp">WhatsApp +66 90 292 1749</a><a class="direct-link direct-link--line" href="https://line.me/ti/p/p0_XsfILmH" target="_blank" rel="noopener noreferrer nofollow" aria-label="Contact AN-THAI on LINE">LINE Direct</a><a class="direct-link direct-link--wechat" href="/contact.html#direct-qr" aria-label="WeChat QR code for AN-THAI">WeChat (James2021)</a><a class="direct-link direct-link--email" href="mailto:info@an-thai.com">Email info@an-thai.com</a></div>
 </section>
 </article>
+</div>
 </main>

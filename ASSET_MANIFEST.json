@@ -241,7 +241,8 @@
       "zip_source": "anthai_site_build/assets/images/brand-header.webp",
       "sha256": "e1b456f51e4646f88204013dcf1cc0c5dc84e2edc86fa1b6109c4d6582bb3bcc",
       "bytes": 29136,
-      "kind": "brochure brand image; emblem displayed using CSS crop"
+      "kind": "brochure brand image; emblem displayed using CSS crop",
+      "provenance": "Owner-supplied AN-THAI brochure header emblem crop"
     },
     {
       "path": "assets/images/contact-line-qr.webp",
@@ -504,6 +505,1776 @@
       "description": "Cover thumbnail rendered directly from page 1 of assets/downloads/an-thai-cement-mining-brochure-en.pdf",
       "provenance": "Authentic page-1 render of AN-THAI Cement & Mining brochure PDF",
       "kind": "brochure cover thumbnail"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-foundation-1280.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "3e193b7d63082406fb94a1759bbb557b05ab8bd2628755efdc77c6899dd4bc4a",
+      "bytes": 22242,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-foundation-1280.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "f57a2a93e87846f51727d6521928b875a0bccc08a46115dcb2cb2ec9780f8b43",
+      "bytes": 34244,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-foundation-1920.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "24a0217c906149227ee524298c5c131b990028942eccb48bf2a71612b862439a",
+      "bytes": 31787,
+      "dimensions": [
+        1920,
+        1440
+      ],
+      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-foundation-1920.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "5f1a79bb24a7f37cc6dbded758ad2cb576ad3724438f4220bf92ef89dfe22e09",
+      "bytes": 46888,
+      "dimensions": [
+        1920,
+        1440
+      ],
+      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-foundation-640.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "3a6b2d0b057316ffcf96a8f59ef748bffd23a2467e1bc5ae701afd87f4e0118a",
+      "bytes": 10821,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-foundation-640.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "f0509a49fe2916bd82fa2c73714647309b82caca704529868e9ab136be958d70",
+      "bytes": 18408,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-foundation-960.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "2a562e7cc757de69416ccf898b15a9b8253d9b0fbde22c19ef67e8665bd01782",
+      "bytes": 16684,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-foundation-960.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "3ca199da765da6d58ac164d0c7615cee92996b9a3b4401f5786e73be132c207f",
+      "bytes": 26696,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-foundation.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "3e193b7d63082406fb94a1759bbb557b05ab8bd2628755efdc77c6899dd4bc4a",
+      "bytes": 22242,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-foundation.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "f57a2a93e87846f51727d6521928b875a0bccc08a46115dcb2cb2ec9780f8b43",
+      "bytes": 34244,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-hero-mobile-1280.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "abb680da2689d04837534b25f481e13381a1ecfd2691b72f66c70326b5cd53a2",
+      "bytes": 30928,
+      "dimensions": [
+        1280,
+        800
+      ],
+      "description": "Architectural illustration: mobile crop centered on data hall, bored piles, steel cutaway frame, pipe rack, and structural monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-hero-mobile-1280.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "a95dce66fc845f50e13c39fb9eb59272870f0d28e834123ed4ced46f7672489c",
+      "bytes": 50042,
+      "dimensions": [
+        1280,
+        800
+      ],
+      "description": "Architectural illustration: mobile crop centered on data hall, bored piles, steel cutaway frame, pipe rack, and structural monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-hero-mobile-640.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "80559533e08f6a3babf49cb2ffb7b215d28b7338d93c1c21d521be6162685a00",
+      "bytes": 12896,
+      "dimensions": [
+        640,
+        400
+      ],
+      "description": "Architectural illustration: mobile crop centered on data hall, bored piles, steel cutaway frame, pipe rack, and structural monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-hero-mobile-640.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "701e27318be519b6bf0a19fd36ba41d6db5196e89703d7fd215bf6f0930feeb4",
+      "bytes": 16798,
+      "dimensions": [
+        640,
+        400
+      ],
+      "description": "Architectural illustration: mobile crop centered on data hall, bored piles, steel cutaway frame, pipe rack, and structural monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-hero-mobile-960.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "ef7cad7b4913d86285cf0703e9ad40aed7202be264390ed810c22cd073dd015e",
+      "bytes": 21095,
+      "dimensions": [
+        960,
+        600
+      ],
+      "description": "Architectural illustration: mobile crop centered on data hall, bored piles, steel cutaway frame, pipe rack, and structural monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-hero-mobile-960.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "8781f49dc56c31fe5306327c63ea6cccb70c1cb01a9647fd3b184ff23fda9c44",
+      "bytes": 34208,
+      "dimensions": [
+        960,
+        600
+      ],
+      "description": "Architectural illustration: mobile crop centered on data hall, bored piles, steel cutaway frame, pipe rack, and structural monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-hero-mobile.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "ef7cad7b4913d86285cf0703e9ad40aed7202be264390ed810c22cd073dd015e",
+      "bytes": 21095,
+      "dimensions": [
+        960,
+        600
+      ],
+      "description": "Architectural illustration: mobile crop centered on data hall, bored piles, steel cutaway frame, pipe rack, and structural monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-hero-mobile.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "8781f49dc56c31fe5306327c63ea6cccb70c1cb01a9647fd3b184ff23fda9c44",
+      "bytes": 34208,
+      "dimensions": [
+        960,
+        600
+      ],
+      "description": "Architectural illustration: mobile crop centered on data hall, bored piles, steel cutaway frame, pipe rack, and structural monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-master-1280.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "aebd9c307f5ee47802ad729236dd062318b3c3f8072db82b86c6a5715d52553f",
+      "bytes": 24986,
+      "dimensions": [
+        1280,
+        533
+      ],
+      "description": "Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus on soft coastal-plain clay (soil strata, bored piles, Phase-II braced excavation, steel data hall frame, pipe rack, generator skids, design drawing overlay, and monitoring markers).",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-master-1280.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "eb444d29cd3e1c54258db927015dd8d7a0c0e7bb0b789626a65d118a64f4a522",
+      "bytes": 37228,
+      "dimensions": [
+        1280,
+        533
+      ],
+      "description": "Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus on soft coastal-plain clay (soil strata, bored piles, Phase-II braced excavation, steel data hall frame, pipe rack, generator skids, design drawing overlay, and monitoring markers).",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-master-1920.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "ebce64010600e32c9f37bbc99de00123f5ea1570b7c509a59cc9ad540463c698",
+      "bytes": 40135,
+      "dimensions": [
+        1920,
+        800
+      ],
+      "description": "Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus on soft coastal-plain clay (soil strata, bored piles, Phase-II braced excavation, steel data hall frame, pipe rack, generator skids, design drawing overlay, and monitoring markers).",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-master-1920.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "029d7a636ad01a3eac2b5063b32d7c7c880ac722514e0c5670da948d722690dd",
+      "bytes": 66662,
+      "dimensions": [
+        1920,
+        800
+      ],
+      "description": "Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus on soft coastal-plain clay (soil strata, bored piles, Phase-II braced excavation, steel data hall frame, pipe rack, generator skids, design drawing overlay, and monitoring markers).",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-master-2880.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "ae394a07698a91aff5de5d31230152ab4289558e98b62fe3abec448f3765ea52",
+      "bytes": 59786,
+      "dimensions": [
+        2880,
+        1200
+      ],
+      "description": "Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus on soft coastal-plain clay (soil strata, bored piles, Phase-II braced excavation, steel data hall frame, pipe rack, generator skids, design drawing overlay, and monitoring markers).",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-master-2880.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "b97d9a6461c3b7f7558646c0a2b4d2819cfc01e66b96303a600c05c5683b1b81",
+      "bytes": 104502,
+      "dimensions": [
+        2880,
+        1200
+      ],
+      "description": "Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus on soft coastal-plain clay (soil strata, bored piles, Phase-II braced excavation, steel data hall frame, pipe rack, generator skids, design drawing overlay, and monitoring markers).",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-master-3840.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "4f79cc3d12f1eb4f59855d90a5c9e791a7567cafd91fbe09a3f5064c0be7b789",
+      "bytes": 73904,
+      "dimensions": [
+        3840,
+        1600
+      ],
+      "description": "Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus on soft coastal-plain clay (soil strata, bored piles, Phase-II braced excavation, steel data hall frame, pipe rack, generator skids, design drawing overlay, and monitoring markers).",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-master-3840.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "18775ef50a30b0ae57d62e9003a761ef9861f9a8f451bfd5ac17c755037bd4c5",
+      "bytes": 146412,
+      "dimensions": [
+        3840,
+        1600
+      ],
+      "description": "Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus on soft coastal-plain clay (soil strata, bored piles, Phase-II braced excavation, steel data hall frame, pipe rack, generator skids, design drawing overlay, and monitoring markers).",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-master-640.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "31978077caaa1fa3bc41c7c8c81cf6b379ef79bf8f642e5f757f5d9a21af3c3b",
+      "bytes": 9003,
+      "dimensions": [
+        640,
+        267
+      ],
+      "description": "Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus on soft coastal-plain clay (soil strata, bored piles, Phase-II braced excavation, steel data hall frame, pipe rack, generator skids, design drawing overlay, and monitoring markers).",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-master-640.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "2eb8eec139ff0de74339876e986ec8e377e64cb3e5433d442e375ff73601ec51",
+      "bytes": 11976,
+      "dimensions": [
+        640,
+        267
+      ],
+      "description": "Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus on soft coastal-plain clay (soil strata, bored piles, Phase-II braced excavation, steel data hall frame, pipe rack, generator skids, design drawing overlay, and monitoring markers).",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-master-960.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "bbc32eda93a4397b609d5b6b3913b2d61d7384f59847c00d5b6ccf646707d4c9",
+      "bytes": 16831,
+      "dimensions": [
+        960,
+        400
+      ],
+      "description": "Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus on soft coastal-plain clay (soil strata, bored piles, Phase-II braced excavation, steel data hall frame, pipe rack, generator skids, design drawing overlay, and monitoring markers).",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-master-960.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "2c9ccc9a2ca9c1cea1630e7ca18917149d1ccb2071e8316da7de51c19225b4ce",
+      "bytes": 21712,
+      "dimensions": [
+        960,
+        400
+      ],
+      "description": "Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus on soft coastal-plain clay (soil strata, bored piles, Phase-II braced excavation, steel data hall frame, pipe rack, generator skids, design drawing overlay, and monitoring markers).",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-master.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "ebce64010600e32c9f37bbc99de00123f5ea1570b7c509a59cc9ad540463c698",
+      "bytes": 40135,
+      "dimensions": [
+        1920,
+        800
+      ],
+      "description": "Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus on soft coastal-plain clay (soil strata, bored piles, Phase-II braced excavation, steel data hall frame, pipe rack, generator skids, design drawing overlay, and monitoring markers).",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-master.svg",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "e43c458d7147913e0b5681c75f8c166910ad2eaff832d7bd2248c1e927e4741b",
+      "bytes": 13619,
+      "dimensions": [
+        2400,
+        1000
+      ],
+      "description": "Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus on soft coastal-plain clay (soil strata, bored piles, Phase-II braced excavation, steel data hall frame, pipe rack, generator skids, design drawing overlay, and monitoring markers).",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway vector illustration (GATE 1)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-master.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "029d7a636ad01a3eac2b5063b32d7c7c880ac722514e0c5670da948d722690dd",
+      "bytes": 66662,
+      "dimensions": [
+        1920,
+        800
+      ],
+      "description": "Architectural illustration: panoramic sectional cutaway of a modern hyperscale data center campus on soft coastal-plain clay (soil strata, bored piles, Phase-II braced excavation, steel data hall frame, pipe rack, generator skids, design drawing overlay, and monitoring markers).",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-monitoring-1280.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "6a76019909103374aea714d4411c743e7fe97f301e5ae04af6061af3d4abb1fd",
+      "bytes": 17187,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-monitoring-1280.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "992557b754b7b850a5586487b94fcbc8161352798aebfb96850cd3b102f394a0",
+      "bytes": 27042,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-monitoring-1920.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "c5a8d3e0adb56ceb53cb0116cabb325d882407c7068dcf4e046a7609d3ff3603",
+      "bytes": 25111,
+      "dimensions": [
+        1920,
+        1440
+      ],
+      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-monitoring-1920.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "7e6082c96bc494dbee239b1fd9f2c917c12f8ceff3db589b50e6fab9df42575e",
+      "bytes": 39240,
+      "dimensions": [
+        1920,
+        1440
+      ],
+      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-monitoring-640.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "4780febff3291576c477afd2393fa00dfa4261c65daecb4c7ea9529607f5e25b",
+      "bytes": 9048,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-monitoring-640.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "f5e8c823f271e08bb2d5b20c45715264ac17b04b2a6fab29b43c3735d3935320",
+      "bytes": 13096,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-monitoring-960.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "588c1ef2bbc4f544c77dc969b62ca94b9119df3d17dbe6f4c8b492bd51fde04e",
+      "bytes": 12215,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-monitoring-960.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "8246006344586d23c9675e2ad9aea2f0311c5915f406be1aa4e0b2a44ef39ecc",
+      "bytes": 19862,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-monitoring.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "6a76019909103374aea714d4411c743e7fe97f301e5ae04af6061af3d4abb1fd",
+      "bytes": 17187,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-monitoring.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "992557b754b7b850a5586487b94fcbc8161352798aebfb96850cd3b102f394a0",
+      "bytes": 27042,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-permit-1280.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "6220a15846a7f93bde92e5c1973f800bbb7b781c2615d916c8234d69f37e8589",
+      "bytes": 33249,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: translucent structural engineering frame elevation sheets and circular approval seal floating above data hall rooftop chillers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-permit-1280.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "6b414263fbe9d45d154971e290ed3967b9a63247e83eb46e3dfff379b5821477",
+      "bytes": 59026,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: translucent structural engineering frame elevation sheets and circular approval seal floating above data hall rooftop chillers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-permit-1920.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "f5aa00bd9569787eee436eb8e469f40b7ad83157fb7660fada36d76f75b50786",
+      "bytes": 51333,
+      "dimensions": [
+        1920,
+        1440
+      ],
+      "description": "Architectural illustration: translucent structural engineering frame elevation sheets and circular approval seal floating above data hall rooftop chillers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-permit-1920.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "6b6ed9b53ae5614a10031b96cbe85fd882f3e1891a5e41b6694d3a2fc8edec9c",
+      "bytes": 100620,
+      "dimensions": [
+        1920,
+        1440
+      ],
+      "description": "Architectural illustration: translucent structural engineering frame elevation sheets and circular approval seal floating above data hall rooftop chillers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-permit-640.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "e4a37b5fd11eaa852c3a8197db1cf7545c546d5447e411d83b7778ad2025ad3e",
+      "bytes": 16451,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural illustration: translucent structural engineering frame elevation sheets and circular approval seal floating above data hall rooftop chillers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-permit-640.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "d1d87ac139718f4dc04a975bf64fa134416c0dc7ded9df10b9ad7bbe0ed4210c",
+      "bytes": 23906,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural illustration: translucent structural engineering frame elevation sheets and circular approval seal floating above data hall rooftop chillers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-permit-960.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "c76e7f3286e24123ae98ff00ccf1857bd32e9cde2cb6ae546baf1722a90a85d3",
+      "bytes": 23819,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural illustration: translucent structural engineering frame elevation sheets and circular approval seal floating above data hall rooftop chillers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-permit-960.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "a046cd48034f4731d6c81049e9c9d70d755eacafc0c8cfeb1cfa796413ec7a9e",
+      "bytes": 41148,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural illustration: translucent structural engineering frame elevation sheets and circular approval seal floating above data hall rooftop chillers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-permit.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "6220a15846a7f93bde92e5c1973f800bbb7b781c2615d916c8234d69f37e8589",
+      "bytes": 33249,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: translucent structural engineering frame elevation sheets and circular approval seal floating above data hall rooftop chillers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-permit.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "6b414263fbe9d45d154971e290ed3967b9a63247e83eb46e3dfff379b5821477",
+      "bytes": 59026,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: translucent structural engineering frame elevation sheets and circular approval seal floating above data hall rooftop chillers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-steel-1280.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "8fe56e11f1d0b96144f681a6ec315b8afc2cc22079ceb28f01eb6d5e0c57b531",
+      "bytes": 18745,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-steel-1280.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "e448008e14d45b6522590ba4f6bb178dad57766a578a958ad5ce215b1b6efa9b",
+      "bytes": 26604,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-steel-1920.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "2761da908a5a044e865a6fd8649515201c6778afefc176976ce88b8f40bd537f",
+      "bytes": 24212,
+      "dimensions": [
+        1920,
+        1440
+      ],
+      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-steel-1920.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "d249cd0b5f4c2c9531be444b261281357ba99ad2c755307419bbf600a49f1c13",
+      "bytes": 37700,
+      "dimensions": [
+        1920,
+        1440
+      ],
+      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-steel-640.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "d5a801f706f67a179d74bb54f4dc69a05c4b442b4fc63c9afdb9fd83e8154bc8",
+      "bytes": 9163,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-steel-640.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "8f43f3b7fffe49b48ce967d8a86edd652551d3550b218d6874815eca9fd51a9c",
+      "bytes": 13116,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-steel-960.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "75c54a403f4695fff6df35e0611e985b8e9f56840708709d6d588b136fb2389e",
+      "bytes": 12520,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-steel-960.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "346046772f226de25978cc4c98dd010d377ac7758a3b508300aaa90b009d6858",
+      "bytes": 20498,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-steel.avif",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "8fe56e11f1d0b96144f681a6ec315b8afc2cc22079ceb28f01eb6d5e0c57b531",
+      "bytes": 18745,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-steel.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "e448008e14d45b6522590ba4f6bb178dad57766a578a958ad5ce215b1b6efa9b",
+      "bytes": 26604,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-feature-1229.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "1b9accd1b2c2cf14e81356b69ebaafb374dbf423aed0e339815d8942ba895913",
+      "bytes": 108540,
+      "dimensions": [
+        1229,
+        768
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-feature-1229.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "bd6c790d8ce99bc13ad3ee552495e613139ecb194bd8328a24f4ea2ba63cf41e",
+      "bytes": 198228,
+      "dimensions": [
+        1229,
+        768
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-feature-640.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "5a25035e9edd13d2d27a7548ef29a82ef29fcf2a5baaa9dee7c59b4403ff04d2",
+      "bytes": 33877,
+      "dimensions": [
+        640,
+        400
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-feature-640.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "99c65e941a74d54524e939eec6db54fb4365b331786294eeda9012ca4bee24b4",
+      "bytes": 62182,
+      "dimensions": [
+        640,
+        400
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-feature-960.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "73688a8a04a92bc84a1b8c62e41e46ce765a3fa5399c8a0096f43faee840fc5e",
+      "bytes": 70445,
+      "dimensions": [
+        960,
+        600
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-feature-960.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "50a3811f52e18f6f5cc92b961c29c658914621c6535ea803dd738d5b4d203157",
+      "bytes": 127130,
+      "dimensions": [
+        960,
+        600
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-4x3-1024.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "2ebbb81f76027374a14141d650520b72b8381753eda7776c9caed5098a7c33e3",
+      "bytes": 85845,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-4x3-1024.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "5bbbae33aa010f48e24f48338b80992d6cd5dc6930ba2a1d4318668c7ff079dd",
+      "bytes": 157906,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-4x3-640.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "de5e4afe150a057c4ffb2082c6d4b4411332fbad2bac6035009307486b1db37a",
+      "bytes": 38226,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-4x3-640.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "b4ae234a2c33297531627ffae66cfd3723f7ce0eed9f02fc9fb1f7fdfeae672d",
+      "bytes": 68582,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-4x3-960.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "cba19fd9aa318feff30bfe1ebde9b068746efe7b630623a5587b46224af25642",
+      "bytes": 75670,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-4x3-960.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "02b92f13adcbcb83c1ebac49ef35643c9d8bfcaf74718f4be9fdcbd8ff807e5c",
+      "bytes": 137944,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-1376.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "117a0daa64930dab27cda28f22166ae73ab738827762b0b7d6268e5830c8d01c",
+      "bytes": 107052,
+      "dimensions": [
+        1376,
+        573
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-1376.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "103f7d75667b5cd47ba992946de43f6888756e1834fa5aaac4fd2fd12e755aba",
+      "bytes": 199202,
+      "dimensions": [
+        1376,
+        573
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-1920.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "d8fb914aac51655f2b747f9a97a9d787481f99de0eca5cfbbcc229f4e2446ad9",
+      "bytes": 175099,
+      "dimensions": [
+        1920,
+        800
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-1920.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "00480f0455fe87b5614927843843be4847401417d242d7051290a04da3527013",
+      "bytes": 323620,
+      "dimensions": [
+        1920,
+        800
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-640.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "cb978e08f62611decd47dc110c69b7b6b48942247f47ae8d297c6c96a7044653",
+      "bytes": 27948,
+      "dimensions": [
+        640,
+        267
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-640.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "a1268ddb5fca48d3294cc532177f39c19c5e157a38dc283a9d62f5574af003c3",
+      "bytes": 51632,
+      "dimensions": [
+        640,
+        267
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-960.avif",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "714c4ccbbf4a28fb057f6b2a63fb7ff113e39ce7b4e43fdee09af52af83fa1ac",
+      "bytes": 56848,
+      "dimensions": [
+        960,
+        400
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (avif)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-960.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "0b9ad248512149a2a8c7ee40214337c97593e33814733a092e8378fac5421c5a",
+      "bytes": 104620,
+      "dimensions": [
+        960,
+        400
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/v14/anthai-office-bangkok.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "c31d6b995619b1bd65fcf9fb0388d9de35bc5ac25740c5cb1122af290c3d1479",
+      "bytes": 84924,
+      "dimensions": [
+        1200,
+        900
+      ],
+      "description": "AN-THAI Engineering Bangkok office workspace and corporate wall emblem",
+      "provenance": "Owner-owned Bangkok office photograph",
+      "kind": "owner office photograph"
+    },
+    {
+      "path": "assets/images/v14/anthai-office-bangkok.avif",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "a73a9f9caff323fb243b341a7cfdf8904cbaaab4f35194a57e59727af1569d95",
+      "bytes": 72129,
+      "dimensions": [
+        1200,
+        900
+      ],
+      "description": "AN-THAI Engineering Bangkok office workspace and corporate wall emblem",
+      "provenance": "Owner-owned Bangkok office photograph",
+      "kind": "owner office photograph (avif)"
+    },
+    {
+      "path": "assets/images/v14/anthai-office-bangkok-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "8ec2241d455b2159bac8afc9385e94f4c205184d4a23627557103a3b02c0589d",
+      "bytes": 32290,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "AN-THAI Engineering Bangkok office workspace and corporate wall emblem (mobile responsive variant)",
+      "provenance": "Owner-owned Bangkok office photograph",
+      "kind": "owner office photograph"
+    },
+    {
+      "path": "assets/images/v14/anthai-office-bangkok-small.avif",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "09fae02f560146e32e2e4ee838f589b96707bd2b418eb4984f969a5708d60d08",
+      "bytes": 26392,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "AN-THAI Engineering Bangkok office workspace and corporate wall emblem (mobile responsive variant)",
+      "provenance": "Owner-owned Bangkok office photograph",
+      "kind": "owner office photograph (avif)"
+    },
+    {
+      "path": "assets/images/v14/owner-kentledge-load-test.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "f24657a34abec2a0af810f3df7b51059e8c1d48005ee8524b0c20e80b79837f1",
+      "bytes": 81398,
+      "dimensions": [
+        920,
+        690
+      ],
+      "description": "Heavy steel reaction girder and weighted kentledge static pile load test setup",
+      "provenance": "Owner-supplied original field photograph reused from assets/images/insights/static-load-vs-pda-thailand-pile-capacity-china-large-bags-field-photo.webp (V1.1-IMAGE-AUDIT #58, not a Thai client contract)",
+      "kind": "owner field photograph"
+    },
+    {
+      "path": "assets/images/v14/owner-kentledge-load-test.avif",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "13fd1cc928131874679fe1121c05adc68f43d39645428a0cc82e4f4e623d0300",
+      "bytes": 85892,
+      "dimensions": [
+        920,
+        690
+      ],
+      "description": "Heavy steel reaction girder and weighted kentledge static pile load test setup",
+      "provenance": "Owner-supplied original field photograph reused from assets/images/insights/static-load-vs-pda-thailand-pile-capacity-china-large-bags-field-photo.webp (V1.1-IMAGE-AUDIT #58)",
+      "kind": "owner field photograph (avif)"
+    },
+    {
+      "path": "assets/images/v14/owner-kentledge-load-test-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "1f9fd71e3d659a2218be5ef6ef24dd4a01f0a3520fb5274f2008aabce697e2c9",
+      "bytes": 39614,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Heavy steel reaction girder and weighted kentledge static pile load test setup (mobile responsive variant)",
+      "provenance": "Owner-supplied original field photograph reused from assets/images/insights/static-load-vs-pda-thailand-pile-capacity-china-large-bags-field-photo.webp (V1.1-IMAGE-AUDIT #58)",
+      "kind": "owner field photograph"
+    },
+    {
+      "path": "assets/images/v14/owner-kentledge-load-test-small.avif",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "23595c3a0b50fe5fd4056d087af4353a601e5c0759cf8d73b27076ffc220b6bc",
+      "bytes": 43565,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Heavy steel reaction girder and weighted kentledge static pile load test setup (mobile responsive variant)",
+      "provenance": "Owner-supplied original field photograph reused from assets/images/insights/static-load-vs-pda-thailand-pile-capacity-china-large-bags-field-photo.webp (V1.1-IMAGE-AUDIT #58)",
+      "kind": "owner field photograph (avif)"
+    },
+    {
+      "path": "assets/images/v14/bored-pile-rebar-cage.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "26417aba414692abed399c0f37dcc5a2e2ba4bd28a28332e8349d045bd568483",
+      "bytes": 133218,
+      "dimensions": [
+        1000,
+        417
+      ],
+      "description": "Cylindrical deep-foundation bored pile reinforcement cage prepared for assembly",
+      "provenance": "Wikimedia Commons photograph by Ermell (CC BY-SA 4.0, reused from V1.1-IMAGE-AUDIT #31 bored-pile-csl-rebar-cage.webp, cropped to 12:5 WebP)",
+      "kind": "CC BY-SA 4.0 open-licensed construction photograph"
+    },
+    {
+      "path": "assets/images/v14/bored-pile-rebar-cage.avif",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "8bd9820c04ad506daa24c9a62f64c07144739eaf1c4fb7bb1e51cf78fdbd9f19",
+      "bytes": 119189,
+      "dimensions": [
+        1000,
+        417
+      ],
+      "description": "Cylindrical deep-foundation bored pile reinforcement cage prepared for assembly",
+      "provenance": "Wikimedia Commons photograph by Ermell (CC BY-SA 4.0, reused from bored-pile-csl-rebar-cage.webp, cropped to 12:5 AVIF)",
+      "kind": "CC BY-SA 4.0 open-licensed construction photograph (avif)"
+    },
+    {
+      "path": "assets/images/v14/bored-pile-rebar-cage-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "994b44a769fb544bc4a48b14f8792b1f0ac62a2f5a8926235edf88eb119fc443",
+      "bytes": 80484,
+      "dimensions": [
+        640,
+        360
+      ],
+      "description": "Cylindrical deep-foundation bored pile reinforcement cage prepared for assembly (mobile responsive variant)",
+      "provenance": "Wikimedia Commons photograph by Ermell (CC BY-SA 4.0, cropped to 16:9 WebP)",
+      "kind": "CC BY-SA 4.0 open-licensed construction photograph"
+    },
+    {
+      "path": "assets/images/v14/bored-pile-rebar-cage-small.avif",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "d2e988b3282c4b187d23e4e9f95e832e118499a1f0c6e161cb2848ada1cebb08",
+      "bytes": 69581,
+      "dimensions": [
+        640,
+        360
+      ],
+      "description": "Cylindrical deep-foundation bored pile reinforcement cage prepared for assembly (mobile responsive variant)",
+      "provenance": "Wikimedia Commons photograph by Ermell (CC BY-SA 4.0, cropped to 16:9 AVIF)",
+      "kind": "CC BY-SA 4.0 open-licensed construction photograph (avif)"
+    },
+    {
+      "path": "assets/images/v14/se-bored-piling-rig.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "a26929a70aed3fd8278a73146c6e199f61c34a5db646bd4155af610f6199a0ef",
+      "bytes": 57222,
+      "dimensions": [
+        563,
+        750
+      ],
+      "description": "Rotary bored piling rig and reinforcement crane operating on an alluvial foundation site",
+      "provenance": "Wikimedia Commons photograph by Iwan Troides (CC BY-SA 4.0, reused from V1.1-IMAGE-AUDIT #30 bored-pile-csl-debonding-cover.webp)",
+      "kind": "CC BY-SA 4.0 open-licensed construction photograph"
+    },
+    {
+      "path": "assets/images/v14/se-bored-piling-rig-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "44f33ecc31c74a12a3864fc784f101e0cf115634c65a3ea14a504ea116726ce8",
+      "bytes": 32390,
+      "dimensions": [
+        420,
+        560
+      ],
+      "description": "Rotary bored piling rig and reinforcement crane operating on an alluvial foundation site (mobile responsive variant)",
+      "provenance": "Wikimedia Commons photograph by Iwan Troides (CC BY-SA 4.0, resized WebP)",
+      "kind": "CC BY-SA 4.0 open-licensed construction photograph"
+    },
+    {
+      "path": "assets/images/v14/core-drilling-barrel.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "88e11cace6cbad97fc63d83fc20159a058d3c886cbd60a372b936ae5f6c410b3",
+      "bytes": 23644,
+      "dimensions": [
+        1000,
+        745
+      ],
+      "description": "Diamond rotary core barrel bit set used for concrete verification coring",
+      "provenance": "Wikimedia Commons photograph by Dmitry G (CC BY-SA 3.0, reused from V1.1-IMAGE-AUDIT #33 bored-pile-core-drilling-verification.webp)",
+      "kind": "CC BY-SA 3.0 open-licensed tooling photograph"
+    },
+    {
+      "path": "assets/images/v14/core-drilling-barrel-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "67d54b62d1e34fae0433aee368d585d72447989bd739a4c9e18c1615f5376729",
+      "bytes": 11314,
+      "dimensions": [
+        640,
+        477
+      ],
+      "description": "Diamond rotary core barrel bit set used for concrete verification coring (mobile responsive variant)",
+      "provenance": "Wikimedia Commons photograph by Dmitry G (CC BY-SA 3.0, resized WebP)",
+      "kind": "CC BY-SA 3.0 open-licensed tooling photograph"
+    },
+    {
+      "path": "assets/images/v14/geotech-cpt-lab.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "43d0148bbe20cf8034aacd23e3844e61d8ece28743abb4011cf26955feda23ae",
+      "bytes": 83676,
+      "dimensions": [
+        1024,
+        801
+      ],
+      "description": "Laboratory cone penetrometer apparatus measuring fine-grained soil consistency",
+      "provenance": "Wikimedia Commons File:Cone_penetrometer_test.jpg (CC0 1.0 Public Domain Dedication, cropped left padding)",
+      "kind": "public domain open-licensed laboratory photograph"
+    },
+    {
+      "path": "assets/images/v14/geotech-cpt-lab-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "34427a67a11991c523b6751cd0f1543291c74b5b7e7d49990b399136bfccd214",
+      "bytes": 42870,
+      "dimensions": [
+        640,
+        501
+      ],
+      "description": "Laboratory cone penetrometer apparatus measuring fine-grained soil consistency (mobile responsive variant)",
+      "provenance": "Wikimedia Commons File:Cone_penetrometer_test.jpg (CC0 1.0 Public Domain Dedication, cropped left padding)",
+      "kind": "public domain open-licensed laboratory photograph"
+    },
+    {
+      "path": "assets/images/v14/triaxial-shear-lab.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "bc1d5fbc7d57523add0834352ec758ba4de84475ff6033104f0481b0ef7ba9fe",
+      "bytes": 41610,
+      "dimensions": [
+        1200,
+        675
+      ],
+      "description": "Triaxial shear test cell and instrumentation measuring soil shear strength under confining pressure",
+      "provenance": "Wikimedia Commons File:Danish_triaxial_shear_test_apparatus,_in_action.jpg by TomasSab (CC BY-SA 4.0)",
+      "kind": "CC BY-SA 4.0 open-licensed laboratory photograph"
+    },
+    {
+      "path": "assets/images/v14/triaxial-shear-lab-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "1a749cf5e79c27d83aae946e426ccff7ef429a9e888ca20cbc884bb81214811f",
+      "bytes": 18928,
+      "dimensions": [
+        640,
+        360
+      ],
+      "description": "Triaxial shear test cell and instrumentation measuring soil shear strength under confining pressure (mobile responsive variant)",
+      "provenance": "Wikimedia Commons File:Danish_triaxial_shear_test_apparatus,_in_action.jpg by TomasSab (CC BY-SA 4.0)",
+      "kind": "CC BY-SA 4.0 open-licensed laboratory photograph"
+    },
+    {
+      "path": "assets/images/v14/cement-grinding-mill-hall.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "e684a7ef782fe7ef101da95736214a37a315eeaef131d767b306090c975b25ae",
+      "bytes": 60450,
+      "dimensions": [
+        636,
+        477
+      ],
+      "description": "Industrial cement grinding hall showing high-pressure roller press and ball mill drive line",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure asset (illustrative industrial equipment setup)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/v14/mining-crushing-silo-plant.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "06863956f01feede7028b953e3e0c058b5cdfe5d591ebbf143041defa93dc592",
+      "bytes": 75318,
+      "dimensions": [
+        1055,
+        470
+      ],
+      "description": "Aggregate and mineral crushing towers, storage silos, and enclosed conveyor bridges",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure asset (illustrative industrial plant setup)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/v14/mining-crushing-silo-plant-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "f4594383622a430b74795d26898d09d038320386cb31531a472a95ba311372e4",
+      "bytes": 41538,
+      "dimensions": [
+        640,
+        285
+      ],
+      "description": "Aggregate and mineral crushing towers, storage silos, and enclosed conveyor bridges (mobile responsive variant)",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure asset (illustrative industrial plant setup)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/v14/conveyor-gallery-erection.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "4f4c20b47c9160bb433bd2f3d016c2c88ebb84a91105ebe744def8ea4a522600",
+      "bytes": 194286,
+      "dimensions": [
+        784,
+        923
+      ],
+      "description": "Twin crawler cranes hoisting pre-assembled structural steel truss conveyor gallery",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure asset (illustrative industrial steel erection)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-pda-analyzer.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "360a4a959548877872035748a305bb672157a4d06a524dd6755759de175dcd8e",
+      "bytes": 43862,
+      "dimensions": [
+        1200,
+        668
+      ],
+      "description": "Rugged high-strain dynamic pile testing tablet analyzer with bolt-on strain transducers and accelerometers",
+      "provenance": "AN-THAI verified equipment catalog reference (compatible with Thailand field dynamic testing specifications)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-pda-analyzer-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "014d92d7d6d54b0b87863cc53686c4b96ca2bb031927ee22373f718cea873c66",
+      "bytes": 14224,
+      "dimensions": [
+        640,
+        356
+      ],
+      "description": "Rugged high-strain dynamic pile testing tablet analyzer with bolt-on strain transducers and accelerometers (mobile responsive variant)",
+      "provenance": "AN-THAI verified equipment catalog reference (compatible with Thailand field dynamic testing specifications)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-pit-tester.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "0c4c6e58d32d91c35d2611117b1df2ea31ee286451bbe8dd6b187f23f0c239e7",
+      "bytes": 27720,
+      "dimensions": [
+        1200,
+        668
+      ],
+      "description": "Portable low-strain pile integrity tester with ICP accelerometer and handheld impact hammer",
+      "provenance": "AN-THAI verified equipment catalog reference (compatible with Thailand field integrity screening specifications)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-pit-tester-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "4e7964bbe98600f431c91786ac17baf57a99f1ae5ebcb5bc59e9095ddb3ddc74",
+      "bytes": 10442,
+      "dimensions": [
+        640,
+        356
+      ],
+      "description": "Portable low-strain pile integrity tester with ICP accelerometer and handheld impact hammer (mobile responsive variant)",
+      "provenance": "AN-THAI verified equipment catalog reference (compatible with Thailand field integrity screening specifications)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-csl-ultrasonic.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "9b55ce514f23f0bd1d57ed32c6ead4e045027652222fc06565262435c7c5184a",
+      "bytes": 57510,
+      "dimensions": [
+        1200,
+        668
+      ],
+      "description": "Multi-channel crosshole ultrasonic logging console with acoustic probe reels and depth encoder",
+      "provenance": "AN-THAI verified equipment catalog reference (crosshole sonic logging instrumentation)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-csl-ultrasonic-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "ab8536df2aed717919828fbc3b605e214c276fc3e09a578d35553fbcb54a8a4a",
+      "bytes": 26264,
+      "dimensions": [
+        640,
+        356
+      ],
+      "description": "Multi-channel crosshole ultrasonic logging console with acoustic probe reels and depth encoder (mobile responsive variant)",
+      "provenance": "AN-THAI verified equipment catalog reference (crosshole sonic logging instrumentation)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-array-inclinometer.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "3618ff57f9b841276fd8105e5b5ce99e9b5f9b3f8b31598b5e165996d7c75b81",
+      "bytes": 30182,
+      "dimensions": [
+        1200,
+        780
+      ],
+      "description": "Segmented stainless borehole array inclinometer chain with waterproof signal cable",
+      "provenance": "AN-THAI geotechnical monitoring instrumentation reference (subsurface lateral displacement monitoring)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/instrument-array-inclinometer-small.webp",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "4952d6d0245e507b61075ca9f796b1e995315d87182237137cd343fb899fd4c9",
+      "bytes": 11154,
+      "dimensions": [
+        640,
+        416
+      ],
+      "description": "Segmented stainless borehole array inclinometer chain with waterproof signal cable (mobile responsive variant)",
+      "provenance": "AN-THAI geotechnical monitoring instrumentation reference (subsurface lateral displacement monitoring)",
+      "kind": "equipment product photograph"
+    },
+    {
+      "path": "assets/images/v14/diagrams/sanitized-testing-report-chain.svg",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "9331e14e5f230711840d3d993528be305f3739282cd72e7ab8d4e66748fe5901",
+      "bytes": 5649,
+      "dimensions": [
+        1120,
+        420
+      ],
+      "description": "Sanitized four-stage traceable pile testing QA workflow schematic (ATE-QMS-PT-001 / ATE-RPT series)",
+      "provenance": "AN-THAI authored sanitized QA governance SVG schematic (zero client data)",
+      "kind": "sanitized technical diagram (svg)"
+    },
+    {
+      "path": "assets/images/v14/diagrams/cement-grinding-circuit-flow.svg",
+      "zip_source": "anthai-v14-asset-20261207",
+      "sha256": "921ea6830887e541ecdd3f69711600cb7fd8707a5029ee89b0999df3c15db80f",
+      "bytes": 6044,
+      "dimensions": [
+        1120,
+        380
+      ],
+      "description": "General cement grinding circuit and overland mineral handling battery-limit SVG schematic",
+      "provenance": "AN-THAI authored sanitized industrial process SVG schematic",
+      "kind": "sanitized technical diagram (svg)"
     }
   ]
 }

@@ -55,7 +55,7 @@ module.exports = function injectAnalytics(output, env = process.env) {
       offOn:'Analytics: off — allow'
     };
     var box=document.createElement('section');box.setAttribute('aria-label',copy.aria);
-    box.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;z-index:1000;padding:16px;background:white;color:#17202a;border:1px solid #89939e;border-radius:8px;max-width:560px';
+    box.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:1000;padding:12px 24px;background:#ffffff;color:#0e1b2a;border-top:1px solid #dce1e6;box-shadow:0 -4px 18px rgba(11,31,51,0.08);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;font-size:14px;line-height:1.45';
     function choose(value){
       try{localStorage.setItem(key,value);}catch(e){return;}
       window.ANTHAI_GA_CONSENT=value;
@@ -63,17 +63,22 @@ module.exports = function injectAnalytics(output, env = process.env) {
       if(choice==='granted'&&value==='denied'){location.reload();return;}
       choice=value;render();if(value==='granted')load();
     }
-    function button(label,value){var el=document.createElement('button');el.type='button';el.textContent=label;el.setAttribute('data-consent-choice',value);el.style.cssText='padding:8px 14px;margin-right:12px;border:1px solid currentColor;border-radius:4px';el.onclick=function(){choose(value);};box.appendChild(el);}
+    function button(label,value){var el=document.createElement('button');el.type='button';el.textContent=label;el.setAttribute('data-consent-choice',value);var isPrimary=value==='granted';el.style.cssText=isPrimary?'padding:8px 16px;background:#0b4f8a;color:#ffffff;border:1px solid #0b4f8a;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer':'padding:8px 16px;background:#ffffff;color:#0e1b2a;border:1px solid #dce1e6;border-radius:4px;font-size:13px;font-weight:500;cursor:pointer';el.onclick=function(){choose(value);};return el;}
     function render(){
       box.replaceChildren();
-      if(choice===null){var p=document.createElement('p');p.textContent=copy.prompt;box.appendChild(p);var link=document.createElement('a');link.href='https://policies.google.com/privacy';link.textContent=copy.privacy;link.style.cssText='display:block;margin-bottom:12px';box.appendChild(link);button(copy.allow,'granted');button(copy.reject,'denied');}
-      else {
-        // Persist the preference control in the document footer instead of
-        // covering the article with an always-fixed consent panel.
-        box.style.cssText='position:static;display:block;max-width:none;padding:8px 18px;margin:0;text-align:right;background:#f5f7f6;color:#50656c;border:0;box-shadow:none';
-        button(choice==='granted'?copy.onOff:copy.offOn,choice==='granted'?'denied':'granted');
-        var preferenceButton=box.lastElementChild;
-        preferenceButton.style.cssText='margin:0;padding:5px 10px;background:white;color:#50656c;border:1px solid #d1dad8;border-radius:20px;font-size:12px;line-height:1.4;cursor:pointer';
+      if(choice===null){
+        var textWrap=document.createElement('div');textWrap.style.cssText='flex:1 1 320px;min-width:0;max-width:780px';
+        var p=document.createElement('p');p.textContent=copy.prompt;p.style.cssText='margin:0 8px 0 0;display:inline;color:#3b4a5a';textWrap.appendChild(p);
+        var link=document.createElement('a');link.href='https://policies.google.com/privacy';link.textContent=copy.privacy;link.style.cssText='color:#0b4f8a;text-decoration:underline;font-size:13px;white-space:nowrap';textWrap.appendChild(link);
+        box.appendChild(textWrap);
+        var actions=document.createElement('div');actions.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center';
+        actions.appendChild(button(copy.allow,'granted'));actions.appendChild(button(copy.reject,'denied'));
+        box.appendChild(actions);
+      } else {
+        box.style.cssText='position:static;display:block;max-width:none;padding:10px 24px;margin:0;text-align:right;background:#081726;color:#cbd5e1;border:0;box-shadow:none';
+        var prefBtn=button(choice==='granted'?copy.onOff:copy.offOn,choice==='granted'?'denied':'granted');
+        prefBtn.style.cssText='margin:0;padding:5px 12px;background:transparent;color:#cbd5e1;border:1px solid rgba(255,255,255,0.22);border-radius:4px;font-size:12px;line-height:1.4;cursor:pointer';
+        box.appendChild(prefBtn);
       }
     }
     window.addEventListener('storage',function(e){if(e.key===key)location.reload();});

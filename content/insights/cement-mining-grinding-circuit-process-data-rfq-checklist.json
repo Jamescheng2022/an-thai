@@ -8,11 +8,11 @@
   "cta_route": "powder",
   "cta_label": "Submit Grinding or Plant Process Data",
   "cta_note": "Share feed material assay, Bond Work Index, moisture range, target t/h, and utility voltage to scope equipment supply, modernization, or EP/EPC delivery.",
-  "image": "assets/images/cement-mining.webp",
-  "image_alt": "Industrial cement and mineral grinding process plant line with separator and conveyor infrastructure",
-  "image_caption": "Representative cement & mineral processing system layout (AN-THAI field reference).",
-  "image_width": 1200,
-  "image_height": 670,
+  "image": "assets/images/v14/cement-grinding-mill-hall.webp",
+  "image_alt": "Industrial cement grinding hall with high-pressure roller press and ball mill line",
+  "image_caption": "Representative high-pressure roller press and ball mill grinding hall (AN-THAI Cement & Mining Brochure).",
+  "image_width": 636,
+  "image_height": 477,
   "sections": [
     {
       "heading": "Why missing feed-material data leads to undersized mills and baghouse bottlenecks",

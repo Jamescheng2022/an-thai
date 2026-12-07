@@ -714,4 +714,7 @@ Excavation, Settlement & Live-Campus Vibration Monitoring || 基坑支护、沉�
 Data Center Engineering, Foundation QA & Structural Steel in Thailand || 泰国数据中心工程、地基 QA 与结构钢解决方案 || วิศวกรรมดาต้าเซ็นเตอร์ งาน QA ฐานราก และเหล็กโครงสร้างในประเทศไทย
 Static pile load test with reaction beams, hydraulic jack, and anchor piles || 配备反力梁、液压千斤顶与锚桩的静载试验现场 || การทดสอบรับน้ำหนักเสาเข็มแบบสถิตด้วยคานรับแรง แม่แรงไฮดรอลิก และเสาเข็มสมอ
 AN-THAI field engineers conducting concrete pile preparation and technical verification on site || 安泰现场工程师在工地开展桩头处理与技术核验作业 || วิศวกรภาคสนามของ AN-THAI ปฏิบัติงานเตรียมหัวเสาเข็มและตรวจรับรองหน้างานจริง
-
+Mineral crushing plant, storage silos, and enclosed bulk conveyors || 矿山破碎站、存储料仓与封闭散料带式输送系统实景 || ภาพโรงโม่บดแร่ ไซโลเก็บวัตถุดิบ และระบบสายพานลำเลียงแบบปิด
+Illustrative static pile load test reference showing heavy steel reaction girders and hydraulic jack || 静态载荷试验参考示意图：重型钢反力梁、配重袋与液压千斤顶加载装置 || ภาพอ้างอิงประกอบการทดสอบรับน้ำหนักเสาเข็มแบบสถิต แสดงคานเหล็กต้านทาน ถ่วงน้ำหนัก และแม่แรงไฮดรอลิก
+High-pressure roller press and closed-circuit ball mill grinding hall from AN-THAI brochure || 安泰工程宣传册中的高压辊压机与闭路球磨粉磨车间 || ภาพโรงบดลูกกลิ้งความดันสูงและบอลมิลล์แบบวงจรปิดจากโบรชัวร์ AN-THAI
+AN-THAI Engineering Co., Ltd. Bangkok coordination office workspace || 安泰工程有限公司曼谷三语工程协调办公室 || พื้นที่สำนักงานประสานงานวิศวกรรม AN-THAI กรุงเทพมหานคร

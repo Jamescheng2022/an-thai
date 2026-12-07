@@ -504,6 +504,97 @@
       "description": "Cover thumbnail rendered directly from page 1 of assets/downloads/an-thai-cement-mining-brochure-en.pdf",
       "provenance": "Authentic page-1 render of AN-THAI Cement & Mining brochure PDF",
       "kind": "brochure cover thumbnail"
+    },
+    {
+      "path": "assets/images/enrichment/owner-kentledge-load-test.webp",
+      "zip_source": "anthai-enrichment-20261207",
+      "sha256": "f24657a34abec2a0af810f3df7b51059e8c1d48005ee8524b0c20e80b79837f1",
+      "bytes": 81398,
+      "dimensions": [
+        920,
+        690
+      ],
+      "description": "Owner-supplied original kentledge static reaction frame and calibrated load test photograph (V1.1-IMAGE-AUDIT #58)",
+      "provenance": "Owner-supplied field photograph (illustrative reference only)",
+      "kind": "real engineering photograph"
+    },
+    {
+      "path": "assets/images/enrichment/owner-kentledge-load-test-small.webp",
+      "zip_source": "anthai-enrichment-20261207",
+      "sha256": "1f9fd71e3d659a2218be5ef6ef24dd4a01f0a3520fb5274f2008aabce697e2c9",
+      "bytes": 39614,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Mobile responsive variant of owner-kentledge-load-test.webp",
+      "provenance": "Owner-supplied field photograph (responsive variant)",
+      "kind": "real engineering photograph"
+    },
+    {
+      "path": "assets/images/enrichment/mining-crushing-silo-plant.webp",
+      "zip_source": "anthai-enrichment-20261207",
+      "sha256": "06863956f01feede7028b953e3e0c058b5cdfe5d591ebbf143041defa93dc592",
+      "bytes": 75318,
+      "dimensions": [
+        1055,
+        470
+      ],
+      "description": "Mineral crushing plant, storage silos, and enclosed bulk conveyors",
+      "provenance": "AN-THAI published Cement & Mining brochure (an-thai-cement-mining-brochure-en.pdf p05_01)",
+      "kind": "real engineering photograph"
+    },
+    {
+      "path": "assets/images/enrichment/mining-crushing-silo-plant-small.webp",
+      "zip_source": "anthai-enrichment-20261207",
+      "sha256": "f4594383622a430b74795d26898d09d038320386cb31531a472a95ba311372e4",
+      "bytes": 41538,
+      "dimensions": [
+        640,
+        285
+      ],
+      "description": "Mobile responsive variant of mining-crushing-silo-plant.webp",
+      "provenance": "AN-THAI published Cement & Mining brochure (responsive variant)",
+      "kind": "real engineering photograph"
+    },
+    {
+      "path": "assets/images/enrichment/cement-grinding-mill-hall.webp",
+      "zip_source": "anthai-enrichment-20261207",
+      "sha256": "e684a7ef782fe7ef101da95736214a37a315eeaef131d767b306090c975b25ae",
+      "bytes": 60450,
+      "dimensions": [
+        636,
+        477
+      ],
+      "description": "High-pressure roller press and closed-circuit ball mill grinding hall",
+      "provenance": "AN-THAI published Cement & Mining brochure (an-thai-cement-mining-brochure-en.pdf p04_00)",
+      "kind": "real engineering photograph"
+    },
+    {
+      "path": "assets/images/enrichment/anthai-office-bangkok.webp",
+      "zip_source": "anthai-enrichment-20261207",
+      "sha256": "c31d6b995619b1bd65fcf9fb0388d9de35bc5ac25740c5cb1122af290c3d1479",
+      "bytes": 84924,
+      "dimensions": [
+        1200,
+        900
+      ],
+      "description": "AN-THAI Engineering Co., Ltd. Bangkok coordination office workspace",
+      "provenance": "AN-THAI Engineering Co., Ltd. company office photograph",
+      "kind": "company facility photograph"
+    },
+    {
+      "path": "assets/images/enrichment/anthai-office-bangkok-small.webp",
+      "zip_source": "anthai-enrichment-20261207",
+      "sha256": "8ec2241d455b2159bac8afc9385e94f4c205184d4a23627557103a3b02c0589d",
+      "bytes": 32290,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Mobile responsive variant of anthai-office-bangkok.webp",
+      "provenance": "AN-THAI Engineering Co., Ltd. office photograph (responsive variant)",
+      "kind": "company facility photograph"
     }
   ]
 }

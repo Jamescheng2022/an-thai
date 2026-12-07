@@ -506,60 +506,60 @@
       "kind": "brochure cover thumbnail"
     },
     {
-      "path": "assets/images/enrichment/owner-kentledge-load-test.webp",
-      "zip_source": "anthai-enrichment-20261207",
-      "sha256": "f24657a34abec2a0af810f3df7b51059e8c1d48005ee8524b0c20e80b79837f1",
-      "bytes": 81398,
-      "dimensions": [
-        920,
-        690
-      ],
-      "description": "Owner-supplied original kentledge static reaction frame and calibrated load test photograph (V1.1-IMAGE-AUDIT #58)",
-      "provenance": "Owner-supplied field photograph (illustrative reference only)",
-      "kind": "real engineering photograph"
-    },
-    {
-      "path": "assets/images/enrichment/owner-kentledge-load-test-small.webp",
-      "zip_source": "anthai-enrichment-20261207",
-      "sha256": "1f9fd71e3d659a2218be5ef6ef24dd4a01f0a3520fb5274f2008aabce697e2c9",
-      "bytes": 39614,
+      "path": "assets/images/enrichment/anthai-office-bangkok-small.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "8ec2241d455b2159bac8afc9385e94f4c205184d4a23627557103a3b02c0589d",
+      "bytes": 32290,
       "dimensions": [
         640,
         480
       ],
-      "description": "Mobile responsive variant of owner-kentledge-load-test.webp",
-      "provenance": "Owner-supplied field photograph (responsive variant)",
-      "kind": "real engineering photograph"
+      "description": "AN-THAI Engineering Bangkok office workspace and corporate wall emblem (mobile variant)",
+      "provenance": "Owner-owned Bangkok office photograph",
+      "kind": "owner office photograph"
     },
     {
-      "path": "assets/images/enrichment/mining-crushing-silo-plant.webp",
-      "zip_source": "anthai-enrichment-20261207",
-      "sha256": "06863956f01feede7028b953e3e0c058b5cdfe5d591ebbf143041defa93dc592",
-      "bytes": 75318,
+      "path": "assets/images/enrichment/anthai-office-bangkok.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "c31d6b995619b1bd65fcf9fb0388d9de35bc5ac25740c5cb1122af290c3d1479",
+      "bytes": 84924,
       "dimensions": [
-        1055,
-        470
+        1200,
+        900
       ],
-      "description": "Mineral crushing plant, storage silos, and enclosed bulk conveyors",
-      "provenance": "AN-THAI published Cement & Mining brochure (an-thai-cement-mining-brochure-en.pdf p05_01)",
-      "kind": "real engineering photograph"
+      "description": "AN-THAI Engineering Bangkok office workspace and corporate wall emblem",
+      "provenance": "Owner-owned Bangkok office photograph",
+      "kind": "owner office photograph"
     },
     {
-      "path": "assets/images/enrichment/mining-crushing-silo-plant-small.webp",
-      "zip_source": "anthai-enrichment-20261207",
-      "sha256": "f4594383622a430b74795d26898d09d038320386cb31531a472a95ba311372e4",
-      "bytes": 41538,
+      "path": "assets/images/enrichment/ball-mill-girth-gear.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "62391477ccdb61e50dbb24c75f4a96132a405c291401bad64af36067da923270",
+      "bytes": 59152,
       "dimensions": [
-        640,
-        285
+        493,
+        349
       ],
-      "description": "Mobile responsive variant of mining-crushing-silo-plant.webp",
-      "provenance": "AN-THAI published Cement & Mining brochure (responsive variant)",
-      "kind": "real engineering photograph"
+      "description": "Industrial cement ball mill girth gear ring and pinion drive assembly",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p7 xref79)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/enrichment/cement-grinding-circuit-flow.svg",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "921ea6830887e541ecdd3f69711600cb7fd8707a5029ee89b0999df3c15db80f",
+      "bytes": 6044,
+      "dimensions": [
+        1120,
+        400
+      ],
+      "description": "General cement grinding circuit and overland mineral handling battery-limit SVG schematic",
+      "provenance": "AN-THAI authored sanitized industrial process SVG schematic",
+      "kind": "sanitized technical diagram (svg)"
     },
     {
       "path": "assets/images/enrichment/cement-grinding-mill-hall.webp",
-      "zip_source": "anthai-enrichment-20261207",
+      "zip_source": "anthai-content-enrichment-20261207",
       "sha256": "e684a7ef782fe7ef101da95736214a37a315eeaef131d767b306090c975b25ae",
       "bytes": 60450,
       "dimensions": [
@@ -567,34 +567,537 @@
         477
       ],
       "description": "High-pressure roller press and closed-circuit ball mill grinding hall",
-      "provenance": "AN-THAI published Cement & Mining brochure (an-thai-cement-mining-brochure-en.pdf p04_00)",
-      "kind": "real engineering photograph"
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p4 xref60)",
+      "kind": "owner brochure industrial photograph"
     },
     {
-      "path": "assets/images/enrichment/anthai-office-bangkok.webp",
-      "zip_source": "anthai-enrichment-20261207",
-      "sha256": "c31d6b995619b1bd65fcf9fb0388d9de35bc5ac25740c5cb1122af290c3d1479",
-      "bytes": 84924,
+      "path": "assets/images/enrichment/conveyor-truss-gallery.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "5ffb7406d45dc6c8ff9a8d179fde2e67a3ac523f69667da7d5c770c25081a51d",
+      "bytes": 49744,
+      "dimensions": [
+        1000,
+        278
+      ],
+      "description": "Prefabricated structural steel truss overland conveyor gallery bridge",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p6 xref72)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/enrichment/core-drilling-barrel-small.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "67d54b62d1e34fae0433aee368d585d72447989bd739a4c9e18c1615f5376729",
+      "bytes": 11314,
+      "dimensions": [
+        640,
+        477
+      ],
+      "description": "Diamond rotary core barrel bit set (mobile variant)",
+      "provenance": "Wikimedia Commons photograph by Dmitry G (CC BY-SA 3.0)",
+      "kind": "CC BY-SA 3.0 open-licensed tooling photograph"
+    },
+    {
+      "path": "assets/images/enrichment/core-drilling-barrel.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "88e11cace6cbad97fc63d83fc20159a058d3c886cbd60a372b936ae5f6c410b3",
+      "bytes": 23644,
+      "dimensions": [
+        1000,
+        745
+      ],
+      "description": "Diamond rotary core barrel bit set for concrete verification coring",
+      "provenance": "Wikimedia Commons photograph by Dmitry G (CC BY-SA 3.0)",
+      "kind": "CC BY-SA 3.0 open-licensed tooling photograph"
+    },
+    {
+      "path": "assets/images/enrichment/field-pit-team-wide-small.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "c4a94127ff348ada81228c3c3cdd89331077b25c6561a0a5ed3bdbd16a4bb7d8",
+      "bytes": 20766,
+      "dimensions": [
+        640,
+        360
+      ],
+      "description": "AN-THAI field engineers conducting low-strain pile testing (mobile variant)",
+      "provenance": "Clean single-frame crop from insights/pit-team-cover.webp",
+      "kind": "owner brochure field photograph"
+    },
+    {
+      "path": "assets/images/enrichment/field-pit-team-wide.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "7d2a9522ab12837c4f425d826f264a794368b4ad25c9fbbabf7f434ce6491913",
+      "bytes": 31082,
+      "dimensions": [
+        800,
+        450
+      ],
+      "description": "AN-THAI field engineers conducting low-strain pile testing on exposed concrete pile head",
+      "provenance": "Clean single-frame crop from AN-THAI brochure field photography insights/pit-team-cover.webp (V1.1-IMAGE-AUDIT #41)",
+      "kind": "owner brochure field photograph"
+    },
+    {
+      "path": "assets/images/enrichment/geotech-cpt-lab-small.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "34427a67a11991c523b6751cd0f1543291c74b5b7e7d49990b399136bfccd214",
+      "bytes": 42870,
+      "dimensions": [
+        640,
+        501
+      ],
+      "description": "ELE cone penetrometer laboratory soil apparatus (mobile variant)",
+      "provenance": "Wikimedia Commons File:Cone_penetrometer_test.jpg (CC0 1.0 Public Domain Dedication)",
+      "kind": "public domain open-licensed laboratory photograph"
+    },
+    {
+      "path": "assets/images/enrichment/geotech-cpt-lab.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "43d0148bbe20cf8034aacd23e3844e61d8ece28743abb4011cf26955feda23ae",
+      "bytes": 83676,
+      "dimensions": [
+        1024,
+        801
+      ],
+      "description": "ELE cone penetrometer laboratory soil consistency testing apparatus",
+      "provenance": "Wikimedia Commons File:Cone_penetrometer_test.jpg (CC0 1.0 Public Domain Dedication)",
+      "kind": "public domain open-licensed laboratory photograph"
+    },
+    {
+      "path": "assets/images/enrichment/heavy-drive-fat-floor.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "09da022da0cc2a5b8d42da25bd1a12b4a8a360c4a0ab9fcfe7823fd75c11069d",
+      "bytes": 43606,
+      "dimensions": [
+        497,
+        280
+      ],
+      "description": "Factory floor dimensional and MCC panel inspection on heavy grinding drive unit",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p8 xref84)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/enrichment/lab-triaxial-shear-small.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "1a749cf5e79c27d83aae946e426ccff7ef429a9e888ca20cbc884bb81214811f",
+      "bytes": 18928,
+      "dimensions": [
+        640,
+        360
+      ],
+      "description": "Triaxial shear test cell and laboratory transducers (mobile variant)",
+      "provenance": "Wikimedia Commons by TomasSab (CC BY-SA 4.0)",
+      "kind": "CC BY-SA 4.0 open-licensed laboratory photograph"
+    },
+    {
+      "path": "assets/images/enrichment/lab-triaxial-shear.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "bc1d5fbc7d57523add0834352ec758ba4de84475ff6033104f0481b0ef7ba9fe",
+      "bytes": 41610,
       "dimensions": [
         1200,
-        900
+        675
       ],
-      "description": "AN-THAI Engineering Co., Ltd. Bangkok coordination office workspace",
-      "provenance": "AN-THAI Engineering Co., Ltd. company office photograph",
-      "kind": "company facility photograph"
+      "description": "Triaxial shear test cell and laboratory transducers measuring soil shear strength",
+      "provenance": "Wikimedia Commons File:Danish_triaxial_shear_test_apparatus,_in_action.jpg by TomasSab (CC BY-SA 4.0)",
+      "kind": "CC BY-SA 4.0 open-licensed laboratory photograph"
     },
     {
-      "path": "assets/images/enrichment/anthai-office-bangkok-small.webp",
-      "zip_source": "anthai-enrichment-20261207",
-      "sha256": "8ec2241d455b2159bac8afc9385e94f4c205184d4a23627557103a3b02c0589d",
-      "bytes": 32290,
+      "path": "assets/images/enrichment/overland-belt-conveyor-small.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "0357021af2d19af15724dbad514405dfb33042d82152f3820c4aee946ab21686",
+      "bytes": 39002,
+      "dimensions": [
+        640,
+        193
+      ],
+      "description": "Long-distance troughed overland belt conveyor (mobile responsive variant)",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p5 xref66)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/enrichment/overland-belt-conveyor.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "0e26260fa3e07a363fcb8a67200a0cd8d5fc572c80595bd055bd4de0bbb12cd2",
+      "bytes": 76002,
+      "dimensions": [
+        1055,
+        318
+      ],
+      "description": "Long-distance troughed overland belt conveyor transporting bulk crushed ore",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p5 xref66)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/enrichment/owner-kentledge-load-test-small.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "1f9fd71e3d659a2218be5ef6ef24dd4a01f0a3520fb5274f2008aabce697e2c9",
+      "bytes": 39614,
       "dimensions": [
         640,
         480
       ],
-      "description": "Mobile responsive variant of anthai-office-bangkok.webp",
-      "provenance": "AN-THAI Engineering Co., Ltd. office photograph (responsive variant)",
-      "kind": "company facility photograph"
+      "description": "Heavy steel reaction girder and weighted kentledge static pile load test setup (mobile responsive variant)",
+      "provenance": "Owner-supplied original field photograph (non-Thai reference archive)",
+      "kind": "owner field photograph"
+    },
+    {
+      "path": "assets/images/enrichment/owner-kentledge-load-test.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "f24657a34abec2a0af810f3df7b51059e8c1d48005ee8524b0c20e80b79837f1",
+      "bytes": 81398,
+      "dimensions": [
+        920,
+        690
+      ],
+      "description": "Heavy steel reaction girder and weighted kentledge static pile load test setup",
+      "provenance": "Owner-supplied original field photograph reused from assets/images/insights/static-load-vs-pda-thailand-pile-capacity-china-large-bags-field-photo.webp (V1.1-IMAGE-AUDIT #58, non-Thai reference archive)",
+      "kind": "owner field photograph"
+    },
+    {
+      "path": "assets/images/enrichment/roller-press-hpgr-small.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "0308753e79408d3f7ad4246c72ea88c9fcd939cce7e485011d4cf0e9615252eb",
+      "bytes": 32114,
+      "dimensions": [
+        520,
+        326
+      ],
+      "description": "High-pressure studded grinding rolls (HPGR roller press) mobile variant",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p3 xref53)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/enrichment/roller-press-hpgr.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "f169b15ae3d1cd092e5edf418ad3edad571879a4cc3190a1739609f58371ac7b",
+      "bytes": 47276,
+      "dimensions": [
+        660,
+        414
+      ],
+      "description": "High-pressure studded grinding rolls (HPGR roller press) for clinker and ore comminution",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p3 xref53)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/enrichment/rotary-kiln-dryer-hall.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "c7331beb5c0ef5518b6bcc8ca68196b0d2754cccb7911a17dde625b44355b086",
+      "bytes": 34326,
+      "dimensions": [
+        568,
+        341
+      ],
+      "description": "Industrial rotary kiln and thermal dryer support bay",
+      "provenance": "AN-THAI published Cement & Mining Engineering brochure PDF (p4 xref62)",
+      "kind": "owner brochure industrial photograph"
+    },
+    {
+      "path": "assets/images/enrichment/sanitized-testing-report-chain.svg",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "9331e14e5f230711840d3d993528be305f3739282cd72e7ab8d4e66748fe5901",
+      "bytes": 5649,
+      "dimensions": [
+        1120,
+        400
+      ],
+      "description": "Sanitized four-stage traceable pile testing QA workflow schematic",
+      "provenance": "AN-THAI authored sanitized QA governance SVG schematic",
+      "kind": "sanitized technical diagram (svg)"
+    },
+    {
+      "path": "assets/images/enrichment/se-bored-piling-rig.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "a26929a70aed3fd8278a73146c6e199f61c34a5db646bd4155af610f6199a0ef",
+      "bytes": 57222,
+      "dimensions": [
+        563,
+        750
+      ],
+      "description": "Rotary bored piling rig and reinforcement crane on alluvial foundation site",
+      "provenance": "Wikimedia Commons photograph by Iwan Troides (CC BY-SA 4.0)",
+      "kind": "CC BY-SA 4.0 open-licensed construction photograph"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-4x3-1024.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "5bbbae33aa010f48e24f48338b80992d6cd5dc6930ba2a1d4318668c7ff079dd",
+      "bytes": 157906,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-4x3-640.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "b4ae234a2c33297531627ffae66cfd3723f7ce0eed9f02fc9fb1f7fdfeae672d",
+      "bytes": 68582,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-4x3-960.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "02b92f13adcbcb83c1ebac49ef35643c9d8bfcaf74718f4be9fdcbd8ff807e5c",
+      "bytes": 137944,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-1376.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "103f7d75667b5cd47ba992946de43f6888756e1834fa5aaac4fd2fd12e755aba",
+      "bytes": 199202,
+      "dimensions": [
+        1376,
+        573
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-1920.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "00480f0455fe87b5614927843843be4847401417d242d7051290a04da3527013",
+      "bytes": 323620,
+      "dimensions": [
+        1920,
+        800
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-640.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "a1268ddb5fca48d3294cc532177f39c19c5e157a38dc283a9d62f5574af003c3",
+      "bytes": 51632,
+      "dimensions": [
+        640,
+        267
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-hero-wide-960.webp",
+      "zip_source": "anthai-v13-dc-campus-concept-20261205",
+      "sha256": "0b9ad248512149a2a8c7ee40214337c97593e33814733a092e8378fac5421c5a",
+      "bytes": 104620,
+      "dimensions": [
+        960,
+        400
+      ],
+      "description": "Architectural concept rendering of an illustrative data center campus with data halls, rooftop chillers, steel pipe bridge, and standby generator yard.",
+      "provenance": "ai-concept-rendering-image-generator",
+      "generator": "antigravity image-generator (generate_image) + pillow crop/export",
+      "promptHash": "d3b8e1c0d104c880b7af50b042ff882f780452182bfd953efd2118aa89024d9d",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural concept rendering (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-foundation-640.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "f0509a49fe2916bd82fa2c73714647309b82caca704529868e9ab136be958d70",
+      "bytes": 18408,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-foundation-960.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "3ca199da765da6d58ac164d0c7615cee92996b9a3b4401f5786e73be132c207f",
+      "bytes": 26696,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-foundation.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "f57a2a93e87846f51727d6521928b875a0bccc08a46115dcb2cb2ec9780f8b43",
+      "bytes": 34244,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-monitoring-640.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "f5e8c823f271e08bb2d5b20c45715264ac17b04b2a6fab29b43c3735d3935320",
+      "bytes": 13096,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-monitoring-960.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "8246006344586d23c9675e2ad9aea2f0311c5915f406be1aa4e0b2a44ef39ecc",
+      "bytes": 19862,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-monitoring.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "992557b754b7b850a5586487b94fcbc8161352798aebfb96850cd3b102f394a0",
+      "bytes": 27042,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-steel-640.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "8f43f3b7fffe49b48ce967d8a86edd652551d3550b218d6874815eca9fd51a9c",
+      "bytes": 13116,
+      "dimensions": [
+        640,
+        480
+      ],
+      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-steel-960.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "346046772f226de25978cc4c98dd010d377ac7758a3b508300aaa90b009d6858",
+      "bytes": 20498,
+      "dimensions": [
+        960,
+        720
+      ],
+      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/data-centers/dc-concept-steel.webp",
+      "zip_source": "anthai-v13-20261205-gate1-svg",
+      "sha256": "e448008e14d45b6522590ba4f6bb178dad57766a578a958ad5ce215b1b6efa9b",
+      "bytes": 26604,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
+      "provenance": "vector-illustration-claude-gate1",
+      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
+      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
+      "generatedDate": "2026-12-05",
+      "kind": "architectural cutaway illustration (webp)"
+    },
+    {
+      "path": "assets/images/enrichment/kentledge-reference-full-system.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "958d21ad6eb4d79c0605219a5f6dc6aaa081c8e6ac9ae221dcb6434658269081",
+      "bytes": 85462,
+      "dimensions": [
+        1068,
+        505
+      ],
+      "description": "Kentledge static load test (reference field image, China 2023), cropped to remove a third-party phone number",
+      "provenance": "Published AN-THAI company profile TH/EN 2026 PDF p1 (xref87), labelled there as reference field image / technical exchange",
+      "kind": "owner profile reference field photograph"
+    },
+    {
+      "path": "assets/images/enrichment/kentledge-reference-full-system-small.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "sha256": "d8d88f9a89bc55488161741ea3bc494e71631b36cd7573fd69580279b63c5fd2",
+      "bytes": 33208,
+      "dimensions": [
+        640,
+        303
+      ],
+      "description": "Kentledge static load test (reference field image, China 2023), cropped to remove a third-party phone number",
+      "provenance": "Published AN-THAI company profile TH/EN 2026 PDF p1 (xref87), labelled there as reference field image / technical exchange",
+      "kind": "owner profile reference field photograph"
     }
   ]
 }

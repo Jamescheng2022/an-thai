@@ -185,6 +185,11 @@ class Localizer(HTMLParser):
         for key in ['href', 'src']:
             if key not in attrs_dict or not attrs_dict[key]: continue
             value = attrs_dict[key]
+            if self.lang != 'en' and value.startswith('/assets/') and value.endswith('.svg'):
+                localized = f'{value[:-4]}.{self.lang}.svg'
+                if (ROOT / localized.lstrip('/')).is_file():
+                    attrs_dict[key] = localized
+                    continue
             if value.startswith('assets/'):
                 attrs_dict[key] = '/' + value
             elif value.startswith('./assets/'):

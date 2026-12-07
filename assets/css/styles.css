@@ -778,20 +778,20 @@ body.pdf-modal-open{overflow:hidden}
 .hero.hero--full .hero-img{position:static;display:block;width:100%;max-width:1124px;height:auto;margin:0 auto}
 .hero.hero--full.hero--content-sized .hero-content{min-height:0;padding-block:16px 22px}
 /* Review fixes: paired reference photos, tappable diagrams, stacked tables on phones. */
-.hero-pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:1124px;margin:0 auto}
+.hero-pair{display:grid;grid-template-columns:504fr 442fr;gap:2px;max-width:948px;margin:0 auto}
 .hero-pair img{width:100%;aspect-ratio:5/3;object-fit:cover;display:block}
 .case-card-media,.steel-product-thumb{position:relative}
 .zoomable{display:block;overflow-x:auto;max-width:100%;contain:inline-size}
 .caption-bar a,.muted a{text-decoration:underline}
 @media (max-width:640px){
 .zoomable img{min-width:820px;max-width:none}
-.tech-table{min-width:0}
-.tech-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.tech-table tbody,.tech-table tr,.tech-table td{display:block;width:100%}
-.tech-table tr{border-bottom:1px solid var(--line)}
-.tech-table tr:last-child{border-bottom:0}
-.tech-table td{border-bottom:0;padding:4px 12px}
-.tech-table td:first-child{padding-top:11px}
-.tech-table td:last-child{padding-bottom:11px}
-.tech-table td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;color:var(--ink)}
+.tech-table.is-stacked{min-width:0}
+.tech-table.is-stacked thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tech-table.is-stacked tbody,.tech-table.is-stacked tr,.tech-table.is-stacked td{display:block;width:100%}
+.tech-table.is-stacked tr{border-bottom:1px solid var(--line)}
+.tech-table.is-stacked tr:last-child{border-bottom:0}
+.tech-table.is-stacked td{border-bottom:0;padding:4px 12px}
+.tech-table.is-stacked td:first-child{padding-top:11px}
+.tech-table.is-stacked td:last-child{padding-bottom:11px}
+.tech-table.is-stacked td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;color:var(--ink)}
 }

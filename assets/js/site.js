@@ -1393,5 +1393,6 @@ if (typeof window.addEventListener === 'function') window.addEventListener('load
         if (heads[i]) cell.setAttribute('data-label', heads[i].textContent.trim());
       });
     });
+    table.classList.add('is-stacked');
   });
 });

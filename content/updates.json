@@ -17,7 +17,7 @@
       "summary": "AN-THAI now publishes unified Bangkok & EEC data center scope covering soft-clay pile QA (SLT/PDA/CSL), Thai COE 3201/68 permits, and EN 10204 3.1 steel.",
       "body": [
         "Data center projects across Bangkok and the Eastern Economic Corridor (EEC) require tight synchronization between deep soft-clay pile verification, statutory Thai building-permit adaptation, and long-span structural steel or MEP skid deliveries.",
-        "Our new Data Centers engineering page and technical buyer checklist document AN-THAI's verified scope across Unit 01 foundation QA (borehole SPT under ASTM D1586/D1586M-18e01, high-capacity ASTM D1143/D1143M-26 static load testing, ASTM D4945-26 PDA/CAPWAP, and historical CSL ASTM D6760-16 / PIT ASTM D5882-16 [both withdrawn 2025, no replacement; referenced when specified by contract]), Thai COE 3201/68 Or.1 design adaptation, EN 10204 3.1 structural steel supply, and live-expansion excavation monitoring."
+        "Our new Data Centers engineering page and technical buyer checklist document AN-THAI's verified scope across Unit 01 foundation QA (borehole SPT under ASTM D1586/D1586M-18e01, high-capacity ASTM D1143/D1143M-26 static load testing, ASTM D4945-26 PDA/CAPWAP, and historical CSL ASTM D6760-16 / PIT ASTM D5882-16 [both withdrawn 2025, no replacement; referenced when specified by contract]), Thai COE 3201/68 design adaptation for building permit applications, EN 10204 3.1 structural steel supply, and live-expansion excavation monitoring."
       ],
       "evidence": [
         { "label": "Data Center Infrastructure Service Page", "url": "/data-centers.html" },
@@ -122,7 +122,7 @@
       "cta_label": "Request Equipment & Sensor Configuration",
       "cta_note": "Share your required ASTM test method, maximum pile load or depth, and power setup for matched calibrated instrumentation.",
       "title": "Field Testing Sensor, Load Cell & DAQ Calibration Checklist Released",
-      "summary": "Practical specification checklist for matching SLT load cells, LVDT datums, PDA transducers, CSL probes, and 220V/50Hz calibration kits.",
+      "summary": "Practical specification checklist for matching SLT load cells, LVDT datums, PDA transducers, CSL probes, and calibration kits matched to site power supply.",
       "body": [
         "Reliable foundation test data depends on matching the force or motion transducer, signal cable, acquisition sampling rate, and independent settlement datum as one calibrated measurement system.",
         "This buyer guide outlines key checks across ASTM D1143/D1143M-26 static load tests, ASTM D4945-26 dynamic testing, historical ASTM D5882-16 low-strain integrity screening (withdrawn 2025, no replacement; referenced per contract), and ASTM D6760-16 crosshole sonic logging (withdrawn 2025, no replacement; referenced per contract)—including serial-matched calibration certificates, IP waterproof ratings, battery autonomy, and spare consumables."
@@ -136,12 +136,12 @@
         "zh": {
           "reviewed": true,
           "title": "发布桩基检测传感器、荷载箱与 DAQ 校准选型核查清单",
-          "summary": "涵盖静载测力传感器、LVDT 位移基准、高应变传感、CSL 探头与 220V/50Hz 校准交接文件的工程采购实用指南。"
+          "summary": "涵盖静载测力传感器、LVDT 位移基准、高应变传感、CSL 探头、现场电源匹配与校准交接文件的工程采购实用指南。"
         },
         "th": {
           "reviewed": true,
           "title": "เผยแพร่คู่มือคัดเลือกเซนเซอร์โหลดเซลล์และระบบ DAQ สำหรับงานทดสอบฐานราก",
-          "summary": "รายการตรวจสอบสเปกโหลดเซลล์ LVDT เซนเซอร์ PDA หัววัด CSL และเอกสารสอบเทียบมาตรฐาน 220V/50Hz ก่อนสั่งซื้อ"
+          "summary": "รายการตรวจสอบสเปกโหลดเซลล์ LVDT เซนเซอร์ PDA หัววัด CSL และเอกสารสอบเทียบตามระบบไฟฟ้าหน้างาน ก่อนสั่งซื้อ"
         }
       }
     },

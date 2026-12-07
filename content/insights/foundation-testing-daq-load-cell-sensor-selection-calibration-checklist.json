@@ -27,7 +27,7 @@
           "caption": "End-to-end measurement chain from pile-head transducer selection to metrology-traceable DAQ logging.",
           "declaration": "Original programmatic AN-THAI Engineering diagram; illustrative equipment architecture.",
           "width": 1200,
-          "height": 670
+          "height": 562
         }
       ],
       "links": [
@@ -48,7 +48,7 @@
           "caption": "Sensor, datum, and probe-sizing checks grouped by primary foundation verification method.",
           "declaration": "Original programmatic AN-THAI Engineering diagram; illustrative specification matrix.",
           "width": 1100,
-          "height": 680
+          "height": 458
         }
       ],
       "links": [
@@ -57,9 +57,9 @@
       ]
     },
     {
-      "heading": "Pre-dispatch metrology dossier, 220V/50Hz checks, and field consumables",
+      "heading": "Pre-dispatch metrology dossier, mains-supply checks, and field consumables",
       "paragraphs": [
-        "Every delivered kit should include serial-matched factory or metrology calibration certificates, zero-drift checks, combined-system verification between jack/load cell/readout, and Thailand/ASEAN 220V 50Hz charger compatibility—plus battery autonomy rated for multi-day static load holds.",
+        "Every delivered kit should include serial-matched factory or metrology calibration certificates, zero-drift checks, combined-system verification between jack/load cell/readout, and chargers and plugs matched to the destination mains and equipment ratings—plus battery autonomy rated for multi-day static load holds.",
         "Do not overlook field consumables: spare shielded cables, waterproof couplers, epoxy/coupling grease kits, winch slip rings, and local-language operator manuals prevent multi-day standby charges on remote sites."
       ],
       "figures": [

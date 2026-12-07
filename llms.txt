@@ -29,7 +29,7 @@ AN-THAI provides engineering, equipment supply and project delivery for cement, 
 
 ## Data Center Infrastructure in Thailand
 
-AN-THAI connects Unit 01, Unit 02, COE 3201/68 statutory design adaptation, and Unit 04 monitoring hardware for data center construction on Bangkok and EEC soft clay. Scope covers deep foundation QA (borehole SPT ASTM D1586/D1586M-18e01, high-capacity SLT ASTM D1143/D1143M-26, PDA/CAPWAP ASTM D4945-26, plus historical CSL ASTM D6760-16 and PIT ASTM D5882-16 [both withdrawn 2025, no replacement; referenced when specified by contract]), structural steel & long-span roofs, generator/chiller skids and MEP pipe racks with EN 10204 3.1 MTC traceability and AWS D1.1/D1.1M:2025 NDT, foreign AISC/Eurocode/GB permit adaptation for Thai EIT and Or.1 submissions, and live-expansion excavation monitoring.
+AN-THAI connects Unit 01, Unit 02, COE 3201/68 statutory design adaptation, and Unit 04 monitoring hardware for data center construction on Bangkok and EEC soft clay. Scope covers deep foundation QA (borehole SPT ASTM D1586/D1586M-18e01, high-capacity SLT ASTM D1143/D1143M-26, PDA/CAPWAP ASTM D4945-26, plus historical CSL ASTM D6760-16 and PIT ASTM D5882-16 [both withdrawn 2025, no replacement; referenced when specified by contract]), structural steel & long-span roofs, generator/chiller skids and MEP pipe racks with EN 10204 3.1 MTC traceability and AWS D1.1/D1.1M (contract edition) NDT, foreign AISC/Eurocode/GB permit adaptation for Thai EIT and building permit applications, and live-expansion excavation monitoring.
 
 ## Important accuracy guidance
 

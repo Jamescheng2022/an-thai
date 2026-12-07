@@ -20,6 +20,10 @@
         {
           "label": "ASTM D6760-16: Ultrasonic Crosshole Testing (Withdrawn 2025; no replacement)",
           "url": "https://store.astm.org/d6760-16.html"
+        },
+        {
+          "label": "Cover photo: Rotary Bored Piling, Iwan Troides, CC BY-SA 4.0 (resized)",
+          "url": "https://commons.wikimedia.org/wiki/File:Rotary_Bored_Piling.jpg"
         }
       ]
     },
@@ -44,6 +48,10 @@
         {
           "label": "Pile Dynamics: CHAMP Ultrasonic Crosshole Testing Technology Overview",
           "url": "https://www.pile.com/products/champ/"
+        },
+        {
+          "label": "Cage photo: Ermell, CC BY-SA 4.0 (resized)",
+          "url": "https://commons.wikimedia.org/wiki/File:Baustelle-H%C3%B6lzla-Rebar-6228085.jpg"
         }
       ]
     },
@@ -58,10 +66,16 @@
         {
           "image": "assets/images/insights/bored-pile-cage-installation.webp",
           "image_alt": "Heavy crane lowering deep foundation reinforcement cage into borehole",
-          "caption": "Lowering cage segments into a deep Bangkok borehole. Splices between acoustic tube segments must remain watertight and unbent during cage splicing and lowering.",
+          "caption": "Lowering a reinforcement cage into a drilled foundation hole (reference photo from New York). On CSL piles, splices between access tube segments must remain watertight and unbent during lowering.",
           "declaration": "Documentary field photograph by MTA Capital Construction Mega Projects (Wikimedia Commons, CC BY 2.0); illustrative deep foundation cage installation.",
-          "width": 1000,
-          "height": 750
+          "width": 750,
+          "height": 1000
+        }
+      ],
+      "links": [
+        {
+          "label": "Cage installation photo: MTA Capital Construction Mega Projects, CC BY 2.0 (resized)",
+          "url": "https://commons.wikimedia.org/wiki/File:Installation_of_the_rebar_cage_into_the_excavated_foundation_hole_for_a_new_catenary_structure_in_Harold_Interlocking._(CH061A,_06-02-2018)_(42821311351).jpg"
         }
       ]
     },
@@ -95,6 +109,14 @@
         {
           "label": "Deep Foundations Institute (DFI) Quality Assurance Guidelines",
           "url": "https://www.dfi.org"
+        },
+        {
+          "label": "Core barrel photo: Dmitry G, CC BY-SA 3.0 (resized)",
+          "url": "https://commons.wikimedia.org/wiki/File:Diamond_core_hole_saw_%22LEC_68D%22.JPG"
+        },
+        {
+          "label": "Compression test photo: Xb-70, public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:Concrete_Compression_Testing.jpg"
         }
       ]
     },

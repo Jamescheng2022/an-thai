@@ -571,32 +571,6 @@
       "kind": "owner brochure industrial photograph"
     },
     {
-      "path": "assets/images/enrichment/field-pit-team-wide-small.webp",
-      "zip_source": "anthai-content-enrichment-20261207",
-      "sha256": "c4a94127ff348ada81228c3c3cdd89331077b25c6561a0a5ed3bdbd16a4bb7d8",
-      "bytes": 20766,
-      "dimensions": [
-        640,
-        360
-      ],
-      "description": "AN-THAI field engineers conducting low-strain pile testing (mobile variant)",
-      "provenance": "Clean single-frame crop from insights/pit-team-cover.webp",
-      "kind": "owner brochure field photograph"
-    },
-    {
-      "path": "assets/images/enrichment/field-pit-team-wide.webp",
-      "zip_source": "anthai-content-enrichment-20261207",
-      "sha256": "7d2a9522ab12837c4f425d826f264a794368b4ad25c9fbbabf7f434ce6491913",
-      "bytes": 31082,
-      "dimensions": [
-        800,
-        450
-      ],
-      "description": "AN-THAI field engineers conducting low-strain pile testing on exposed concrete pile head",
-      "provenance": "Clean single-frame crop from AN-THAI brochure field photography insights/pit-team-cover.webp (V1.1-IMAGE-AUDIT #41)",
-      "kind": "owner brochure field photograph"
-    },
-    {
       "path": "assets/images/enrichment/geotech-cpt-lab-small.webp",
       "zip_source": "anthai-content-enrichment-20261207",
       "sha256": "34427a67a11991c523b6751cd0f1543291c74b5b7e7d49990b399136bfccd214",
@@ -660,32 +634,6 @@
       "description": "Triaxial shear test cell and laboratory transducers measuring soil shear strength",
       "provenance": "Wikimedia Commons File:Danish_triaxial_shear_test_apparatus,_in_action.jpg by TomasSab (CC BY-SA 4.0)",
       "kind": "CC BY-SA 4.0 open-licensed laboratory photograph"
-    },
-    {
-      "path": "assets/images/enrichment/owner-kentledge-load-test-small.webp",
-      "zip_source": "anthai-content-enrichment-20261207",
-      "sha256": "1f9fd71e3d659a2218be5ef6ef24dd4a01f0a3520fb5274f2008aabce697e2c9",
-      "bytes": 39614,
-      "dimensions": [
-        640,
-        480
-      ],
-      "description": "Heavy steel reaction girder and weighted kentledge static pile load test setup (mobile responsive variant)",
-      "provenance": "Owner-supplied original field photograph (non-Thai reference archive)",
-      "kind": "owner field photograph"
-    },
-    {
-      "path": "assets/images/enrichment/owner-kentledge-load-test.webp",
-      "zip_source": "anthai-content-enrichment-20261207",
-      "sha256": "f24657a34abec2a0af810f3df7b51059e8c1d48005ee8524b0c20e80b79837f1",
-      "bytes": 81398,
-      "dimensions": [
-        920,
-        690
-      ],
-      "description": "Heavy steel reaction girder and weighted kentledge static pile load test setup",
-      "provenance": "Owner-supplied original field photograph reused from assets/images/insights/static-load-vs-pda-thailand-pile-capacity-china-large-bags-field-photo.webp (V1.1-IMAGE-AUDIT #58, non-Thai reference archive)",
-      "kind": "owner field photograph"
     },
     {
       "path": "assets/images/enrichment/rotary-kiln-dryer-hall.webp",
@@ -1137,6 +1085,97 @@
       "kind": "public domain reference photograph",
       "sha256": "6524bc98fb67f6c2497481c2db109c945ac4ef35055211c3144e7a43f2a5073a",
       "bytes": 28252
+    },
+    {
+      "path": "assets/images/enrichment/plate-load-jack-setup.webp",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        508,
+        336
+      ],
+      "description": "Plate load test with block reaction load, beam and jack",
+      "provenance": "Crop of assets/images/plate-load.webp (AN-THAI brochure field photo)",
+      "kind": "owner brochure field photograph",
+      "sha256": "ae548a42d30d9161298a3ea7ee99db498a5a2e77f6af3931489c9abd44b8179b",
+      "bytes": 32612
+    },
+    {
+      "path": "assets/images/hero-engineering-share.jpg",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        900,
+        687
+      ],
+      "description": "Home share image with AI disclosure",
+      "provenance": "hero-engineering.webp with burned-in label",
+      "kind": "AI illustration (labelled)",
+      "sha256": "025537d5212d535d8b723101ec78820c25e21106a9d2f635d14145b1a48d1c52",
+      "bytes": 164058
+    },
+    {
+      "path": "assets/images/data-centers/campus/dc-campus-share.jpg",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        1376,
+        573
+      ],
+      "description": "Data center share image with AI disclosure",
+      "provenance": "dc-campus-hero-wide-1376.webp with burned-in label",
+      "kind": "AI concept rendering (labelled)",
+      "sha256": "2fee5c6ba6067b3e81e7c7f31ab8d39f4089faad8346c7ea4a3d9d2b3d060f38",
+      "bytes": 274216
+    },
+    {
+      "path": "assets/images/enrichment/sanitized-testing-report-chain.zh.svg",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        1120,
+        360
+      ],
+      "description": "Localized diagram (zh)",
+      "provenance": "Translated copy of sanitized-testing-report-chain.svg",
+      "kind": "vector schematic",
+      "sha256": "b298e6251a655f071f6996155cdceb0186fc0f1372beacd9ae01b9b4c997b8e2",
+      "bytes": 6831
+    },
+    {
+      "path": "assets/images/enrichment/sanitized-testing-report-chain.th.svg",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        1120,
+        360
+      ],
+      "description": "Localized diagram (th)",
+      "provenance": "Translated copy of sanitized-testing-report-chain.svg",
+      "kind": "vector schematic",
+      "sha256": "a8bef9fbb88b927a7d1c5f0e1cc5ba419fe82c129679e714bbee28478d08503f",
+      "bytes": 7990
+    },
+    {
+      "path": "assets/images/enrichment/cement-grinding-circuit-flow.zh.svg",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        1120,
+        440
+      ],
+      "description": "Localized diagram (zh)",
+      "provenance": "Translated copy of cement-grinding-circuit-flow.svg",
+      "kind": "vector schematic",
+      "sha256": "2e97ee3d551226ad19a0763ba7496a79cf1311d0bce39c5ffdde642e8dc96fb6",
+      "bytes": 7212
+    },
+    {
+      "path": "assets/images/enrichment/cement-grinding-circuit-flow.th.svg",
+      "zip_source": "anthai-content-enrichment-20261207",
+      "dimensions": [
+        1120,
+        440
+      ],
+      "description": "Localized diagram (th)",
+      "provenance": "Translated copy of cement-grinding-circuit-flow.svg",
+      "kind": "vector schematic",
+      "sha256": "e9e90812f4b62fff0dea33f4291cc02563a8d7e9aacca46b62b821c9b582ada7",
+      "bytes": 7877
     }
   ]
 }

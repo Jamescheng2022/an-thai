@@ -153,7 +153,7 @@
     <section class="section">
       <div class="container" style="display:flex;flex-direction:column;gap:20px;">
         <p class="muted" style="font-size:12px;margin:0;"><span data-i18n="instrHeroRefNote">Reference photo: laboratory triaxial shear apparatus.</span> <a href="https://commons.wikimedia.org/wiki/File:Danish_triaxial_shear_test_apparatus,_in_action.jpg" target="_blank" rel="noopener">Danish triaxial shear test apparatus, in action</a> · TomasSab · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <span data-i18n="creditResized">resized</span></p>
-        <div class="grid-2">
+        <div class="grid-3">
           <article id="cap-1" class="media-card">
             <div class="media-card-thumb"><img src="/assets/images/insights/pit-team-cover.webp" alt="Field engineers carrying out low-strain pile testing" width="1000" height="604" loading="lazy" /></div>
             <p class="caption-bar" data-i18n="instrSrc1">AN-THAI brochure field photo: low-strain pile testing.</p>
@@ -184,6 +184,24 @@
             </div>
           </article>
 
+          <article class="media-card">
+            <div class="media-card-thumb"><img src="/assets/images/insights/load-frame-extensometer.webp" alt="Clip-on MTS displacement extensometer transducers attached to concrete compression cylinder" width="619" height="400" loading="lazy" /></div>
+            <p class="caption-bar" data-i18n="instrSrc5">Reference photo: concrete cylinder extensometer transducers (Wikimedia Commons, public domain).</p>
+            <div class="media-card-body">
+              <h2 class="h3" data-i18n="i5Title">Strain &amp; Displacement Transducers</h2>
+              <p class="muted" data-i18n="i5Desc">Clip-on displacement extensometers, full-bridge load cells, LVDT settlement gauges and bolt-on strain transducers matched to input sensitivity.</p>
+            </div>
+          </article>
+
+          <article class="media-card">
+            <div class="media-card-thumb"><img src="/assets/images/enrichment/structural-load-test-readout-archive.webp" alt="Structural load test rig connected by shielded cable to portable digital field readout unit" width="640" height="480" loading="lazy" /></div>
+            <p class="caption-bar" data-i18n="instrSrc6">Archive reference photo: structural load frame wired to portable field readout.</p>
+            <div class="media-card-body">
+              <h2 class="h3" data-i18n="i6Title">Field Readout &amp; Data Acquisition Sets</h2>
+              <p class="muted" data-i18n="i6Desc">Multi-channel portable field loggers wired by shielded cable for displacement, load hold logging and shock-waveform capture.</p>
+            </div>
+          </article>
+
           <article id="cap-3" class="media-card">
             <div class="media-card-thumb"><img src="/assets/images/static-load-clean.webp" alt="Static load test reaction beams over test piles on site" width="560" height="302" loading="lazy" /></div>
             <p class="caption-bar" data-i18n="instrSrc4">AN-THAI brochure field photo.</p>
@@ -196,17 +214,19 @@
         </div>
 
         <div>
-          <h2 class="h2" style="margin-bottom:12px;" data-i18n="instrDiagTitle">Selection Matrix &amp; Sensor-to-DAQ Signal Architecture</h2>
-          <div style="display:flex;flex-direction:column;gap:16px;">
-            <figure class="fig-box">
-              <a class="zoomable" href="/assets/images/insights/slt-pda-csl-instrument-selection-matrix.webp" target="_blank" rel="noopener"><img src="/assets/images/insights/slt-pda-csl-instrument-selection-matrix.webp" alt="Three-column comparison matching static load, dynamic PDA/PIT, and CSL/monitoring test methods to hardware requirements" width="1100" height="458" loading="lazy" /></a>
-              <figcaption class="caption-bar"><span data-i18n="instrFig1Cap">Method-to-hardware selection matrix (illustrative schematic) — Matching test standard to required load cells, probes and datums.</span> <a href="/assets/images/insights/slt-pda-csl-instrument-selection-matrix.webp" target="_blank" rel="noopener" data-i18n="fullSize">Full size ↗</a></figcaption>
-            </figure>
-            <figure class="fig-box">
-              <a class="zoomable" href="/assets/images/insights/daq-sensor-calibration-architecture.webp" target="_blank" rel="noopener"><img src="/assets/images/insights/daq-sensor-calibration-architecture.webp" alt="Four-block sensor-to-DAQ architecture covering transducer matching, signal conditioning, calibration traceability and spares" width="1200" height="562" loading="lazy" /></a>
-              <figcaption class="caption-bar"><span data-i18n="instrFig2Cap">Sensor-to-DAQ architecture (illustrative schematic) — Signal sampling headroom, calibration chain and field spares checklist.</span> <a href="/assets/images/insights/daq-sensor-calibration-architecture.webp" target="_blank" rel="noopener" data-i18n="fullSize">Full size ↗</a></figcaption>
-            </figure>
-          </div>
+          <h2 class="h2" style="margin-bottom:12px;" data-i18n="instrDiagTitle">Sensor-to-DAQ Physical Wiring &amp; Calibration Chain</h2>
+          <figure class="fig-box">
+            <a class="zoomable" href="/assets/images/enrichment/sensor-to-daq-wiring.svg" target="_blank" rel="noopener"><img src="/assets/images/enrichment/sensor-to-daq-wiring.svg" alt="Physical sensor-to-DAQ wiring schematic showing static load jack/load-cell/LVDT loop, high-strain dynamic strain/accelerometer loop, ultrasonic crosshole probe/winch loop, and calibration/UPS power bus" width="1200" height="520" loading="lazy" /></a>
+            <ol class="schematic-legend">
+              <li><span class="schematic-pin">1</span><span><strong data-i18n="instrLeg1T">Static load loop:</strong> <span data-i18n="instrLeg1D">Pump/jack + in-line load cell (mV/V) &amp; shaded reference-beam LVDTs (mm).</span></span></li>
+              <li><span class="schematic-pin">2</span><span><strong data-i18n="instrLeg2T">Dynamic &amp; PIT loop:</strong> <span data-i18n="instrLeg2D">Ram/hammer impact with 1.5D–2.0D paired strain (μɛ) &amp; acceleration (g) sensors.</span></span></li>
+              <li><span class="schematic-pin">3</span><span><strong data-i18n="instrLeg3T">CSL &amp; borehole loop:</strong> <span data-i18n="instrLeg3D">Tx/Rx acoustic probes inside water-filled tubes via encoder pulley &amp; armored winch.</span></span></li>
+              <li><span class="schematic-pin schematic-pin--amber">4</span><span><strong data-i18n="instrLeg4T">Signal conditioner &amp; DAQ:</strong> <span data-i18n="instrLeg4D">Synchronized multi-channel capture &amp; USB/field data logging.</span></span></li>
+              <li><span class="schematic-pin">5</span><span><strong data-i18n="instrLeg5T">Calibration traceability:</strong> <span data-i18n="instrLeg5D">Serial-matched certificate pairing hydraulic jack, load cell &amp; readout.</span></span></li>
+              <li><span class="schematic-pin">6</span><span><strong data-i18n="instrLeg6T">DC / UPS &amp; mains match:</strong> <span data-i18n="instrLeg6D">Multi-day static hold battery autonomy &amp; local voltage/plug compatibility.</span></span></li>
+            </ol>
+            <figcaption class="caption-bar"><span data-i18n="instrFig2Cap">Sensor-to-DAQ physical loop diagram (Illustrative wiring schematic) — Transducer signal paths, calibration pairing and power autonomy.</span> <a href="/assets/images/enrichment/sensor-to-daq-wiring.svg" target="_blank" rel="noopener" data-i18n="fullSize">Full size ↗</a></figcaption>
+          </figure>
         </div>
 
         <div>

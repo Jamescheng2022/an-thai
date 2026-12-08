@@ -616,7 +616,7 @@ def run_tests():
                 assert dt_hidden, f"Mobile-only UI leaked on desktop {vw}px"
                 dt_ctx.close()
 
-            for mw in (320, 390, 430, 768):
+            for mw in (320, 390, 430, 768, 900, 1023):
                 mob_ctx = browser.new_context(viewport={"width": mw, "height": 844})
                 mob_page = mob_ctx.new_page()
                 mob_page.goto(f"{base_url}/index.html", wait_until="networkidle")
@@ -630,11 +630,16 @@ def run_tests():
                         const fRect = fab ? fab.getBoundingClientRect() : null;
                         const ftRect = footer ? footer.getBoundingClientRect() : null;
                         const fabTouchesTabs = fRect && tRect ? !(fRect.bottom <= tRect.top || fRect.top >= tRect.bottom || fRect.right <= tRect.left || fRect.left >= tRect.right) : false;
+                        const fixedEls = [...document.querySelectorAll('*')].filter(el => {
+                            const cs = getComputedStyle(el);
+                            return cs.position === 'fixed' && cs.display !== 'none' && el.getBoundingClientRect().width > 0;
+                        }).length;
                         return {
                             overflowX: document.documentElement.scrollWidth - window.innerWidth,
                             tabsVisible: Boolean(tabs && getComputedStyle(tabs).display !== 'none'),
                             fabVisible: Boolean(fab && getComputedStyle(fab).display !== 'none'),
                             fabTouchesTabs,
+                            fixedEls,
                             footerBottomClearance: ftRect ? window.innerHeight - ftRect.bottom : 0,
                         };
                     }"""
@@ -642,6 +647,7 @@ def run_tests():
                 assert metrics["overflowX"] <= 1, f"Horizontal overflow at {mw}px: {metrics}"
                 assert metrics["tabsVisible"] and metrics["fabVisible"], f"Missing .m-tabs/.m-fab at {mw}px: {metrics}"
                 assert not metrics["fabTouchesTabs"], f".m-fab overlaps .m-tabs at {mw}px: {metrics}"
+                assert metrics["fixedEls"] == 2, f"Unexpected extra fixed control at {mw}px: {metrics}"
                 assert metrics["footerBottomClearance"] >= 50, f"Footer clipped under bottom chrome at {mw}px: {metrics}"
                 mob_page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
                 mob_page.locator("#mobileMenuBtn").click()
@@ -664,18 +670,50 @@ def run_tests():
                 ("th/services/index.html", "เลือกภาษา"),
             ):
                 ux_page.goto(f"{base_url}/{svc_route}", wait_until="networkidle")
-                assert ux_page.locator(".d2-hub-card").count() >= 5, f"Expected >=5 .d2-hub-card on {svc_route}"
+                assert ux_page.locator(".d2-hub-card").count() == 5, f"Expected 5 .d2-hub-card on {svc_route}"
+                assert ux_page.locator(".d2-hub-media img").count() == 5, f"Expected 5 hub thumbnails on {svc_route}"
+                assert ux_page.locator(".d2-hub-lead").count() == 0, f"Redundant .d2-hub-lead found on {svc_route}"
                 assert ux_page.locator("nav.lang-switch").get_attribute("aria-label") == exp_lang_aria, (
                     f"Wrong lang-switch aria-label on {svc_route}"
                 )
             ux_page.goto(f"{base_url}/services/index.html", wait_until="networkidle")
             assert ux_page.locator('a[href*="testing.html#cap-1"]').count() >= 1, "Expected deep-link to testing.html#cap-1 on /services/"
+
+            # Verify detail pages replaced text posters with physical schematics & localized legends
+            for loc_prefix in ("", "zh/", "th/"):
+                dc_html = (DIST / f"{loc_prefix}data-centers.html").read_text(encoding="utf-8")
+                assert "dc-campus-section-schematic.svg" in dc_html
+                for banned_poster in (
+                    "dc-thailand-delivery-architecture.webp",
+                    "dc-soft-clay-foundation-verification.webp",
+                    "dc-structural-steel-mep-racks-qa.webp",
+                ):
+                    assert banned_poster not in dc_html, f"Banned text poster {banned_poster} still on {loc_prefix}data-centers.html"
+
+                inst_html = (DIST / f"{loc_prefix}testing-instruments.html").read_text(encoding="utf-8")
+                assert "sensor-to-daq-wiring.svg" in inst_html
+                for banned_poster in ("slt-pda-csl-instrument-selection-matrix.webp", "daq-sensor-calibration-architecture.webp"):
+                    assert banned_poster not in inst_html, f"Banned text poster {banned_poster} still on {loc_prefix}testing-instruments.html"
+
+                test_html = (DIST / f"{loc_prefix}testing.html").read_text(encoding="utf-8")
+                assert "pile-testing-methods-schematic.svg" in test_html
+                assert "sanitized-testing-report-chain.svg" not in test_html
+
+                steel_html = (DIST / f"{loc_prefix}steel-procurement.html").read_text(encoding="utf-8")
+                assert "steel-weld-ndt-joint-schematic.svg" in steel_html
+                assert "steel-mtc-grade-bolting-checklist.webp" not in steel_html
+                assert "paut-weld-flaw-vs-geometric-echo.webp" not in steel_html
+
             for ins_route, exp_canon in (
                 ("insights/index.html", "https://an-thai.com/insights/"),
                 ("zh/insights/index.html", "https://an-thai.com/zh/insights/"),
                 ("th/insights/index.html", "https://an-thai.com/th/insights/"),
             ):
                 ux_page.goto(f"{base_url}/{ins_route}", wait_until="networkidle")
+                assert ux_page.locator('[data-i18n="insightsLead"]').count() == 0, f"Generic insightsLead still present on {ins_route}"
+                card_cnt = ux_page.locator(".insights-grid .insight-card").count()
+                thumb_cnt = ux_page.locator(".insights-grid .insight-card .insight-card__media img").count()
+                assert thumb_cnt == card_cnt and card_cnt >= 14, f"Every Discover card needs thumbnail on {ins_route}: {thumb_cnt}/{card_cnt}"
                 assert ux_page.locator(".engineering-editorial-note").is_visible(), f"Missing editorial notice on {ins_route}"
                 assert ux_page.locator('link[rel="canonical"]').get_attribute("href") == exp_canon
             for alias_rel, exp_canon in (
@@ -708,7 +746,7 @@ def run_tests():
             )
             assert 1 <= vis_updates < total_items, f"Discover #insightsTypes filter failed: {vis_updates}/{total_items}"
             ux_ctx.close()
-            print("PASS: Mobile UX responsive matrix (320-1440px), FAB/tabbar clearance, /services/ hub & Discover search verified.")
+            print("PASS: Mobile UX responsive matrix (320-1440px), zero text posters, schematic SVGs, prominent thumbnails & Discover search verified.")
 
             # 6) EN/ZH/TH GA4 consent-before-tracking verification (pre-consent drop, post-consent flush, revoke, reject)
             with tempfile.TemporaryDirectory() as tmp_prod_dir:

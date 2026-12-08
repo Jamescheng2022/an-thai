@@ -330,6 +330,90 @@ UPDATE_UI = {
 }
 
 
+UPDATE_THUMBS = {
+    'data-center': (
+        '/assets/images/data-centers/campus/dc-campus-hero-4x3-640.webp',
+        640,
+        480,
+        {
+            'en': 'Illustrative data center campus infrastructure view',
+            'zh': '数据中心园区基础设施示意视图',
+            'th': 'ภาพจำลองโครงสร้างพื้นฐานศูนย์ข้อมูล',
+        },
+    ),
+    'steel': (
+        '/assets/images/steel/steel-hero-photo-small.webp',
+        640,
+        427,
+        {
+            'en': 'Structural steel column frames and crane girders',
+            'zh': '工业厂房钢柱框架与吊车梁',
+            'th': 'โครงเสาเหล็กอุตสาหกรรมและคานเครน',
+        },
+    ),
+    'instruments': (
+        '/assets/images/enrichment/geotech-cpt-lab-small.webp',
+        640,
+        501,
+        {
+            'en': 'Soil consistency and geotechnical laboratory apparatus',
+            'zh': '土工界限含水率与岩土实验室仪器',
+            'th': 'อุปกรณ์ห้องปฏิบัติการปฐพีกลศาสตร์และทดสอบดิน',
+        },
+    ),
+    'powder': (
+        '/assets/images/enrichment/roller-press-hall-small.webp',
+        420,
+        386,
+        {
+            'en': 'High-pressure roller press grinding unit',
+            'zh': '高压辊压机粉磨机组',
+            'th': 'ชุดบดอัดแรงดันสูงแบบลูกกลิ้งในโรงงานปูนซีเมนต์',
+        },
+    ),
+    'testing': (
+        '/assets/images/enrichment/kentledge-reference-full-system-small.webp',
+        640,
+        303,
+        {
+            'en': 'Kentledge static pile load test setup',
+            'zh': '堆载法静载荷试验反力系统',
+            'th': 'ระบบน้ำหนักกดทับสำหรับทดสอบเสาเข็มแบบสถิต',
+        },
+    ),
+}
+
+# Replace text-heavy poster covers on the Discover card grid with physical photo/schematic thumbnails
+INSIGHT_CARD_THUMB_OVERRIDES = {
+    'static-pile-load-test-slt-reaction-frame-anchor-pile-failure-reference-beam-distortion': (
+        '/assets/images/enrichment/plate-load-jack-setup.webp',
+        508,
+        336,
+        {
+            'en': 'Reaction beam, concrete counterweight blocks and hydraulic jack in a static load test setup',
+            'zh': '静载试验中的反力钢梁、混凝土配重块与液压千斤顶',
+            'th': 'คานรับแรงปฏิกิริยา แท่งคอนกรีตถ่วงน้ำหนัก และแม่แรงไฮดรอลิกในการทดสอบน้ำหนักบรรทุกสถิต',
+        },
+    ),
+    'pile-integrity-test-report-review-checklist': (
+        '/assets/images/enrichment/pile-testing-methods-schematic.svg',
+        1200,
+        460,
+        {
+            'en': 'Illustrative physical setups and schematic signal curves for SLT, PDA, CSL and geotechnical logging',
+            'zh': '静载、高应变、声波透射与地质监测物理布置与示意曲线图',
+            'th': 'ผังการติดตั้งจริงและกราฟสัญญาณจำลองสำหรับ SLT, PDA, CSL และการตรวจวัดธรณีเทคนิค',
+        },
+    ),
+}
+
+
+def _thumb_alt(alt_map, lang):
+    if isinstance(alt_map, dict):
+        return alt_map.get(lang, alt_map.get('en', ''))
+    return str(alt_map)
+
+
 def build_update_card(item, mod, lang='en'):
     ui = UPDATE_UI.get(lang, UPDATE_UI['en'])
     title, summary, _ = mod._localized_item_copy(item, lang)
@@ -339,9 +423,14 @@ def build_update_card(item, mod, lang='en'):
     kicker = ui['type'] + (' · ' + unit_label)
     loc_label, _ = mod.localize_location(item['location'], lang)
     orig = orig_badge_html(lang, False)
+    thumb_src, tw, th, talt_map = UPDATE_THUMBS.get(unit, UPDATE_THUMBS['testing'])
+    talt = _thumb_alt(talt_map, lang)
     return (
         f'<article class="insight-card" data-type="update" data-article-units="{e(unit, quote=True)}" data-update-id="{e(item["id"], quote=True)}" '
         f'data-search="{e((title + " " + summary + " " + kicker + " " + loc_label + " " + item["category"] + (" testing equipment" if unit == "instruments" else "")).lower(), quote=True)}">'
+        f'<a class="insight-card__media" href="{href}" tabindex="-1" aria-hidden="true">'
+        f'<img src="{thumb_src}" alt="{e(talt)}" width="{tw}" height="{th}" loading="lazy" decoding="async">'
+        '</a>'
         '<div class="insight-card__body">'
         f'<div class="insight-card__meta">'
         f'<span>{e(kicker)}</span>'
@@ -376,10 +465,19 @@ def build_cards(articles, lang='en', updates=None, updates_mod=None):
         primary = units.split()[0] if units else 'testing'
         kicker = type_lbl + (' · ' + labels[primary] if labels.get(primary) else '')
         search_txt = (title + ' ' + description + ' ' + kicker).lower()
+        override = INSIGHT_CARD_THUMB_OVERRIDES.get(a['slug'])
+        if override:
+            img_src, img_w, img_h, img_alt_map = override
+            img_alt = _thumb_alt(img_alt_map, lang)
+        else:
+            img_src = '/' + a['image']
+            img_w = a['image_width']
+            img_h = a['image_height']
+            img_alt = a['image_alt']
         cards.append(
             f'<article class="insight-card" data-type="insight" data-article-units="{e(units, quote=True)}" data-search="{e(search_txt, quote=True)}">'
             f'<a class="insight-card__media" href="/insights/{a["slug"]}.html" tabindex="-1" aria-hidden="true">'
-            f'<img src="/{e(a["image"])}" alt="{e(a["image_alt"])}" width="{a["image_width"]}" height="{a["image_height"]}" loading="lazy" decoding="async">'
+            f'<img src="{e(img_src, quote=True)}" alt="{e(img_alt)}" width="{img_w}" height="{img_h}" loading="lazy" decoding="async">'
             '</a>'
             '<div class="insight-card__body">'
             '<div class="insight-card__meta">'

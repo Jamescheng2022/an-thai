@@ -52,46 +52,71 @@ CATS = [
     ]),
 ]
 
+MEDIA = {
+    'testing': ('/assets/images/enrichment/kentledge-reference-full-system-small.webp', 640, 303, {
+        'en': ('Reference', 'Kentledge static pile load test reaction beam and ballast stack'),
+        'zh': ('参考图', '堆载法静载试验配重与反力梁现场参考图'),
+        'th': ('ภาพอ้างอิง', 'การทดสอบเสาเข็มด้วยน้ำหนักบรรทุกคงที่และคานรับแรง'),
+    }),
+    'steel': ('/assets/images/steel/steel-hero-photo-small.webp', 640, 427, {
+        'en': ('Reference', 'Industrial steel columns, crane girders and roof trusses'),
+        'zh': ('参考图', '工业厂房重型钢柱、吊车梁与屋面钢桁架'),
+        'th': ('ภาพอ้างอิง', 'โครงสร้างเสาเหล็กอุตสาหกรรม คานเครน และโครงถักหลังคา'),
+    }),
+    'cement': ('/assets/images/enrichment/roller-press-hall-small.webp', 420, 386, {
+        'en': ('Reference', 'High-pressure roller press and grinding mill drive station'),
+        'zh': ('参考图', '水泥粉磨高压辊压机与传动平台'),
+        'th': ('ภาพอ้างอิง', 'ชุดเครื่องอัดลูกกลิ้งแรงดันสูงและระบบขับเคลื่อนโรงงานปูน'),
+    }),
+    'instruments': ('/assets/images/enrichment/geotech-cpt-lab-small.webp', 640, 501, {
+        'en': ('Reference', 'Laboratory cone penetrometer and geotechnical test apparatus'),
+        'zh': ('参考图', '岩土室内静力触探仪与土工试验设备'),
+        'th': ('ภาพอ้างอิง', 'เครื่องทดสอบดินและหัววัดแรงในห้องปฏิบัติการ'),
+    }),
+    'data': ('/assets/images/data-centers/dc-campus-section-schematic.svg', 1400, 620, {
+        'en': ('Schematic', 'Physical cross-section: piles, hall steel, chillers, pipe rack & monitoring'),
+        'zh': ('工程剖面', '数据中心桩基、钢构机房、冷机管廊与监测物理剖面示意'),
+        'th': ('แผนผังวิศวกรรม', 'หน้าตัดวิศวกรรมฐานราก โครงเหล็ก ระบบทำความเย็น และการตรวจวัด'),
+    }),
+}
+
 UI = {
     'en': {
         'title': 'Engineering Services | AN-THAI Engineering',
         'desc': 'Foundation and engineering testing, structural steel, cement and mining plant engineering, test instruments and data center support in Thailand.',
-        'h1': 'Find the engineering service you need',
-        'lead': 'Five business areas. Pick a capability to see methods, required inputs and what to prepare.',
+        'h1': 'Services',
         'cards': {
-            'testing': ('Testing & Engineering', 'Foundation, soil and structural testing, monitoring and local engineering.'),
-            'steel': ('Steel Structures', 'Supply, procurement and inspection from drawings and BOQ.'),
-            'cement': ('Cement & Mining', 'Plant engineering, mineral processing, EP/EPC and upgrades.'),
-            'instruments': ('Instruments', 'Test equipment matched to method, range and calibration.'),
-            'data': ('Data Centers', 'Foundation, steel, local permits and monitoring by project phase.'),
+            'testing': 'Testing & Engineering',
+            'steel': 'Steel Structures',
+            'cement': 'Cement & Mining',
+            'instruments': 'Instruments',
+            'data': 'Data Centers',
         },
         'home': 'Home', 'crumb': 'Services',
     },
     'zh': {
         'title': '工程业务 | 安泰工程 AN-THAI Engineering',
         'desc': '安泰工程在泰国提供的地基与工程检测、钢结构、水泥矿山工厂工程、检测仪器和数据中心配套服务。',
-        'h1': '找到所需工程服务',
-        'lead': '五大业务方向。选择具体能力，查看方法、所需资料和准备事项。',
+        'h1': '工程服务',
         'cards': {
-            'testing': ('工程检测', '地基、土体与结构检测、工程监测及泰国本地工程支持。'),
-            'steel': ('钢结构', '依据图纸和 BOQ 的供货、采购与检验。'),
-            'cement': ('水泥矿山', '工厂工程、矿物加工、EP/EPC 与改造升级。'),
-            'instruments': ('检测仪器', '按检测方法、量程和校准要求匹配设备。'),
-            'data': ('数据中心', '按项目阶段提供地基、钢结构、报建和监测支持。'),
+            'testing': '工程检测',
+            'steel': '钢结构',
+            'cement': '水泥矿山',
+            'instruments': '检测仪器',
+            'data': '数据中心',
         },
         'home': '首页', 'crumb': '业务',
     },
     'th': {
         'title': 'บริการวิศวกรรม | AN-THAI Engineering',
         'desc': 'ทดสอบฐานรากและงานวิศวกรรม โครงสร้างเหล็ก วิศวกรรมโรงงานปูนซีเมนต์และเหมือง เครื่องมือทดสอบ และงานสนับสนุนดาต้าเซ็นเตอร์ในประเทศไทย',
-        'h1': 'ค้นหาบริการวิศวกรรมที่ต้องการ',
-        'lead': 'ห้าด้านธุรกิจ เลือกความสามารถเพื่อดูวิธีการ ข้อมูลที่ต้องใช้ และสิ่งที่ควรเตรียม',
+        'h1': 'บริการวิศวกรรม',
         'cards': {
-            'testing': ('ทดสอบวิศวกรรม', 'ทดสอบฐานราก ดิน และโครงสร้าง การติดตามตรวจสอบ และงานวิศวกรรมในพื้นที่'),
-            'steel': ('โครงสร้างเหล็ก', 'จัดหา จัดซื้อ และตรวจสอบตามแบบและ BOQ'),
-            'cement': ('ปูนซีเมนต์และเหมือง', 'วิศวกรรมโรงงาน แปรรูปแร่ EP/EPC และการปรับปรุง'),
-            'instruments': ('เครื่องมือทดสอบ', 'เครื่องมือที่เหมาะกับวิธีทดสอบ ช่วงวัด และการสอบเทียบ'),
-            'data': ('ดาต้าเซ็นเตอร์', 'ฐานราก เหล็ก ใบอนุญาต และการติดตามตามระยะโครงการ'),
+            'testing': 'ทดสอบวิศวกรรม',
+            'steel': 'โครงสร้างเหล็ก',
+            'cement': 'ปูนซีเมนต์และเหมือง',
+            'instruments': 'เครื่องมือทดสอบ',
+            'data': 'ดาต้าเซ็นเตอร์',
         },
         'home': 'หน้าแรก', 'crumb': 'บริการ',
     },
@@ -116,19 +141,26 @@ def render(lang):
 
     cards = []
     for key, page, caps in CATS:
-        name, line = ui['cards'][key]
+        name = ui['cards'][key]
+        img_src, iw, ih, meta_by_lang = MEDIA[key]
+        tag, alt = meta_by_lang[lang]
         chips = ''.join(
             f'<a class="d2-chip" href="{prefix}/{page}#cap-{n}">{e(labels[lang])}</a>' for n, labels in caps
         )
         cards.append(
             '<article class="d2-hub-card">'
+            f'<a class="d2-hub-media" href="{prefix}/{page}">'
+            f'<img src="{img_src}" alt="{e(alt)}" width="{iw}" height="{ih}" loading="lazy" decoding="async" />'
+            f'<span class="d2-hub-tag">{e(tag)}</span>'
+            '</a>'
+            '<div class="d2-hub-body">'
             f'<a class="d2-hub-head" href="{prefix}/{page}">'
             f'<span class="d2-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">{ICONS[key]}</svg></span>'
             f'<span class="d2-hub-name">{e(name)}</span>'
             '<svg class="d2-hub-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
             '</a>'
-            f'<p>{e(line)}</p>'
             f'<div class="d2-chips">{chips}</div>'
+            '</div>'
             '</article>'
         )
 
@@ -136,7 +168,6 @@ def render(lang):
         '<main id="main-content">'
         '<section class="d2-hub"><div class="container">'
         f'<h1>{e(ui["h1"])}</h1>'
-        f'<p class="d2-hub-lead">{e(ui["lead"])}</p>'
         '<div class="d2-hub-grid">' + ''.join(cards) + '</div>'
         '</div></section>'
         '</main>'

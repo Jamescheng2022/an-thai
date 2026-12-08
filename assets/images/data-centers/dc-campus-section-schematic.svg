@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 620" width="1400" height="620" role="img" aria-label="Physical cross-section schematic of a phased data center campus: soft clay to dense sand bored piles, reaction load test frame, server hall slab, long-span steel truss, rooftop chillers, pipe bridge, generator skids, braced Phase II excavation, and monitoring instruments">
+  <defs>
+    <linearGradient id="dcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eff2"/><stop offset="1" stop-color="#f8f9f5"/></linearGradient>
+    <linearGradient id="dcHall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ece8"/></linearGradient>
+    <pattern id="dcClay" width="32" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 H14 M18 5 H30" stroke="#64748b" stroke-width="1" opacity=".35"/></pattern>
+    <pattern id="dcSand" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.1" fill="#8b6f3d" opacity=".45"/><circle cx="10" cy="10" r="1" fill="#8b6f3d" opacity=".35"/></pattern>
+    <g id="dcPile">
+      <rect x="-8" y="0" width="16" height="196" fill="#d9dfdc" stroke="#64748b" stroke-width="1.3"/>
+      <path d="M-3 6 V190 M3 6 V190" stroke="#788480" stroke-width="1" stroke-dasharray="3 7"/>
+      <path d="M-8 196 L0 206 L8 196" fill="#d9dfdc" stroke="#64748b" stroke-width="1.3"/>
+    </g>
+    <g id="dcSensor">
+      <circle r="10" fill="none" stroke="#c25e00" stroke-width="1.8" opacity=".4"/>
+      <circle r="4.5" fill="#c25e00"/>
+      <circle r="1.6" fill="#fff"/>
+    </g>
+  </defs>
+
+  <!-- Background & ground -->
+  <rect width="1400" height="360" fill="url(#dcSky)"/>
+  <rect x="0" y="360" width="1400" height="260" fill="#c8b9a3"/>
+  <!-- Soft Marine Clay -->
+  <path d="M0 388 C280 382 560 394 840 388 S1180 382 1400 390 V492 C1120 486 840 498 560 490 S220 484 0 492 Z" fill="#9eaab0"/>
+  <path d="M0 388 C280 382 560 394 840 388 S1180 382 1400 390 V492 C1120 486 840 498 560 490 S220 484 0 492 Z" fill="url(#dcClay)"/>
+  <!-- Stiff Clay -->
+  <path d="M0 492 C220 484 560 490 840 498 S1180 486 1400 492 V540 C1120 534 840 544 560 538 S220 532 0 540 Z" fill="#b49d7d"/>
+  <!-- Dense Sand Bearing Layer -->
+  <path d="M0 540 C220 532 560 538 840 544 S1180 534 1400 540 V620 H0 Z" fill="#d8c69f"/>
+  <path d="M0 540 C220 532 560 538 840 544 S1180 534 1400 540 V620 H0 Z" fill="url(#dcSand)"/>
+
+  <!-- Water table -->
+  <path d="M0 404 H1400" stroke="#1d6fa5" stroke-width="1.5" stroke-dasharray="9 6" opacity=".75"/>
+  <polygon points="1030,394 1037,404 1044,394" fill="#1d6fa5"/>
+
+  <!-- Ground surface slab line -->
+  <rect x="0" y="356" width="1400" height="7" fill="#4f5f58"/>
+
+  <!-- === ZONE A: PHASE II EXCAVATION & BORED PILING RIG (Left) === -->
+  <rect x="64" y="363" width="336" height="106" fill="#6f6556"/>
+  <rect x="54" y="356" width="12" height="154" fill="#475569"/>
+  <rect x="398" y="356" width="12" height="154" fill="#475569"/>
+  <!-- Struts -->
+  <line x1="66" y1="396" x2="398" y2="396" stroke="#24443b" stroke-width="5"/>
+  <line x1="66" y1="438" x2="398" y2="438" stroke="#24443b" stroke-width="5"/>
+  <!-- Phase II sub-piles -->
+  <use href="#dcPile" transform="translate(128 469) scale(1 .66)"/>
+  <use href="#dcPile" transform="translate(226 469) scale(1 .66)"/>
+  <use href="#dcPile" transform="translate(324 469) scale(1 .66)"/>
+  <!-- Static Load Reaction Sketch on left test bay (outside pit edge) -->
+  <g transform="translate(88 286)">
+    <rect x="0" y="20" width="96" height="12" fill="#24443b"/>
+    <rect x="10" y="32" width="10" height="38" fill="#64748b"/>
+    <rect x="76" y="32" width="10" height="38" fill="#64748b"/>
+    <rect x="40" y="32" width="16" height="22" fill="#c25e00"/>
+    <rect x="36" y="54" width="24" height="16" fill="#475569"/>
+    <line x1="-14" y1="62" x2="110" y2="62" stroke="#1d6fa5" stroke-width="2"/>
+  </g>
+  <!-- Piling Rig Silhouette -->
+  <g transform="translate(260 156)">
+    <rect x="20" y="0" width="10" height="196" fill="#2f3f48"/>
+    <line x1="25" y1="0" x2="54" y2="180" stroke="#475569" stroke-width="3"/>
+    <rect x="4" y="168" width="54" height="24" rx="2" fill="#c25e00"/>
+    <rect x="0" y="190" width="62" height="10" rx="5" fill="#1f2d2a"/>
+  </g>
+
+  <!-- Inclinometer & Piezometer beside active Phase I wall -->
+  <line x1="422" y1="360" x2="422" y2="572" stroke="#c25e00" stroke-width="2" stroke-dasharray="3 6"/>
+  <use href="#dcSensor" x="422" y="420"/>
+  <use href="#dcSensor" x="422" y="510"/>
+  <line x1="444" y1="360" x2="444" y2="454" stroke="#c25e00" stroke-width="1.6"/>
+  <use href="#dcSensor" x="444" y="454"/>
+  <polygon points="416,356 422,344 428,356" fill="#c25e00"/>
+
+  <!-- === ZONE B: PHASE I DATA HALL (Center) === -->
+  <!-- Piles + Pile Cap Mat -->
+  <g>
+    <use href="#dcPile" transform="translate(496 382)"/>
+    <use href="#dcPile" transform="translate(566 382)"/>
+    <use href="#dcPile" transform="translate(636 382)"/>
+    <use href="#dcPile" transform="translate(706 382)"/>
+    <use href="#dcPile" transform="translate(776 382)"/>
+    <use href="#dcPile" transform="translate(846 382)"/>
+    <use href="#dcPile" transform="translate(916 382)"/>
+    <rect x="468" y="362" width="474" height="22" fill="#cbd5d0" stroke="#64748b" stroke-width="1.5"/>
+  </g>
+
+  <!-- Hall Envelope + Cutaway Steel Truss -->
+  <rect x="466" y="216" width="478" height="146" fill="url(#dcHall)" stroke="#52655d" stroke-width="2"/>
+  <g stroke="#d5ded9" stroke-width="1.2">
+    <path d="M500 216 V362 M534 216 V362 M568 216 V362 M602 216 V362 M636 216 V362 M670 216 V362 M704 216 V362"/>
+  </g>
+  <!-- Interior structural & MEP racks cutaway (right half of hall) -->
+  <rect x="720" y="220" width="220" height="140" fill="#1e342d"/>
+  <!-- Long-span Steel Columns & Roof Truss -->
+  <g stroke="#8ba399" stroke-width="3" fill="none">
+    <line x1="734" y1="360" x2="734" y2="230"/>
+    <line x1="830" y1="360" x2="830" y2="230"/>
+    <line x1="926" y1="360" x2="926" y2="230"/>
+    <path d="M726 232 H934 M726 250 H934"/>
+    <path d="M726 232 L752 250 L778 232 L804 250 L830 232 L856 250 L882 232 L908 250 L934 232" stroke-width="1.6"/>
+  </g>
+  <!-- Overhead Busway / Tray & Server Racks -->
+  <line x1="730" y1="266" x2="930" y2="266" stroke="#d97706" stroke-width="2.6"/>
+  <line x1="730" y1="274" x2="930" y2="274" stroke="#60a5fa" stroke-width="2.6"/>
+  <g fill="#35584c">
+    <rect x="748" y="290" width="44" height="68"/><rect x="808" y="290" width="44" height="68"/><rect x="868" y="290" width="44" height="68"/>
+  </g>
+  <g stroke="#5fb0e8" stroke-width="1.5" stroke-dasharray="3 5">
+    <line x1="756" y1="300" x2="756" y2="350"/><line x1="816" y1="300" x2="816" y2="350"/><line x1="876" y1="300" x2="876" y2="350"/>
+  </g>
+  <line x1="720" y1="216" x2="720" y2="362" stroke="#c25e00" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Rooftop Chillers -->
+  <g fill="#b5c2bc" stroke="#52655d" stroke-width="1.4">
+    <rect x="490" y="188" width="76" height="24"/><rect x="580" y="188" width="76" height="24"/>
+    <rect x="670" y="188" width="76" height="24"/><rect x="760" y="188" width="76" height="24"/>
+  </g>
+  <line x1="482" y1="214" x2="852" y2="214" stroke="#24443b" stroke-width="4"/>
+  <!-- Surface DAQ Vibration Sensor on Hall Slab -->
+  <use href="#dcSensor" x="476" y="352"/>
+
+  <!-- === ZONE C: STEEL PIPE BRIDGE & GENERATOR YARD (Right) === -->
+  <g stroke="#24443b" stroke-width="3">
+    <line x1="974" y1="252" x2="974" y2="356"/><line x1="1044" y1="252" x2="1044" y2="356"/><line x1="1114" y1="252" x2="1114" y2="356"/>
+    <line x1="956" y1="256" x2="1134" y2="256" stroke-width="5"/><line x1="956" y1="294" x2="1134" y2="294" stroke-width="5"/>
+  </g>
+  <line x1="944" y1="248" x2="1134" y2="248" stroke="#1d6fa5" stroke-width="4"/>
+  <line x1="944" y1="286" x2="1134" y2="286" stroke="#c25e00" stroke-width="3"/>
+  <g stroke="#52655d" stroke-width="1.5"><line x1="974" y1="256" x2="1044" y2="294"/><line x1="1044" y1="256" x2="1114" y2="294"/></g>
+  <!-- Generators on Steel Skids -->
+  <rect x="1156" y="294" width="96" height="54" fill="#e2e8f0" stroke="#52655d" stroke-width="1.8"/>
+  <rect x="1264" y="294" width="96" height="54" fill="#e2e8f0" stroke="#52655d" stroke-width="1.8"/>
+  <rect x="1200" y="278" width="10" height="16" fill="#475569"/><rect x="1308" y="278" width="10" height="16" fill="#475569"/>
+  <rect x="1148" y="348" width="220" height="8" fill="#24443b"/>
+
+  <!-- === STATUTORY DESIGN & PERMIT SHEET CONNECTION (Top Right) === -->
+  <g transform="translate(970 46)">
+    <rect width="384" height="132" rx="4" fill="#ffffff" stroke="#1d6fa5" stroke-width="1.8"/>
+    <path d="M24 106 V48 L128 24 L232 48 V106 M12 106 H244" fill="none" stroke="#1d6fa5" stroke-width="1.8"/>
+    <path d="M58 106 V40 M94 106 V32 M128 106 V24 M162 106 V32 M198 106 V40" stroke="#7fb3dc" stroke-width="1.2"/>
+    <rect x="268" y="18" width="96" height="46" fill="#f8fafc" stroke="#1d6fa5" stroke-width="1.2"/>
+    <line x1="276" y1="30" x2="354" y2="30" stroke="#94a3b8" stroke-width="2"/><line x1="276" y1="42" x2="338" y2="42" stroke="#94a3b8" stroke-width="2"/><line x1="276" y1="54" x2="346" y2="54" stroke="#94a3b8" stroke-width="2"/>
+    <circle cx="316" cy="96" r="18" fill="none" stroke="#c25e00" stroke-width="2"/>
+    <circle cx="316" cy="96" r="11" fill="none" stroke="#c25e00" stroke-width="1.2"/>
+  </g>
+  <line x1="1060" y1="178" x2="940" y2="220" stroke="#1d6fa5" stroke-width="1.4" stroke-dasharray="5 5"/>
+
+  <!-- === NUMBERED CALLOUT MARKERS (1..8, language-neutral -> localized legend in HTML) === -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <g transform="translate(566 566)"><circle r="14" fill="#24443b"/><text fill="#fff">1</text></g>
+    <g transform="translate(136 262)"><circle r="14" fill="#c25e00"/><text fill="#fff">2</text></g>
+    <g transform="translate(620 373)"><circle r="14" fill="#24443b"/><text fill="#fff">3</text></g>
+    <g transform="translate(830 272)"><circle r="14" fill="#24443b"/><text fill="#fff">4</text></g>
+    <g transform="translate(656 164)"><circle r="14" fill="#1d6fa5"/><text fill="#fff">5</text></g>
+    <g transform="translate(1258 268)"><circle r="14" fill="#24443b"/><text fill="#fff">6</text></g>
+    <g transform="translate(232 418)"><circle r="14" fill="#475569"/><text fill="#fff">7</text></g>
+    <g transform="translate(454 328)"><circle r="14" fill="#c25e00"/><text fill="#fff">8</text></g>
+  </g>
+</svg>

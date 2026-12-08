@@ -777,3 +777,86 @@ Search articles || 搜索文章 || ค้นหาบทความ
 Services || 业务 || บริการ
 Discover || 发现 || สำรวจ
 Primary || 主导航 || เมนูหลัก
+02 / FIELD & STEEL EVIDENCE || 02 / 现场与钢构物证参照 || 02 / หลักฐานงานสนามและโครงสร้างเหล็ก
+Verified Foundation & Fabrication Reference Scope || 基础验证与结构制造参考范围 || ขอบเขตอ้างอิงการตรวจสอบฐานรากและการผลิตโครงสร้าง
+Soft clay to sand piles: || 软黏土—密实砂层桩基： || ชั้นดินเหนียวอ่อนถึงเสาเข็มบนทรายแน่น:
+SPT/CPT ground model & bored piles founded into dense sand strata. || 基于 SPT/CPT 地质模型的钻孔灌注桩支承于密实砂层。 || แบบจำลอง SPT/CPT และเสาเข็มเจาะหยั่งลงชั้นทรายรับน้ำหนัก
+Foundation load & integrity QA: || 桩基承载与完整性核验： || การทดสอบแบกทานและเสาเข็ม:
+SLT reaction frame/LVDT datum & PDA/CSL pre-cap checks. || 静载反力架/LVDT 位移基准与高应变 PDA / CSL 预检。 || คานรับแรง SLT/เกจวัด LVDT และ PDA/CSL ก่อนเทครอบหัวเข็ม
+Pile cap & data hall slab: || 桩帽承台与机房底板： || ฐานรากและพื้นห้องเซิร์ฟเวอร์:
+Ground-bearing transfer mat supporting server racks. || 承受高密度服务器机柜荷载的刚性转换承台板。 || พื้นคอนกรีตถ่ายน้ำหนักสำหรับรองรับตู้แร็คความหนาแน่นสูง
+Long-span hall steel & truss: || 大跨度机房钢框架与屋桁架： || โครงเหล็กช่วงยาวและโครงถักหลังคา:
+EN 10204 3.1 traceable frames, portal bays & roof trusses. || EN 10204 3.1 可追溯钢结构门架、吊车跨与屋面桁架。 || เหล็กสืบย้อนใบรับรอง EN 10204 3.1 และโครงสร้างหลังคา
+Chiller deck & pipe bridge: || 屋面冷机与钢结构管桥： || ชั้นดาดฟ้าชิลเลอร์และสะพานท่อ:
+Cooling steel skids & multi-tier elevated MEP racks. || 冷机撬块支撑平台与多层架空机电管道廊架。 || สคิดเหล็กเครื่องทำความเย็นและรางท่อระบบ MEP หลายชั้น
+Generator & utility yard: || 柴发与变配电区钢撬块： || ลานเครื่องกำเนิดไฟฟ้าและหม้อแปลง:
+Containerized power/transformer steel skids & pads. || 集装箱式备用电源与重型设备钢底座平台。 || แท่นสคิดเหล็กสำเร็จรูปสำหรับชุดเครื่องสำรองไฟ
+Phase-II braced pit: || 二期支护开挖与桩基施工： || บ่อขุดดิน Phase II พร้อมค้ำยัน:
+Retained excavation & piling adjacent to energized halls. || 紧邻已投运一期机房的支护围护桩与双层钢支撑开挖。 || กำแพงกันดินและงานตอก/เจาะเข็มติดอาคาร Phase I ที่เปิดใช้งาน
+Monitoring & DAQ sensors: || 监测传感器与 DAQ 采集： || เซนเซอร์ตรวจวัดและชุดบันทึก DAQ:
+Inclinometers, piezometers, settlement & triaxial vibration loggers. || 测斜管、孔压计、沉降观测点与三轴振动监测仪直连数采。 || อินคลิโนมิเตอร์ พิโซมิเตอร์ หมุดทรุดตัว และเครื่องวัดแรงสั่นสะเทือน 3 แกน
+Physical Campus Cross-Section (Illustrative Concept Schematic) — Substructure piles, superstructure steel/MEP interfaces, statutory permit package link & live-campus monitoring. || 数据中心物理工程剖面（概念示意图）— 桩基与地层、上部钢构/机电管廊、法定报建资料联动与多期基坑监测。 || ภาพตัดขวางวิศวกรรมดาต้าเซ็นเตอร์ (แผนผังสาธิต) — ฐานรากเสาเข็ม โครงเหล็ก/รางท่อ งานแปลงแบบขออนุญาต และเซนเซอร์ตรวจวัดอาคารข้างเคียง
+Kentledge static load proof system (Reference field photo, 2023). || 堆载法静载试验反力系统（现场参考照片，2023）。 || ระบบน้ำหนักบรรทุกถ่วง (Kentledge SLT) ภาพสนามอ้างอิง ปี 2023
+Deep bored-pile rebar cage fabrication (Reference photo; Pixabay / CC0). || 深基桩钢筋笼制作与螺旋箍筋检查（参考照片；Pixabay / CC0）。 || โครงเหล็กเสริมเสาเข็มเจาะขนาดใหญ่ (ภาพอ้างอิง Pixabay / CC0)
+Long-span roof truss and bolted bracing bay (Reference photo). || 大跨度屋面钢桁架与螺栓连接节间（参考照片）。 || โครงถักหลังคาเหล็กช่วงยาวและโครงค้ำยัน (ภาพอ้างอิง)
+Workshop fabrication welding & NDT verification (Reference photo). || 车间结构钢焊接施工与无损检测（参考照片）。 || การตรวจสอบงานเชื่อมและ NDT ในโรงงานแปรรูปเหล็ก (ภาพอ้างอิง)
+Reference photo: concrete cylinder extensometer transducers (Wikimedia Commons, public domain). || 参考照片：混凝土圆柱试件加载夹式引伸计传感器（Wikimedia Commons，公共领域）。 || ภาพอ้างอิง: หัววัดการยืดหดตัวแบบหนีบบนแท่งคอนกรีตทดสอบ (Wikimedia Commons, สาธารณสมบัติ)
+Strain & Displacement Transducers || 应变与位移传感器 || ทรานสดิวเซอร์วัดความเครียดและการทรุดตัว
+Clip-on displacement extensometers, full-bridge load cells, LVDT settlement gauges and bolt-on strain transducers matched to input sensitivity. || 夹式位移引伸计、全桥荷载传感器、LVDT 沉降传感器与栓接式应变传感器，按灵敏度精密匹配。 || เอกซ์เทนโซมิเตอร์ Load cell เกจวัดการทรุดตัว LVDT และสเตรนเกจจับคู่ความไวสัญญาณตรงตามวิธีทดสอบ
+Archive reference photo: structural load frame wired to portable field readout. || 档案参考照片：结构抗弯荷载试验架与便携式数字数采仪实线连接。 || ภาพอ้างอิงจากแฟ้มเทคนิค: แท่นทดสอบแรงดัดต่อสายตรงเข้าเครื่องบันทึกผลดิจิทัลภาคสนาม
+Field Readout & Data Acquisition Sets || 便携式读数仪与现场 DAQ 系统 || เครื่องอ่านค่าและชุดบันทึกข้อมูลภาคสนาม (DAQ)
+Multi-channel portable field loggers wired by shielded cable for displacement, load hold logging and shock-waveform capture. || 通过屏蔽信号缆线现场直连位移与荷载测点的多通道便携采集系统，支持长时持荷与冲击波形记录。 || ชุดบันทึกผลแบบพกพาหลายช่องสัญญาณพร้อมสายหุ้มฉนวน สำหรับบันทึกค่าน้ำหนัก การทรุดตัว และคลื่นแรงกระแทก
+Sensor-to-DAQ Physical Wiring & Calibration Chain || 传感器至 DAQ 物理接线与计量溯源链 || ผังการต่อสายเซนเซอร์สู่ DAQ และระบบสอบเทียบ
+Static load loop: || 静载测控回路： || วงจรทดสอบรับน้ำหนักสถิต (SLT):
+Pump/jack + in-line load cell (mV/V) & shaded reference-beam LVDTs (mm). || 液压泵/千斤顶 + 串联荷载传感器（mV/V）及遮阳基准梁 LVDT（mm）。 || ปั๊มไฮดรอลิก + Load cell (mV/V) และหัววัด LVDT บนคานอ้างอิง (mm)
+Dynamic & PIT loop: || 高应变 PDA 与低应变回路： || วงจรไดนามิก PDA และ PIT:
+Ram/hammer impact with 1.5D–2.0D paired strain (μɛ) & acceleration (g) sensors. || 落锤/手锤激发与桩顶下 1.5D–2.0D 对称安装的应变（μɛ）与加速度（g）传感器。 || ลูกตุ้มกระแทก + สเตรนเกจ (μɛ) และเซนเซอร์วัดความเร่ง (g) ที่ระยะ 1.5D–2.0D
+CSL & borehole loop: || CSL 声测与孔内测斜回路： || วงจรอัลตราโซนิก CSL และหลุมเจาะ:
+Tx/Rx acoustic probes inside water-filled tubes via encoder pulley & armored winch. || 注水声测管内收发探头经记米滑轮连接铠装绞车至声测主机。 || หัววัด Tx/Rx ในท่อน้ำผ่านรอกวัดระยะและกว้านสายหุ้มเกราะ
+Signal conditioner & DAQ: || 信号调理与同步数采： || ชุดปรับสัญญาณและเครื่องบันทึก DAQ:
+Synchronized multi-channel capture & USB/field data logging. || 多通道物理量同步放大、抗干扰采集与现场数据存储导出。 || บันทึกค่าหลายช่องสัญญาณพร้อมกันและโอนถ่ายข้อมูลภาคสนาม
+Calibration traceability: || 计量校准证书闭环： || การสอบเทียบแบบจับคู่หมายเลขเครื่อง:
+Serial-matched certificate pairing hydraulic jack, load cell & readout. || 千斤顶—荷载传感器—二次仪表成套序列号对应有效检定报告。 || ใบรับรองสอบเทียบแม่แรง Load cell และเครื่องอ่านค่าคู่ตรงหมายเลข
+DC / UPS & mains match: || 直流 UPS 与当地电源匹配： || ระบบแบตเตอรี่ UPS และไฟสนาม:
+Multi-day static hold battery autonomy & local voltage/plug compatibility. || 多日静载长时蓄电与现场市电电压及插头规格预设适配。 || แหล่งจ่ายไฟสำรองสำหรับทดสอบค้างน้ำหนักหลายวันพร้อมปลั๊กตรงระบบไฟหน้างาน
+Sensor-to-DAQ physical loop diagram (Illustrative wiring schematic) — Transducer signal paths, calibration pairing and power autonomy. || 传感器—DAQ 物理回路接线图（工程接线原理示意）— 展示真实传感器信号链、计量配对与供电边界。 || แผนผังการเชื่อมต่อเซนเซอร์สู่ชุดบันทึก DAQ (ภาพสาธิตวิศวกรรม) — แสดงสายสัญญาณ การสอบเทียบ และระบบไฟ
+Rotary diamond core-drilling bits and sample extraction hardware (Reference photo). || 旋转金刚石岩芯/混凝土钻孔取芯钻头与连接杆实物（参考照片）。 || หัวเจาะเพชรและอุปกรณ์เก็บตัวอย่างแกนคอนกรีต/หิน (ภาพอ้างอิง)
+Spun pile pitching & installation alignment prior to driving verification (Archive reference). || 预应力管桩现场起吊就位与桩架垂直度控制（档案参考照片）。 || การจัดแนวดิ่งเสาเข็มคอนกรีตอัดแรงในรางตอกหน้างาน (ภาพอ้างอิงจากแฟ้มเทคนิค)
+Pile-head dowel anchorage preparation before structural cap pour (Archive reference). || 桩帽浇筑前管桩桩头锚固钢筋焊接与清理（档案参考照片）。 || งานเตรียมเหล็กเดือยหัวเสาเข็มก่อนเทคอนกรีตฐานราก (ภาพอ้างอิงจากแฟ้มเทคนิค)
+Bored-pile steel reinforcement cage fabrication prior to tube checks (Reference photo). || 灌注桩钢筋笼加工成形及声测管预检（参考照片）。 || การจัดเตรียมโครงเหล็กเสริมเสาเข็มเจาะก่อนตรวจท่อทดสอบ (ภาพอ้างอิง)
+Static Load (SLT) & Q–s curve: || 静载试验（SLT）与 Q–s 曲线： || ทดสอบรับน้ำหนักสถิต (SLT) และกราฟ Q–s:
+Kentledge/reaction girder, load cell, reference beam LVDT & illustrative load–displacement curve. || 堆载/锚桩反力梁、千斤顶、基准梁百分表与典型荷载–位移曲线示意。 || น้ำหนักถ่วง/สมอแรง แม่แรง Load cell คานอ้างอิงและกราฟน้ำหนัก–การทรุดตัวสาธิต
+Dynamic PDA & F–Zv trace: || 高应变 PDA 与 F–Zv 波形： || ไดนามิก PDA และคลื่น F–Zv:
+Drop ram impact, 1.5D–2.0D strain/accel sensors & illustrative force–velocity wave pair. || 落锤冲击、1.5D–2.0D 应变/加速度传感与力–速度波匹配曲线示意。 || ตุ้มตอกกระแทก หัววัดที่ 1.5D–2.0D และกราฟแรง–ความเร็วคลื่นสาธิต
+Crosshole CSL profile: || 声波透射法（CSL）剖面： || หน้าตัดอัลตราโซนิก CSL:
+Water-filled access tubes, Tx/Rx acoustic probes & illustrative Δt arrival shift. || 注水声测管收发探头与首波声时（Δt）异常剖面示意。 || ท่อทดสอบบรรจุน้ำ หัววัด Tx/Rx และความคลาดเคลื่อนเวลา Δt สาธิต
+Geotech GI & monitoring: || 岩土勘察与基坑监测： || สำรวจดินและติดตามงานขุดลึก:
+Soft clay to sand SPT logs, VW piezometer & braced wall inclinometer chain. || 软土至砂层 SPT 标贯编录、孔压计及支护墙深层测斜监测。 || การเจาะเก็บตัวอย่าง SPT พิโซมิเตอร์ และอินคลิโนมิเตอร์วัดการโก่งตัวกำแพงกันดิน
+Illustrative field setups and schematic curves only (not measured project data). Deliverables follow approved method & scope. || 现场布设原理与示意曲线（非实测项目数据）。正式交付内容以核准试验方案与合同范围为准。 || ภาพหลักการทำงานและเส้นกราฟสาธิตเท่านั้น (ไม่ใช่ข้อมูลที่วัดจริง) สิ่งส่งมอบเป็นไปตามขั้นตอนและขอบเขตที่อนุมัติ
+PAUT / UT probe (40°–70°): || PAUT / UT 相控阵探头（40°–70°）： || หัวตรวจ PAUT / UT (มุม 40°–70°):
+Shear-wave sweep across prepared butt-weld bevel thickness T. || 沿对接焊缝坡口厚度 T 执行横波扇形扫查。 || กวาดคลื่นเสียงเฉือนตลอดความหนา T ของแนวเชื่อมชนบากขอบ
+Sidewall lack-of-fusion: || 坡口侧壁未熔合缺陷（L.O.F.）： || รอยเชื่อมไม่หลอมละลายผนังข้าง:
+Planar bevel reflection requiring defect evaluation per AWS D1.1. || 平面型缺陷产生高幅值定向回波，需按 AWS D1.1 判废返修。 || สัญญาณสะท้อนจริงจากระนาบบากขอบที่ต้องประเมินตามมาตรฐาน AWS D1.1
+Root bead geometric echo: || 焊根余高几何反射回波： || สัญญาณสะท้อนมุมรูทเชื่อม (False Echo):
+0.5 / 1.0 skip corner indication verified against weld contour. || 位于 0.5 / 1.0 跨距焊根轮廓处的假象回波，须结合轮廓核验区分。 || จุดสะท้อนเรขาคณิตที่ 0.5 / 1.0 skip ซึ่งต้องตรวจสอบเทียบแนวเชื่อมจริง
+Base plate & anchor template: || 厚底板炉号钢印与预埋锚栓模板： || แผ่นฐานเสา หมายเลขหลอมและสลักสมอ:
+Hard-stamped EN 10204 3.1 heat # matched to anchor layout. || 硬钢印炉批号一对一核对 EN 10204 3.1 材质单及定位模板。 || เลข Heat Stamp ที่ตอกถาวรตรงใบรับรอง EN 10204 3.1 และแผ่นแบบจัดแนวสลัก
+ASTM F3125 bolted splice: || ASTM F3125 高强螺栓拼接节点： || รอยต่อโบลต์กำลังสูง ASTM F3125:
+Lot-segregated high-strength bolts, washers & tightening sequence. || 分批存放的高强螺栓、垫片组件及施工终拧力矩控制。 || สลักเกลียว แหวนรอง แยกชุดล็อตและลำดับการขันรับรองค่าแรงตึง
+ASTM A123 HDG vent holes: || ASTM A123 热镀锌工艺排液排气孔： || รูระบายสำหรับชุบกัลวาไนซ์ ASTM A123:
+Pre-dip drain/vent openings in closed hollow sections. || 闭口箱形及管结构构件浸锌前预留斜角排放与排气孔。 || รูระบายอากาศและสังกะสีที่ต้องเจาะล่วงหน้าบนท่อเหล็กกลวง
+Weld Groove NDT Scan & Structural Connection Detail (Illustrative Physical Schematic) — Paired with the EN 10204 3.1 / AWS D1.1 table below. || 焊缝超声波探伤断面与钢柱节点详图（工程物理原理示意）— 配合下方 EN 10204 3.1 / AWS D1.1 核验清单使用。 || ภาคตัดขวางการสแกนแนวเชื่อม UT/PAUT และรายละเอียดจุดต่อโครงสร้างเหล็ก (ภาพสาธิตวิศวกรรม) — ใช้คู่กับตารางตรวจสอบด้านล่าง
+Physical cross-section schematic of a phased data center campus: soft clay to dense sand bored piles, reaction load test frame, server hall slab, long-span steel truss, rooftop chillers, pipe bridge, generator skids, braced Phase II excavation, and monitoring instruments || 数据中心园区物理剖面示意图：软土至密砂钻孔灌注桩、静载反力架、机房底板、大跨度钢桁架、屋面冷机、管桥、柴发撬块、二期支护基坑及监测传感器 || ภาพตัดขวางวิศวกรรมแคมปัสดาต้าเซ็นเตอร์: เสาเข็มเจาะบนชั้นทราย คานรับแรงทดสอบ โครงถักหลังคา ชิลเลอร์ สะพานท่อ ลานเครื่องปั่นไฟ บ่อขุด Phase II และเซนเซอร์ตรวจวัด
+Physical sensor-to-DAQ wiring schematic showing static load jack/load-cell/LVDT loop, high-strain dynamic strain/accelerometer loop, ultrasonic crosshole probe/winch loop, and calibration/UPS power bus || 物理传感器—DAQ 接线示意图：静载千斤顶/荷载传感器/位移计回路、高应变冲击传感回路、声波透射探头/绞车回路以及计量与 UPS 供电总线 || แผนผังการต่อสายเซนเซอร์สู่ DAQ: วงจรแม่แรง/Load cell/LVDT วงจรไดนามิก วงจรหัววัด CSL และสายสอบเทียบ/UPS
+Illustrative physical schematics and schematic response curves for static load testing (SLT), high-strain dynamic PDA, crosshole sonic logging (CSL), and geotechnical SPT/inclinometer monitoring || 静载试验（SLT）、高应变 PDA、声波透射法（CSL）与岩土 SPT/测斜监测的物理布设及示意响应曲线 || แผนผังวิธีการและเส้นกราฟสาธิตสำหรับงานทดสอบ SLT, PDA, CSL และการสำรวจดิน/ติดตามการขุดดิน
+Physical schematic of ultrasonic phased-array weld bevel NDT scan distinguishing sidewall lack-of-fusion from root bead geometry, paired with column base-plate anchor bolt and ASTM F3125 splice detail || 超声波相控阵焊缝坡口探伤断面示意图（区分侧壁未熔合与焊根几何反射回波），配钢柱底板地脚螺栓及 ASTM F3125 螺栓拼接详图 || แผนผังสแกนแนวเชื่อม UT/PAUT แยกแยะรอยไม่หลอมละลายจากสัญญาณรูท พร้อมรายละเอียดแผ่นฐานเสา สลักสมอ และโบลต์ ASTM F3125
+Clip-on MTS displacement extensometer transducers attached to concrete compression cylinder || 装在混凝土抗压圆柱试件上的 MTS 夹式位移引伸计传感器 || หัววัดการยืดหดตัว MTS แบบหนีบบนแท่งคอนกรีตทรงกระบอก
+Structural load test rig connected by shielded cable to portable digital field readout unit || 结构荷载试验台通过屏蔽信号线连接便携式现场数字读数仪 || แท่นทดสอบรับแรงโครงสร้างต่อสายหุ้มฉนวนเข้าเครื่องบันทึกผลดิจิทัลภาคสนาม
+Rotary diamond core barrel bits and arbors used to sample cured foundation concrete and rock cores || 用于基桩混凝土与岩芯取样的旋转金刚石取芯钻头与心轴 || หัวเจาะเพชรและแกนต่อสำหรับเจาะเก็บตัวอย่างคอนกรีตฐานรากและแกนหิน
+Vertical precast spun concrete pile pitched in site driving leaders || 现场打桩机龙门架内垂直吊装对位的预应力混凝土管桩 || การยกจัดแนวดิ่งเสาเข็มคอนกรีตอัดแรงในรางตอกหน้างาน
+Pile-head dowel rebar anchorage prepared at pile-cap elevation || 桩帽标高处整理到位的管桩桩头锚固插筋 || เหล็กเดือยสมอหัวเสาเข็มที่เตรียมไว้ที่ระดับฐานราก
+Deep foundation steel reinforcement cage fabricated prior to placement || 吊放前加工成型的深基础钻孔桩钢筋笼 || โครงเหล็กเสริมเสาเข็มเจาะขนาดใหญ่ที่ประกอบก่อนหย่อนลงหลุม
+Kentledge static pile load test reaction beam and ballast blocks || 堆载静载试验钢反力主梁与混凝土配重块 || คานเหล็กรับแรงและแท่งน้ำหนักถ่วงสำหรับการทดสอบเสาเข็ม SLT
+Bored pile reinforcement cage arranged with longitudinal bars and spiral ties || 配置主筋与螺旋箍筋的钻孔灌注桩钢筋笼 || โครงเหล็กเสริมเสาเข็มเจาะพร้อมเหล็กแกนและปลอกเกลียว
+Erected long-span structural steel roof truss and bracing || 安装就位的大跨度钢结构屋面桁架与支撑体系 || โครงถักหลังคาเหล็กช่วงยาวและระบบค้ำยัน
+Shop welding inspection in structural steel fabrication facility || 钢结构制造车间内的焊接施工作业与检验 || การเชื่อมและตรวจสอบคุณภาพภายในโรงงานผลิตโครงสร้างเหล็ก

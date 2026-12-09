@@ -4,7 +4,11 @@
   "description": "Engineering checklist for Thailand data center projects covering Bangkok soft-clay pile QA (SLT/PDA/CSL), Thai PE permits, structural steel, and monitoring.",
   "author": "AN-THAI Engineering",
   "date": "2026-12-04",
-  "units": ["testing", "steel", "data-center"],
+  "units": [
+    "testing",
+    "steel",
+    "data-center"
+  ],
   "cta_route": "data-center",
   "cta_label": "Discuss Data Center Engineering Scope",
   "cta_note": "Share your Thailand or EEC data center soil profile, foreign drawing basis, or structural steel package to coordinate foundation QA, statutory permit adaptation, or shop inspection.",
@@ -22,17 +26,23 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/dc-thailand-delivery-architecture.webp",
-          "image_alt": "Four coordinated engineering layers for Thailand data center builds: geotechnical foundation testing, structural steel and MEP racks, Thai statutory permit adaptation, and instrumentation monitoring",
-          "caption": "Four aligned workstreams connecting Thailand site verification, Thai COE 3201/68 statutory compliance, traceable steel fabrication, and field instrumentation.",
-          "declaration": "Original programmatic AN-THAI Engineering diagram; illustrative delivery overview.",
-          "width": 1200,
-          "height": 614
+          "image": "assets/images/data-centers/dc-campus-section-schematic.svg",
+          "image_alt": "Data center campus section showing piles, data hall, steel trusses, equipment yards and excavation monitoring",
+          "caption": "Data center civil and structural interfaces.",
+          "declaration": "Engineering illustration",
+          "width": 1400,
+          "height": 620
         }
       ],
       "links": [
-        { "label": "ASTM D1143/D1143M-26 Static Axial Compressive Load Testing", "url": "https://store.astm.org/d1143_d1143m-26.html" },
-        { "label": "ASTM D1586/D1586M-18e01 Standard Penetration Test (SPT)", "url": "https://store.astm.org/d1586_d1586m-18e01.html" }
+        {
+          "label": "ASTM D1143/D1143M-26 Static Axial Compressive Load Testing",
+          "url": "https://store.astm.org/d1143_d1143m-26.html"
+        },
+        {
+          "label": "ASTM D1586/D1586M-18e01 Standard Penetration Test (SPT)",
+          "url": "https://store.astm.org/d1586_d1586m-18e01.html"
+        }
       ]
     },
     {
@@ -43,18 +53,27 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/dc-soft-clay-foundation-verification.webp",
-          "image_alt": "Four-stage Bangkok soft-clay pile foundation verification workflow covering SPT ground model, PIT/CSL integrity screening, SLT/PDA load calibration, and live expansion monitoring",
-          "caption": "Sequential substructure verification path from SPT borehole profiling to SLT/PDA acceptance and phased expansion monitoring.",
-          "declaration": "Original programmatic AN-THAI Engineering schematic; illustrative methodology workflow.",
-          "width": 1100,
-          "height": 620
+          "image": "assets/images/data-centers/dc-concept-foundation.webp",
+          "image_alt": "Conceptual cutaway of deep foundations, pile caps, floor slab and geotechnical monitoring",
+          "caption": "Foundation and monitoring concept.",
+          "declaration": "Engineering illustration",
+          "width": 1280,
+          "height": 960
         }
       ],
       "links": [
-        { "label": "ASTM D4945-26 High-Strain Dynamic Testing (PDA)", "url": "https://store.astm.org/d4945-26.html" },
-        { "label": "ASTM D6760-16 Crosshole Sonic Logging (Withdrawn 2025; no replacement)", "url": "https://store.astm.org/d6760-16.html" },
-        { "label": "ASTM D5882-16 Low-Strain Integrity Testing (Withdrawn 2025; no replacement)", "url": "https://store.astm.org/d5882-16.html" }
+        {
+          "label": "ASTM D4945-26 High-Strain Dynamic Testing (PDA)",
+          "url": "https://store.astm.org/d4945-26.html"
+        },
+        {
+          "label": "ASTM D6760-16 Crosshole Sonic Logging (Withdrawn 2025; no replacement)",
+          "url": "https://store.astm.org/d6760-16.html"
+        },
+        {
+          "label": "ASTM D5882-16 Low-Strain Integrity Testing (Withdrawn 2025; no replacement)",
+          "url": "https://store.astm.org/d5882-16.html"
+        }
       ]
     },
     {
@@ -72,17 +91,23 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/dc-structural-steel-mep-racks-qa.webp",
-          "image_alt": "Four quality hold points for data center structural steel and MEP skids: Tekla/BIM freeze, EN 10204 3.1 MTC verification, AWS D1.1 welding NDT, and coating/HDG export packing",
-          "caption": "Shop-to-port procurement hold points preventing costly field rework across imported data hall frames and MEP skids.",
-          "declaration": "Original programmatic AN-THAI Engineering schematic; illustrative procurement workflow.",
-          "width": 1100,
-          "height": 604
+          "image": "assets/images/data-centers/dc-concept-steel.webp",
+          "image_alt": "Conceptual cutaway of steel portal frames, elevated pipe racks and equipment skids",
+          "caption": "Steel framing and equipment interfaces.",
+          "declaration": "Engineering illustration",
+          "width": 1280,
+          "height": 960
         }
       ],
       "links": [
-        { "label": "AWS D1.1/D1.1M:2025-AMD1 (Feb 2026 reprint) / AWS Codes & Standards", "url": "https://www.aws.org/standards-and-publications/" },
-        { "label": "ASTM A123/A123M-24 Hot-Dip Galvanized Coatings", "url": "https://store.astm.org/a0123_a0123m-24.html" }
+        {
+          "label": "AWS D1.1/D1.1M:2025-AMD1 (Feb 2026 reprint) / AWS Codes & Standards",
+          "url": "https://www.aws.org/standards-and-publications/"
+        },
+        {
+          "label": "ASTM A123/A123M-24 Hot-Dip Galvanized Coatings",
+          "url": "https://store.astm.org/a0123_a0123m-24.html"
+        }
       ]
     }
   ],

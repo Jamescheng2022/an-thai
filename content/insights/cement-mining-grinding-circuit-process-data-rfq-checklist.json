@@ -4,7 +4,9 @@
   "description": "Essential ore, Bond Work Index, moisture, target fineness (Blaine/P80), dedusting, and utility inputs needed for cement & mining grinding equipment RFQs.",
   "author": "AN-THAI Engineering",
   "date": "2026-12-04",
-  "units": ["powder"],
+  "units": [
+    "powder"
+  ],
   "cta_route": "powder",
   "cta_label": "Submit Grinding or Plant Process Data",
   "cta_note": "Share feed material assay, Bond Work Index, moisture range, target t/h, and utility voltage to scope equipment supply, modernization, or EP/EPC delivery.",
@@ -22,17 +24,23 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/cement-mining-circuit-overview-schematic.webp",
-          "image_alt": "Conceptual cement and mineral grinding process architecture linking feed mechanics, comminution and drying, auxiliaries and dedusting, and EP/EPC handover gates",
-          "caption": "Four-domain process interface linking raw feed characterization through comminution, gas handling, and performance guarantee testing.",
-          "declaration": "Original programmatic AN-THAI Engineering schematic; illustrative flowsheet framework.",
-          "width": 1200,
-          "height": 670
+          "image": "assets/images/enrichment/cement-grinding-circuit-flow.svg",
+          "image_alt": "Roller press and ball mill grinding circuit with recycle, dedusting and control connections",
+          "caption": "Closed-circuit roller press and ball mill grinding.",
+          "declaration": "Engineering illustration",
+          "width": 1120,
+          "height": 440
         }
       ],
       "links": [
-        { "label": "ASTM C150/C150M-24 Portland Cement Specification", "url": "https://store.astm.org/c0150_c0150m-24.html" },
-        { "label": "ASTM C204-26 Fineness of Hydraulic Cement by Air-Permeability (Blaine)", "url": "https://store.astm.org/c0204-26.html" }
+        {
+          "label": "ASTM C150/C150M-24 Portland Cement Specification",
+          "url": "https://store.astm.org/c0150_c0150m-24.html"
+        },
+        {
+          "label": "ASTM C204-26 Fineness of Hydraulic Cement by Air-Permeability (Blaine)",
+          "url": "https://store.astm.org/c0204-26.html"
+        }
       ]
     },
     {
@@ -46,7 +54,7 @@
           "image": "assets/images/insights/cement-mining-grinding-rfq-inputs.webp",
           "image_alt": "Checklist diagram detailing mandatory RFQ inputs across feed characteristics, product fineness targets, and local utility grid conditions",
           "caption": "Minimum process and utility parameters required before finalizing mill power, drying gas volume, and separator selection.",
-          "declaration": "Original programmatic AN-THAI Engineering schematic; illustrative RFQ input guide.",
+          "declaration": "Engineering illustration",
           "width": 1100,
           "height": 680
         }
@@ -63,7 +71,7 @@
           "image": "assets/images/insights/grinding-mill-selection-comparison.webp",
           "image_alt": "Comparison matrix contrasting Vertical Roller Mill (VRM), Closed-Circuit Ball Mill, and Roller Press + Ball Mill configurations across feed size, drying, and CAPEX trade-offs",
           "caption": "Comparative operating envelope across VRM, Ball Mill, and Roller Press grinding architectures.",
-          "declaration": "Original programmatic AN-THAI Engineering schematic; illustrative technology selection matrix.",
+          "declaration": "Engineering illustration",
           "width": 1100,
           "height": 680
         }
@@ -80,7 +88,7 @@
           "image": "assets/images/insights/grinding-dedusting-mcc-interface-diagram.webp",
           "image_alt": "Interface schematic connecting milling gas flow, high-efficiency classifier, pulse-jet baghouse dedusting, ID fan damper control, and MV/PLC protection interlocks",
           "caption": "Air-circuit dedusting and MV/LV electrical control boundary conditions for smooth commissioning.",
-          "declaration": "Original programmatic AN-THAI Engineering schematic; illustrative control interface.",
+          "declaration": "Engineering illustration",
           "width": 1100,
           "height": 680
         }
@@ -96,7 +104,7 @@
           "image": "assets/images/insights/ep-epc-interface-handover-gate.webp",
           "image_alt": "EP and EPC interface matrix defining civil/anchor loads, wear-liner metallurgy and spares kits, and witnessed performance guarantee acceptance tests",
           "caption": "Commercial and engineering battery-limit checks prior to EPC or equipment-package contract execution.",
-          "declaration": "Original programmatic AN-THAI Engineering schematic; illustrative handover matrix.",
+          "declaration": "Engineering illustration",
           "width": 1100,
           "height": 680
         }

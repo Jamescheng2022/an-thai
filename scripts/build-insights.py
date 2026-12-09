@@ -200,11 +200,14 @@ def render(a, articles, shell):
                     f'<source media="(max-width: 600px)" srcset="/{e(fig["mobile_image"], quote=True)}" width="{fig["mobile_width"]}" height="{fig["mobile_height"]}">'
                     + img + '</picture>'
                 )
+            if '/editorial/' in fig['image']:
+                img = '<a class="engineering-figure-link" href="/'+e(fig['image'], quote=True)+'" target="_blank" rel="noopener" aria-label="Open full-size engineering diagram">'+img+'</a>'
             figures_html += (
                 '<figure class="insight-body-figure">' + img
                 + '<figcaption>'
                 f'<span class="figure-caption">{e(fig["caption"])}</span>'
                 f'<span class="figure-declaration">{e(fig["declaration"])}</span>'
+                + ('<a class="engineering-figure-expand" href="/'+e(fig['image'], quote=True)+'" target="_blank" rel="noopener">View full-size diagram</a>' if '/editorial/' in fig['image'] else '') +
                 '</figcaption></figure>'
             )
         links_html = ''
@@ -239,6 +242,8 @@ def render(a, articles, shell):
         'width':str(a['image_width']), 'height':str(a['image_height']),
         'sections':sections, 'faq':faqs, 'related':related_html}
     body = (ROOT/'templates/article.html').read_text(encoding='utf-8')
+    if '/editorial/' in a['image']:
+        body = body.replace('<figcaption class="insight-lead-caption">{{image_caption}}</figcaption>', '<figcaption class="insight-lead-caption">{{image_caption}} <a class="engineering-figure-expand" href="{{image}}" target="_blank" rel="noopener">View full-size diagram</a></figcaption>')
     for key, value in values.items(): body = body.replace('{{'+key+'}}', value)
     shell = re.sub(r'<main.*?</main>', lambda _:body, shell, flags=re.S)
     shell = re.sub(r'<title>.*?</title>', lambda _:'<title>'+e(a['title'])+' | AN-THAI Engineering</title>', shell)
@@ -358,13 +363,13 @@ UPDATE_THUMBS = {
         },
     ),
     'instruments': (
-        '/assets/images/field-instruments-small.webp',
-        640,
-        357,
+        '/assets/images/editorial/static-load-measurement-concept.webp',
+        1000,
+        780,
         {
-            'en': 'Engineering illustration of a field pile-test analyzer',
-            'zh': '基桩检测仪器工程示意图',
-            'th': 'ภาพประกอบเครื่องทดสอบเสาเข็ม',
+            'en': 'Conceptual static load measurement chain',
+            'zh': '静载测量链示意图',
+            'th': 'ภาพประกอบระบบวัดแรงทดสอบสถิต',
         },
     ),
     'powder': (
@@ -421,9 +426,9 @@ def _thumb_alt(alt_map, lang):
 
 
 def illustration_badge(src, lang):
-    if 'field-instruments' not in src:
+    if '/editorial/' not in src:
         return ''
-    label = {'en':'AI illustration','zh':'AI 示意图','th':'ภาพประกอบ AI'}.get(lang,'AI illustration')
+    label = {'en':'Diagram','zh':'示意图','th':'ภาพประกอบ'}.get(lang,'Diagram')
     return '<span class="sr-feed-illustration-label">'+e(label)+'</span>'
 
 

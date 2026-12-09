@@ -880,3 +880,5 @@ Static load reaction frame over test piles || 试验桩静载反力架 || โค
 Conceptual ultrasonic weld inspection and steel connection details || 焊缝超声检测与钢结构连接示意 || ภาพประกอบการตรวจแนวเชื่อมและรอยต่อเหล็ก
 Engineering illustration of a portable pile test analyzer and pile-mounted sensors || 便携式基桩检测仪及桩身传感器示意 || ภาพประกอบเครื่องวิเคราะห์เสาเข็มและเซนเซอร์บนเสาเข็ม
 Hydraulic jack and settlement dial gauges || 液压千斤顶与沉降百分表 || แม่แรงไฮดรอลิกและไดอัลเกจวัดการทรุดตัว
+
+Conceptual static load measurement chain || 静载测量链示意图 || ภาพประกอบระบบวัดแรงทดสอบสถิต

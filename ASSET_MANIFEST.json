@@ -1188,8 +1188,8 @@
     },
     {
       "path": "assets/images/editorial/concrete-core-verification.webp",
-      "sha256": "048e685f4d125a9dd24181b6280c99c551be732fdf0726c839b2f79384e0f2b9",
-      "bytes": 28352,
+      "sha256": "4b571e39dade9f567952f155f0e2e111691f34fd01a1d91e366dee6e3d97a052",
+      "bytes": 30094,
       "dimensions": [
         1440,
         850
@@ -1212,11 +1212,11 @@
     },
     {
       "path": "assets/images/editorial/static-load-measurement-concept.webp",
-      "sha256": "1b2c55b25f3e2f11424cc0b98c94569c677106931e25fe62f1b3efc9077b7032",
-      "bytes": 27262,
+      "sha256": "3b107c6be3f51b7d091eaa0bf643c75b4fbf64b62a074fc55fee7004ca3cbd34",
+      "bytes": 24708,
       "dimensions": [
-        1440,
-        850
+        1000,
+        780
       ],
       "description": "static load measurement concept",
       "provenance": "Original AN-THAI editorial engineering illustration created 2026-12-09; conceptual, not project evidence or measured data",

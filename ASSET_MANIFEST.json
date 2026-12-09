@@ -787,150 +787,6 @@
       "kind": "architectural concept rendering (webp)"
     },
     {
-      "path": "assets/images/data-centers/dc-concept-foundation-640.webp",
-      "zip_source": "anthai-v13-20261205-gate1-svg",
-      "sha256": "f0509a49fe2916bd82fa2c73714647309b82caca704529868e9ab136be958d70",
-      "bytes": 18408,
-      "dimensions": [
-        640,
-        480
-      ],
-      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
-      "provenance": "vector-illustration-claude-gate1",
-      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
-      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
-      "generatedDate": "2026-12-05",
-      "kind": "architectural cutaway illustration (webp)"
-    },
-    {
-      "path": "assets/images/data-centers/dc-concept-foundation-960.webp",
-      "zip_source": "anthai-v13-20261205-gate1-svg",
-      "sha256": "3ca199da765da6d58ac164d0c7615cee92996b9a3b4401f5786e73be132c207f",
-      "bytes": 26696,
-      "dimensions": [
-        960,
-        720
-      ],
-      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
-      "provenance": "vector-illustration-claude-gate1",
-      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
-      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
-      "generatedDate": "2026-12-05",
-      "kind": "architectural cutaway illustration (webp)"
-    },
-    {
-      "path": "assets/images/data-centers/dc-concept-foundation.webp",
-      "zip_source": "anthai-v13-20261205-gate1-svg",
-      "sha256": "f57a2a93e87846f51727d6521928b875a0bccc08a46115dcb2cb2ec9780f8b43",
-      "bytes": 34244,
-      "dimensions": [
-        1280,
-        960
-      ],
-      "description": "Architectural illustration: close sectional view of data hall slab, pile cap, concrete bored piles through soft marine clay into dense sand, dashed groundwater table, and geotechnical monitoring markers.",
-      "provenance": "vector-illustration-claude-gate1",
-      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
-      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
-      "generatedDate": "2026-12-05",
-      "kind": "architectural cutaway illustration (webp)"
-    },
-    {
-      "path": "assets/images/data-centers/dc-concept-monitoring-640.webp",
-      "zip_source": "anthai-v13-20261205-gate1-svg",
-      "sha256": "f5e8c823f271e08bb2d5b20c45715264ac17b04b2a6fab29b43c3735d3935320",
-      "bytes": 13096,
-      "dimensions": [
-        640,
-        480
-      ],
-      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
-      "provenance": "vector-illustration-claude-gate1",
-      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
-      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
-      "generatedDate": "2026-12-05",
-      "kind": "architectural cutaway illustration (webp)"
-    },
-    {
-      "path": "assets/images/data-centers/dc-concept-monitoring-960.webp",
-      "zip_source": "anthai-v13-20261205-gate1-svg",
-      "sha256": "8246006344586d23c9675e2ad9aea2f0311c5915f406be1aa4e0b2a44ef39ecc",
-      "bytes": 19862,
-      "dimensions": [
-        960,
-        720
-      ],
-      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
-      "provenance": "vector-illustration-claude-gate1",
-      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
-      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
-      "generatedDate": "2026-12-05",
-      "kind": "architectural cutaway illustration (webp)"
-    },
-    {
-      "path": "assets/images/data-centers/dc-concept-monitoring.webp",
-      "zip_source": "anthai-v13-20261205-gate1-svg",
-      "sha256": "992557b754b7b850a5586487b94fcbc8161352798aebfb96850cd3b102f394a0",
-      "bytes": 27042,
-      "dimensions": [
-        1280,
-        960
-      ],
-      "description": "Architectural illustration: Phase-II braced sheet-pile excavation with two strut tiers and piling rig alongside live data hall monitored by inclinometer, piezometer, settlement marker, and vibration sensor.",
-      "provenance": "vector-illustration-claude-gate1",
-      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
-      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
-      "generatedDate": "2026-12-05",
-      "kind": "architectural cutaway illustration (webp)"
-    },
-    {
-      "path": "assets/images/data-centers/dc-concept-steel-640.webp",
-      "zip_source": "anthai-v13-20261205-gate1-svg",
-      "sha256": "8f43f3b7fffe49b48ce967d8a86edd652551d3550b218d6874815eca9fd51a9c",
-      "bytes": 13116,
-      "dimensions": [
-        640,
-        480
-      ],
-      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
-      "provenance": "vector-illustration-claude-gate1",
-      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
-      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
-      "generatedDate": "2026-12-05",
-      "kind": "architectural cutaway illustration (webp)"
-    },
-    {
-      "path": "assets/images/data-centers/dc-concept-steel-960.webp",
-      "zip_source": "anthai-v13-20261205-gate1-svg",
-      "sha256": "346046772f226de25978cc4c98dd010d377ac7758a3b508300aaa90b009d6858",
-      "bytes": 20498,
-      "dimensions": [
-        960,
-        720
-      ],
-      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
-      "provenance": "vector-illustration-claude-gate1",
-      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
-      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
-      "generatedDate": "2026-12-05",
-      "kind": "architectural cutaway illustration (webp)"
-    },
-    {
-      "path": "assets/images/data-centers/dc-concept-steel.webp",
-      "zip_source": "anthai-v13-20261205-gate1-svg",
-      "sha256": "e448008e14d45b6522590ba4f6bb178dad57766a578a958ad5ce215b1b6efa9b",
-      "bytes": 26604,
-      "dimensions": [
-        1280,
-        960
-      ],
-      "description": "Architectural illustration: cutaway data hall steel portal frames and trusses, server cabinets, three-tier steel pipe rack, and containerized generator sets on steel skids.",
-      "provenance": "vector-illustration-claude-gate1",
-      "generator": "claude-opus-5-5 svg + chromium/pillow raster",
-      "promptHash": "892f8354aeea138e8b7d731fbae7dd3a31ef7696a9f0b1e0b287b7a5fc0b92be",
-      "generatedDate": "2026-12-05",
-      "kind": "architectural cutaway illustration (webp)"
-    },
-    {
       "path": "assets/images/enrichment/kentledge-reference-full-system.webp",
       "zip_source": "anthai-content-enrichment-20261207",
       "sha256": "958d21ad6eb4d79c0605219a5f6dc6aaa081c8e6ac9ae221dcb6434658269081",
@@ -1241,6 +1097,58 @@
       "description": "Partner laboratory apparatus, panel labels cropped away",
       "provenance": "Crop of an existing AN-THAI brochure photograph; not independent proof of project ownership",
       "kind": "brochure photographic crop"
+    },
+    {
+      "path": "assets/images/insights/bored-pile-csl-debonding-cover.webp",
+      "zip_source": "https://commons.wikimedia.org/wiki/File:Rotary_Bored_Piling.jpg",
+      "dimensions": [
+        563,
+        750
+      ],
+      "sha256": "9d41980f2b5ac7169b4795d9cb4d4b5d0a45865c7dc395b9a7567a41be36a839",
+      "bytes": 64916,
+      "description": "Rotary bored piling",
+      "provenance": "Wikimedia Commons photograph by Iwan Troides (CC BY-SA 4.0)",
+      "kind": "third-party licensed photograph"
+    },
+    {
+      "path": "assets/images/insights/bored-pile-csl-rebar-cage.webp",
+      "zip_source": "https://commons.wikimedia.org/wiki/File:Baustelle-H%C3%B6lzla-Rebar-6228085.jpg",
+      "dimensions": [
+        1000,
+        750
+      ],
+      "sha256": "734235a47862f56d2689af83ddd771537732fd82bdbdf4b6b7391e7274c0e9c5",
+      "bytes": 249540,
+      "description": "Bored-pile reinforcement cage",
+      "provenance": "Wikimedia Commons photograph by Reinhold Möller (Ermell) (CC BY-SA 4.0)",
+      "kind": "third-party licensed photograph"
+    },
+    {
+      "path": "assets/images/insights/bored-pile-cage-installation.webp",
+      "zip_source": "https://commons.wikimedia.org/wiki/File:Installation_of_the_rebar_cage_into_the_excavated_foundation_hole_for_a_new_catenary_structure_in_Harold_Interlocking._(CH061A,_06-02-2018)_(42821311351).jpg",
+      "dimensions": [
+        750,
+        1000
+      ],
+      "sha256": "914c5896d8ddc3cb706fc92291361cd1256d895ccc2c84b3b323eb2215efc8bb",
+      "bytes": 155698,
+      "description": "Cage installation into a bored pile",
+      "provenance": "Wikimedia Commons photograph by MTA Capital Construction Mega Projects (CC BY 2.0)",
+      "kind": "third-party licensed photograph"
+    },
+    {
+      "path": "assets/images/insights/bored-pile-core-drilling-verification.webp",
+      "zip_source": "https://commons.wikimedia.org/wiki/File:Diamond_core_hole_saw_%22LEC_68D%22.JPG",
+      "dimensions": [
+        1000,
+        745
+      ],
+      "sha256": "c422f555a210a2fe3202114a5c61af90b604a1af718ce18b16b9ff985a91d070",
+      "bytes": 28206,
+      "description": "Diamond core barrel bits",
+      "provenance": "Wikimedia Commons photograph by Dmitry G (CC BY-SA 3.0)",
+      "kind": "third-party licensed photograph"
     }
   ]
 }

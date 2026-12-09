@@ -37,6 +37,9 @@ with tempfile.TemporaryDirectory(prefix='.insights-check-', dir=root) as tempora
     assert 'อ่านบทความ' in (fixture/'dist/th/insights.html').read_text(encoding='utf-8')
     assert '阅读文章' in (fixture/'dist/zh/insights.html').read_text(encoding='utf-8')
 
+    # Every published article, unmodified, must pass the compiler's image and dimension gates.
+    module.load_articles(root/'content/insights')
+
     # Published PIT article: validate real mobile assets, HTTPS sources and business CTA.
     pit_path = root/'content/insights/pile-integrity-test-report-review-checklist.json'
     pit = json.loads(pit_path.read_text(encoding='utf-8'))

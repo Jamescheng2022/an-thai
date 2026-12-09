@@ -160,9 +160,19 @@ def load_articles(directory):
         articles.append(a)
     return sorted(articles, key=lambda a: (a['date'], a['slug']), reverse=True)
 
+# Covers under CC licences are credited on the article itself. Cards and share previews have no room
+# for that credit, so they show this brochure photograph instead.
+CREDIT_FREE_STAND_IN = {
+    'assets/images/insights/bored-pile-csl-debonding-cover.webp': ('assets/images/insights/pit-team-cover.webp', 'Field engineers carrying out low-strain pile testing', 1000, 604),
+}
+
+def share_visual(a):
+    return CREDIT_FREE_STAND_IN.get(a['image'], (a['image'], a['image_alt'], a.get('image_width'), a.get('image_height')))
+
 def render(a, articles, shell):
     url = BASE+'insights/'+a['slug']+'.html'
-    image = BASE+a['image']
+    share_src, share_alt = share_visual(a)[:2]
+    image = BASE+share_src
     graph = [
         {'@type':'Article', 'headline':a['title'], 'description':a['description'],
          'image':image, 'datePublished':a['date'], 'author':{'@type':'Organization', 'name':a['author']},
@@ -258,12 +268,12 @@ def render(a, articles, shell):
         ('property','og:description',a['description']),
         ('property','og:url',url),
         ('property','og:image',image),
-        ('property','og:image:alt',a['image_alt']),
+        ('property','og:image:alt',share_alt),
         ('name','twitter:card','summary_large_image'),
         ('name','twitter:title',a['title']),
         ('name','twitter:description',a['description']),
         ('name','twitter:image',image),
-        ('name','twitter:image:alt',a['image_alt'])
+        ('name','twitter:image:alt',share_alt)
     ]:
         head += '<meta '+attr+'="'+key+'" content="'+e(value, quote=True)+'">'
     head += '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph}, ensure_ascii=False).replace('<','\\u003c')+'</script>'
@@ -470,10 +480,8 @@ def build_cards(articles, lang='en', updates=None, updates_mod=None):
             img_src, img_w, img_h, img_alt_map = override
             img_alt = _thumb_alt(img_alt_map, lang)
         else:
-            img_src = '/' + a['image']
-            img_w = a['image_width']
-            img_h = a['image_height']
-            img_alt = a['image_alt']
+            thumb_src, img_alt, img_w, img_h = share_visual(a)
+            img_src = '/' + thumb_src
         cards.append(
             f'<article class="insight-card" data-type="insight" data-article-units="{e(units, quote=True)}" data-search="{e(search_txt, quote=True)}">'
             f'<a class="insight-card__media" href="/insights/{a["slug"]}.html" tabindex="-1" aria-hidden="true">'
@@ -515,9 +523,10 @@ def build_latest_home_cards(articles, lang='en'):
         unit_label = unit_labels.get(primary_unit, '01 Testing & Engineering')
         title = a.get('title' + copy_suffix, a['title'])
         description = a.get('description' + copy_suffix, a['description'])
+        thumb_src, thumb_alt, thumb_w, thumb_h = share_visual(a) if a.get('image') else ('', '', 0, 0)
         m_thumb = (
             f'<a class="m-ins-thumb" href="/insights/{a["slug"]}.html" tabindex="-1" aria-hidden="true">'
-            f'<img src="/{e(a["image"])}" alt="{e(a["image_alt"])}" width="{a["image_width"]}" height="{a["image_height"]}" loading="lazy" decoding="async"></a>'
+            f'<img src="/{e(thumb_src)}" alt="{e(thumb_alt)}" width="{thumb_w}" height="{thumb_h}" loading="lazy" decoding="async"></a>'
             if a.get('image') else ''
         )
         cards.append(

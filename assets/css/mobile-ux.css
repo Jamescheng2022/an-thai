@@ -1541,6 +1541,7 @@
   .insights-grid[data-sr-feed-layout="list"] .insight-card__media {aspect-ratio:16/9}
   .insights-grid[data-sr-feed-layout="list"] .insight-card {border-top:1px solid var(--line)!important;padding-top:12px}
   .sr-feed-layout button {min-height:44px}
+  .insights-grid[data-sr-feed-layout] .insight-card:first-child:has(.insight-card__media) {gap:8px}
   .insights-grid[data-sr-feed-layout] .insight-card:first-child .insight-card__media {aspect-ratio:4/3;max-height:none}
   .insights-grid[data-sr-feed-layout="list"] .insight-card:first-child .insight-card__media {aspect-ratio:16/9}
 }

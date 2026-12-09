@@ -1613,3 +1613,19 @@
   .hero.hero--equipment-diagram.hero--content-sized > .hero-content {min-height:0 !important;justify-content:center !important;color:#24443b !important}
   .hero.hero--equipment-diagram .hero-title {color:#24443b !important}
 }
+
+/* Technical diagrams must not be cropped by photographic card frames. */
+:is(.d2-hub-media,.case-card-media,.unit-thumb):has(img[src$="/static-load-measurement-concept.webp"]) {
+  background:#f5f6f1 !important;
+}
+:is(.d2-hub-media,.case-card-media,.unit-thumb) img[src$="/static-load-measurement-concept.webp"] {
+  object-fit:contain !important;
+  object-position:center !important;
+  transform:none !important;
+  box-sizing:border-box;
+  padding:4px 4px 24px;
+}
+.unit-thumb:has(img[src$="/static-load-measurement-concept.webp"]) .unit-num {display:none}
+@media(max-width:1023px) {
+  .unit-thumb img[src$="/static-load-measurement-concept.webp"] {padding:0}
+}

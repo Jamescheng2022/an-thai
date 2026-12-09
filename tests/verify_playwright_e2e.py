@@ -432,6 +432,7 @@ def run_tests():
             page.set_viewport_size({"width": 1440, "height": 900})
             page.goto(f"{base_url}/insights/index.html", wait_until="networkidle")
             total_cards = page.locator(".insights-grid .insight-card").count()
+            page.locator('#srFeedFilter > summary').click()
             dc_filter = page.locator('#insightsFilters .filter-btn[data-filter="data-center"]')
             assert dc_filter.is_visible(), "Data Centers filter button missing on /insights/index.html"
             dc_filter.click()
@@ -741,7 +742,9 @@ def run_tests():
             assert 1 <= vis_after_search < total_items, f"Discover #insightsSearch filter failed: {vis_after_search}/{total_items}"
             ux_page.fill("#insightsSearch", "")
             ux_page.wait_for_timeout(150)
+            ux_page.locator('#srFeedFilter > summary').click()
             ux_page.locator('#insightsTypes .filter-btn[data-type-filter="update"]').click()
+            ux_page.locator('#srFeedFilterDone').click()
             ux_page.wait_for_timeout(150)
             vis_updates = ux_page.evaluate(
                 "() => [...document.querySelectorAll('.insights-grid .insight-card[data-article-units]')].filter(el => !el.hidden).length"
@@ -752,7 +755,9 @@ def run_tests():
                 assert ux_page.locator("[data-sr-feed]").get_attribute("data-sr-feed-layout") == mode
                 assert ux_page.locator("[data-sr-feed-item]:visible").count() == vis_updates
                 assert ux_page.locator('#insightsTypes [data-type-filter="update"]').get_attribute("aria-pressed") == "true"
+            ux_page.locator('#srFeedFilter > summary').click()
             ux_page.locator('#insightsTypes [data-type-filter="all"]').click()
+            ux_page.locator('#srFeedFilterDone').click()
             assert ux_page.locator("[data-sr-feed-item]:visible").count() == total_items
 
             ux_ctx.close()

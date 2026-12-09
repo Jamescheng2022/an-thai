@@ -374,6 +374,28 @@
         });
         var selected = 'all';
         var selectedType = 'all';
+        var filterPanel = document.getElementById('srFeedFilter');
+        var filterSummary = filterPanel && filterPanel.querySelector('summary');
+        var filterCount = filterPanel && filterPanel.querySelector('.sr-feed-filter-count');
+        var filterDone = document.getElementById('srFeedFilterDone');
+        function closeFeedFilter(restoreFocus) {
+          if (!filterPanel || !filterPanel.open) return;
+          filterPanel.open = false;
+          if (restoreFocus && filterSummary) filterSummary.focus();
+        }
+        if (filterPanel) {
+          if (filterDone) filterDone.addEventListener('click', function () { closeFeedFilter(true); });
+          filterPanel.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && filterPanel.open) {
+              event.preventDefault();
+              closeFeedFilter(true);
+            }
+          });
+          document.addEventListener('click', function (event) {
+            if (!filterPanel.contains(event.target)) closeFeedFilter(false);
+          });
+        }
+
         var typeBtns = document.querySelectorAll('#insightsTypes .filter-btn[data-type-filter]');
         var applyFilter = function () {
           var q = searchBox ? searchBox.value.trim().toLowerCase() : '';
@@ -389,6 +411,11 @@
             if (match) shown += 1;
           });
           if (emptyNote) emptyNote.hidden = shown > 0;
+          if (filterCount) {
+            var count = Number(selected !== 'all') + Number(selectedType !== 'all');
+            filterCount.textContent = String(count);
+            filterCount.hidden = count === 0;
+          }
         };
         filterBtns.forEach(function (btn) {
           btn.addEventListener('click', function () {

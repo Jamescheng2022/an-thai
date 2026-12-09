@@ -692,7 +692,21 @@ def run_tests():
                     assert banned_poster not in dc_html, f"Banned text poster {banned_poster} still on {loc_prefix}data-centers.html"
 
                 inst_html = (DIST / f"{loc_prefix}testing-instruments.html").read_text(encoding="utf-8")
-                assert "pit-sensor-on-pile-head.webp" in inst_html
+                # Sales catalog: exact manufacturer photo/model pairs, not retired generic field photos.
+                assert "pit-sensor-on-pile-head.webp" not in inst_html
+                ux_page.goto(f"{base_url}/{loc_prefix}testing-instruments.html", wait_until="networkidle")
+                assert ux_page.locator(".rs-product").count() == 2
+                for model, photo, interval in (
+                    ("RS-W(P) II", "rs-wp-ii.webp", "0.8–52,428"),
+                    ("RS-HPI(B)", "rs-hpi-b.webp", "1.6–52,428"),
+                ):
+                    product = ux_page.locator(f'.rs-product[data-product-model="{model}"]')
+                    assert product.count() == 1
+                    assert product.locator("h3").inner_text() == model
+                    assert product.locator("img").get_attribute("src").endswith("/rocksea/" + photo)
+                    assert product.locator("dl").inner_text().find(interval) >= 0
+                    assert product.locator("a.rs-quote").get_attribute("href").startswith(f"/{loc_prefix}contact.html")
+                    assert product.locator("img").evaluate('(e) => getComputedStyle(e).objectFit') == "contain"
                 assert "-archive.webp" not in inst_html
                 for banned_poster in ("slt-pda-csl-instrument-selection-matrix.webp", "daq-sensor-calibration-architecture.webp"):
                     assert banned_poster not in inst_html, f"Banned text poster {banned_poster} still on {loc_prefix}testing-instruments.html"

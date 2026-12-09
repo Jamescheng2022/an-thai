@@ -68,10 +68,10 @@ MEDIA = {
         'zh': ('参考图', '水泥粉磨高压辊压机与传动平台'),
         'th': ('ภาพอ้างอิง', 'ชุดเครื่องอัดลูกกลิ้งแรงดันสูงและระบบขับเคลื่อนโรงงานปูน'),
     }),
-    'instruments': ('/assets/images/editorial/static-load-measurement-concept.webp', 1000, 780, {
-        'en': ('Concept', 'Conceptual static load measurement chain'),
-        'zh': ('概念图', '静载测量链示意图'),
-        'th': ('ภาพแนวคิด', 'ภาพประกอบระบบวัดแรงทดสอบสถิต'),
+    'instruments': ('/assets/images/rocksea/rs-wp-ii.webp', 610, 474, {
+        'en': ('RockSea', 'RockSea RS-W(P) II low-strain pile integrity tester'),
+        'zh': ('岩海 RockSea', '岩海 RS-W(P) II 低应变基桩动测仪'),
+        'th': ('RockSea', 'เครื่องทดสอบความสมบูรณ์ของเสาเข็ม RockSea RS-W(P) II'),
     }),
     'data': ('/assets/images/data-centers/dc-campus-cutaway-960.webp', 960, 536, {
         'en': ('Concept', 'Engineering illustration of data center piles, hall steel, chillers and pipe rack'),

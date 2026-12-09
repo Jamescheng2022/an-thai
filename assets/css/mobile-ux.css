@@ -1629,3 +1629,16 @@
 @media(max-width:1023px) {
   .unit-thumb img[src$="/static-load-measurement-concept.webp"] {padding:0}
 }
+
+/* Manufacturer photos: retain entire instrument, no upscaling/cropping. */
+.hero--rocksea-equipment > .hero-pic > .hero-img {
+  aspect-ratio:610/474;max-width:610px;object-fit:contain!important;margin-inline:auto;
+}
+.hero--rocksea-equipment > .hero-pic {background:#111}
+:is(.d2-hub-media,.case-card-media,.unit-thumb,.insight-card__media,.media-card-thumb) img[src*="/rocksea/"] {
+  object-fit:contain!important;object-position:center!important;transform:none!important;background:#111;
+}
+.insight-lead-image[src*="/rocksea/"] {object-fit:contain;max-width:610px;margin-inline:auto}
+
+/* All manufacturer product thumbnails retain the whole instrument. */
+img[src*="/rocksea/"] {object-fit:contain!important;object-position:center!important;transform:none!important;background:#111}

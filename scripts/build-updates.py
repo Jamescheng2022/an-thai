@@ -26,6 +26,16 @@ ORIG_BADGE = {
     'th': 'ต้นฉบับ EN',
 }
 
+CATEGORY_LABELS = {
+    'zh': {'Data Centers': '数据中心', 'Steel Structures': '钢结构', 'Testing Equipment': '检测设备', 'Cement & Mining': '水泥与矿山'},
+    'th': {'Data Centers': 'ดาต้าเซ็นเตอร์', 'Steel Structures': 'โครงสร้างเหล็ก', 'Testing Equipment': 'เครื่องมือทดสอบ', 'Cement & Mining': 'ปูนซีเมนต์และเหมือง'},
+}
+
+
+def localize_category(raw_category, lang):
+    return CATEGORY_LABELS.get(lang, {}).get(raw_category, raw_category)
+
+
 LOCATION_LABELS = {
     'zh': {'Bangkok & EEC': '曼谷及 EEC'},
     'th': {'Bangkok & EEC': 'กรุงเทพฯ และ EEC'},
@@ -361,7 +371,7 @@ def render_updates_index(items, lang, shell):
             '<span class="insight-card__sep" aria-hidden="true">·</span>'
             f'<span>{e(item["location"])}</span>'
             '<span class="insight-card__sep" aria-hidden="true">·</span>'
-            f'<span>{e(item["category"])}</span>'
+            f'<span>{e(localize_category(item["category"], lang))}</span>'
             '</div>'
             f'<h2 class="insight-card__title"><a href="/updates/{e(item["slug"], quote=True)}.html">{e(title)}</a></h2>'
             f'<p class="insight-card__desc">{e(summary)}</p>'
@@ -447,7 +457,7 @@ def build_home_updates_cards(items, lang='en'):
         cards.append(
             f'<article class="insight-card" data-update-id="{e(item["id"], quote=True)}">'
             '<div>'
-            f'<div class="insight-meta"><span>{e(item["category"])}</span><span>{e(item["date"])}</span></div>'
+            f'<div class="insight-meta"><span>{e(localize_category(item["category"], lang))}</span><span>{e(item["date"])}</span></div>'
             f'<h3 class="h3" style="margin-top:6px;">{e(title)}</h3>'
             f'<p class="muted" style="margin-top:6px;font-size:12px;">{e(summary)}</p>'
             '</div>'

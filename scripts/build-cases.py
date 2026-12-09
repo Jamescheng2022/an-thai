@@ -231,7 +231,7 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
             </a>
           </div>
         </div>
-        <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
+        <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Feed")}</a>
         <a href="{prefix}/about.html" data-page-id="about" data-i18n="navAbout">{tr("navAbout", "About")}</a>
         <a href="{prefix}/contact.html" data-page-id="contact" data-i18n="navContact">{tr("navContact", "Contact")}</a>
       </nav>
@@ -260,12 +260,11 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
         <a href="{prefix}/testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">{tr("svcMenu4", "Testing & Measurement Equipment")}</a>
         <a href="{prefix}/data-centers.html" data-page-id="data-centers" data-i18n="svcMenu5">{tr("svcMenu5", "Data Center Infrastructure")}</a>
       </div>
-      <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
+      <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Feed")}</a>
       <a href="{prefix}/about.html" data-page-id="about" data-i18n="navAbout">{tr("navAbout", "About")}</a>
       <a href="{prefix}/contact.html" data-page-id="contact" data-i18n="navContact">{tr("navContact", "Contact")}</a>
       <div class="m-menu-extra">
         <a href="{prefix}/brochures.html" data-page-id="brochures" data-i18n="d2NavBrochures">{tr("d2NavBrochures", "Brochures")}</a>
-        <a href="{prefix}/updates/index.html" data-page-id="updates" data-i18n="d2NavUpdates">{tr("d2NavUpdates", "Updates")}</a>
       </div>
     </nav>
   </header>
@@ -281,7 +280,7 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
             <strong style="font-size:13px;">AN-THAI ENGINEERING COMPANY LIMITED</strong>
           </span>
           <div class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;">
-            <a href="{prefix}/insights/index.html" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
+            <a href="{prefix}/insights/index.html" data-i18n="navInsights">{tr("navInsights", "Feed")}</a>
             <a href="tel:+66902921749">+66 90 292 1749</a>
             <a href="mailto:info@an-thai.com">info@an-thai.com</a>
             <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -306,12 +305,12 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
     </footer>
   </main>
 
-  <a class="m-fab" href="{prefix}/contact.html#enquiry-form" data-page-id="contact-fab" aria-label="{tr("d2Contact", "Contact AN-THAI")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5h14a1 1 0 011 1v9a1 1 0 01-1 1h-8l-4 4v-4H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg><span data-i18n="d2Contact">{tr("d2Contact", "Contact AN-THAI")}</span></a>
+  <a class="m-fab" data-sr-chat-entry="contact" href="{prefix}/contact.html#enquiry-form" data-page-id="contact-fab" aria-label="{tr("d2Contact", "Contact AN-THAI")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5h14a1 1 0 011 1v9a1 1 0 01-1 1h-8l-4 4v-4H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg><span data-i18n="d2Contact">{tr("d2Contact", "Contact AN-THAI")}</span></a>
 
   <nav class="m-tabs" aria-label="Primary">
     <a href="{prefix}/index.html" data-page-id="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span data-i18n="navHome">{tr("navHome", "Home")}</span></a>
     <a href="{prefix}/services/index.html" data-page-id="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg><span data-i18n="d2NavServices">{tr("d2NavServices", "Services")}</span></a>
-    <a href="{prefix}/insights/index.html" data-page-id="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="d2NavDiscover">{tr("d2NavDiscover", "Discover")}</span></a>
+    <a href="{prefix}/insights/index.html" data-page-id="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="d2NavDiscover">{tr("d2NavDiscover", "Feed")}</span></a>
   </nav>
 
   <div class="bottom-bar" role="region" aria-label="Direct inquiry bar">

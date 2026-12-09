@@ -747,6 +747,14 @@ def run_tests():
                 "() => [...document.querySelectorAll('.insights-grid .insight-card[data-article-units]')].filter(el => !el.hidden).length"
             )
             assert 1 <= vis_updates < total_items, f"Discover #insightsTypes filter failed: {vis_updates}/{total_items}"
+            for mode in ("list", "cards"):
+                ux_page.locator(f'[data-sr-feed-layout-choice="{mode}"]').click()
+                assert ux_page.locator("[data-sr-feed]").get_attribute("data-sr-feed-layout") == mode
+                assert ux_page.locator("[data-sr-feed-item]:visible").count() == vis_updates
+                assert ux_page.locator('#insightsTypes [data-type-filter="update"]').get_attribute("aria-pressed") == "true"
+            ux_page.locator('#insightsTypes [data-type-filter="all"]').click()
+            assert ux_page.locator("[data-sr-feed-item]:visible").count() == total_items
+
             ux_ctx.close()
             print("PASS: Mobile UX responsive matrix (320-1440px), zero text posters, schematic SVGs, prominent thumbnails & Discover search verified.")
 

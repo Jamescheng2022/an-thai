@@ -551,6 +551,19 @@ function addAdSenseVerification(dir) {
   }
 }
 addAdSenseVerification(output);
+const srSiteContract = JSON.parse(fs.readFileSync(path.join(root, 'config/sr-site-contract.json'), 'utf8'));
+if (srSiteContract.enabled !== false || srSiteContract.chat.enabled !== false) throw new Error('SR live integration requires separate approval');
+(function addSrSiteContract(dir) {
+  for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) addSrSiteContract(file);
+    else if (entry.isFile() && entry.name.endsWith('.html')) {
+      const html = fs.readFileSync(file, 'utf8');
+      const data = JSON.stringify(srSiteContract).replace(/</g, '\\u003c');
+      if (!html.includes('id="sr-contract"')) fs.writeFileSync(file, html.replace(/<\/body>/i, '<script type="application/json" id="sr-contract">'+data+'</script>\n</body>'));
+    }
+  }
+})(output);
 fs.writeFileSync(path.join(output, 'ads.txt'), 'google.com, pub-4813203643604350, DIRECT, f08c47fec0942fa0\n');
 
 // Enforce strict noindex + Disallow on Vercel Preview builds (V1.1 isolated staging)

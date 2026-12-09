@@ -253,10 +253,13 @@
   }
 
   // Insights category filter (multi-tag via data-article-units / data-article-unit)
-  document.querySelectorAll('.filter-btn').forEach(function (btn) {
+  var legacyFilterBtns = Array.from(document.querySelectorAll('.filter-btn[data-filter]')).filter(function (btn) {
+    return !btn.closest('#insightsFilters');
+  });
+  legacyFilterBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var unit = btn.getAttribute('data-filter');
-      document.querySelectorAll('.filter-btn').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      legacyFilterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
       document.querySelectorAll('[data-article-units], [data-article-unit]').forEach(function (card) {
         var tags = (card.getAttribute('data-article-units') || card.getAttribute('data-article-unit') || '').split(/\s+/).filter(Boolean);
         card.hidden = !(unit === 'all' || tags.indexOf(unit) !== -1);
@@ -355,6 +358,20 @@
         var cards = document.querySelectorAll('.insights-grid .insight-card[data-article-units]');
         var emptyNote = document.getElementById('insightsFilterEmpty');
         var searchBox = document.getElementById('insightsSearch');
+        var feedGrid = document.querySelector('[data-sr-feed]');
+        var layouts = document.querySelectorAll('[data-sr-feed-layout-choice]');
+        if (feedGrid) layouts.forEach(function (button) {
+          button.addEventListener('click', function () {
+            var mode = button.getAttribute('data-sr-feed-layout-choice');
+            if (mode !== 'cards' && mode !== 'list') return;
+            feedGrid.setAttribute('data-sr-feed-layout', mode);
+            layouts.forEach(function (b) {
+              var active = b === button;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+          });
+        });
         var selected = 'all';
         var selectedType = 'all';
         var typeBtns = document.querySelectorAll('#insightsTypes .filter-btn[data-type-filter]');

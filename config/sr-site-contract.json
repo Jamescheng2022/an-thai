@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "enabled": false,
+  "mode": "read-only",
+  "organizationId": null,
+  "publicFeedEndpoint": null,
+  "authorProfileUrl": null,
+  "feed": {
+    "source": "local",
+    "route": "/insights/"
+  },
+  "chat": {
+    "enabled": false,
+    "contactFallback": "/contact.html#enquiry-form"
+  }
+}

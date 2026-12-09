@@ -237,7 +237,7 @@ def render(a, articles, shell):
     primary_unit = derive_units(a).split()[0] if derive_units(a) else 'testing'
     cta_target_key = 'data-centers' if route == 'data-center' else (route or 'contact')
     values = {'title':e(a['title']), 'author':e(a['author']), 'date':e(a['date']),
-        'slug':e(a['slug'], quote=True), 'unit':e(primary_unit, quote=True), 'cta_target_key':e(cta_target_key, quote=True),
+        'slug':e(a["slug"], quote=True), 'unit':e(primary_unit, quote=True), 'cta_target_key':e(cta_target_key, quote=True),
         'cta_href':e(cta_href, quote=True), 'cta_label':e(cta_label), 'cta_note':e(cta_note),
         'image':e('/'+a['image']), 'image_alt':e(a['image_alt']), 'image_caption':caption,
         'width':str(a['image_width']), 'height':str(a['image_height']),
@@ -436,7 +436,7 @@ def build_update_card(item, mod, lang='en'):
     thumb_src, tw, th, talt_map = UPDATE_THUMBS.get(unit, UPDATE_THUMBS['testing'])
     talt = _thumb_alt(talt_map, lang)
     return (
-        f'<article class="insight-card" data-type="update" data-article-units="{e(unit, quote=True)}" data-update-id="{e(item["id"], quote=True)}" '
+        f'<article class="insight-card" data-type="update" data-sr-feed-item data-sr-feed-kind="update" data-sr-feed-id="update:{e(item["slug"], quote=True)}" data-article-units="{e(unit, quote=True)}" data-update-id="{e(item["id"], quote=True)}" '
         f'data-search="{e((title + " " + summary + " " + kicker + " " + loc_label + " " + item["category"] + (" testing equipment" if unit == "instruments" else "")).lower(), quote=True)}">'
         f'<a class="insight-card__media" href="{href}" tabindex="-1" aria-hidden="true">'
         f'<img src="{thumb_src}" alt="{e(talt)}" width="{tw}" height="{th}" loading="lazy" decoding="async">'
@@ -483,7 +483,7 @@ def build_cards(articles, lang='en', updates=None, updates_mod=None):
             thumb_src, img_alt, img_w, img_h = share_visual(a)
             img_src = '/' + thumb_src
         cards.append(
-            f'<article class="insight-card" data-type="insight" data-article-units="{e(units, quote=True)}" data-search="{e(search_txt, quote=True)}">'
+            f'<article class="insight-card" data-type="insight" data-sr-feed-item data-sr-feed-kind="insight" data-sr-feed-id="insight:{e(a["slug"], quote=True)}" data-article-units="{e(units, quote=True)}" data-search="{e(search_txt, quote=True)}">'
             f'<a class="insight-card__media" href="/insights/{a["slug"]}.html" tabindex="-1" aria-hidden="true">'
             f'<img src="{e(img_src, quote=True)}" alt="{e(img_alt)}" width="{img_w}" height="{img_h}" loading="lazy" decoding="async">'
             '</a>'
@@ -661,7 +661,7 @@ def generate():
             if page.exists():
                 html = page.read_text(encoding='utf-8')
                 assert '<!-- insights:start -->' in html and '<!-- insights:end -->' in html, f'Missing insights markers in {page}'
-                cards_block = '<!-- insights:start -->\n        <div class="insights-grid">' + build_cards(articles, lang=lang, updates=updates, updates_mod=updates_mod) + '</div>\n        <!-- insights:end -->'
+                cards_block = '<!-- insights:start -->\n        <div class="insights-grid" data-sr-feed data-sr-feed-layout="cards">' + build_cards(articles, lang=lang, updates=updates, updates_mod=updates_mod) + '</div>\n        <!-- insights:end -->'
                 page.write_text(re.sub(r'<!-- insights:start -->.*?<!-- insights:end -->', lambda _: cards_block, html, flags=re.S), encoding='utf-8')
 
         # Update Homepage Latest Insights blocks in dist/ (top 3 newest articles across EN/ZH/TH)

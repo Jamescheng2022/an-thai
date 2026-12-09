@@ -10,12 +10,13 @@
   <meta property="og:title" content="Testing &amp; Measurement Equipment | AN-THAI Engineering" />
   <meta property="og:description" content="Professional pile testing, geotechnical, structural, and lab instruments—load cells, PDA, CSL, LVDT, and DAQ systems with setup support." />
   <meta property="og:url" content="https://an-thai.com/testing-instruments.html" />
-  <meta property="og:image" content="https://an-thai.com/assets/images/field-instruments.webp" />
+  <meta property="og:image" content="https://an-thai.com/assets/images/editorial/static-load-measurement-concept.webp" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="/assets/images/brand-logo.png" />
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
   <script>(function(){try{var d=document;d.documentElement.setAttribute('data-theme','blueprint');if(location.protocol!=='file:'){var l=function(){var s=d.createElement('script');s.src='/assets/themes/motion-core.js';d.head.appendChild(s);};if(d.readyState!=='loading')l();else d.addEventListener('DOMContentLoaded',l);}}catch(e){}})();</script>
   <link rel="stylesheet" href="./assets/css/styles.css" />
+  <link rel="stylesheet" href="./assets/css/mobile-ux.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -61,7 +62,7 @@
       <a href="./index.html" data-page-id="home" class="brand">
         <span class="brand-mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="34" height="34" decoding="async" /></span>
         <span>
-          <span class="brand-name">AN-THAI ENGINEERING</span>
+          <span class="brand-name">AN-THAI<span class="m-brand-suffix"> ENGINEERING</span></span>
           <span class="brand-sub" data-i18n="brandSub">THAILAND · SUBSTRUCTURE TO SUPERSTRUCTURE</span>
         </span>
       </a>
@@ -96,7 +97,7 @@
             </a>
           </div>
         </div>
-        <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Insights</a>
+        <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Feed</a>
         <a href="./about.html" data-page-id="about" data-i18n="navAbout">About</a>
         <a href="./contact.html" data-page-id="contact" data-i18n="navContact">Contact</a>
       </nav>
@@ -108,11 +109,13 @@
           <button type="button" class="lang-btn" data-lang="TH" data-language="th" aria-pressed="false">ไทย</button>
         </nav>
         <a class="header-contact" href="/contact.html#enquiry-form"><span id="headerDeskLabel" data-i18n="deskBtnOffline">Contact Our Team</span></a>
-        <button id="mobileMenuBtn" type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <a class="m-search-btn" href="/insights/index.html#search" data-i18n-aria="d2Search" aria-label="Search insights"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+        <button id="mobileMenuBtn" type="button" class="menu-toggle" data-i18n-aria="d2Menu" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg class="m-bars" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="m-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       </div>
     </div>
 
     <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <div class="m-menu-lang" id="mobileLangMount"><span data-i18n="d2Language">Language</span></div>
       <a href="./index.html" data-page-id="home" data-i18n="navHome">Home</a>
       <button type="button" id="mobileServicesBtn" class="mobile-acc-btn is-active" aria-expanded="false" aria-controls="mobileServicesPanel">
         <span data-i18n="navServices">Services</span>
@@ -125,15 +128,18 @@
         <a href="./testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4" aria-current="page">Testing &amp; Measurement Equipment</a>
         <a href="./data-centers.html" data-page-id="data-centers" data-i18n="svcMenu5">Data Center Infrastructure</a>
       </div>
-      <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Insights</a>
+      <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Feed</a>
       <a href="./about.html" data-page-id="about" data-i18n="navAbout">About</a>
       <a href="./contact.html" data-page-id="contact" data-i18n="navContact">Contact</a>
+      <div class="m-menu-extra">
+        <a href="./brochures.html" data-page-id="brochures" data-i18n="d2NavBrochures">Brochures</a>
+      </div>
     </nav>
   </header>
 
   <main id="main-content">
-<section class="hero hero-unit hero--content-sized">
-      <picture class="hero-pic"><source media="(max-width: 640px)" srcset="/assets/images/field-instruments-small.webp" /><img src="/assets/images/field-instruments.webp" alt="Portable pile testing analyzer connected to side-mounted pile shaft sensors" width="1200" height="670" class="hero-img" fetchpriority="high" /></picture>
+<section class="hero hero-unit hero--content-sized hero--photo hero--equipment-diagram">
+      <picture class="hero-pic"><img src="/assets/images/editorial/static-load-measurement-concept.webp" alt="Conceptual static load measurement chain" width="1000" height="780" class="hero-img" fetchpriority="high" /></picture>
       <div class="hero-scrim"></div>
       <div class="container hero-content" style="justify-content:flex-end;">
         <div>
@@ -145,10 +151,101 @@
 
     <section class="section">
       <div class="container" style="display:flex;flex-direction:column;gap:20px;">
+        <p class="muted" style="font-size:12px;margin:0;" data-i18n="instrHeroRefNote">Engineering illustration</p>
         <div class="grid-3">
-          <article class="card"><h2 class="h3" data-i18n="i1Title">Foundation Testing Equipment</h2><p class="muted" data-i18n="i1Desc">Pile integrity testing systems, high-strain dynamic pile testing systems, crosshole sonic logging equipment and static load testing systems.</p></article>
-          <article class="card"><h2 class="h3" data-i18n="i2Title">Measurement &amp; Monitoring Equipment</h2><p class="muted" data-i18n="i2Desc">Load cells, hydraulic loading systems, displacement transducers, strain sensors, geotechnical monitoring instruments and data acquisition systems.</p></article>
-          <article class="card"><h2 class="h3" data-i18n="i3Title">Equipment Solutions &amp; Technical Support</h2><p class="muted" data-i18n="i3Desc">Equipment selection, system configuration, sensor compatibility, calibration arrangements and technical support for individual instruments or complete testing systems.</p></article>
+          <article id="cap-1" class="media-card">
+            <div class="media-card-thumb"><img src="/assets/images/insights/pit-team-cover.webp" alt="Field engineers carrying out low-strain pile testing" width="1000" height="604" loading="lazy" /></div>
+            <p class="caption-bar" data-i18n="instrSrc1">Pile integrity testing (PIT)</p>
+            <div class="media-card-body">
+              <h2 class="h3" data-i18n="i1Title">Foundation &amp; Field Pile Testers</h2>
+              <p class="muted" data-i18n="i1Desc">High-strain dynamic pile analyzers, low-strain stress-wave integrity testers, multi-channel CSL loggers and static load hydraulic jack &amp; reaction sets.</p>
+              <details class="steel-detail"><summary><span data-i18n="i1DetailSum">Typical field kit &amp; sensors</span><span>+</span></summary><p data-i18n="i1DetailBody">In-line calibrated load cells &amp; pressure transducers, bolt-on PDA strain transducers + piezoelectric accelerometers, PIT handheld impact hammers, CSL acoustic probe reels with depth encoders &amp; battery chargers matched to site mains.</p></details>
+            </div>
+          </article>
+
+          <article id="cap-2" class="media-card">
+            <div class="media-card-body">
+              <h2 class="h3" data-i18n="i2Title">Measurement, Lab &amp; Monitoring Systems</h2>
+              <p class="muted" data-i18n="i2Desc">Load cells and strain/acceleration transducers, precision LVDT/dial settlement gauges, borehole array inclinometers, vibrating-wire piezometers and field DAQ loggers.</p>
+              <details class="steel-detail"><summary><span data-i18n="i2DetailSum">Lab soil &amp; monitoring hardware</span><span>+</span></summary><p data-i18n="i2DetailBody">Atterberg cone penetrometers, consolidation &amp; triaxial load frames, vibrating-wire pore-pressure piezometers, borehole array inclinometer chains, triaxial vibration geophones &amp; multi-channel field DAQ loggers.</p></details>
+            </div>
+          </article>
+
+          <article class="media-card">
+            <div class="media-card-thumb"><img src="/assets/images/enrichment/steel-paut-baseplate-detail.webp" alt="Conceptual ultrasonic weld inspection and steel connection details" width="1356" height="686" loading="lazy" /></div>
+            <p class="caption-bar" data-i18n="instrSrc3">Weld inspection · Engineering illustration</p>
+            <div class="media-card-body">
+              <h2 class="h3" data-i18n="i4Title">Concrete Verification &amp; Structural NDT</h2>
+              <p class="muted" data-i18n="i4Desc">Core compression frames, rotary diamond core drilling barrels, ultrasonic pulse velocity concrete testers, rebar locators and structural steel NDT sets.</p>
+              <details class="steel-detail"><summary><span data-i18n="i4DetailSum">Core &amp; NDT verification scope</span><span>+</span></summary><p data-i18n="i4DetailBody">Rotary core bits, sulfur/neoprene capping sets, digital concrete compression frames, Schmidt rebound hammers, UPV transducers and steel weld UT/MT/VT inspection instruments.</p></details>
+            </div>
+          </article>
+
+          <article class="media-card">
+            <div class="media-card-body">
+              <h2 class="h3" data-i18n="i5Title">Strain &amp; Displacement Transducers</h2>
+              <p class="muted" data-i18n="i5Desc">Clip-on displacement extensometers, full-bridge load cells, LVDT settlement gauges and bolt-on strain transducers matched to input sensitivity.</p>
+            </div>
+          </article>
+
+          <article class="media-card">
+            <div class="media-card-thumb"><img src="/assets/images/enrichment/pit-sensor-on-pile-head.webp" alt="Integrity-test sensor and signal cable on a pile head" width="302" height="318" loading="lazy" /></div>
+            <p class="caption-bar" data-i18n="instrSrc6">Pile-head sensor and signal cable</p>
+            <div class="media-card-body">
+              <h2 class="h3" data-i18n="i6Title">Field Readout &amp; Data Acquisition Sets</h2>
+              <p class="muted" data-i18n="i6Desc">Multi-channel portable field loggers wired by shielded cable for displacement, load hold logging and shock-waveform capture.</p>
+            </div>
+          </article>
+
+          <article id="cap-3" class="media-card">
+            <div class="media-card-body">
+              <h2 class="h3" data-i18n="i3Title">Equipment Selection, BOM &amp; Commissioning</h2>
+              <p class="muted" data-i18n="i3Desc">Method-matched selection, sensor/cable bill of materials, calibration certificate verification and Bangkok technical commissioning support.</p>
+              <details class="steel-detail"><summary><span data-i18n="i3DetailSum">Spare kits &amp; delivery support</span><span>+</span></summary><p data-i18n="i3DetailBody">Pre-matched transducers, waterproof armored cables, acoustic couplant/epoxy, slip-ring spares, calibration traceability sheets and operator handover; plugs and chargers matched to destination mains and equipment ratings.</p></details>
+            </div>
+          </article>
+        </div>
+
+        <div>
+          <h2 class="h2" style="margin-bottom:12px;" data-i18n="instrTableTitle">Configuration &amp; Metrology Verification Checklist</h2>
+          <div class="tech-table-wrap">
+            <table class="tech-table">
+              <thead>
+                <tr>
+                  <th data-i18n="iTblCol1">System Group</th>
+                  <th data-i18n="iTblCol2">Paired Sensors &amp; Accessories</th>
+                  <th data-i18n="iTblCol3">Traceability / Verification</th>
+                  <th data-i18n="iTblCol4">Site &amp; Power Interface</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="iRow1Col1">Static Load Assemblies</td>
+                  <td data-i18n="iRow1Col2">Hydraulic jacks, synchronous manifolds, in-line load cells &amp; LVDT/dial gauges</td>
+                  <td data-i18n="iRow1Col3">Combined jack + load-cell + readout calibration certificate per serial number</td>
+                  <td data-i18n="iRow1Col4">Shaded reference beams &amp; multi-day UPS/battery DAQ autonomy</td>
+                </tr>
+                <tr>
+                  <td data-i18n="iRow2Col1">PDA &amp; PIT Pile Kits</td>
+                  <td data-i18n="iRow2Col2">Matched strain transducers, high-g &amp; handheld ICP accelerometers, impact hammers</td>
+                  <td data-i18n="iRow2Col3">Factory sensitivity factor sheets &amp; post-impact zero-drift verification</td>
+                  <td data-i18n="iRow2Col4">Mounting rings, rock-anchor consumables &amp; sealed field transit cases</td>
+                </tr>
+                <tr>
+                  <td data-i18n="iRow3Col1">CSL &amp; Borehole Profiling</td>
+                  <td data-i18n="iRow3Col2">Multi-channel loggers, transmitter/receiver acoustic probes &amp; depth encoder winches</td>
+                  <td data-i18n="iRow3Col3">Probe OD clearance vs ID of water-filled test access tubes (steel / PVC)</td>
+                  <td data-i18n="iRow3Col4">Armored signal reels, spare slip rings &amp; chargers matched to destination mains</td>
+                </tr>
+                <tr>
+                  <td data-i18n="iRow4Col1">Soil Lab &amp; Core Tooling</td>
+                  <td data-i18n="iRow4Col2">Triaxial cells, cone penetrometers, rotary diamond core barrels &amp; compression platens</td>
+                  <td data-i18n="iRow4Col3">Load-ring / transducer calibration certificates &amp; bit dimensional gauge checks</td>
+                  <td data-i18n="iRow4Col4">Laboratory bench layout, bench power &amp; operator commissioning walkthrough</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div class="diagram-box">
@@ -226,7 +323,7 @@
             <strong style="font-size:13px;">AN-THAI ENGINEERING COMPANY LIMITED</strong>
           </span>
           <div class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;">
-            <a href="/insights/index.html" data-i18n="navInsights">Insights</a>
+            <a href="/insights/index.html" data-i18n="navInsights">Feed</a>
             <a href="tel:+66902921749">+66 90 292 1749</a>
             <a href="mailto:info@an-thai.com">info@an-thai.com</a>
             <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -250,6 +347,14 @@
       </div>
     </footer>
   </main>
+
+  <a class="m-fab" data-sr-chat-entry="contact" href="./contact.html?route=04%20Testing%20%26%20Measurement%20Equipment#enquiry-form" data-page-id="contact-fab" data-i18n-aria="d2Contact" aria-label="Contact AN-THAI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5h14a1 1 0 011 1v9a1 1 0 01-1 1h-8l-4 4v-4H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg><span data-i18n="d2Contact">Contact AN-THAI</span></a>
+
+  <nav class="m-tabs" aria-label="Primary">
+    <a href="./index.html" data-page-id="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span data-i18n="navHome">Home</span></a>
+    <a href="/services/index.html" data-page-id="services" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg><span data-i18n="d2NavServices">Services</span></a>
+    <a href="/insights/index.html" data-page-id="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="d2NavDiscover">Feed</span></a>
+  </nav>
 
   <div class="bottom-bar" role="region" aria-label="Direct inquiry bar">
     <div class="container bottom-bar-inner">

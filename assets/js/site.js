@@ -253,10 +253,13 @@
   }
 
   // Insights category filter (multi-tag via data-article-units / data-article-unit)
-  document.querySelectorAll('.filter-btn').forEach(function (btn) {
+  var legacyFilterBtns = Array.from(document.querySelectorAll('.filter-btn[data-filter]')).filter(function (btn) {
+    return !btn.closest('#insightsFilters');
+  });
+  legacyFilterBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var unit = btn.getAttribute('data-filter');
-      document.querySelectorAll('.filter-btn').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      legacyFilterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
       document.querySelectorAll('[data-article-units], [data-article-unit]').forEach(function (card) {
         var tags = (card.getAttribute('data-article-units') || card.getAttribute('data-article-unit') || '').split(/\s+/).filter(Boolean);
         card.hidden = !(unit === 'all' || tags.indexOf(unit) !== -1);
@@ -354,24 +357,100 @@
       if (filterBtns.length) {
         var cards = document.querySelectorAll('.insights-grid .insight-card[data-article-units]');
         var emptyNote = document.getElementById('insightsFilterEmpty');
+        var searchBox = document.getElementById('insightsSearch');
+        var feedGrid = document.querySelector('[data-sr-feed]');
+        var layouts = document.querySelectorAll('[data-sr-feed-layout-choice]');
+        if (feedGrid) layouts.forEach(function (button) {
+          button.addEventListener('click', function () {
+            var mode = button.getAttribute('data-sr-feed-layout-choice');
+            if (mode !== 'cards' && mode !== 'list') return;
+            feedGrid.setAttribute('data-sr-feed-layout', mode);
+            layouts.forEach(function (b) {
+              var active = b === button;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+          });
+        });
+        var selected = 'all';
+        var selectedType = 'all';
+        var filterPanel = document.getElementById('srFeedFilter');
+        var filterSummary = filterPanel && filterPanel.querySelector('summary');
+        var filterCount = filterPanel && filterPanel.querySelector('.sr-feed-filter-count');
+        var filterDone = document.getElementById('srFeedFilterDone');
+        function closeFeedFilter(restoreFocus) {
+          if (!filterPanel || !filterPanel.open) return;
+          filterPanel.open = false;
+          if (restoreFocus && filterSummary) filterSummary.focus();
+        }
+        if (filterPanel) {
+          if (filterDone) filterDone.addEventListener('click', function () { closeFeedFilter(true); });
+          filterPanel.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && filterPanel.open) {
+              event.preventDefault();
+              closeFeedFilter(true);
+            }
+          });
+          document.addEventListener('click', function (event) {
+            if (!filterPanel.contains(event.target)) closeFeedFilter(false);
+          });
+        }
+
+        var typeBtns = document.querySelectorAll('#insightsTypes .filter-btn[data-type-filter]');
+        var applyFilter = function () {
+          var q = searchBox ? searchBox.value.trim().toLowerCase() : '';
+          var shown = 0;
+          cards.forEach(function (card) {
+            var units = (card.getAttribute('data-article-units') || '').toLowerCase().split(/\s+/);
+            var hay = card.getAttribute('data-search') || (card.textContent || '').toLowerCase();
+            var type = card.getAttribute('data-type') || 'insight';
+            var match = (selected === 'all' || units.indexOf(selected) !== -1)
+              && (selectedType === 'all' || type === selectedType)
+              && (!q || hay.indexOf(q) !== -1);
+            card.hidden = !match;
+            if (match) shown += 1;
+          });
+          if (emptyNote) emptyNote.hidden = shown > 0;
+          if (filterCount) {
+            var count = Number(selected !== 'all') + Number(selectedType !== 'all');
+            filterCount.textContent = String(count);
+            filterCount.hidden = count === 0;
+          }
+        };
         filterBtns.forEach(function (btn) {
           btn.addEventListener('click', function () {
-            var selected = (btn.getAttribute('data-filter') || 'all').toLowerCase();
+            selected = (btn.getAttribute('data-filter') || 'all').toLowerCase();
             filterBtns.forEach(function (b) {
               var active = b === btn;
               b.classList.toggle('is-active', active);
               b.setAttribute('aria-pressed', active ? 'true' : 'false');
             });
-            var shown = 0;
-            cards.forEach(function (card) {
-              var units = (card.getAttribute('data-article-units') || '').toLowerCase().split(/\s+/);
-              var match = selected === 'all' || units.indexOf(selected) !== -1;
-              card.hidden = !match;
-              if (match) shown += 1;
-            });
-            if (emptyNote) emptyNote.hidden = shown > 0;
+            applyFilter();
           });
         });
+        typeBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedType = (btn.getAttribute('data-type-filter') || 'all').toLowerCase();
+            typeBtns.forEach(function (b) {
+              var active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            applyFilter();
+          });
+        });
+        if (searchBox) {
+          searchBox.addEventListener('input', applyFilter);
+          var focusSearch = function () { try { searchBox.focus({ preventScroll: true }); } catch (e) {} };
+          if (window.location && window.location.hash === '#search') {
+            focusSearch();
+            if (window.addEventListener) window.addEventListener('load', function () { setTimeout(focusSearch, 60); });
+          }
+          if (window.addEventListener) window.addEventListener('hashchange', function () { if (window.location.hash === '#search') focusSearch(); });
+          document.querySelectorAll('a[href$="#search"]').forEach(function (a) {
+            a.addEventListener('click', function () { setTimeout(focusSearch, 0); });
+          });
+        }
       }
     }
   }
@@ -922,12 +1001,6 @@
     if (e.key === 'Escape') {
       if (state.drawerMenuOpen) { setDrawerMenuOpen(false); return; }
       closeDrawer();
-      var mNav = document.getElementById('mobileNav');
-      var mBtn = document.getElementById('mobileMenuBtn');
-      if (mNav && mNav.classList.contains('is-open')) {
-        mNav.classList.remove('is-open');
-        if (mBtn) mBtn.setAttribute('aria-expanded', 'false');
-      }
       return;
     }
     if (e.key === 'Tab' && drawer && drawer.classList.contains('is-open')) {
@@ -986,9 +1059,25 @@
   document.addEventListener('click', function (event) {
     if (event.target && event.target.closest && !event.target.closest('.site-header')) setMenu(false);
   });
+  var langSwitchEl = document.querySelector ? document.querySelector('.header-controls .lang-switch, #mobileLangMount .lang-switch') : null;
+  var headerControlsEl = document.querySelector ? document.querySelector('.header-controls') : null;
+  var mobileLangMountEl = document.getElementById ? document.getElementById('mobileLangMount') : null;
+  function syncResponsiveLangPlacement() {
+    if (!langSwitchEl || !headerControlsEl || !mobileLangMountEl) return;
+    var isMobile = window.matchMedia ? window.matchMedia('(max-width: 1023px)').matches : false;
+    if (isMobile) {
+      if (langSwitchEl.parentNode !== mobileLangMountEl) mobileLangMountEl.appendChild(langSwitchEl);
+    } else if (langSwitchEl.parentNode !== headerControlsEl) {
+      headerControlsEl.insertBefore(langSwitchEl, headerControlsEl.firstChild);
+    }
+  }
+  syncResponsiveLangPlacement();
   if (window.matchMedia) {
-    var mql = window.matchMedia('(min-width: 1121px)');
-    if (mql && mql.addEventListener) mql.addEventListener('change', function () { setMenu(false); });
+    var mql = window.matchMedia('(min-width: 1024px)');
+    if (mql && mql.addEventListener) mql.addEventListener('change', function () {
+      setMenu(false);
+      syncResponsiveLangPlacement();
+    });
   }
 
   // Codex P2 #2 Fix: Preserve nested routes (/cases/, /cases/<slug>.html, /insights/, etc.) across EN/ZH/TH
@@ -1383,3 +1472,16 @@
   })();
 
 })();
+
+// Phone layout stacks .tech-table rows; copy each column heading onto its cells.
+if (typeof window.addEventListener === 'function') window.addEventListener('load', function () {
+  document.querySelectorAll('.tech-table').forEach(function (table) {
+    var heads = table.querySelectorAll('thead th');
+    table.querySelectorAll('tbody tr').forEach(function (row) {
+      Array.prototype.forEach.call(row.cells, function (cell, i) {
+        if (heads[i]) cell.setAttribute('data-label', heads[i].textContent.trim());
+      });
+    });
+    table.classList.add('is-stacked');
+  });
+});

@@ -37,10 +37,21 @@ with tempfile.TemporaryDirectory(prefix='.insights-check-', dir=root) as tempora
     assert 'อ่านบทความ' in (fixture/'dist/th/insights.html').read_text(encoding='utf-8')
     assert '阅读文章' in (fixture/'dist/zh/insights.html').read_text(encoding='utf-8')
 
+    # Every published article, unmodified, must pass the compiler's image and dimension gates.
+    module.load_articles(root/'content/insights')
+
     # Published PIT article: validate real mobile assets, HTTPS sources and business CTA.
     pit_path = root/'content/insights/pile-integrity-test-report-review-checklist.json'
     pit = json.loads(pit_path.read_text(encoding='utf-8'))
-    pit_source = content/(pit['slug']+'.json')
+    # The published article uses photographs; keep the SVG / mobile-source compiler paths covered with a fixture.
+    pit.update(image='assets/images/insights/pit-report-review-cover.svg', image_width=1200, image_height=680)
+    pit['sections'][0]['figures'][0] = {
+        'image': 'assets/images/insights/pit-report-review-scope.svg', 'image_alt': 'Fixture diagram',
+        'caption': 'Fixture caption', 'declaration': 'Engineering illustration', 'width': 720, 'height': 930,
+        'mobile_image': 'assets/images/insights/pit-report-review-scope-mobile.svg',
+        'mobile_width': 400, 'mobile_height': 596,
+    }
+    pit_source =content/(pit['slug']+'.json')
     pit_source.write_text(json.dumps(pit), encoding='utf-8')
     accepted = {article['slug']: article for article in module.load_articles(content)}
     pit_html = module.render(accepted[pit['slug']], list(accepted.values()),

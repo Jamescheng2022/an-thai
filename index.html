@@ -10,12 +10,13 @@
   <meta property="og:title" content="Engineering Testing, Steel, Cement &amp; Mining Solutions | AN-THAI Engineering" />
   <meta property="og:description" content="Bangkok-based engineering firm for foundation testing, structural steel supply, cement-mining equipment, and testing instruments across Thailand." />
   <meta property="og:url" content="https://an-thai.com/" />
-  <meta property="og:image" content="https://an-thai.com/assets/images/hero-engineering.webp" />
+  <meta property="og:image" content="https://an-thai.com/assets/images/hero-engineering-share.jpg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="/assets/images/brand-logo.png" />
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
   <script>(function(){try{var d=document;d.documentElement.setAttribute('data-theme','blueprint');if(location.protocol!=='file:'){var l=function(){var s=d.createElement('script');s.src='/assets/themes/motion-core.js';d.head.appendChild(s);};if(d.readyState!=='loading')l();else d.addEventListener('DOMContentLoaded',l);}}catch(e){}})();</script>
   <link rel="stylesheet" href="./assets/css/styles.css" />
+  <link rel="stylesheet" href="./assets/css/mobile-ux.css" />
   <link rel="preload" as="image" href="/assets/images/hero-engineering-small.webp" media="(max-width: 640px)" />
   <link rel="preload" as="image" href="/assets/images/hero-engineering.webp" media="(min-width: 641px)" />
     <script type="application/ld+json">
@@ -63,7 +64,7 @@
       <a href="./index.html" data-page-id="home" class="brand">
         <span class="brand-mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="34" height="34" decoding="async" /></span>
         <span>
-          <span class="brand-name">AN-THAI ENGINEERING</span>
+          <span class="brand-name">AN-THAI<span class="m-brand-suffix"> ENGINEERING</span></span>
           <span class="brand-sub" data-i18n="brandSub">THAILAND · SUBSTRUCTURE TO SUPERSTRUCTURE</span>
         </span>
       </a>
@@ -98,7 +99,7 @@
             </a>
           </div>
         </div>
-        <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Insights</a>
+        <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Feed</a>
         <a href="./about.html" data-page-id="about" data-i18n="navAbout">About</a>
         <a href="./contact.html" data-page-id="contact" data-i18n="navContact">Contact</a>
       </nav>
@@ -110,11 +111,13 @@
           <button type="button" class="lang-btn" data-lang="TH" data-language="th" aria-pressed="false">ไทย</button>
         </nav>
         <a class="header-contact" href="/contact.html#enquiry-form"><span id="headerDeskLabel" data-i18n="deskBtnOffline">Contact Our Team</span></a>
-        <button id="mobileMenuBtn" type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <a class="m-search-btn" href="/insights/index.html#search" data-i18n-aria="d2Search" aria-label="Search insights"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+        <button id="mobileMenuBtn" type="button" class="menu-toggle" data-i18n-aria="d2Menu" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg class="m-bars" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="m-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       </div>
     </div>
 
     <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <div class="m-menu-lang" id="mobileLangMount"><span data-i18n="d2Language">Language</span></div>
       <a href="./index.html" data-page-id="home" data-i18n="navHome" aria-current="page">Home</a>
       <button type="button" id="mobileServicesBtn" class="mobile-acc-btn" aria-expanded="false" aria-controls="mobileServicesPanel">
         <span data-i18n="navServices">Services</span>
@@ -127,9 +130,12 @@
         <a href="./testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">Testing &amp; Measurement Equipment</a>
         <a href="./data-centers.html" data-page-id="data-centers" data-i18n="svcMenu5">Data Center Infrastructure</a>
       </div>
-      <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Insights</a>
+      <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Feed</a>
       <a href="./about.html" data-page-id="about" data-i18n="navAbout">About</a>
       <a href="./contact.html" data-page-id="contact" data-i18n="navContact">Contact</a>
+      <div class="m-menu-extra">
+        <a href="./brochures.html" data-page-id="brochures" data-i18n="d2NavBrochures">Brochures</a>
+      </div>
     </nav>
   </header>
 
@@ -137,9 +143,12 @@
     <section class="hero hero--content-sized">
       <picture class="hero-pic"><source media="(max-width: 640px)" srcset="/assets/images/hero-engineering-small.webp" /><img src="/assets/images/hero-engineering.webp" alt="Rotary pile drilling rig, foundation pile caps, steel truss span, and industrial process silos" width="900" height="687" class="hero-img" style="object-position: center 36%;" fetchpriority="high" /></picture>
       <div class="hero-scrim"></div>
+      <span class="thumb-note" data-i18n="aiTag">AI illustration</span>
       <div class="container hero-content" style="justify-content:flex-end;">
         <div>
           <h1 class="hero-title" data-i18n="homeHeroTitle">Substructure to Superstructure.</h1>
+          <p class="m-hero-sub" data-i18n="d2HeroSub">Engineering testing, technical services and industrial procurement.</p>
+          <a class="m-hero-cred" href="./about.html#credentials"><span data-i18n="d2Credentials">Company and credentials</span> ↗</a>
           <div class="hero-actions">
             <a href="./contact.html" class="btn btn-accent" data-i18n="homeCtaPrimary">Contact Our Team</a>
           </div>
@@ -147,38 +156,60 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="m-home-services">
+      <div class="container">
+        <div class="m-section-head">
+          <h2 data-i18n="d2ServicesTitle">Services</h2>
+          <a href="/services/index.html" data-i18n="d2AllServices">All services →</a>
+        </div>
+        <nav class="m-quick" aria-label="Services">
+          <a href="./testing.html"><span class="d2-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v13M7 16h10M5 21h14M9 7h6"/></svg></span><span data-i18n="d2Svc1">Testing &amp; Engineering</span></a>
+          <a href="./steel-procurement.html"><span class="d2-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v16H4zM4 4l16 16M20 4L4 20"/></svg></span><span data-i18n="d2Svc2">Steel Structures</span></a>
+          <a href="./cement-mining-equipment.html"><span class="d2-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20V9l5 3V9l5 3V5h4v15zM3 20h18"/></svg></span><span data-i18n="d2Svc3">Cement &amp; Mining</span></a>
+          <a href="./testing-instruments.html"><span class="d2-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 17a8 8 0 1116 0M12 17l4-5"/></svg></span><span data-i18n="d2Svc4">Instruments</span></a>
+          <a href="./data-centers.html"><span class="d2-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></span><span data-i18n="d2Svc5">Data Centers</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section home-matrix-section">
       <div class="container">
         <div class="unit-grid">
           <a href="./testing.html" class="unit-card">
-            <div class="unit-thumb"><span class="unit-num">01</span><img src="/assets/images/static-load-clean.webp" alt="Hydraulic jack, steel reaction beams, and anchor piles during a static pile load test" width="560" height="302" loading="lazy" /></div>
-            <div class="unit-body"><div><h2 class="h3" data-i18n="u1Title">Testing &amp; Engineering Services</h2><p class="muted" style="margin-top:4px;font-size:12px;" data-i18n="u1Sub">Foundation testing, geotechnical investigation, structural inspection, engineering monitoring, design adaptation, statutory submission support and owner-side quality assurance.</p></div><span class="unit-link" data-i18n="u1Link">Explore Testing Services</span></div>
+            <div class="unit-thumb"><span class="unit-num">01</span><img src="/assets/images/static-load-clean.webp" alt="Hydraulic jack, steel reaction beams, and anchor piles during a static pile load test" width="560" height="302" loading="lazy" /><span class="thumb-note" data-i18n="brochureTag">Brochure photo</span></div>
+            <div class="unit-body"><div><h2 class="h3" data-i18n="u1Title">Testing &amp; Engineering Services</h2><p class="muted" style="margin-top:4px;font-size:12px;" data-i18n="u1Sub">Pile testing (SLT ASTM D1143, PDA D4945, PIT, CSL), borehole GI, structural NDT, live monitoring &amp; COE 3201/68 Thai permit adaptation.</p></div><span class="unit-link" data-i18n="u1Link">Explore Testing Services</span></div>
           </a>
           <a href="./steel-procurement.html" class="unit-card">
-            <div class="unit-thumb"><span class="unit-num">02</span><img src="/assets/images/steel/steel-hero.webp" srcset="/assets/images/steel/steel-hero-small.webp 640w, /assets/images/steel/steel-hero.webp 1200w" sizes="(max-width: 640px) calc(100vw - 28px), 420px" alt="Structural steel H-beams undergoing welding, dimensional check, and coating inspection" width="1200" height="670" loading="lazy" /></div>
-            <div class="unit-body"><div><h2 class="h3" data-i18n="u2Title">Steel Structures &amp; Procurement</h2><p class="muted" style="margin-top:4px;font-size:12px;" data-i18n="u2Sub">Structural steel supply, detailing, fabrication coordination, quality inspection and international delivery, with independent procurement services available for buyers.</p></div><span class="unit-link" data-i18n="u2Link">Explore Steel Solutions</span></div>
+            <div class="unit-thumb"><span class="unit-num">02</span><img src="/assets/images/steel/steel-hero-photo.webp" srcset="/assets/images/steel/steel-hero-photo-small.webp 640w, /assets/images/steel/steel-hero-photo.webp 1440w" sizes="(max-width: 640px) calc(100vw - 28px), 420px" alt="Industrial hall steel columns, crane girders and roof trusses" width="1440" height="960" loading="lazy" /><span class="thumb-note" data-i18n="refPhotoTag">Reference photo</span></div>
+            <div class="unit-body"><div><h2 class="h3" data-i18n="u2Title">Steel Structures &amp; Procurement</h2><p class="muted" style="margin-top:4px;font-size:12px;" data-i18n="u2Sub">Direct supply or buyer-side independent procurement in China &amp; Vietnam with EN 10204 3.1 MTC traceability, Tekla detailing &amp; AWS D1.1 NDT.</p></div><span class="unit-link" data-i18n="u2Link">Explore Steel Solutions</span></div>
           </a>
           <a href="./cement-mining-equipment.html" class="unit-card">
-            <div class="unit-thumb"><span class="unit-num">03</span><img src="/assets/images/cement-mining.webp" srcset="/assets/images/cement-mining-small.webp 640w, /assets/images/cement-mining.webp 1200w" sizes="(max-width: 640px) calc(100vw - 28px), 420px" alt="Industrial cement and mineral processing facility with preheater tower, grinding mill hall, conveyors, and crushing bay" width="1200" height="670" loading="lazy" /></div>
-            <div class="unit-body"><div><h2 class="h3" data-i18n="u3Title">Cement &amp; Mining Engineering</h2><p class="muted" style="margin-top:4px;font-size:12px;" data-i18n="u3Sub">Industrial equipment, complete production systems, EP and EPC projects, plant modernization, capacity expansion and process optimization.</p></div><span class="unit-link" data-i18n="u3Link">Explore Industrial Projects</span></div>
+            <div class="unit-thumb"><span class="unit-num">03</span><img src="/assets/images/enrichment/roller-press-hall.webp" srcset="/assets/images/enrichment/roller-press-hall-small.webp 420w, /assets/images/enrichment/roller-press-hall.webp 555w" sizes="(max-width: 640px) calc(100vw - 28px), 280px" alt="Roller press installation with drive units and access platforms" width="555" height="510" loading="lazy" /><span class="thumb-note" data-i18n="refPhotoTag">Reference photo</span></div>
+            <div class="unit-body"><div><h2 class="h3" data-i18n="u3Title">Cement &amp; Mining Engineering</h2><p class="muted" style="margin-top:4px;font-size:12px;" data-i18n="u3Sub">Crushing &amp; screening, VRM and ball-mill grinding circuits, overland belt conveyors, EP/EPC delivery, plant upgrades &amp; wear spares.</p></div><span class="unit-link" data-i18n="u3Link">Explore Industrial Projects</span></div>
           </a>
           <a href="./testing-instruments.html" class="unit-card">
-            <div class="unit-thumb"><span class="unit-num">04</span><img src="/assets/images/field-instruments.webp" srcset="/assets/images/field-instruments-small.webp 640w, /assets/images/field-instruments.webp 1200w" sizes="(max-width: 640px) calc(100vw - 28px), 420px" alt="Portable pile testing analyzer connected to side-mounted pile shaft sensors" width="1200" height="670" loading="lazy" /></div>
-            <div class="unit-body"><div><h2 class="h3" data-i18n="u4Title">Testing &amp; Measurement Equipment</h2><p class="muted" style="margin-top:4px;font-size:12px;" data-i18n="u4Sub">Professional engineering testing instruments, measurement systems, monitoring equipment and technical support.</p></div><span class="unit-link" data-i18n="u4Link">Explore Equipment</span></div>
+            <div class="unit-thumb"><span class="unit-num">04</span><img src="/assets/images/editorial/static-load-measurement-concept.webp" alt="Conceptual static load measurement chain" width="1000" height="780" loading="lazy" /><span class="thumb-note" data-i18n="instrHeroRefNote">Engineering illustration</span></div>
+            <div class="unit-body"><div><h2 class="h3" data-i18n="u4Title">Testing &amp; Measurement Equipment</h2><p class="muted" style="margin-top:4px;font-size:12px;" data-i18n="u4Sub">Static reaction jacks &amp; load cells, PDA/PIT/CSL pile testers, LVDT displacement datums, array inclinometers &amp; DAQ systems.</p></div><span class="unit-link" data-i18n="u4Link">Explore Equipment</span></div>
           </a>
         </div>
-        <div class="card" style="margin-top:18px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-left:4px solid var(--accent);">
-          <div>
-            <span class="mono" style="font-size:11px;font-weight:700;color:var(--accent);" data-i18n="homeDcTag">INTEGRATED VERTICAL · BANGKOK &amp; EEC</span>
-            <h2 class="h3" style="margin-top:4px;" data-i18n="homeDcTitle">Data Center Infrastructure Delivery</h2>
-            <p class="muted" style="margin-top:4px;font-size:13px;max-width:680px;" data-i18n="homeDcSub">Coordinated soft-clay pile QA (SLT/PDA/CSL), Thai PE/COE 3201/68 permit adaptation, EN 10204 3.1 structural steel &amp; MEP skids, and live-campus monitoring.</p>
+        <div class="split-box" style="margin-top:18px;border-left:4px solid var(--accent);align-items:stretch;">
+          <div class="split-pane" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:18px 22px;">
+            <div>
+              <span class="mono" style="font-size:11px;font-weight:700;color:var(--accent);" data-i18n="homeDcTag">INTEGRATED VERTICAL · BANGKOK &amp; EEC</span>
+              <h2 class="h3" style="margin-top:4px;font-size:17px;" data-i18n="homeDcTitle">Data Center Infrastructure Delivery</h2>
+              <p class="muted" style="margin-top:6px;font-size:13px;" data-i18n="homeDcSub">Coordinated soft-clay pile QA (SLT/PDA/CSL), Thai PE/COE 3201/68 permit adaptation, EN 10204 3.1 structural steel &amp; MEP skids, and live-campus monitoring.</p>
+            </div>
+            <div><a href="./data-centers.html" class="btn btn-dark" data-i18n="homeDcCta">Explore Data Centers →</a></div>
           </div>
-          <a href="./data-centers.html" class="btn btn-dark" data-i18n="homeDcCta">Explore Data Centers →</a>
+          <div class="split-pane" style="padding:0;background:#14161a;display:flex;flex-direction:column;">
+            <img src="/assets/images/data-centers/campus/dc-campus-hero-4x3-960.webp" srcset="/assets/images/data-centers/campus/dc-campus-hero-4x3-640.webp 640w, /assets/images/data-centers/campus/dc-campus-hero-4x3-960.webp 960w" sizes="(max-width: 900px) calc(100vw - 28px), 520px" alt="Illustrative architectural concept rendering of a hyperscale data center campus with rooftop chillers, steel pipe bridge and generator yard" width="960" height="720" loading="lazy" style="width:100%;height:210px;object-fit:cover;display:block;" />
+            <p class="caption-bar" data-i18n="homeDcCap">AI-generated concept rendering · Illustrative campus, not a client facility.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section home-insights-section">
       <div class="container">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
           <h2 class="h2" data-i18n="homeInsightsTitle">Latest Insights</h2>
@@ -190,7 +221,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section home-profile-section">
       <div class="container">
         <div class="split-box">
           <div class="split-pane" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
@@ -240,7 +271,7 @@
     <section id="latestUpdates" class="section" style="border-top:1px solid var(--line-soft);">
       <div class="container">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-          <h2 class="h2" data-i18n="homeUpdatesTitle">Verified Technical Updates</h2>
+          <h2 class="h2" data-i18n="homeUpdatesTitle">Technical Updates</h2>
           <a href="/updates/index.html" class="unit-link" data-i18n="homeAllUpdatesLink">All Updates →</a>
         </div>
         <!-- latest-updates:start -->
@@ -259,13 +290,20 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section home-cta-section">
       <div class="container">
         <div class="card">
           <h2 class="h2" data-i18n="homeContactTitle">Have a project to discuss?</h2>
           <p class="muted" data-i18n="homeContactBody">Send us the project location, required service, technical documents and target schedule. Our team will help define the next practical step.</p>
           <div class="hero-actions"><a class="btn btn-accent" href="./contact.html" data-i18n="homeCtaPrimary">Contact Our Team</a></div>
         </div>
+      </div>
+    </section>
+
+    <section class="m-home-trust">
+      <div class="container">
+        <h2 data-i18n="d2TrustTitle">Local engineering. Verifiable credentials.</h2>
+        <div class="m-trust-line"><span>COE 3201/68</span><span>DBD 0105568029775</span><a href="./about.html#credentials"><span data-i18n="d2Verify">Verify credentials</span> ↗</a></div>
       </div>
     </section>
 
@@ -277,7 +315,7 @@
             <strong style="font-size:13px;">AN-THAI ENGINEERING COMPANY LIMITED</strong>
           </span>
           <div class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;">
-            <a href="/insights/index.html" data-i18n="navInsights">Insights</a>
+            <a href="/insights/index.html" data-i18n="navInsights">Feed</a>
             <a href="tel:+66902921749">+66 90 292 1749</a>
             <a href="mailto:info@an-thai.com">info@an-thai.com</a>
             <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -301,6 +339,14 @@
       </div>
     </footer>
   </main>
+
+  <a class="m-fab" data-sr-chat-entry="contact" href="./contact.html#enquiry-form" data-page-id="contact-fab" data-i18n-aria="d2Contact" aria-label="Contact AN-THAI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5h14a1 1 0 011 1v9a1 1 0 01-1 1h-8l-4 4v-4H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg><span data-i18n="d2Contact">Contact AN-THAI</span></a>
+
+  <nav class="m-tabs" aria-label="Primary">
+    <a href="./index.html" data-page-id="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span data-i18n="navHome">Home</span></a>
+    <a href="/services/index.html" data-page-id="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg><span data-i18n="d2NavServices">Services</span></a>
+    <a href="/insights/index.html" data-page-id="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="d2NavDiscover">Feed</span></a>
+  </nav>
 
   <div class="bottom-bar" role="region" aria-label="Direct inquiry bar">
     <div class="container bottom-bar-inner">

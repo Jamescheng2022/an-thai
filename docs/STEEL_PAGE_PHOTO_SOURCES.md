@@ -28,3 +28,9 @@ All 5 compliant external industry photos from Unsplash have been processed, crop
 - [ ] Claude review for visual and commercial expression.
 - [ ] Codex review for code, build integrity, and interactions.
 - [ ] Deliver preview and screenshots for Owner review prior to merging or production deployment.
+
+## Update 2026-12-07
+
+- `steel-hero.webp` was replaced on 2026-11-28 by a Gemini-generated image; the table above describes the earlier file.
+- The steel hero, home card 02 and Capabilities card 02 now use `steel-hero-photo.webp`, the original Declan Sun Unsplash photograph restored from repository history, marked "Reference photo".
+- Remaining Gemini images on the steel page (detailing, PEB, heavy steel, pipe rack, components) are marked "AI illustration".

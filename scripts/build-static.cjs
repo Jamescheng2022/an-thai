@@ -21,6 +21,8 @@ for (const file of files) fs.copyFileSync(path.join(root, file), path.join(outpu
 if (fs.existsSync(path.join(root, 'assets'))) {
   const heldCasesDir = path.join(root, 'assets', 'images', 'cases');
   const legacyDownloadsDir = path.join(root, 'assets', 'downloads');
+  // Retired editorial photographs remain in source history, not the public artifact.
+  const retiredPhotos = new Set(["field-instruments.webp","field-instruments-small.webp","enrichment/lab-triaxial-shear-small.webp", "enrichment/lab-triaxial-shear.webp", "enrichment/se-bored-piling-rig.webp", "enrichment/geotech-cpt-lab-small.webp", "enrichment/geotech-cpt-lab.webp", "enrichment/kentledge-reference-full-system-small.webp", "enrichment/kentledge-reference-full-system.webp", "insights/bored-pile-csl-rebar-cage.webp", "insights/bored-pile-cage-installation.webp", "insights/bored-pile-core-drilling-verification.webp", "insights/bored-pile-csl-debonding-cover.webp", "insights/load-frame-extensometer.webp", "insights/bored-pile-core-compression-test.webp", "insights/static-load-vs-pda-thailand-pile-capacity-china-large-bags-field-photo.webp"].map((p) => path.join(root, 'assets', 'images', p)));
   const unusedPresetDirs = [
     path.join(root, 'assets', 'themes', 'presets', 'cinematic'),
     path.join(root, 'assets', 'themes', 'presets', 'storytelling'),
@@ -30,6 +32,7 @@ if (fs.existsSync(path.join(root, 'assets'))) {
     filter: (src) =>
       src !== heldCasesDir && !src.startsWith(heldCasesDir + path.sep) &&
       src !== legacyDownloadsDir && !src.startsWith(legacyDownloadsDir + path.sep) &&
+      !retiredPhotos.has(src) &&
       !unusedPresetDirs.some((d) => src === d || src.startsWith(d + path.sep))
   });
 }
@@ -69,6 +72,9 @@ require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/
 
 // Run static verified Updates compiler (dist/updates/ + homepage #latestUpdates)
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/build-updates.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
+
+// Build Services hub (dist/services/, /zh/services/, /th/services/)
+require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/build-services-hub.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
 
 // Reconcile full dist/sitemap.xml, dist/llms.txt, and client CTA slug allowlist cleanly
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/finalize-seo.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
@@ -548,6 +554,19 @@ function addAdSenseVerification(dir) {
   }
 }
 addAdSenseVerification(output);
+const srSiteContract = JSON.parse(fs.readFileSync(path.join(root, 'config/sr-site-contract.json'), 'utf8'));
+if (srSiteContract.enabled !== false || srSiteContract.chat.enabled !== false) throw new Error('SR live integration requires separate approval');
+(function addSrSiteContract(dir) {
+  for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) addSrSiteContract(file);
+    else if (entry.isFile() && entry.name.endsWith('.html')) {
+      const html = fs.readFileSync(file, 'utf8');
+      const data = JSON.stringify(srSiteContract).replace(/</g, '\\u003c');
+      if (!html.includes('id="sr-contract"')) fs.writeFileSync(file, html.replace(/<\/body>/i, '<script type="application/json" id="sr-contract">'+data+'</script>\n</body>'));
+    }
+  }
+})(output);
 fs.writeFileSync(path.join(output, 'ads.txt'), 'google.com, pub-4813203643604350, DIRECT, f08c47fec0942fa0\n');
 
 // Enforce strict noindex + Disallow on Vercel Preview builds (V1.1 isolated staging)

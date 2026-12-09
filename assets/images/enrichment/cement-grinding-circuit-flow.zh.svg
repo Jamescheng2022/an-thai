@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" role="img" aria-label="Combined roller press and ball mill grinding circuit with recycle streams, dedusting and control interfaces">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#0b4f8a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#8a6a1f"/></marker></defs>
+  <rect width="1120" height="440" fill="#ffffff"/>
+  <text x="36" y="38" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="21" font-weight="600" fill="#0e1b2a">辊压机 + 球磨机联合粉磨回路</text>
+  <rect x="36" y="176" width="118" height="92" fill="#eef2f5" stroke="#c3ccd6" stroke-width="1.5" rx="4"/>
+  <text x="48" y="200" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0b4f8a">01</text>
+  <text x="48" y="229" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#0e1b2a">喂料与</text>
+  <text x="48" y="251" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#0e1b2a">破碎</text>
+  <rect x="222" y="176" width="118" height="92" fill="#eef2f5" stroke="#c3ccd6" stroke-width="1.5" rx="4"/>
+  <text x="234" y="200" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0b4f8a">02</text>
+  <text x="234" y="229" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#0e1b2a">辊压机</text>
+  <text x="234" y="251" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#0e1b2a">(HPGR)</text>
+  <rect x="408" y="176" width="118" height="92" fill="#eef2f5" stroke="#c3ccd6" stroke-width="1.5" rx="4"/>
+  <text x="420" y="200" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0b4f8a">03</text>
+  <text x="420" y="229" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#0e1b2a">V 型</text>
+  <text x="420" y="251" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#0e1b2a">选粉机</text>
+  <rect x="594" y="176" width="118" height="92" fill="#eef2f5" stroke="#c3ccd6" stroke-width="1.5" rx="4"/>
+  <text x="606" y="200" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0b4f8a">04</text>
+  <text x="606" y="229" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#0e1b2a">球磨机</text>
+  <text x="606" y="251" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#0e1b2a"></text>
+  <rect x="780" y="176" width="118" height="92" fill="#eef2f5" stroke="#c3ccd6" stroke-width="1.5" rx="4"/>
+  <text x="792" y="200" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0b4f8a">05</text>
+  <text x="792" y="229" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#0e1b2a">动态</text>
+  <text x="792" y="251" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#0e1b2a">选粉机</text>
+  <rect x="966" y="176" width="118" height="92" fill="#0b1f33" stroke="#c3ccd6" stroke-width="1.5" rx="4"/>
+  <text x="978" y="200" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#93c5fd">06</text>
+  <text x="978" y="229" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#ffffff">输送与</text>
+  <text x="978" y="251" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#ffffff">储库</text>
+  <line x1="154" y1="222" x2="220" y2="222" stroke="#0b4f8a" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="340" y1="222" x2="406" y2="222" stroke="#0b4f8a" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="526" y1="222" x2="592" y2="222" stroke="#0b4f8a" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="712" y1="222" x2="778" y2="222" stroke="#0b4f8a" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="898" y1="222" x2="964" y2="222" stroke="#0b4f8a" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M467 268 V312 H281 V270" fill="none" stroke="#0b4f8a" stroke-width="3" marker-end="url(#a)"/>
+  <text x="374" y="332" text-anchor="middle" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="15" fill="#3b4a5a">粗料返回</text>
+  <path d="M839 268 V312 H653 V270" fill="none" stroke="#0b4f8a" stroke-width="3" marker-end="url(#a)"/>
+  <text x="746" y="332" text-anchor="middle" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="15" fill="#3b4a5a">选粉回料</text>
+  <rect x="553" y="62" width="200" height="56" fill="#fbf6e9" stroke="#8a6a1f" stroke-width="1.5" rx="4"/>
+  <text x="653" y="96" text-anchor="middle" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#0e1b2a">袋收尘与引风机</text>
+  <path d="M467 176 V90 H551" fill="none" stroke="#8a6a1f" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#g)"/>
+  <path d="M653 176 V120" fill="none" stroke="#8a6a1f" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#g)"/>
+  <path d="M839 176 V90 H755" fill="none" stroke="#8a6a1f" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#g)"/>
+  <text x="455" y="80" text-anchor="end" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="15" fill="#6b5218">含尘气流（虚线）</text>
+  <rect x="36" y="354" width="1048" height="42" fill="#f5f3ee" stroke="#c3ccd6" stroke-width="1.5" rx="4"/>
+  <text x="560" y="380" text-anchor="middle" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="15" fill="#0e1b2a">MCC / PLC：传动、联锁与仪表（电气与控制范围，非物料路径）</text>
+  <text x="36" y="425" font-family="'Noto Sans Thai', 'Leelawadee UI', 'Microsoft YaHei', IBM Plex Sans, sans-serif" font-size="14" fill="#5f6c78">带内置选粉机的立磨为另一条粉磨路线，图中未示。</text>
+</svg>

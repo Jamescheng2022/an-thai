@@ -46,62 +46,77 @@ def draw_card(draw, box, fill, outline, width=2):
     draw.rectangle([x1 + 14, y1, x2 - 14, y1 + 4], fill=outline)
 
 
-def draw_header(draw, W, title, subtitle):
+def wrapped_height(text, max_width, font, line_gap=4):
+    probe = ImageDraw.Draw(Image.new('RGB', (1, 1)))
+    return draw_wrapped_text(probe, text, (0, 0), max_width, font, '#000000', line_gap=line_gap)
+
+
+def draw_header(draw, W, title, subtitle, large=False):
     draw.rectangle([0, 0, W, 94], fill='#0f172a')
-    draw.text((34, 18), title, font=get_font(21, bold=True), fill='#f8fafc')
-    draw.text((34, 54), subtitle, font=get_font(13), fill='#cbd5e1')
+    draw.text((34, 16 if large else 18), title, font=get_font(23 if large else 21, bold=True), fill='#f8fafc')
+    draw.text((34, 54), subtitle, font=get_font(16 if large else 13), fill='#cbd5e1')
     draw.text((W - 285, 32), 'AN-THAI ENGINEERING · ILLUSTRATIVE', font=get_font(12, bold=True), fill='#fb923c')
 
 
-def gen_grid_4_cards(out_name, W, H, title, subtitle, cards):
-    img = Image.new('RGB', (W, H), '#f1f5f9')
-    draw = ImageDraw.Draw(img)
-    draw_header(draw, W, title, subtitle)
+def gen_grid_4_cards(out_name, W, H, title, subtitle, cards, fs=14):
     margin = 30
     gap = 20
     cw = (W - 2 * margin - gap) // 2
-    ch = (H - 118 - margin - gap) // 2
+    head = fs + 36 if fs > 14 else 48
+    if H is None:
+        ch = max(head + sum(wrapped_height(b, cw - 56, get_font(fs)) + 9 for b in bl) + 14 for _, _, bl in cards)
+        H = 114 + 2 * ch + gap + margin
+    else:
+        ch = (H - 118 - margin - gap) // 2
+    img = Image.new('RGB', (W, H), '#f1f5f9')
+    draw = ImageDraw.Draw(img)
+    draw_header(draw, W, title, subtitle, large=fs > 14)
     for idx, (c_title, color, bullets) in enumerate(cards):
         col, row = idx % 2, idx // 2
         x1 = margin + col * (cw + gap)
         y1 = 114 + row * (ch + gap)
         x2, y2 = x1 + cw, y1 + ch
         draw_card(draw, [x1, y1, x2, y2], '#ffffff', color, width=2)
-        draw.text((x1 + 20, y1 + 16), c_title, font=get_font(15, bold=True), fill=color)
-        y = y1 + 48
+        draw.text((x1 + 20, y1 + 16), c_title, font=get_font(fs + 1, bold=True), fill=color)
+        y = y1 + head
         for b in bullets:
             draw.ellipse([x1 + 22, y + 7, x1 + 28, y + 13], fill=color)
-            y = draw_wrapped_text(draw, b, (x1 + 38, y), cw - 56, get_font(14), '#1e293b', line_gap=4) + 7
+            y = draw_wrapped_text(draw, b, (x1 + 38, y), cw - 56, get_font(fs), '#1e293b', line_gap=4) + 7
     out = OUT_DIR / out_name
     img.save(out, 'WEBP', quality=88)
     print('Generated', out.name)
 
 
-def gen_stacked_rows(out_name, W, H, title, subtitle, rows, card_h=118, gap=16):
+def gen_stacked_rows(out_name, W, H, title, subtitle, rows, card_h=118, gap=16, fs=14):
+    if H is None:
+        card_h = fs + 36 + max(wrapped_height(b, W - 104, get_font(fs)) for _, _, b in rows) + 12
+        H = 114 + len(rows) * (card_h + gap) + 14
     img = Image.new('RGB', (W, H), '#f1f5f9')
     draw = ImageDraw.Draw(img)
-    draw_header(draw, W, title, subtitle)
+    draw_header(draw, W, title, subtitle, large=fs > 14)
     y = 114
     for r_title, color, body in rows:
         draw_card(draw, [30, y, W - 30, y + card_h], '#ffffff', color, width=2)
-        draw.text((52, y + 14), r_title, font=get_font(15, bold=True), fill=color)
+        draw.text((52, y + 14), r_title, font=get_font(fs + 1, bold=True), fill=color)
         if isinstance(body, list):
             py = y + 44
             for b in body:
                 draw.ellipse([54, py + 7, 60, py + 13], fill=color)
                 py = draw_wrapped_text(draw, b, (72, py), W - 122, get_font(14), '#1e293b', line_gap=4) + 7
         else:
-            draw_wrapped_text(draw, body, (52, y + 44), W - 104, get_font(14), '#1e293b', line_gap=4)
+            draw_wrapped_text(draw, body, (52, y + fs + 32), W - 104, get_font(fs), '#1e293b', line_gap=4)
         y += card_h + gap
     out = OUT_DIR / out_name
     img.save(out, 'WEBP', quality=88)
     print('Generated', out.name)
 
 
-def gen_three_cols(out_name, W, H, title, subtitle, cols):
+def gen_three_cols(out_name, W, H, title, subtitle, cols, fs=14):
+    if H is None:
+        H = 182 + max(sum(wrapped_height(p, 284, get_font(fs)) + 14 for p in pts) for _, _, pts in cols) + 36
     img = Image.new('RGB', (W, H), '#f1f5f9')
     draw = ImageDraw.Draw(img)
-    draw_header(draw, W, title, subtitle)
+    draw_header(draw, W, title, subtitle, large=fs > 14)
     for idx, (c_title, color, pts) in enumerate(cols):
         x1 = 28 + idx * 354
         draw_card(draw, [x1, 114, x1 + 336, H - 28], '#ffffff', color, width=2)
@@ -109,7 +124,7 @@ def gen_three_cols(out_name, W, H, title, subtitle, cols):
         y = 172
         for p in pts:
             draw.ellipse([x1 + 18, y + 7, x1 + 24, y + 13], fill=color)
-            y = draw_wrapped_text(draw, p, (x1 + 34, y), 284, get_font(14), '#1e293b', line_gap=4) + 12
+            y = draw_wrapped_text(draw, p, (x1 + 34, y), 284, get_font(fs), '#1e293b', line_gap=4) + 12
     out = OUT_DIR / out_name
     img.save(out, 'WEBP', quality=88)
     print('Generated', out.name)
@@ -118,7 +133,7 @@ def gen_three_cols(out_name, W, H, title, subtitle, cols):
 if __name__ == '__main__':
     # --- DATA CENTER VERTICAL ---
     gen_grid_4_cards(
-        'dc-thailand-delivery-architecture.webp', 1200, 670,
+        'dc-thailand-delivery-architecture.webp', 1200, None,
         'Data Center Infrastructure in Thailand: Substructure to Superstructure',
         'Coordinated engineering, foundation QA, structural steel, permit adaptation, and monitoring across Bangkok & EEC',
         [
@@ -130,12 +145,13 @@ if __name__ == '__main__':
             ('02 · STRUCTURAL STEEL & MEP RACKS', '#15803d', [
                 'Long-span data hall frames & heavy generator/chiller skids',
                 'Multi-tier pipe racks, cable-tray bridges & roof frames',
-                'EN 10204 3.1 MTC traceability, AWS D1.1:2025 NDT & A123-24 HDG',
+                'EN 10204 3.1 MTC traceability, AWS D1.1 (contract edition) NDT & A123-24 HDG',
             ]),
             ('03 · THAI STATUTORY PERMIT ADAPTATION', '#c2410c', [
                 'AISC / Eurocode / GB package adaptation to Thai EIT rules',
-                'Licensed Thai PE structural review & Or.1 submission support',
-                'BMA, IEAT (EEC estates) & municipal technical clarifications',
+                'Licensed engineer review where the scope requires it',
+                'Permit route: application to BMA, local authority or IEAT; work follows the issued permit',
+                'Section 39 bis notification is a separate route, only where its conditions are met',
             ]),
             ('04 · MONITORING & FIELD INSTRUMENTS', '#6d28d9', [
                 'Settlement, inclinometer & piezometer excavation monitoring',
@@ -143,10 +159,11 @@ if __name__ == '__main__':
                 'Load cells, LVDT datums, strain/accelerometers & DAQ supply',
             ]),
         ],
+        fs=17,
     )
 
     gen_stacked_rows(
-        'dc-soft-clay-foundation-verification.webp', 1100, 680,
+        'dc-soft-clay-foundation-verification.webp', 1100, None,
         'Data Center Pile Foundation QA Chain (Soft Clay to Sand Strata)',
         'Verifying bearing capacity and settlement control beneath high-load server halls and power blocks',
         [
@@ -159,10 +176,11 @@ if __name__ == '__main__':
             ('STAGE 4 · CAMPUS EXCAVATION & ADJACENT ASSET MONITORING', '#6d28d9',
              'Track retaining wall inclinometers, groundwater standpipes, settlement markers, and ground vibration during phased Phase-II expansion beside live energized data halls.'),
         ],
+        fs=17,
     )
 
     gen_grid_4_cards(
-        'dc-structural-steel-mep-racks-qa.webp', 1100, 680,
+        'dc-structural-steel-mep-racks-qa.webp', 1100, None,
         'Data Center Structural Steel & MEP Skid Procurement Gates',
         'Schedule-critical quality hold points for fast-track data halls, chiller decks, and generator enclosures',
         [
@@ -177,7 +195,7 @@ if __name__ == '__main__':
                 'Segregate ASTM F3125/F3125M-26 bolts with lot proof records',
             ]),
             ('3. SHOP WELDING NDT & TRIAL FIT', '#c2410c', [
-                'Review WPS/PQR & welder quals under AWS D1.1:2025 / ISO 3834',
+                'Review WPS/PQR & welder quals under AWS D1.1 (contract edition) / ISO 3834',
                 'Enforce VT, MT & UT percentages on crane & heavy skid welds',
                 'Trial-assemble critical roof truss nodes and multi-tier pipe racks',
             ]),
@@ -187,6 +205,7 @@ if __name__ == '__main__':
                 'Sequence container/flat-rack loading by erection bay & verify VGM',
             ]),
         ],
+        fs=17,
     )
 
     # --- STEEL ARTICLE ---
@@ -356,7 +375,7 @@ if __name__ == '__main__':
 
     # --- UNIT 04 TESTING EQUIPMENT & SENSORS ---
     gen_grid_4_cards(
-        'daq-sensor-calibration-architecture.webp', 1200, 670,
+        'daq-sensor-calibration-architecture.webp', 1200, None,
         'Foundation & Structural Testing Equipment: Sensor to DAQ Architecture',
         'System configuration boundaries for SLT load cells, PDA strain/accelerometers, CSL probes, and monitoring loggers',
         [
@@ -377,14 +396,15 @@ if __name__ == '__main__':
             ]),
             ('4. TRAINING, SPARES & EXPORT PACKING', '#6d28d9', [
                 'Verify spare cables, couplers, epoxy/grease & winch slip rings',
-                'Confirm AC charger specs (220V 50Hz Thailand/ASEAN) & cases',
+                'Match chargers & plugs to destination mains and nameplate ratings',
                 'Document acceptance test, software manual & operator walkthrough',
             ]),
         ],
+        fs=17,
     )
 
     gen_three_cols(
-        'slt-pda-csl-instrument-selection-matrix.webp', 1100, 680,
+        'slt-pda-csl-instrument-selection-matrix.webp', 1100, None,
         'Matching Field Test Methods to Critical Instrumentation Specs',
         'Key hardware, sensor, and datum checks before ordering static, dynamic, or ultrasonic testing equipment',
         [
@@ -404,6 +424,7 @@ if __name__ == '__main__':
                 'Monitoring: Vibrating-wire piezometers, inclinometers & triaxial vibration geophones.',
             ]),
         ],
+        fs=17,
     )
 
     gen_stacked_rows(
@@ -412,7 +433,7 @@ if __name__ == '__main__':
         'Four mandatory verification checks prior to releasing testing instrumentation and monitoring systems',
         [
             ('STEP 1 · SERIAL-NUMBERED BILL OF MATERIALS CHECK', '#0369a1',
-             'Cross-check main DAQ serial number, matched sensor kits, spare cable reels, charger/voltage specs (220V/50Hz), and software licensing against the confirmed PO.'),
+             'Cross-check main DAQ serial number, matched sensor kits, spare cable reels, charger/voltage specs for the destination mains, and software licensing against the confirmed PO.'),
             ('STEP 2 · FACTORY FUNCTIONAL & PAIRED CALIBRATION REVIEW', '#15803d',
              'Verify dated calibration certificates matching each load cell, strain transducer, accelerometer, and vibrating-wire sensor serial number, including linearity and zero-drift.'),
             ('STEP 3 · CONNECTOR COMPATIBILITY & FIELD-KIT COMPLETENESS', '#c2410c',

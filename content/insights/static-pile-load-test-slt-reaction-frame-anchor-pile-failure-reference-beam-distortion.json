@@ -4,11 +4,11 @@
   "description": "A practical field guide to anchor-pile tension, reaction-frame geometry, reference-beam thermal movement and ASTM D1143 / ISO 22477-1 testing considerations.",
   "author": "AN-THAI Engineering",
   "date": "2026-11-27",
-  "image": "assets/images/insights/slt-reaction-frame-failure-modes.webp",
-  "image_alt": "AN-THAI Engineering High-Capacity Static Pile Load Test SLT Reaction Frame System and Physical Failure Modes Schematic Diagram",
-  "image_caption": "AN-THAI Engineering High-Capacity Static Pile Load Test (SLT) reaction architecture detailing anchor pile pull-out mechanics, ground zone-of-influence interaction, and reference beam solar thermal bowing under ASTM D1143 and ISO 22477-1 standards. (Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.)",
-  "image_width": 1200,
-  "image_height": 720,
+  "image": "assets/images/insights/static-load-vs-pda-thailand-pile-capacity-static-field-photo.webp",
+  "image_alt": "Steel reaction frame above test piles",
+  "image_caption": "Static load reaction frame · Industry reference",
+  "image_width": 575,
+  "image_height": 350,
   "cta_route": "engineering",
   "cta_label": "Discuss a Static Load Testing Plan",
   "cta_note": "Submit your pile schedule, reaction frame design, soil profile, and site geometry. AN-THAI provides independent engineering review of reaction safety factors, thermal protection plans, and ASTM D1143 / ISO 22477-1 testing compliance.",
@@ -40,12 +40,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/slt-anchor-pile-tension-failure.webp",
-          "image_alt": "Engineering schematic diagram of Failure Mode 1: Reaction Anchor Pile Pull-Out Mechanics and Crosshead Tilt under high-capacity static loading",
-          "caption": "Mechanics of reaction anchor pile tension behavior: Symmetrical reaction versus asymmetric uplift, crosshead rotation, and spherical bearing articulation under ASTM D1143 §8.1.3. (Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.)",
-          "declaration": "Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.",
-          "width": 1100,
-          "height": 680
+          "image": "assets/images/static-load-clean.webp",
+          "image_alt": "Reaction beams anchored to piles around a test pile",
+          "caption": "Reaction beams over anchor piles",
+          "declaration": "Reference photo",
+          "width": 560,
+          "height": 302
         }
       ],
       "links": [
@@ -64,12 +64,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/slt-reference-beam-zone-of-influence.webp",
-          "image_alt": "Engineering schematic diagram of Failure Mode 2: Ground Zone of Influence and Clearance Geometry Compliance showing soil displacement fields",
-          "caption": "Ground zone of influence mechanics: Soil surface settlement bowl versus anchor pile ground heave field, showing ASTM D1143 §8.3.1 / §9.1.1 and ISO 22477-1 §4.4 clearance geometry. (Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.)",
-          "declaration": "Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.",
-          "width": 1100,
-          "height": 680
+          "image": "assets/images/enrichment/plate-load-jack-setup.webp",
+          "image_alt": "Reaction beam, concrete counterweight blocks and hydraulic jack in a load test",
+          "caption": "Reaction beam, counterweight and hydraulic jack",
+          "declaration": "Reference photo",
+          "width": 508,
+          "height": 336
         }
       ],
       "links": [
@@ -88,12 +88,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/slt-thermal-deflection-diurnal-drift.webp",
-          "image_alt": "Engineering schematic diagram of Failure Mode 3: Solar Radiation Thermal Bowing of Reference Beams and Geodetic Benchmark Control",
-          "caption": "Thermal bowing mechanics of steel reference beams under diurnal solar radiation: Upward camber physics, apparent settlement drift curves, and dual physical-geodetic defense protocols. (Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.)",
-          "declaration": "Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.",
-          "width": 1100,
-          "height": 680
+          "image": "assets/images/enrichment/plate-load-jack-dial-gauges.webp",
+          "image_alt": "Dial gauges on reference beams around a hydraulic jack",
+          "caption": "Dial gauges on reference beams",
+          "declaration": "Reference photo",
+          "width": 336,
+          "height": 140
         }
       ],
       "links": [
@@ -112,12 +112,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/slt-hydraulic-jack-calibration-chain.webp",
-          "image_alt": "Engineering schematic diagram of Quality Chain: Hydraulic Jack Packing Friction Hysteresis and Certified Calibration Chain",
-          "caption": "Hydraulic packing friction mechanics and certified calibration chains under ASTM D1143 §§8.2.3–8.2.6 and ISO 22477-1 §4.5: Hysteresis loops, integral calibration, and in-line load cell verification. (Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.)",
-          "declaration": "Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.",
-          "width": 1100,
-          "height": 680
+          "image": "assets/images/editorial/static-load-measurement-concept.webp",
+          "image_alt": "Conceptual load cell and hydraulic jack between reaction beam and test pile",
+          "caption": "Axial load measurement chain.",
+          "declaration": "Engineering illustration",
+          "width": 1000,
+          "height": 780
         }
       ]
     }

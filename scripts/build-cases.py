@@ -24,13 +24,13 @@ LOCALE_UI = {
         'lead': 'Explore our engineering disciplines, field testing capabilities, industrial equipment solutions and technical resources. Contact our team to discuss relevant project experience, technical documentation and solutions for your specific requirements.',
         'disciplinesTitle': 'Engineering Disciplines',
         'disciplines': [
-            ('/testing.html', '/assets/images/hero-field-clean.webp', 530, 318, '01 · Testing & Engineering Services', 'Foundation testing, geotechnical investigation, structural and material inspection, monitoring, design adaptation and owner-side quality assurance.', 'Explore Testing Services →', ''),
-            ('/steel-procurement.html', '/assets/images/steel/steel-hero.webp', 1200, 670, '02 · Steel Structures & Procurement', 'Direct structural steel supply and independent procurement, including detailing, fabrication coordination, inspection, traceability and international delivery.', 'Explore Steel Solutions →', ''),
-            ('/cement-mining-equipment.html', '/assets/images/cement-mining.webp', 1200, 670, '03 · Cement & Mining Engineering', 'Equipment, complete production systems, EP/EPC delivery, installation, commissioning, modernization and process optimization.', 'Explore Industrial Projects →', ''),
-            ('/testing-instruments.html', '/assets/images/field-instruments.webp', 1200, 670, '04 · Testing & Measurement Equipment', 'Professional testing instruments, measurement systems, monitoring equipment and technical support.', 'Explore Equipment →', ''),
+            ('/testing.html', '/assets/images/static-load-clean.webp', 560, 302, '01 · Testing & Engineering Services', 'Foundation testing (SLT axial compression ASTM D1143, uplift D3689, lateral D3966; PDA D4945, PIT, CSL), borehole GI, monitoring, Thai PE permit adaptation and owner-side QA.', 'Explore Testing Services →', 'Reference photo'),
+            ('/steel-procurement.html', '/assets/images/steel/steel-hero-photo.webp', 1440, 960, '02 · Steel Structures & Procurement', 'Direct supply or buyer-side independent procurement with EN 10204 3.1 MTC traceability, Tekla detailing, AWS D1.1 NDT and international delivery.', 'Explore Steel Solutions →', 'Reference photo'),
+            ('/cement-mining-equipment.html', '/assets/images/enrichment/roller-press-hall.webp', 555, 510, '03 · Cement & Mining Engineering', 'Crushing and grinding circuits (VRM, ball mills, roller presses), overland belt conveyors, EP/EPC delivery, plant upgrades and wear spares.', 'Explore Industrial Projects →', 'Reference photo'),
+            ('/testing-instruments.html', '/assets/images/editorial/static-load-measurement-concept.webp', 1000, 780, '04 · Testing & Measurement Equipment', 'Static reaction jacks and load cells, PDA/PIT/CSL pile testers, LVDT displacement datums, inclinometers, piezometers and DAQ support.', 'Explore Equipment →', 'Engineering illustration'),
         ],
         'credTitle': 'Technical Documentation',
-        'credBody': 'Project-specific method statements, technical documentation and scope information are available through direct discussion with the AN-THAI team.',
+        'credBody': 'Direct client project records remain protected under bilateral NDA unless published with written client authorization. Sanitized method statements, reporting templates and scope references are available directly through our Bangkok engineering desk.',
         'credBtn': 'Discuss Project Scope →',
         'credWa': 'WhatsApp +66 90 292 1749',
         'credWeChat': 'WeChat QR',
@@ -63,13 +63,13 @@ LOCALE_UI = {
         'lead': '了解我们的工程专业、现场检测能力、工业设备方案及技术资源。欢迎与我们的团队讨论相关项目经验、技术文件及项目需求。',
         'disciplinesTitle': '工程专业领域',
         'disciplines': [
-            ('/zh/testing.html', '/assets/images/hero-field-clean.webp', 530, 318, '01 · 检测与工程技术服务', '提供桩基检测、岩土勘察、结构与材料检测、工程监测、设计转化及业主方质量保障。', '了解检测服务 →', ''),
-            ('/zh/steel-procurement.html', '/assets/images/steel/steel-hero.webp', 1200, 670, '02 · 钢结构与采购', '提供钢结构直接供货与独立采购，涵盖深化设计、制造协调、检验、追溯及国际交付。', '了解钢构方案 →', ''),
-            ('/zh/cement-mining-equipment.html', '/assets/images/cement-mining.webp', 1200, 670, '03 · 水泥与矿山工程', '提供设备、完整生产系统、EP/EPC 交付、安装、调试、现代化及工艺优化。', '了解工业项目 →', ''),
-            ('/zh/testing-instruments.html', '/assets/images/field-instruments.webp', 1200, 670, '04 · 检测与测量设备', '提供专业检测仪器、测量系统、监测设备与技术支持。', '了解设备 →', ''),
+            ('/zh/testing.html', '/assets/images/static-load-clean.webp', 560, 302, '01 · 检测与工程技术服务', '桩基检测（静载轴向抗压 ASTM D1143 / 抗拔 D3689 / 水平 D3966、高应变 D4945、PIT、CSL）、岩土勘察、监测、泰国 PE 设计转化及业主方 QA。', '了解检测服务 →', '参考照片'),
+            ('/zh/steel-procurement.html', '/assets/images/steel/steel-hero-photo.webp', 1440, 960, '02 · 钢结构与采购', '直接供货或买方独立采购，涵盖 Tekla 深化、EN 10204 3.1 材质可追溯、AWS D1.1 NDT 检验及国际交付。', '了解钢构方案 →', '参考照片'),
+            ('/zh/cement-mining-equipment.html', '/assets/images/enrichment/roller-press-hall.webp', 555, 510, '03 · 水泥与矿山工程', '破碎筛分、立磨/球磨/辊压机粉磨系统、长距离带式输送机、EP/EPC 交付、工厂改造与耐磨备件。', '了解工业项目 →', '参考照片'),
+            ('/zh/testing-instruments.html', '/assets/images/editorial/static-load-measurement-concept.webp', 1000, 780, '04 · 检测与测量设备', '静载液压加载与荷载传感器、PDA/PIT/CSL 基桩测试主机、LVDT 位移、阵列测斜仪、孔隙水压力计及 DAQ 技术支持。', '了解设备 →', '工程示意图'),
         ],
         'credTitle': '技术文件',
-        'credBody': '项目专用的方法说明、技术文件及范围资料可通过与安泰团队直接沟通获取。',
+        'credBody': '直接合同项目资料受双向保密协议保护，未获书面授权前不对外公开；可直接联系曼谷工程团队获取脱敏施工方案、报告模板与技术范围文件。',
         'credBtn': '提交项目需求沟通 →',
         'credWa': 'WhatsApp +66 90 292 1749',
         'credWeChat': '微信扫码',
@@ -102,13 +102,13 @@ LOCALE_UI = {
         'lead': 'สำรวจสาขาวิศวกรรม ความสามารถในการทดสอบภาคสนาม โซลูชันอุปกรณ์อุตสาหกรรม และทรัพยากรทางเทคนิคของเรา ติดต่อทีมงานเพื่อหารือประสบการณ์ เอกสารเทคนิค และแนวทางที่เหมาะกับโครงการของคุณ',
         'disciplinesTitle': 'สาขางานวิศวกรรม',
         'disciplines': [
-            ('/th/testing.html', '/assets/images/hero-field-clean.webp', 530, 318, '01 · บริการทดสอบและวิศวกรรม', 'ทดสอบฐานราก สำรวจปฐพี ตรวจสอบโครงสร้างและวัสดุ ติดตามงานวิศวกรรม ปรับแบบ และ QA ฝ่ายเจ้าของโครงการ', 'ดูบริการทดสอบ →', ''),
-            ('/th/steel-procurement.html', '/assets/images/steel/steel-hero.webp', 1200, 670, '02 · โครงสร้างเหล็กและการจัดหา', 'จัดหาโครงสร้างเหล็กโดยตรงและบริการจัดหาอิสระ รวม detailing ประสานการผลิต ตรวจสอบ การตรวจสอบย้อนกลับ และการส่งมอบระหว่างประเทศ', 'ดูโซลูชันโครงสร้างเหล็ก →', ''),
-            ('/th/cement-mining-equipment.html', '/assets/images/cement-mining.webp', 1200, 670, '03 · วิศวกรรมปูนซีเมนต์และเหมืองแร่', 'อุปกรณ์ ระบบการผลิตครบชุด การส่งมอบ EP/EPC การติดตั้ง ทดสอบระบบ ปรับปรุงโรงงาน และเพิ่มประสิทธิภาพกระบวนการ', 'ดูโครงการอุตสาหกรรม →', ''),
-            ('/th/testing-instruments.html', '/assets/images/field-instruments.webp', 1200, 670, '04 · เครื่องมือทดสอบและวัด', 'เครื่องมือทดสอบ ระบบวัด อุปกรณ์ติดตาม และการสนับสนุนทางเทคนิคสำหรับงานวิศวกรรม', 'ดูอุปกรณ์ →', ''),
+            ('/th/testing.html', '/assets/images/static-load-clean.webp', 560, 302, '01 · บริการทดสอบและวิศวกรรม', 'ทดสอบฐานราก (SLT แรงอัดตามแนวแกน ASTM D1143 / แรงถอน D3689 / แรงด้านข้าง D3966, PDA D4945, PIT, CSL) เจาะสำรวจดิน ติดตามงาน ปรับแบบวิศวกรไทยและ QA เจ้าของโครงการ', 'ดูบริการทดสอบ →', 'ภาพอ้างอิง'),
+            ('/th/steel-procurement.html', '/assets/images/steel/steel-hero-photo.webp', 1440, 960, '02 · โครงสร้างเหล็กและการจัดหา', 'จัดหาตรงหรือจัดหาอิสระ พร้อมตรวจสอบย้อนกลับ EN 10204 3.1 MTC งาน Tekla การตรวจ AWS D1.1 NDT และการส่งมอบ', 'ดูโซลูชันโครงสร้างเหล็ก →', 'ภาพอ้างอิง'),
+            ('/th/cement-mining-equipment.html', '/assets/images/enrichment/roller-press-hall.webp', 555, 510, '03 · วิศวกรรมปูนซีเมนต์และเหมืองแร่', 'ระบบบดย่อยและวงจรบด (VRM, บอลมิลล์, โรลเลอร์เพรส) สายพานลำเลียง EP/EPC ปรับปรุงโรงงานและอะไหล่ทนสึก', 'ดูโครงการอุตสาหกรรม →', 'ภาพอ้างอิง'),
+            ('/th/testing-instruments.html', '/assets/images/editorial/static-load-measurement-concept.webp', 1000, 780, '04 · เครื่องมือทดสอบและวัด', 'แม่แรงและโหลดเซลล์ทดสอบสถิต ระบบ PDA/PIT/CSL เซนเซอร์ LVDT อินคลิโนมิเตอร์ พิโซมิเตอร์ และ DAQ', 'ดูอุปกรณ์ →', 'ภาพประกอบทางวิศวกรรม'),
         ],
         'credTitle': 'เอกสารทางเทคนิค',
-        'credBody': 'เอกสารวิธีทำงาน ข้อมูลทางเทคนิค และขอบเขตเฉพาะโครงการสามารถหารือโดยตรงกับทีม AN-THAI',
+        'credBody': 'บันทึกโครงการของลูกค้าอยู่ภายใต้ข้อตกลง NDA และจะไม่เผยแพร่โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร สามารถติดต่อทีมวิศวกรกรุงเทพฯ เพื่อขอเอกสารวิธีทำงานที่ตัดข้อมูลลับ (sanitized) แม่แบบรายงาน และขอบเขตอ้างอิงได้โดยตรง',
         'credBtn': 'ปรึกษาขอบเขตโครงการ →',
         'credWa': 'WhatsApp +66 90 292 1749',
         'credWeChat': 'WeChat QR',
@@ -185,6 +185,7 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
   <script>(function(){{try{{var d=document;d.documentElement.setAttribute('data-theme','blueprint');if(location.protocol!=='file:'){{var l=function(){{var s=d.createElement('script');s.src='/assets/themes/motion-core.js';d.head.appendChild(s);}};if(d.readyState!=='loading')l();else d.addEventListener('DOMContentLoaded',l);}}}}catch(e){{}}}})();</script>
   <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/mobile-ux.css" />
   <link rel="stylesheet" href="/assets/css/portfolio-v1.css" />
   <script type="application/ld+json">{schemas_json}</script>
 </head>
@@ -195,7 +196,7 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
       <a href="{prefix}/index.html" data-page-id="home" class="brand">
         <span class="brand-mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="34" height="34" decoding="async" /></span>
         <span>
-          <span class="brand-name">AN-THAI ENGINEERING</span>
+          <span class="brand-name">AN-THAI<span class="m-brand-suffix"> ENGINEERING</span></span>
           <span class="brand-sub" data-i18n="brandSub">{tr("brandSub", "THAILAND · SUBSTRUCTURE TO SUPERSTRUCTURE")}</span>
         </span>
       </a>
@@ -230,7 +231,7 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
             </a>
           </div>
         </div>
-        <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
+        <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Feed")}</a>
         <a href="{prefix}/about.html" data-page-id="about" data-i18n="navAbout">{tr("navAbout", "About")}</a>
         <a href="{prefix}/contact.html" data-page-id="contact" data-i18n="navContact">{tr("navContact", "Contact")}</a>
       </nav>
@@ -240,11 +241,13 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
         <a class="header-contact" href="{prefix}/contact.html#enquiry-form">
           <span id="headerDeskLabel" data-i18n="deskBtnOffline">{tr("deskBtnOffline", "Contact Our Team")}</span>
         </a>
-        <button id="mobileMenuBtn" type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <a class="m-search-btn" href="{prefix}/insights/index.html#search" data-i18n-aria="d2Search" aria-label="{tr("d2Search", "Search insights")}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+        <button id="mobileMenuBtn" type="button" class="menu-toggle" data-i18n-aria="d2Menu" aria-label="{tr("d2Menu", "Menu")}" aria-expanded="false" aria-controls="mobileNav"><svg class="m-bars" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="m-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       </div>
     </div>
 
     <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <div class="m-menu-lang" id="mobileLangMount"><span data-i18n="d2Language">{tr("d2Language", "Language")}</span></div>
       <a href="{prefix}/index.html" data-page-id="home" data-i18n="navHome">{tr("navHome", "Home")}</a>
       <button type="button" id="mobileServicesBtn" class="mobile-acc-btn" aria-expanded="false" aria-controls="mobileServicesPanel">
         <span data-i18n="navServices">{tr("navServices", "Services")}</span>
@@ -257,9 +260,12 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
         <a href="{prefix}/testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">{tr("svcMenu4", "Testing & Measurement Equipment")}</a>
         <a href="{prefix}/data-centers.html" data-page-id="data-centers" data-i18n="svcMenu5">{tr("svcMenu5", "Data Center Infrastructure")}</a>
       </div>
-      <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
+      <a href="{prefix}/insights/index.html" data-page-id="insights" data-i18n="navInsights">{tr("navInsights", "Feed")}</a>
       <a href="{prefix}/about.html" data-page-id="about" data-i18n="navAbout">{tr("navAbout", "About")}</a>
       <a href="{prefix}/contact.html" data-page-id="contact" data-i18n="navContact">{tr("navContact", "Contact")}</a>
+      <div class="m-menu-extra">
+        <a href="{prefix}/brochures.html" data-page-id="brochures" data-i18n="d2NavBrochures">{tr("d2NavBrochures", "Brochures")}</a>
+      </div>
     </nav>
   </header>
 
@@ -274,7 +280,7 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
             <strong style="font-size:13px;">AN-THAI ENGINEERING COMPANY LIMITED</strong>
           </span>
           <div class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;">
-            <a href="{prefix}/insights/index.html" data-i18n="navInsights">{tr("navInsights", "Insights")}</a>
+            <a href="{prefix}/insights/index.html" data-i18n="navInsights">{tr("navInsights", "Feed")}</a>
             <a href="tel:+66902921749">+66 90 292 1749</a>
             <a href="mailto:info@an-thai.com">info@an-thai.com</a>
             <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -298,6 +304,14 @@ def build_shell(lang, lang_code, lang_upper, subpath, title, desc, body_html, sc
       </div>
     </footer>
   </main>
+
+  <a class="m-fab" data-sr-chat-entry="contact" href="{prefix}/contact.html#enquiry-form" data-page-id="contact-fab" aria-label="{tr("d2Contact", "Contact AN-THAI")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5h14a1 1 0 011 1v9a1 1 0 01-1 1h-8l-4 4v-4H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg><span data-i18n="d2Contact">{tr("d2Contact", "Contact AN-THAI")}</span></a>
+
+  <nav class="m-tabs" aria-label="Primary">
+    <a href="{prefix}/index.html" data-page-id="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span data-i18n="navHome">{tr("navHome", "Home")}</span></a>
+    <a href="{prefix}/services/index.html" data-page-id="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg><span data-i18n="d2NavServices">{tr("d2NavServices", "Services")}</span></a>
+    <a href="{prefix}/insights/index.html" data-page-id="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="d2NavDiscover">{tr("d2NavDiscover", "Feed")}</span></a>
+  </nav>
 
   <div class="bottom-bar" role="region" aria-label="Direct inquiry bar">
     <div class="container bottom-bar-inner">
@@ -383,7 +397,8 @@ def build_capabilities_body(lang):
         f'<div>'
         f'<div class="case-card-media">'
         f'<img src="{img}" alt="{e(title)}" width="{w}" height="{h}" loading="lazy" />'
-        f'</div>'
+        + (f'<span class="thumb-note">{e(note)}</span>' if note else '')
+        + f'</div>'
         f'<div class="case-card-body">'
         f'<h3 class="h3" style="margin:0;"><a href="{href}">{e(title)}</a></h3>'
         f'<p class="muted" style="font-size:13px;margin:0;line-height:1.55;">{e(summary)}</p>'

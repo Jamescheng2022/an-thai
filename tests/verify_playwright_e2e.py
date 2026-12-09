@@ -432,6 +432,7 @@ def run_tests():
             page.set_viewport_size({"width": 1440, "height": 900})
             page.goto(f"{base_url}/insights/index.html", wait_until="networkidle")
             total_cards = page.locator(".insights-grid .insight-card").count()
+            page.locator('#srFeedFilter > summary').click()
             dc_filter = page.locator('#insightsFilters .filter-btn[data-filter="data-center"]')
             assert dc_filter.is_visible(), "Data Centers filter button missing on /insights/index.html"
             dc_filter.click()
@@ -580,7 +581,7 @@ def run_tests():
                 assert page.locator('footer.site-footer a[href*="datawarehouse2.dbd.go.th"]').count() >= 1, f"Missing DBD link on {fpage}"
                 assert page.locator('footer.site-footer a[href*="about.html#credentials"]').count() >= 1, f"Missing about#credentials link on {fpage}"
 
-            # 5) Check vercel.json redirects & 49-URL sitemap integrity
+            # 5) Check vercel.json redirects & 50-URL sitemap integrity
             vercel_cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
             redir_map = {r["source"]: r["destination"] for r in vercel_cfg.get("redirects", []) if r.get("statusCode") == 301}
             assert redir_map.get("/powder-equipment.html") == "/cement-mining-equipment.html"
@@ -588,12 +589,179 @@ def run_tests():
             assert redir_map.get("/th/powder-equipment.html") == "/th/cement-mining-equipment.html"
             assert redir_map.get("/equipment.html") == "/cement-mining-equipment.html"
             sitemap_locs = re.findall(r"<loc>([^<]+)</loc>", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
-            assert len(sitemap_locs) == 49, f"Expected 49 sitemap URLs, got {len(sitemap_locs)}"
+            assert len(sitemap_locs) == 50, f"Expected 50 sitemap URLs, got {len(sitemap_locs)}"
+            for req_loc in (
+                "https://an-thai.com/services/",
+                "https://an-thai.com/zh/services/",
+                "https://an-thai.com/th/services/",
+            ):
+                assert req_loc in sitemap_locs, f"Missing {req_loc} from sitemap.xml"
+            assert "https://an-thai.com/insights.html" not in sitemap_locs, "Unexpected insights.html in sitemap.xml"
             print("PASS: V1.2.1 SSR/no-JS, steel outline, 5-route prefill, footer credentials, redirects & sitemap checks passed.")
 
             check_credentials_locales(page, base_url)
             page.unroute("**/api/sr-bridge*")
             check_contact_email(page, base_url)
+
+            # 5b) Mobile UX shell parity & layout checks across 320/390/430/768/1024/1440px
+            for vw in (1024, 1440):
+                dt_ctx = browser.new_context(viewport={"width": vw, "height": 900})
+                dt_page = dt_ctx.new_page()
+                dt_page.goto(f"{base_url}/index.html", wait_until="networkidle")
+                dt_hidden = dt_page.evaluate(
+                    """() => ['.m-tabs', '.m-fab', '.m-search-btn'].every(sel => {
+                        const el = document.querySelector(sel);
+                        return !el || getComputedStyle(el).display === 'none';
+                    })"""
+                )
+                assert dt_hidden, f"Mobile-only UI leaked on desktop {vw}px"
+                dt_ctx.close()
+
+            for mw in (320, 390, 430, 768, 900, 1023):
+                mob_ctx = browser.new_context(viewport={"width": mw, "height": 844})
+                mob_page = mob_ctx.new_page()
+                mob_page.goto(f"{base_url}/index.html", wait_until="networkidle")
+                metrics = mob_page.evaluate(
+                    """() => {
+                        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+                        const tabs = document.querySelector('.m-tabs');
+                        const fab = document.querySelector('.m-fab');
+                        const footer = document.querySelector('footer.site-footer');
+                        const tRect = tabs ? tabs.getBoundingClientRect() : null;
+                        const fRect = fab ? fab.getBoundingClientRect() : null;
+                        const ftRect = footer ? footer.getBoundingClientRect() : null;
+                        const fabTouchesTabs = fRect && tRect ? !(fRect.bottom <= tRect.top || fRect.top >= tRect.bottom || fRect.right <= tRect.left || fRect.left >= tRect.right) : false;
+                        const fixedEls = [...document.querySelectorAll('*')].filter(el => {
+                            const cs = getComputedStyle(el);
+                            return cs.position === 'fixed' && cs.display !== 'none' && el.getBoundingClientRect().width > 0;
+                        }).length;
+                        return {
+                            overflowX: document.documentElement.scrollWidth - window.innerWidth,
+                            tabsVisible: Boolean(tabs && getComputedStyle(tabs).display !== 'none'),
+                            fabVisible: Boolean(fab && getComputedStyle(fab).display !== 'none'),
+                            fabTouchesTabs,
+                            fixedEls,
+                            footerBottomClearance: ftRect ? window.innerHeight - ftRect.bottom : 0,
+                        };
+                    }"""
+                )
+                assert metrics["overflowX"] <= 1, f"Horizontal overflow at {mw}px: {metrics}"
+                assert metrics["tabsVisible"] and metrics["fabVisible"], f"Missing .m-tabs/.m-fab at {mw}px: {metrics}"
+                assert not metrics["fabTouchesTabs"], f".m-fab overlaps .m-tabs at {mw}px: {metrics}"
+                assert metrics["fixedEls"] == 2, f"Unexpected extra fixed control at {mw}px: {metrics}"
+                assert metrics["footerBottomClearance"] >= 50, f"Footer clipped under bottom chrome at {mw}px: {metrics}"
+                mob_page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
+                mob_page.locator("#mobileMenuBtn").click()
+                mob_page.wait_for_timeout(150)
+                lang_count = mob_page.locator("#mobileLangMount .lang-btn, #mobileLangMount a").count()
+                assert lang_count == 3, f"Expected 3 lang controls inside #mobileLangMount at {mw}px, got {lang_count}"
+                mob_page.keyboard.press("Escape")
+                mob_page.wait_for_timeout(100)
+                assert mob_page.locator("#mobileMenuBtn").get_attribute("aria-expanded") == "false"
+                assert mob_page.evaluate("document.activeElement && document.activeElement.id") == "mobileMenuBtn", (
+                    f"Escape lost focus from #mobileMenuBtn at {mw}px"
+                )
+                mob_ctx.close()
+
+            ux_ctx = browser.new_context(viewport={"width": 390, "height": 844})
+            ux_page = ux_ctx.new_page()
+            for svc_route, exp_lang_aria in (
+                ("services/index.html", "Language"),
+                ("zh/services/index.html", "语言选择"),
+                ("th/services/index.html", "เลือกภาษา"),
+            ):
+                ux_page.goto(f"{base_url}/{svc_route}", wait_until="networkidle")
+                assert ux_page.locator(".d2-hub-card").count() == 5, f"Expected 5 .d2-hub-card on {svc_route}"
+                assert ux_page.locator(".d2-hub-media img").count() == 5, f"Expected 5 hub thumbnails on {svc_route}"
+                assert ux_page.locator(".d2-hub-lead").count() == 0, f"Redundant .d2-hub-lead found on {svc_route}"
+                assert ux_page.locator("nav.lang-switch").get_attribute("aria-label") == exp_lang_aria, (
+                    f"Wrong lang-switch aria-label on {svc_route}"
+                )
+            ux_page.goto(f"{base_url}/services/index.html", wait_until="networkidle")
+            assert ux_page.locator('a[href*="testing.html#cap-1"]').count() >= 1, "Expected deep-link to testing.html#cap-1 on /services/"
+
+            # Verify detail pages use the reviewed photographs and engineering illustrations
+            for loc_prefix in ("", "zh/", "th/"):
+                dc_html = (DIST / f"{loc_prefix}data-centers.html").read_text(encoding="utf-8")
+                assert "dc-campus-cutaway.webp" in dc_html
+                for banned_poster in (
+                    "dc-thailand-delivery-architecture.webp",
+                    "dc-soft-clay-foundation-verification.webp",
+                    "dc-structural-steel-mep-racks-qa.webp",
+                ):
+                    assert banned_poster not in dc_html, f"Banned text poster {banned_poster} still on {loc_prefix}data-centers.html"
+
+                inst_html = (DIST / f"{loc_prefix}testing-instruments.html").read_text(encoding="utf-8")
+                assert "pit-sensor-on-pile-head.webp" in inst_html
+                assert "-archive.webp" not in inst_html
+                for banned_poster in ("slt-pda-csl-instrument-selection-matrix.webp", "daq-sensor-calibration-architecture.webp"):
+                    assert banned_poster not in inst_html, f"Banned text poster {banned_poster} still on {loc_prefix}testing-instruments.html"
+
+                test_html = (DIST / f"{loc_prefix}testing.html").read_text(encoding="utf-8")
+                assert "plate-load-jack-dial-gauges.webp" in test_html
+                assert "-archive.webp" not in test_html
+                assert "sanitized-testing-report-chain.svg" not in test_html
+
+                steel_html = (DIST / f"{loc_prefix}steel-procurement.html").read_text(encoding="utf-8")
+                assert "steel-paut-baseplate-detail.webp" in steel_html
+                assert "steel-mtc-grade-bolting-checklist.webp" not in steel_html
+                assert "paut-weld-flaw-vs-geometric-echo.webp" not in steel_html
+
+            for ins_route, exp_canon in (
+                ("insights/index.html", "https://an-thai.com/insights/"),
+                ("zh/insights/index.html", "https://an-thai.com/zh/insights/"),
+                ("th/insights/index.html", "https://an-thai.com/th/insights/"),
+            ):
+                ux_page.goto(f"{base_url}/{ins_route}", wait_until="networkidle")
+                assert ux_page.locator('[data-i18n="insightsLead"]').count() == 0, f"Generic insightsLead still present on {ins_route}"
+                card_cnt = ux_page.locator(".insights-grid .insight-card").count()
+                thumb_cnt = ux_page.locator(".insights-grid .insight-card .insight-card__media img").count()
+                assert thumb_cnt == card_cnt and card_cnt >= 14, f"Every Discover card needs thumbnail on {ins_route}: {thumb_cnt}/{card_cnt}"
+                assert ux_page.locator(".engineering-editorial-note").count() == 0, f"Redundant editorial notice on {ins_route}"
+                assert ux_page.locator('link[rel="canonical"]').get_attribute("href") == exp_canon
+            for alias_rel, exp_canon in (
+                ("insights.html", "https://an-thai.com/insights/"),
+                ("zh/insights.html", "https://an-thai.com/zh/insights/"),
+                ("th/insights.html", "https://an-thai.com/th/insights/"),
+            ):
+                assert f'href="{exp_canon}"' in (DIST / alias_rel).read_text(encoding="utf-8"), (
+                    f"Discover alias {alias_rel} canonical does not point to {exp_canon}"
+                )
+            perm_redir = {r["source"]: r["destination"] for r in vercel_cfg.get("redirects", []) if r.get("permanent") is True}
+            assert perm_redir.get("/insights.html") == "/insights/"
+            assert perm_redir.get("/zh/insights.html") == "/zh/insights/"
+            assert perm_redir.get("/th/insights.html") == "/th/insights/"
+            ux_page.goto(f"{base_url}/insights/index.html", wait_until="networkidle")
+            total_items = ux_page.locator(".insights-grid .insight-card[data-article-units]").count()
+            assert total_items >= 5, f"Expected Discover items on /insights/, got {total_items}"
+            ux_page.fill("#insightsSearch", "CSL")
+            ux_page.wait_for_timeout(150)
+            vis_after_search = ux_page.evaluate(
+                "() => [...document.querySelectorAll('.insights-grid .insight-card[data-article-units]')].filter(el => !el.hidden).length"
+            )
+            assert 1 <= vis_after_search < total_items, f"Discover #insightsSearch filter failed: {vis_after_search}/{total_items}"
+            ux_page.fill("#insightsSearch", "")
+            ux_page.wait_for_timeout(150)
+            ux_page.locator('#srFeedFilter > summary').click()
+            ux_page.locator('#insightsTypes .filter-btn[data-type-filter="update"]').click()
+            ux_page.locator('#srFeedFilterDone').click()
+            ux_page.wait_for_timeout(150)
+            vis_updates = ux_page.evaluate(
+                "() => [...document.querySelectorAll('.insights-grid .insight-card[data-article-units]')].filter(el => !el.hidden).length"
+            )
+            assert 1 <= vis_updates < total_items, f"Discover #insightsTypes filter failed: {vis_updates}/{total_items}"
+            for mode in ("list", "cards"):
+                ux_page.locator(f'[data-sr-feed-layout-choice="{mode}"]').click()
+                assert ux_page.locator("[data-sr-feed]").get_attribute("data-sr-feed-layout") == mode
+                assert ux_page.locator("[data-sr-feed-item]:visible").count() == vis_updates
+                assert ux_page.locator('#insightsTypes [data-type-filter="update"]').get_attribute("aria-pressed") == "true"
+            ux_page.locator('#srFeedFilter > summary').click()
+            ux_page.locator('#insightsTypes [data-type-filter="all"]').click()
+            ux_page.locator('#srFeedFilterDone').click()
+            assert ux_page.locator("[data-sr-feed-item]:visible").count() == total_items
+
+            ux_ctx.close()
+            print("PASS: Mobile UX responsive matrix (320-1440px), zero text posters, schematic SVGs, prominent thumbnails & Discover search verified.")
 
             # 6) EN/ZH/TH GA4 consent-before-tracking verification (pre-consent drop, post-consent flush, revoke, reject)
             with tempfile.TemporaryDirectory() as tmp_prod_dir:

@@ -10,12 +10,13 @@
   <meta property="og:title" content="Cement &amp; Mining Engineering | AN-THAI Engineering" />
   <meta property="og:description" content="Cement and mining engineering for grinding circuits, crushing plants, kiln modernization, spares supply, and EP/EPC project delivery." />
   <meta property="og:url" content="https://an-thai.com/cement-mining-equipment.html" />
-  <meta property="og:image" content="https://an-thai.com/assets/images/cement-mining.webp" />
+  <meta property="og:image" content="https://an-thai.com/assets/images/enrichment/roller-press-hall.webp" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="/assets/images/brand-logo.png" />
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
   <script>(function(){try{var d=document;d.documentElement.setAttribute('data-theme','blueprint');if(location.protocol!=='file:'){var l=function(){var s=d.createElement('script');s.src='/assets/themes/motion-core.js';d.head.appendChild(s);};if(d.readyState!=='loading')l();else d.addEventListener('DOMContentLoaded',l);}}catch(e){}})();</script>
   <link rel="stylesheet" href="./assets/css/styles.css" />
+  <link rel="stylesheet" href="./assets/css/mobile-ux.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -61,7 +62,7 @@
       <a href="./index.html" data-page-id="home" class="brand">
         <span class="brand-mark"><img src="/assets/images/brand-logo.webp" alt="AN-THAI" width="34" height="34" decoding="async" /></span>
         <span>
-          <span class="brand-name">AN-THAI ENGINEERING</span>
+          <span class="brand-name">AN-THAI<span class="m-brand-suffix"> ENGINEERING</span></span>
           <span class="brand-sub" data-i18n="brandSub">THAILAND · SUBSTRUCTURE TO SUPERSTRUCTURE</span>
         </span>
       </a>
@@ -96,7 +97,7 @@
             </a>
           </div>
         </div>
-        <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Insights</a>
+        <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Feed</a>
         <a href="./about.html" data-page-id="about" data-i18n="navAbout">About</a>
         <a href="./contact.html" data-page-id="contact" data-i18n="navContact">Contact</a>
       </nav>
@@ -108,11 +109,13 @@
           <button type="button" class="lang-btn" data-lang="TH" data-language="th" aria-pressed="false">ไทย</button>
         </nav>
         <a class="header-contact" href="/contact.html#enquiry-form"><span id="headerDeskLabel" data-i18n="deskBtnOffline">Contact Our Team</span></a>
-        <button id="mobileMenuBtn" type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <a class="m-search-btn" href="/insights/index.html#search" data-i18n-aria="d2Search" aria-label="Search insights"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+        <button id="mobileMenuBtn" type="button" class="menu-toggle" data-i18n-aria="d2Menu" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg class="m-bars" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="m-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       </div>
     </div>
 
     <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <div class="m-menu-lang" id="mobileLangMount"><span data-i18n="d2Language">Language</span></div>
       <a href="./index.html" data-page-id="home" data-i18n="navHome">Home</a>
       <button type="button" id="mobileServicesBtn" class="mobile-acc-btn is-active" aria-expanded="false" aria-controls="mobileServicesPanel">
         <span data-i18n="navServices">Services</span>
@@ -125,16 +128,21 @@
         <a href="./testing-instruments.html" data-page-id="instruments" data-i18n="svcMenu4">Testing &amp; Measurement Equipment</a>
         <a href="./data-centers.html" data-page-id="data-centers" data-i18n="svcMenu5">Data Center Infrastructure</a>
       </div>
-      <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Insights</a>
+      <a href="/insights/index.html" data-page-id="insights" data-i18n="navInsights">Feed</a>
       <a href="./about.html" data-page-id="about" data-i18n="navAbout">About</a>
       <a href="./contact.html" data-page-id="contact" data-i18n="navContact">Contact</a>
+      <div class="m-menu-extra">
+        <a href="./brochures.html" data-page-id="brochures" data-i18n="d2NavBrochures">Brochures</a>
+      </div>
     </nav>
   </header>
 
   <main id="main-content">
-<section class="hero hero-unit hero--content-sized">
-      <picture class="hero-pic"><source media="(max-width: 640px)" srcset="/assets/images/cement-mining-small.webp" /><img src="/assets/images/cement-mining.webp" alt="Industrial cement and mineral processing facility with preheater tower, grinding mill hall, conveyors, and crushing bay" width="1200" height="670" class="hero-img" fetchpriority="high" /></picture>
-      <div class="hero-scrim"></div>
+<section class="hero hero-unit hero--content-sized hero--full">
+      <div class="container hero-pair">
+        <img src="/assets/images/enrichment/cement-plant-bagfilters.webp" alt="Cement plant with bag filters, process ducting and inclined conveyor" width="504" height="301" fetchpriority="high" />
+        <img src="/assets/images/enrichment/cement-plant-panorama.webp" alt="Cement plant with storage silos, preheater tower and conveyor galleries" width="442" height="264" />
+      </div>
       <div class="container hero-content" style="justify-content:flex-end;">
         <div>
           <h1 class="hero-title" data-i18n="powderTitle">Cement &amp; Mining Engineering</h1>
@@ -145,12 +153,13 @@
 
     <section class="section">
       <div class="container" style="display:flex;flex-direction:column;gap:20px;">
+        <p class="muted" style="font-size:12px;margin:0;" data-i18n="powderHeroRefNote">Photos: industry reference</p>
         <div class="grid-3 grid-5-balanced">
-          <article class="card"><h2 class="h3" data-i18n="p1Title">Cement Plant Engineering</h2><p class="muted" data-i18n="p1Desc">Complete cement production lines, clinker production systems, cement grinding plants, raw material preparation, pyro-processing systems, storage and material handling.</p></article>
-          <article class="card"><h2 class="h3" data-i18n="p2Title">Mining &amp; Mineral Processing</h2><p class="muted" data-i18n="p2Desc">Crushing and screening, grinding and classification, mineral processing, bulk conveying, industrial dust collection, storage and handling.</p></article>
-          <article class="card"><h2 class="h3" data-i18n="p3Title">Equipment &amp; Spare Parts</h2><p class="muted" data-i18n="p3Desc">VRMs, ball mills and roller presses, crushers and separators, conveyors and feeders, electrical control and instrumentation, wear-resistant components and spare parts.</p></article>
-          <article class="card"><h2 class="h3" data-i18n="p4Title">EP &amp; EPC Projects</h2><p class="muted" data-i18n="p4Desc">Engineering design, equipment procurement, construction, installation, commissioning and integrated project delivery. We can structure the work around equipment supply, EP or EPC contracting requirements.</p></article>
-          <article class="card"><h2 class="h3" data-i18n="p5Title">Plant Modernization &amp; Optimization</h2><p class="muted" data-i18n="p5Desc">Capacity expansion, production efficiency improvement, energy saving, process upgrades, environmental improvement, equipment replacement and plant modernization.</p></article>
+          <article id="cap-1" class="card"><h2 class="h3" data-i18n="p1Title">Cement Plant Engineering</h2><p class="muted" data-i18n="p1Desc">Clinker pyro-processing lines, closed-circuit cement grinding stations, raw meal homogenization, rotary kilns and bulk silo handling.</p></article>
+          <article id="cap-2" class="card"><h2 class="h3" data-i18n="p2Title">Mining &amp; Mineral Processing</h2><p class="muted" data-i18n="p2Desc">Primary/secondary crushing and screening, ore grinding and classification, long-distance overland belt conveyors and baghouse dedusting.</p></article>
+          <article id="cap-3" class="card"><h2 class="h3" data-i18n="p3Title">Equipment &amp; Spare Parts</h2><p class="muted" data-i18n="p3Desc">Vertical roller mills (VRMs), ball mills, high-pressure roller presses, jaw/cone crushers, dynamic separators, drives and wear spares.</p></article>
+          <article id="cap-4" class="card"><h2 class="h3" data-i18n="p4Title">EP &amp; EPC Projects</h2><p class="muted" data-i18n="p4Desc">Structured process engineering, equipment procurement, structural steel galleries, electromechanical erection and performance commissioning.</p></article>
+          <article id="cap-5" class="card"><h2 class="h3" data-i18n="p5Title">Plant Modernization &amp; Optimization</h2><p class="muted" data-i18n="p5Desc">Bottleneck removal, specific-power reduction, dust-emission retrofits, capacity expansion and brownfield equipment replacement.</p></article>
         </div>
 
         <div class="diagram-box">
@@ -185,6 +194,94 @@
         <div class="receive-box">
           <div><h2 class="h3" data-i18n="powderRecvTitle">Project Deliverables</h2><p class="muted" style="margin-top:6px;" data-i18n="powderRecvBody">Process requirements, equipment scope, technical interfaces, delivery plan, commissioning approach and agreed project documentation.</p></div>
           <div><h2 class="h3" data-i18n="powderBoundTitle">From Single Equipment to Complete Plant</h2><p class="muted" style="margin-top:6px;" data-i18n="powderBoundBody">Our delivery models cover equipment supply, EP and EPC projects, with engineering, procurement, construction, installation, commissioning and optimization coordinated around the project requirement.</p></div>
+        </div>
+
+        <div>
+          <h2 class="h2" style="margin-bottom:12px;" data-i18n="powderMillTitle">Core Process Packages, Conveying &amp; Hardware Gallery</h2>
+          <p class="muted" style="font-size:13px;margin-bottom:14px;max-width:780px;" data-i18n="powderMillDesc">Closed-circuit roller press + ball mill installations, modular conveyor truss galleries and dedusting packages tailored to feed moisture, Bond work index and target Blaine fineness.</p>
+          <div class="gallery-grid-4">
+            <article class="media-card">
+              <div class="media-card-thumb"><img src="/assets/images/enrichment/roller-press-hall.webp" srcset="/assets/images/enrichment/roller-press-hall-small.webp 420w, /assets/images/enrichment/roller-press-hall.webp 555w" sizes="(max-width: 640px) calc(100vw - 28px), 280px" alt="Roller press installation with drive units and access platforms" width="555" height="510" loading="lazy" /></div>
+              <div class="media-card-body">
+                <h3 class="h3" data-i18n="pmCard1Title">Crushing &amp; HPGR Comminution</h3>
+                <details class="steel-detail"><summary><span data-i18n="pmScope1">Comminution equipment</span><span>+</span></summary><p data-i18n="pmCard1Body">Jaw/cone crushers, studded high-pressure grinding rolls (HPGR), static/dynamic V-separators and baghouse dust-control skids.</p></details>
+              </div>
+            </article>
+            <article class="media-card">
+              <div class="media-card-thumb"><img src="/assets/images/enrichment/cement-grinding-mill-hall.webp" alt="High-pressure roller press and closed-circuit ball mill grinding hall" width="636" height="477" loading="lazy" /></div>
+              <div class="media-card-body">
+                <h3 class="h3" data-i18n="pmCard2Title">Closed-Circuit Grinding Lines</h3>
+                <details class="steel-detail"><summary><span data-i18n="pmScope2">Mill and separator scope</span><span>+</span></summary><p data-i18n="pmCard2Body">Combined roller press + ball mill stations, vertical roller mills (VRMs) and retrofit power-saving air-separator upgrades.</p></details>
+              </div>
+            </article>
+            <article class="media-card">
+              <div class="media-card-thumb"><img src="/assets/images/enrichment/cement-plant-conveyor-gallery.webp" alt="Cement plant with an inclined steel truss conveyor gallery" width="497" height="285" loading="lazy" /></div>
+              <div class="media-card-body">
+                <h3 class="h3" data-i18n="pmCard3Title">Overland Conveyors &amp; Galleries</h3>
+                <details class="steel-detail"><summary><span data-i18n="pmScope3">Conveyor and gallery scope</span><span>+</span></summary><p data-i18n="pmCard3Body">Troughed carrying idlers, dust-sealed transfer towers and prefabricated steel truss bridges erected cleanly over plant roads.</p></details>
+              </div>
+            </article>
+            <article class="media-card">
+              <div class="media-card-thumb"><img src="/assets/images/enrichment/ball-mill-girth-gear.webp" alt="Industrial ball mill girth gear ring and pinion main drive assembly" width="493" height="349" loading="lazy" /></div>
+              <div class="media-card-body">
+                <h3 class="h3" data-i18n="pmCard4Title">Drives, Girth Gears &amp; Spares</h3>
+                <details class="steel-detail"><summary><span data-i18n="pmScope4">Drives and spare parts</span><span>+</span></summary><p data-i18n="pmCard4Body">Planetary main reducers, machined girth gears, alloy mill liners, studded roller sleeves and drawing-matched shutdown spares.</p></details>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <figure class="media-card">
+            <div class="media-card-thumb"><img src="/assets/images/enrichment/rotary-kiln-dryer-hall.webp" alt="Rotary dryer drum inside an industrial steel building" width="568" height="341" loading="lazy" /></div>
+            <figcaption class="caption-bar" data-i18n="pmStrip2Cap">Rotary dryer drum</figcaption>
+          </figure>
+          <figure class="media-card">
+            <div class="media-card-thumb"><img src="/assets/images/enrichment/heavy-drive-fat-floor.webp" alt="Drive-end equipment and local control panels in a grinding plant" width="497" height="280" loading="lazy" /></div>
+            <figcaption class="caption-bar" data-i18n="pmStrip3Cap">Drive end and local control panels</figcaption>
+          </figure>
+        </div>
+
+        <figure class="fig-box">
+          <a class="zoomable" href="/assets/images/enrichment/cement-grinding-circuit-flow.svg" target="_blank" rel="noopener"><img src="/assets/images/enrichment/cement-grinding-circuit-flow.svg" alt="Combined roller press and ball mill grinding circuit with recycle streams, dedusting and control interfaces" width="1120" height="440" loading="lazy" /></a>
+          <figcaption class="caption-bar"><span data-i18n="pmFlowDiagCap">Illustrative grinding circuit</span> <a href="/assets/images/enrichment/cement-grinding-circuit-flow.svg" target="_blank" rel="noopener" data-i18n="fullSize">Full size ↗</a></figcaption>
+        </figure>
+
+        <div>
+          <h2 class="h2" style="margin-bottom:12px;" data-i18n="pmTableTitle">Grinding &amp; Conveying Engineering Sizing Inputs</h2>
+          <div class="tech-table-wrap">
+            <table class="tech-table">
+              <thead>
+                <tr>
+                  <th data-i18n="pmTblCol1">Design Parameter</th>
+                  <th data-i18n="pmTblCol2">Required Client Input</th>
+                  <th data-i18n="pmTblCol3">Engineering &amp; Equipment Impact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="pmRow1Col1">Feed Material &amp; Grindability</td>
+                  <td data-i18n="pmRow1Col2">Clinker / limestone / slag / ore grade, feed Dmax, Bond work index (kWh/t) &amp; abrasiveness</td>
+                  <td data-i18n="pmRow1Col3">Selects VRM vs HPGR + ball mill power sizing, roller sleeve alloys &amp; liner metallurgy</td>
+                </tr>
+                <tr>
+                  <td data-i18n="pmRow2Col1">Moisture &amp; Thermal Duty</td>
+                  <td data-i18n="pmRow2Col2">Dry- vs monsoon-season feed moisture (%) &amp; waste hot-gas source temperature</td>
+                  <td data-i18n="pmRow2Col3">Sizes rotary dryer / VRM gas sweep capacity &amp; anti-plugging chute liners</td>
+                </tr>
+                <tr>
+                  <td data-i18n="pmRow3Col1">Product Fineness &amp; Circuit</td>
+                  <td data-i18n="pmRow3Col2">Target throughput (tph) &amp; ASTM C204-26 Blaine fineness (cm²/g) or 80% passing size (P80) for ore</td>
+                  <td data-i18n="pmRow3Col3">Sets dynamic classifier rotor sizing, circulating load ratio &amp; drive motor kW</td>
+                </tr>
+                <tr>
+                  <td data-i18n="pmRow4Col1">Utilities, Dedusting &amp; Civil</td>
+                  <td data-i18n="pmRow4Col2">Terrain profile for conveyors, grid LV/MV MCC voltage &amp; baghouse stack limit</td>
+                  <td data-i18n="pmRow4Col3">Fixes steel gallery truss spans, ID fan pressure head &amp; transformer foundation loads</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div class="accordion-group">
@@ -227,7 +324,7 @@
             <strong style="font-size:13px;">AN-THAI ENGINEERING COMPANY LIMITED</strong>
           </span>
           <div class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;">
-            <a href="/insights/index.html" data-i18n="navInsights">Insights</a>
+            <a href="/insights/index.html" data-i18n="navInsights">Feed</a>
             <a href="tel:+66902921749">+66 90 292 1749</a>
             <a href="mailto:info@an-thai.com">info@an-thai.com</a>
             <a href="https://wa.me/66902921749" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -251,6 +348,14 @@
       </div>
     </footer>
   </main>
+
+  <a class="m-fab" data-sr-chat-entry="contact" href="./contact.html?route=03%20Cement%20%26%20Mining%20Engineering#enquiry-form" data-page-id="contact-fab" data-i18n-aria="d2Contact" aria-label="Contact AN-THAI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5h14a1 1 0 011 1v9a1 1 0 01-1 1h-8l-4 4v-4H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg><span data-i18n="d2Contact">Contact AN-THAI</span></a>
+
+  <nav class="m-tabs" aria-label="Primary">
+    <a href="./index.html" data-page-id="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span data-i18n="navHome">Home</span></a>
+    <a href="/services/index.html" data-page-id="services" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg><span data-i18n="d2NavServices">Services</span></a>
+    <a href="/insights/index.html" data-page-id="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="d2NavDiscover">Feed</span></a>
+  </nav>
 
   <div class="bottom-bar" role="region" aria-label="Direct inquiry bar">
     <div class="container bottom-bar-inner">

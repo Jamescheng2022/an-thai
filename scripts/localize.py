@@ -40,7 +40,7 @@ for _k, _en_val in I18N.get('EN', {}).items():
             'TH': I18N.get('TH', {}).get(_k),
         }
 
-IDENTITY = {'AT', 'AN-THAI', 'AN-THAI ENGINEERING', 'AN-THAI ENGINEERING COMPANY LIMITED', 'AN-THAI ENGINEERING CO., LTD.', 'AN-THAI Engineering Company Limited', 'AN-THAI Engineering Company Limited · Bangkok', 'info@an-thai.com', '+66 90 292 1749', '+66-90-292-1749', 'Bangkok, Thailand', 'LINE', 'WhatsApp', 'James2021', ': James2021', '· James2021', 'LINE Direct', 'WhatsApp: +66 90 292 1749', '13 May 2025 – 12 May 2028', '6 Feb 2025', 'THB 5,000,000.00', 'coe.or.th', 'datawarehouse2.dbd.go.th', '© 2026 AN-THAI Engineering Company Limited'}
+IDENTITY = {'AT', 'AN-THAI', 'AN-THAI ENGINEERING', 'AN-THAI ENGINEERING COMPANY LIMITED', 'AN-THAI ENGINEERING CO., LTD.', 'AN-THAI Engineering Company Limited', 'AN-THAI Engineering Company Limited · Bangkok', 'COE 3201/68', 'DBD 0105568029775', 'info@an-thai.com', '+66 90 292 1749', '+66-90-292-1749', 'Bangkok, Thailand', 'LINE', 'WhatsApp', 'James2021', ': James2021', '· James2021', 'LINE Direct', 'WhatsApp: +66 90 292 1749', '13 May 2025 – 12 May 2028', '6 Feb 2025', 'THB 5,000,000.00', 'coe.or.th', 'datawarehouse2.dbd.go.th', '© 2026 AN-THAI Engineering Company Limited'}
 LABELS = {'en': ['Language', 'Close menu', 'Open menu'], 'zh': ['语言', '关闭菜单', '打开菜单'], 'th': ['ภาษา', 'ปิดเมนู', 'เปิดเมนู']}
 
 def url(lang, page):
@@ -185,6 +185,11 @@ class Localizer(HTMLParser):
         for key in ['href', 'src']:
             if key not in attrs_dict or not attrs_dict[key]: continue
             value = attrs_dict[key]
+            if self.lang != 'en' and value.startswith('/assets/') and value.endswith('.svg'):
+                localized = f'{value[:-4]}.{self.lang}.svg'
+                if (ROOT / localized.lstrip('/')).is_file():
+                    attrs_dict[key] = localized
+                    continue
             if value.startswith('assets/'):
                 attrs_dict[key] = '/' + value
             elif value.startswith('./assets/'):
@@ -203,6 +208,8 @@ class Localizer(HTMLParser):
                     attrs_dict[key] = f'{p_prefix}insights.html{query_part}{hash_part}'
                 elif base_page in ['updates/index.html', 'updates', 'updates/']:
                     attrs_dict[key] = f'{p_prefix}updates/index.html{query_part}{hash_part}'
+                elif base_page in ['services/index.html', 'services', 'services/']:
+                    attrs_dict[key] = f'{p_prefix}services/index.html{query_part}{hash_part}'
                 elif base_page in ['cases/index.html', 'cases', 'cases/']:
                     attrs_dict[key] = f'{p_prefix}cases/index.html{query_part}{hash_part}'
                 elif base_page.endswith('.html'):

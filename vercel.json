@@ -11,6 +11,16 @@
       "permanent": true
     },
     {
+      "source": "/zh/insights.html",
+      "destination": "/zh/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/th/insights.html",
+      "destination": "/th/insights/",
+      "permanent": true
+    },
+    {
       "source": "/services.html",
       "destination": "/testing.html",
       "permanent": true

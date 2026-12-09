@@ -4,15 +4,18 @@
   "description": "Engineering procurement checklist for SLT load cells, LVDT displacement datums, PDA strain/accelerometers, CSL probes, and calibrated DAQ systems.",
   "author": "AN-THAI Engineering",
   "date": "2026-12-04",
-  "units": ["instruments", "data-center"],
+  "units": [
+    "instruments",
+    "data-center"
+  ],
   "cta_route": "instruments",
   "cta_label": "Request Equipment & Sensor Configuration",
   "cta_note": "Share your governing standard (active ASTM D1143/D1143M-26 or ASTM D4945-26, or historical withdrawn-2025 ASTM D5882-16 / D6760-16 where contract-specified), target capacity or pile depth, and site power conditions for calibrated hardware configuration.",
-  "image": "assets/images/field-instruments.webp",
-  "image_alt": "Portable pile testing analyzer connected to field strain and acceleration transducers on test pile",
-  "image_caption": "Representative field pile testing analyzer and sensor configuration (AN-THAI reference).",
-  "image_width": 1200,
-  "image_height": 670,
+  "image": "assets/images/editorial/static-load-measurement-concept.webp",
+  "image_alt": "Conceptual static load measurement chain showing reaction beam, load cell, hydraulic jack and readout",
+  "image_caption": "Static load measurement chain · Engineering illustration",
+  "image_width": 1000,
+  "image_height": 780,
   "sections": [
     {
       "heading": "Why field testing instruments must be specified as a calibrated measurement chain",
@@ -22,17 +25,23 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/daq-sensor-calibration-architecture.webp",
-          "image_alt": "Four-block architecture linking transducer matching, DAQ sampling and UPS power autonomy, metrology calibration certificates, and training/spares packing",
-          "caption": "End-to-end measurement chain from pile-head transducer selection to metrology-traceable DAQ logging.",
-          "declaration": "Original programmatic AN-THAI Engineering diagram; illustrative equipment architecture.",
-          "width": 1200,
-          "height": 670
+          "image": "assets/images/insights/pit-team-cover.webp",
+          "image_alt": "Field engineers carrying out low-strain pile testing",
+          "caption": "Low-strain integrity testing in progress",
+          "declaration": "Reference photo",
+          "width": 1000,
+          "height": 604
         }
       ],
       "links": [
-        { "label": "ASTM D1143/D1143M-26 Static Axial Compressive Load Testing", "url": "https://store.astm.org/d1143_d1143m-26.html" },
-        { "label": "ASTM D4945-26 High-Strain Dynamic Testing (PDA)", "url": "https://store.astm.org/d4945-26.html" }
+        {
+          "label": "ASTM D1143/D1143M-26 Static Axial Compressive Load Testing",
+          "url": "https://store.astm.org/d1143_d1143m-26.html"
+        },
+        {
+          "label": "ASTM D4945-26 High-Strain Dynamic Testing (PDA)",
+          "url": "https://store.astm.org/d4945-26.html"
+        }
       ]
     },
     {
@@ -43,35 +52,42 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/slt-pda-csl-instrument-selection-matrix.webp",
-          "image_alt": "Comparison matrix matching ASTM D1143 static load, ASTM D4945/D5882 dynamic and PIT, and ASTM D6760 CSL hardware requirements",
-          "caption": "Sensor, datum, and probe-sizing checks grouped by primary foundation verification method.",
-          "declaration": "Original programmatic AN-THAI Engineering diagram; illustrative specification matrix.",
-          "width": 1100,
-          "height": 680
+          "image": "assets/images/enrichment/plate-load-jack-setup.webp",
+          "image_alt": "Plate load test with hydraulic jack and loaded reaction beam",
+          "caption": "Plate load test setup: jack and reaction beam.",
+          "declaration": "Field photograph",
+          "width": 508,
+          "height": 336
         }
       ],
       "links": [
-        { "label": "ASTM D6760-16 Crosshole Sonic Logging (Withdrawn 2025; no replacement)", "url": "https://store.astm.org/d6760-16.html" },
-        { "label": "ASTM D5882-16 Low-Strain Pile Integrity Testing (Withdrawn 2025; no replacement)", "url": "https://store.astm.org/d5882-16.html" }
+        {
+          "label": "ASTM D6760-16 Crosshole Sonic Logging (Withdrawn 2025; no replacement)",
+          "url": "https://store.astm.org/d6760-16.html"
+        },
+        {
+          "label": "ASTM D5882-16 Low-Strain Pile Integrity Testing (Withdrawn 2025; no replacement)",
+          "url": "https://store.astm.org/d5882-16.html"
+        }
       ]
     },
     {
-      "heading": "Pre-dispatch metrology dossier, 220V/50Hz checks, and field consumables",
+      "heading": "Pre-dispatch metrology dossier, mains-supply checks, and field consumables",
       "paragraphs": [
-        "Every delivered kit should include serial-matched factory or metrology calibration certificates, zero-drift checks, combined-system verification between jack/load cell/readout, and Thailand/ASEAN 220V 50Hz charger compatibility—plus battery autonomy rated for multi-day static load holds.",
+        "Every delivered kit should include serial-matched factory or metrology calibration certificates, zero-drift checks, combined-system verification between jack/load cell/readout, and chargers and plugs matched to the destination mains and equipment ratings—plus battery autonomy rated for multi-day static load holds.",
         "Do not overlook field consumables: spare shielded cables, waterproof couplers, epoxy/coupling grease kits, winch slip rings, and local-language operator manuals prevent multi-day standby charges on remote sites."
       ],
       "figures": [
         {
-          "image": "assets/images/insights/instrument-calibration-handover-dossier.webp",
-          "image_alt": "Pre-shipment calibration handover dossier listing serial-matched certificates, IP ingress checks, battery autonomy, and field spares",
-          "caption": "Handover inspection items verified prior to shipping field testing instrumentation.",
-          "declaration": "Original programmatic AN-THAI Engineering schematic; illustrative QA checklist.",
-          "width": 1100,
-          "height": 680
+          "image": "assets/images/enrichment/plate-load-jack-dial-gauges.webp",
+          "image_alt": "Hydraulic jack with dial gauges for displacement measurement",
+          "caption": "Load-test instrumentation.",
+          "declaration": "Industry reference",
+          "width": 336,
+          "height": 140
         }
-      ]
+      ],
+      "links": []
     }
   ],
   "faq": [

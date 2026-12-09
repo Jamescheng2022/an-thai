@@ -160,9 +160,15 @@ def load_articles(directory):
         articles.append(a)
     return sorted(articles, key=lambda a: (a['date'], a['slug']), reverse=True)
 
+CREDIT_FREE_STAND_IN = {}
+
+def share_visual(a):
+    return CREDIT_FREE_STAND_IN.get(a['image'], (a['image'], a['image_alt'], a.get('image_width'), a.get('image_height')))
+
 def render(a, articles, shell):
     url = BASE+'insights/'+a['slug']+'.html'
-    image = BASE+a['image']
+    share_src, share_alt = share_visual(a)[:2]
+    image = BASE+share_src
     graph = [
         {'@type':'Article', 'headline':a['title'], 'description':a['description'],
          'image':image, 'datePublished':a['date'], 'author':{'@type':'Organization', 'name':a['author']},
@@ -170,7 +176,7 @@ def render(a, articles, shell):
          'mainEntityOfPage':url, 'inLanguage':'en'},
         {'@type':'BreadcrumbList', 'itemListElement':[
             {'@type':'ListItem', 'position':1, 'name':'Home', 'item':BASE},
-            {'@type':'ListItem', 'position':2, 'name':'Insights', 'item':BASE+'insights/'},
+            {'@type':'ListItem', 'position':2, 'name':'Feed', 'item':BASE+'insights/'},
             {'@type':'ListItem', 'position':3, 'name':a['title'], 'item':url}]}]
     faq = a.get('faq', [])
     if faq:
@@ -194,11 +200,14 @@ def render(a, articles, shell):
                     f'<source media="(max-width: 600px)" srcset="/{e(fig["mobile_image"], quote=True)}" width="{fig["mobile_width"]}" height="{fig["mobile_height"]}">'
                     + img + '</picture>'
                 )
+            if '/editorial/' in fig['image']:
+                img = '<a class="engineering-figure-link" href="/'+e(fig['image'], quote=True)+'" target="_blank" rel="noopener" aria-label="Open full-size engineering diagram">'+img+'</a>'
             figures_html += (
                 '<figure class="insight-body-figure">' + img
                 + '<figcaption>'
                 f'<span class="figure-caption">{e(fig["caption"])}</span>'
                 f'<span class="figure-declaration">{e(fig["declaration"])}</span>'
+                + ('<a class="engineering-figure-expand" href="/'+e(fig['image'], quote=True)+'" target="_blank" rel="noopener">View full-size diagram</a>' if '/editorial/' in fig['image'] else '') +
                 '</figcaption></figure>'
             )
         links_html = ''
@@ -227,12 +236,14 @@ def render(a, articles, shell):
     primary_unit = derive_units(a).split()[0] if derive_units(a) else 'testing'
     cta_target_key = 'data-centers' if route == 'data-center' else (route or 'contact')
     values = {'title':e(a['title']), 'author':e(a['author']), 'date':e(a['date']),
-        'slug':e(a['slug'], quote=True), 'unit':e(primary_unit, quote=True), 'cta_target_key':e(cta_target_key, quote=True),
+        'slug':e(a["slug"], quote=True), 'unit':e(primary_unit, quote=True), 'cta_target_key':e(cta_target_key, quote=True),
         'cta_href':e(cta_href, quote=True), 'cta_label':e(cta_label), 'cta_note':e(cta_note),
         'image':e('/'+a['image']), 'image_alt':e(a['image_alt']), 'image_caption':caption,
         'width':str(a['image_width']), 'height':str(a['image_height']),
         'sections':sections, 'faq':faqs, 'related':related_html}
     body = (ROOT/'templates/article.html').read_text(encoding='utf-8')
+    if '/editorial/' in a['image']:
+        body = body.replace('<figcaption class="insight-lead-caption">{{image_caption}}</figcaption>', '<figcaption class="insight-lead-caption">{{image_caption}} <a class="engineering-figure-expand" href="{{image}}" target="_blank" rel="noopener">View full-size diagram</a></figcaption>')
     for key, value in values.items(): body = body.replace('{{'+key+'}}', value)
     shell = re.sub(r'<main.*?</main>', lambda _:body, shell, flags=re.S)
     shell = re.sub(r'<title>.*?</title>', lambda _:'<title>'+e(a['title'])+' | AN-THAI Engineering</title>', shell)
@@ -258,12 +269,12 @@ def render(a, articles, shell):
         ('property','og:description',a['description']),
         ('property','og:url',url),
         ('property','og:image',image),
-        ('property','og:image:alt',a['image_alt']),
+        ('property','og:image:alt',share_alt),
         ('name','twitter:card','summary_large_image'),
         ('name','twitter:title',a['title']),
         ('name','twitter:description',a['description']),
         ('name','twitter:image',image),
-        ('name','twitter:image:alt',a['image_alt'])
+        ('name','twitter:image:alt',share_alt)
     ]:
         head += '<meta '+attr+'="'+key+'" content="'+e(value, quote=True)+'">'
     head += '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph}, ensure_ascii=False).replace('<','\\u003c')+'</script>'
@@ -285,19 +296,206 @@ def derive_units(a):
     }.get(route, 'testing')
 
 
-def build_cards(articles, lang='en'):
+def _load_updates_helpers():
+    import importlib.util
+    upd_path = Path(__file__).resolve().parent / 'build-updates.py'
+    if not upd_path.is_file():
+        return None
+    spec = importlib.util.spec_from_file_location('build_updates_shared', upd_path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_SHARED_UPDATES_MOD = _load_updates_helpers()
+
+UNIT_LABELS = _SHARED_UPDATES_MOD.UNIT_LABELS if _SHARED_UPDATES_MOD else {
+    'en': {'testing': 'Testing & Engineering', 'steel': 'Steel Structures', 'powder': 'Cement & Mining', 'instruments': 'Instruments', 'data-center': 'Data Centers'},
+    'zh': {'testing': '工程检测', 'steel': '钢结构', 'powder': '水泥矿山', 'instruments': '检测仪器', 'data-center': '数据中心'},
+    'th': {'testing': 'ทดสอบวิศวกรรม', 'steel': 'โครงสร้างเหล็ก', 'powder': 'ปูนซีเมนต์และเหมือง', 'instruments': 'เครื่องมือทดสอบ', 'data-center': 'ดาต้าเซ็นเตอร์'},
+}
+
+ORIG_BADGE = _SHARED_UPDATES_MOD.ORIG_BADGE if _SHARED_UPDATES_MOD else {'en': '', 'zh': '英文原稿', 'th': 'ต้นฉบับ EN'}
+
+
+def orig_badge_html(lang, is_fully_localized):
+    if _SHARED_UPDATES_MOD:
+        return _SHARED_UPDATES_MOD.orig_badge_html(lang, is_fully_localized)
+    lbl = ORIG_BADGE.get(lang, '')
+    if not lbl or is_fully_localized:
+        return ''
+    return f'<span class="d2-orig">{e(lbl)}</span>'
+
+
+def load_updates_for_discover():
+    """Verified, published updates (shared loader/validation with build-updates.py)."""
+    if _SHARED_UPDATES_MOD is None or not (ROOT / 'content' / 'updates.json').is_file():
+        return [], None
+    return _SHARED_UPDATES_MOD.load_verified_updates(), _SHARED_UPDATES_MOD
+
+
+UPDATE_UI = {
+    'en': {'type': 'Update', 'read': 'Read update'},
+    'zh': {'type': '动态', 'read': '阅读动态'},
+    'th': {'type': 'อัปเดต', 'read': 'อ่านรายละเอียด'},
+}
+
+
+UPDATE_THUMBS = {
+    'data-center': (
+        '/assets/images/data-centers/campus/dc-campus-hero-4x3-640.webp',
+        640,
+        480,
+        {
+            'en': 'Illustrative data center campus infrastructure view',
+            'zh': '数据中心园区基础设施示意视图',
+            'th': 'ภาพจำลองโครงสร้างพื้นฐานศูนย์ข้อมูล',
+        },
+    ),
+    'steel': (
+        '/assets/images/steel/steel-hero-photo-small.webp',
+        640,
+        427,
+        {
+            'en': 'Structural steel column frames and crane girders',
+            'zh': '工业厂房钢柱框架与吊车梁',
+            'th': 'โครงเสาเหล็กอุตสาหกรรมและคานเครน',
+        },
+    ),
+    'instruments': (
+        '/assets/images/editorial/static-load-measurement-concept.webp',
+        1000,
+        780,
+        {
+            'en': 'Conceptual static load measurement chain',
+            'zh': '静载测量链示意图',
+            'th': 'ภาพประกอบระบบวัดแรงทดสอบสถิต',
+        },
+    ),
+    'powder': (
+        '/assets/images/enrichment/roller-press-hall-small.webp',
+        420,
+        386,
+        {
+            'en': 'High-pressure roller press grinding unit',
+            'zh': '高压辊压机粉磨机组',
+            'th': 'ชุดบดอัดแรงดันสูงแบบลูกกลิ้งในโรงงานปูนซีเมนต์',
+        },
+    ),
+    'testing': (
+        '/assets/images/static-load-clean.webp',
+        560,
+        302,
+        {
+            'en': 'Static load reaction frame',
+            'zh': '堆载法静载荷试验反力系统',
+            'th': 'ระบบน้ำหนักกดทับสำหรับทดสอบเสาเข็มแบบสถิต',
+        },
+    ),
+}
+
+# Replace text-heavy poster covers on the Discover card grid with physical photo/schematic thumbnails
+INSIGHT_CARD_THUMB_OVERRIDES = {
+    'static-pile-load-test-slt-reaction-frame-anchor-pile-failure-reference-beam-distortion': (
+        '/assets/images/enrichment/plate-load-jack-setup.webp',
+        508,
+        336,
+        {
+            'en': 'Reaction beam, concrete counterweight blocks and hydraulic jack in a static load test setup',
+            'zh': '静载试验中的反力钢梁、混凝土配重块与液压千斤顶',
+            'th': 'คานรับแรงปฏิกิริยา แท่งคอนกรีตถ่วงน้ำหนัก และแม่แรงไฮดรอลิกในการทดสอบน้ำหนักบรรทุกสถิต',
+        },
+    ),
+    'pile-integrity-test-report-review-checklist': (
+        '/assets/images/enrichment/pit-sensor-on-pile-head.webp',
+        302,
+        318,
+        {
+            'en': 'Low-strain integrity sensor on a prepared pile head',
+            'zh': '处理后的桩头上安装的低应变传感器',
+            'th': 'หัววัดความสมบูรณ์บนหัวเสาเข็มที่เตรียมแล้ว',
+        },
+    ),
+}
+
+
+def _thumb_alt(alt_map, lang):
+    if isinstance(alt_map, dict):
+        return alt_map.get(lang, alt_map.get('en', ''))
+    return str(alt_map)
+
+
+def illustration_badge(src, lang):
+    if '/editorial/' not in src:
+        return ''
+    label = {'en':'Diagram','zh':'示意图','th':'ภาพประกอบ'}.get(lang,'Diagram')
+    return '<span class="sr-feed-illustration-label">'+e(label)+'</span>'
+
+
+def build_update_card(item, mod, lang='en'):
+    ui = UPDATE_UI.get(lang, UPDATE_UI['en'])
+    title, summary, _ = mod._localized_item_copy(item, lang)
+    unit = item.get('unit') or mod.unit_from_route(item.get('cta_route', 'engineering'))
+    unit_label = UNIT_LABELS.get(lang, UNIT_LABELS['en']).get(unit, item['category'])
+    href = f'/updates/{item["slug"]}.html'
+    kicker = ui['type'] + (' · ' + unit_label)
+    loc_label, _ = mod.localize_location(item['location'], lang)
+    orig = orig_badge_html(lang, False)
+    thumb_src, tw, th, talt_map = UPDATE_THUMBS.get(unit, UPDATE_THUMBS['testing'])
+    talt = _thumb_alt(talt_map, lang)
+    return (
+        f'<article class="insight-card" data-type="update" data-sr-feed-item data-sr-feed-kind="update" data-sr-feed-id="update:{e(item["slug"], quote=True)}" data-article-units="{e(unit, quote=True)}" data-update-id="{e(item["id"], quote=True)}" '
+        f'data-search="{e((title + " " + summary + " " + kicker + " " + loc_label + " " + item["category"] + (" testing equipment" if unit == "instruments" else "")).lower(), quote=True)}">'
+        f'<a class="insight-card__media" href="{href}" tabindex="-1" aria-hidden="true">'
+        f'<img src="{thumb_src}" alt="{e(talt)}" width="{tw}" height="{th}" loading="lazy" decoding="async">'
+        + illustration_badge(thumb_src, lang) +
+        '</a>'
+        '<div class="insight-card__body">'
+        f'<div class="insight-card__meta">'
+        f'<span>{e(kicker)}</span>'
+        '<span class="insight-card__sep" aria-hidden="true">·</span>'
+        f'<time datetime="{item["date"]}">{item["date"]}</time>'
+        f'{orig}'
+        '</div>'
+        f'<h2 class="insight-card__title"><a href="{href}">{e(title)}</a></h2>'
+        f'<p class="insight-card__desc">{e(summary)}</p>'
+        f'<a class="insight-card__cta" href="{href}">{e(ui["read"])} <span aria-hidden="true">→</span></a>'
+        '</div></article>'
+    )
+
+
+def build_cards(articles, lang='en', updates=None, updates_mod=None):
     cta = CTA_LABELS.get(lang, 'Read article')
     copy_suffix = '' if lang == 'en' else f'_{lang}'
     lang_badge = '' if lang == 'en' else ('<span class="lang-pill" style="margin-left:8px;font-size:11px;font-weight:600;background:var(--surface-alt);border:1px solid var(--line-soft);padding:2px 6px;border-radius:4px;">' + ('EN 英文原稿' if lang == 'zh' else 'EN ต้นฉบับ') + '</span>')
     cta_suffix = '' if lang == 'en' else (' (' + ('英文原稿' if lang == 'zh' else 'ต้นฉบับ EN') + ')')
+    labels = UNIT_LABELS.get(lang, {})
+    type_lbl = {'en': 'Technical insight', 'zh': '技术洞察', 'th': 'บทความเทคนิค'}.get(lang, 'Technical insight')
     cards = []
-    for a in articles:
+    dated = [(a['date'], 0, a) for a in articles] + [(u['date'], 1, u) for u in (updates or [])]
+    dated.sort(key=lambda t: (t[0], -t[1]), reverse=True)
+    for _d, kind, a in dated:
+        if kind == 1:
+            cards.append(build_update_card(a, updates_mod, lang))
+            continue
         title = a.get('title' + copy_suffix, a['title'])
         description = a.get('description' + copy_suffix, a['description'])
+        units = derive_units(a)
+        primary = units.split()[0] if units else 'testing'
+        kicker = type_lbl + (' · ' + labels[primary] if labels.get(primary) else '')
+        search_txt = (title + ' ' + description + ' ' + kicker).lower()
+        override = INSIGHT_CARD_THUMB_OVERRIDES.get(a['slug'])
+        if override:
+            img_src, img_w, img_h, img_alt_map = override
+            img_alt = _thumb_alt(img_alt_map, lang)
+        else:
+            thumb_src, img_alt, img_w, img_h = share_visual(a)
+            img_src = '/' + thumb_src
         cards.append(
-            f'<article class="insight-card" data-article-units="{e(derive_units(a), quote=True)}">'
+            f'<article class="insight-card" data-type="insight" data-sr-feed-item data-sr-feed-kind="insight" data-sr-feed-id="insight:{e(a["slug"], quote=True)}" data-article-units="{e(units, quote=True)}" data-search="{e(search_txt, quote=True)}">'
             f'<a class="insight-card__media" href="/insights/{a["slug"]}.html" tabindex="-1" aria-hidden="true">'
-            f'<img src="/{e(a["image"])}" alt="{e(a["image_alt"])}" width="{a["image_width"]}" height="{a["image_height"]}" loading="lazy" decoding="async">'
+            f'<img src="{e(img_src, quote=True)}" alt="{e(img_alt)}" width="{img_w}" height="{img_h}" loading="lazy" decoding="async">'
+            + illustration_badge(img_src, lang) +
             '</a>'
             '<div class="insight-card__body">'
             '<div class="insight-card__meta">'
@@ -335,8 +533,15 @@ def build_latest_home_cards(articles, lang='en'):
         unit_label = unit_labels.get(primary_unit, '01 Testing & Engineering')
         title = a.get('title' + copy_suffix, a['title'])
         description = a.get('description' + copy_suffix, a['description'])
+        thumb_src, thumb_alt, thumb_w, thumb_h = share_visual(a) if a.get('image') else ('', '', 0, 0)
+        m_thumb = (
+            f'<a class="m-ins-thumb" href="/insights/{a["slug"]}.html" tabindex="-1" aria-hidden="true">'
+            f'<img src="/{e(thumb_src)}" alt="{e(thumb_alt)}" width="{thumb_w}" height="{thumb_h}" loading="lazy" decoding="async"></a>'
+            if a.get('image') else ''
+        )
         cards.append(
             f'<article class="insight-card" data-article-unit="{e(primary_unit, quote=True)}">'
+            f'{m_thumb}'
             '<div>'
             f'<div class="insight-meta"><span>{unit_label}</span><span>{a["date"]}</span></div>'
             f'<h3 class="h3" style="margin-top:6px;">{e(title)}</h3>'
@@ -447,12 +652,16 @@ def generate():
         llms += '- ['+a['title']+']('+url+')\n'
 
     i18n = _load_i18n_dict()
-    if (dist/'insights/index.html').exists():
-        base_idx = (dist/'insights/index.html').read_text(encoding='utf-8')
-        for l_sub, p_sub in [('en', dist/'insights/index.html'), ('zh', dist/'zh/insights/index.html'), ('th', dist/'th/insights/index.html')]:
+    for l_sub, shell_page, p_sub in [
+        ('en', dist/'insights.html', dist/'insights/index.html'),
+        ('zh', dist/'zh/insights.html', dist/'zh/insights/index.html'),
+        ('th', dist/'th/insights.html', dist/'th/insights/index.html'),
+    ]:
+        if shell_page.exists():
             p_sub.parent.mkdir(parents=True, exist_ok=True)
-            p_sub.write_text(_localize_insights_subdir(base_idx, l_sub, i18n), encoding='utf-8')
+            p_sub.write_text(_localize_insights_subdir(shell_page.read_text(encoding='utf-8'), l_sub, i18n), encoding='utf-8')
 
+    updates, updates_mod = load_updates_for_discover()
     if articles:
         for page, lang in [
             (dist/'insights.html', 'en'), (dist/'insights/index.html', 'en'),
@@ -462,7 +671,7 @@ def generate():
             if page.exists():
                 html = page.read_text(encoding='utf-8')
                 assert '<!-- insights:start -->' in html and '<!-- insights:end -->' in html, f'Missing insights markers in {page}'
-                cards_block = '<!-- insights:start -->\n        <div class="insights-grid">' + build_cards(articles, lang=lang) + '</div>\n        <!-- insights:end -->'
+                cards_block = '<!-- insights:start -->\n        <div class="insights-grid" data-sr-feed data-sr-feed-layout="cards">' + build_cards(articles, lang=lang, updates=updates, updates_mod=updates_mod) + '</div>\n        <!-- insights:end -->'
                 page.write_text(re.sub(r'<!-- insights:start -->.*?<!-- insights:end -->', lambda _: cards_block, html, flags=re.S), encoding='utf-8')
 
         # Update Homepage Latest Insights blocks in dist/ (top 3 newest articles across EN/ZH/TH)
@@ -474,6 +683,9 @@ def generate():
                 if '<!-- latest-insights:start -->' in home_html:
                     latest_block = '<!-- latest-insights:start -->\n        ' + build_latest_home_cards(articles, lang=lang) + '\n        <!-- latest-insights:end -->'
                     home_path.write_text(re.sub(r'<!-- latest-insights:start -->.*?<!-- latest-insights:end -->', lambda _: latest_block, home_html, flags=re.S), encoding='utf-8')
+
+    if (dist/'insights/index.html').is_file():
+        (root_insights/'index.html').write_text((dist/'insights/index.html').read_text(encoding='utf-8'), encoding='utf-8')
 
     if (dist/'sitemap.xml').is_file(): (dist/'sitemap.xml').write_text(sitemap, encoding='utf-8')
     if (dist/'llms.txt').is_file(): (dist/'llms.txt').write_text(llms, encoding='utf-8')

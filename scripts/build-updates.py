@@ -14,6 +14,49 @@ e = escape
 
 CTA_ROUTES = {'engineering', 'steel', 'powder', 'instruments', 'data-center'}
 
+UNIT_LABELS = {
+    'en': {'testing': 'Testing & Engineering', 'steel': 'Steel Structures', 'powder': 'Cement & Mining', 'instruments': 'Instruments', 'data-center': 'Data Centers'},
+    'zh': {'testing': '工程检测', 'steel': '钢结构', 'powder': '水泥矿山', 'instruments': '检测仪器', 'data-center': '数据中心'},
+    'th': {'testing': 'ทดสอบวิศวกรรม', 'steel': 'โครงสร้างเหล็ก', 'powder': 'ปูนซีเมนต์และเหมือง', 'instruments': 'เครื่องมือทดสอบ', 'data-center': 'ดาต้าเซ็นเตอร์'},
+}
+
+ORIG_BADGE = {
+    'en': '',
+    'zh': '英文原稿',
+    'th': 'ต้นฉบับ EN',
+}
+
+CATEGORY_LABELS = {
+    'zh': {'Data Centers': '数据中心', 'Steel Structures': '钢结构', 'Testing Equipment': '检测设备', 'Cement & Mining': '水泥与矿山'},
+    'th': {'Data Centers': 'ดาต้าเซ็นเตอร์', 'Steel Structures': 'โครงสร้างเหล็ก', 'Testing Equipment': 'เครื่องมือทดสอบ', 'Cement & Mining': 'ปูนซีเมนต์และเหมือง'},
+}
+
+
+def localize_category(raw_category, lang):
+    return CATEGORY_LABELS.get(lang, {}).get(raw_category, raw_category)
+
+
+LOCATION_LABELS = {
+    'zh': {'Bangkok & EEC': '曼谷及 EEC'},
+    'th': {'Bangkok & EEC': 'กรุงเทพฯ และ EEC'},
+}
+
+
+def localize_location(raw_location, lang):
+    if lang == 'en':
+        return raw_location, True
+    mapped = LOCATION_LABELS.get(lang, {}).get(raw_location)
+    if mapped:
+        return mapped, True
+    return raw_location, False
+
+
+def orig_badge_html(lang, is_fully_localized):
+    lbl = ORIG_BADGE.get(lang, '')
+    if not lbl or is_fully_localized:
+        return ''
+    return f'<span class="d2-orig">{e(lbl)}</span>'
+
 
 def valid_https_reference(raw):
     if not isinstance(raw, str) or not raw.startswith('https://'):
@@ -182,7 +225,7 @@ def render_update_detail(item, all_items, shell_en):
         + f'>{e(ev["label"])}</a></li>'
         for ev in item['evidence']
     )
-    evidence_html = f'<section class="insight-section"><h2>Verified References & Documentation</h2><ul class="insight-source-links">{ev_items}</ul></section>'
+    evidence_html = f'<section class="insight-section"><h2>References & Documentation</h2><ul class="insight-source-links">{ev_items}</ul></section>'
 
     related = [x for x in all_items if x['slug'] != slug][:3]
     related_html = (
@@ -199,14 +242,14 @@ def render_update_detail(item, all_items, shell_en):
         'home_label': 'Home',
         'updates_index_href': '/updates/index.html',
         'updates_label': 'Updates',
-        'eyebrow': e(f'AN-THAI Verified Update · {item["category"]}'),
+        'eyebrow': e(f'AN-THAI Update · {item["category"]}'),
         'title': e(item['title']),
         'location': e(item['location']),
         'date': e(item['date']),
         'summary': e(item['summary']),
         'body_html': body_html,
         'evidence_html': evidence_html,
-        'more_updates_label': 'More verified updates',
+        'more_updates_label': 'More updates',
         'related_html': related_html,
         'cta_eyebrow': 'Engineering Discussion',
         'cta_heading': 'Discuss your project',
@@ -293,24 +336,24 @@ def render_updates_index(items, lang, shell):
         'en': {
             'title': 'Technical & Operations Updates | AN-THAI Engineering',
             'desc': 'Verified capability releases, bilingual technical brochures, statutory engineering updates, and buyer resources from AN-THAI Engineering Thailand.',
-            'h1': 'Verified Technical & Operations Updates',
-            'lead': 'Published releases verified against AN-THAI technical documentation, engineering brochures, and licensed Thailand workflows.',
+            'h1': 'Technical & Operations Updates',
+            'lead': 'Technical brochures, engineering resources and company news.',
             'read': 'Read update →',
             'orig_badge': '',
         },
         'zh': {
             'title': '技术与运营动态 | 安泰工程 AN-THAI Engineering',
             'desc': '安泰工程已核验的能力发布、双语技术手册、泰国工程许可规范及采购核查资料汇总。',
-            'h1': '已核验技术与运营动态',
-            'lead': '汇总经核验的安泰工程能力发布、多语种技术手册更新、泰国合规流程及工程参考资料。',
+            'h1': '技术与运营动态',
+            'lead': '技术手册、工程资料及公司动态。',
             'read': '阅读详情 →',
             'orig_badge': ' (英文原稿)',
         },
         'th': {
             'title': 'อัปเดตทางเทคนิคและการดำเนินงาน | AN-THAI Engineering',
             'desc': 'ข่าวสารทางเทคนิค คู่มือวิศวกรรมสองภาษา มาตรฐานใบอนุญาตไทย และเอกสารอ้างอิงที่ตรวจสอบแล้วจาก AN-THAI Engineering',
-            'h1': 'อัปเดตทางเทคนิคและการดำเนินงานที่ตรวจสอบแล้ว',
-            'lead': 'รวมประกาศความพร้อมทางวิศวกรรม คู่มือเทคนิค และรายการตรวจสอบสำหรับโครงการในประเทศไทยที่ผ่านการตรวจสอบแล้ว',
+            'h1': 'อัปเดตทางเทคนิคและการดำเนินงาน',
+            'lead': 'คู่มือเทคนิค เอกสารวิศวกรรม และข่าวสารบริษัท',
             'read': 'อ่านรายละเอียด →',
             'orig_badge': ' (EN)',
         },
@@ -328,7 +371,7 @@ def render_updates_index(items, lang, shell):
             '<span class="insight-card__sep" aria-hidden="true">·</span>'
             f'<span>{e(item["location"])}</span>'
             '<span class="insight-card__sep" aria-hidden="true">·</span>'
-            f'<span>{e(item["category"])}</span>'
+            f'<span>{e(localize_category(item["category"], lang))}</span>'
             '</div>'
             f'<h2 class="insight-card__title"><a href="/updates/{e(item["slug"], quote=True)}.html">{e(title)}</a></h2>'
             f'<p class="insight-card__desc">{e(summary)}</p>'
@@ -414,7 +457,7 @@ def build_home_updates_cards(items, lang='en'):
         cards.append(
             f'<article class="insight-card" data-update-id="{e(item["id"], quote=True)}">'
             '<div>'
-            f'<div class="insight-meta"><span>{e(item["category"])}</span><span>{e(item["date"])}</span></div>'
+            f'<div class="insight-meta"><span>{e(localize_category(item["category"], lang))}</span><span>{e(item["date"])}</span></div>'
             f'<h3 class="h3" style="margin-top:6px;">{e(title)}</h3>'
             f'<p class="muted" style="margin-top:6px;font-size:12px;">{e(summary)}</p>'
             '</div>'

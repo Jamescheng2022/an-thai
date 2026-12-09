@@ -716,7 +716,7 @@ def run_tests():
                 card_cnt = ux_page.locator(".insights-grid .insight-card").count()
                 thumb_cnt = ux_page.locator(".insights-grid .insight-card .insight-card__media img").count()
                 assert thumb_cnt == card_cnt and card_cnt >= 14, f"Every Discover card needs thumbnail on {ins_route}: {thumb_cnt}/{card_cnt}"
-                assert ux_page.locator(".engineering-editorial-note").is_visible(), f"Missing editorial notice on {ins_route}"
+                assert ux_page.locator(".engineering-editorial-note").count() == 0, f"Redundant editorial notice on {ins_route}"
                 assert ux_page.locator('link[rel="canonical"]').get_attribute("href") == exp_canon
             for alias_rel, exp_canon in (
                 ("insights.html", "https://an-thai.com/insights/"),

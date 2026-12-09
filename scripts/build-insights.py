@@ -334,9 +334,9 @@ def load_updates_for_discover():
 
 
 UPDATE_UI = {
-    'en': {'type': 'Verified update', 'read': 'Read update'},
-    'zh': {'type': '已核验动态', 'read': '阅读动态'},
-    'th': {'type': 'อัปเดตที่ตรวจสอบแล้ว', 'read': 'อ่านรายละเอียด'},
+    'en': {'type': 'Update', 'read': 'Read update'},
+    'zh': {'type': '动态', 'read': '阅读动态'},
+    'th': {'type': 'อัปเดต', 'read': 'อ่านรายละเอียด'},
 }
 
 

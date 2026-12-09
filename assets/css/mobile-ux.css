@@ -326,16 +326,12 @@
   .media-card,
   .fig-box,
   .tech-table-wrap,
-  .case-card,
-  .engineering-editorial-note {
+  .case-card {
     border-color: var(--line) !important;
     box-shadow: none !important;
     border-radius: 6px;
   }
 
-  .engineering-editorial-note {
-    background: var(--surface, #fff);
-  }
 
   .mono {
     font-family: var(--font-sans);
@@ -1404,6 +1400,10 @@
 
   .site-footer .footer-row > .mono {
     gap: 2px 6px !important;
+  }
+
+  .site-footer .footer-meta-links > span[aria-hidden="true"] {
+    display: none;
   }
 
   .site-footer .footer-row a,

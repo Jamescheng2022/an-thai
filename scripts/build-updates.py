@@ -225,7 +225,7 @@ def render_update_detail(item, all_items, shell_en):
         + f'>{e(ev["label"])}</a></li>'
         for ev in item['evidence']
     )
-    evidence_html = f'<section class="insight-section"><h2>Verified References & Documentation</h2><ul class="insight-source-links">{ev_items}</ul></section>'
+    evidence_html = f'<section class="insight-section"><h2>References & Documentation</h2><ul class="insight-source-links">{ev_items}</ul></section>'
 
     related = [x for x in all_items if x['slug'] != slug][:3]
     related_html = (
@@ -242,14 +242,14 @@ def render_update_detail(item, all_items, shell_en):
         'home_label': 'Home',
         'updates_index_href': '/updates/index.html',
         'updates_label': 'Updates',
-        'eyebrow': e(f'AN-THAI Verified Update · {item["category"]}'),
+        'eyebrow': e(f'AN-THAI Update · {item["category"]}'),
         'title': e(item['title']),
         'location': e(item['location']),
         'date': e(item['date']),
         'summary': e(item['summary']),
         'body_html': body_html,
         'evidence_html': evidence_html,
-        'more_updates_label': 'More verified updates',
+        'more_updates_label': 'More updates',
         'related_html': related_html,
         'cta_eyebrow': 'Engineering Discussion',
         'cta_heading': 'Discuss your project',
@@ -336,24 +336,24 @@ def render_updates_index(items, lang, shell):
         'en': {
             'title': 'Technical & Operations Updates | AN-THAI Engineering',
             'desc': 'Verified capability releases, bilingual technical brochures, statutory engineering updates, and buyer resources from AN-THAI Engineering Thailand.',
-            'h1': 'Verified Technical & Operations Updates',
-            'lead': 'Published releases verified against AN-THAI technical documentation, engineering brochures, and licensed Thailand workflows.',
+            'h1': 'Technical & Operations Updates',
+            'lead': 'Technical brochures, engineering resources and company news.',
             'read': 'Read update →',
             'orig_badge': '',
         },
         'zh': {
             'title': '技术与运营动态 | 安泰工程 AN-THAI Engineering',
             'desc': '安泰工程已核验的能力发布、双语技术手册、泰国工程许可规范及采购核查资料汇总。',
-            'h1': '已核验技术与运营动态',
-            'lead': '汇总经核验的安泰工程能力发布、多语种技术手册更新、泰国合规流程及工程参考资料。',
+            'h1': '技术与运营动态',
+            'lead': '技术手册、工程资料及公司动态。',
             'read': '阅读详情 →',
             'orig_badge': ' (英文原稿)',
         },
         'th': {
             'title': 'อัปเดตทางเทคนิคและการดำเนินงาน | AN-THAI Engineering',
             'desc': 'ข่าวสารทางเทคนิค คู่มือวิศวกรรมสองภาษา มาตรฐานใบอนุญาตไทย และเอกสารอ้างอิงที่ตรวจสอบแล้วจาก AN-THAI Engineering',
-            'h1': 'อัปเดตทางเทคนิคและการดำเนินงานที่ตรวจสอบแล้ว',
-            'lead': 'รวมประกาศความพร้อมทางวิศวกรรม คู่มือเทคนิค และรายการตรวจสอบสำหรับโครงการในประเทศไทยที่ผ่านการตรวจสอบแล้ว',
+            'h1': 'อัปเดตทางเทคนิคและการดำเนินงาน',
+            'lead': 'คู่มือเทคนิค เอกสารวิศวกรรม และข่าวสารบริษัท',
             'read': 'อ่านรายละเอียด →',
             'orig_badge': ' (EN)',
         },

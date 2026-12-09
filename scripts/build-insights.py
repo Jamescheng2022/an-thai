@@ -363,13 +363,13 @@ UPDATE_THUMBS = {
         },
     ),
     'instruments': (
-        '/assets/images/rocksea/rs-wp-ii.webp',
-        610,
-        474,
+        '/assets/images/editorial/static-load-measurement-concept.webp',
+        1000,
+        780,
         {
-            'en': 'RockSea RS-W(P) II low-strain pile integrity tester',
-            'zh': '岩海 RS-W(P) II 低应变基桩动测仪',
-            'th': 'เครื่องทดสอบความสมบูรณ์ของเสาเข็ม RockSea RS-W(P) II',
+            'en': 'Conceptual static load measurement chain',
+            'zh': '静载测量链示意图',
+            'th': 'ภาพประกอบระบบวัดแรงทดสอบสถิต',
         },
     ),
     'powder': (

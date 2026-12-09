@@ -2,17 +2,14 @@
 
 Owner confirms RockSea is a sister company, its equipment is used by AN-THAI, and its images are authorized for this site. Equipment pages are sales catalogs, not generic service illustrations. Maintain the manufacturer's exact model, actual model-matched product image, official technical specification and revision/source. Do not infer model suffixes, copy specifications across variants, use AI product photos, claim stock or exclusive distributorship, or invent specifications. Product sales and engineering services remain distinct. Use local optimized image copies with internal source records. Other product families must be added only when both exact photo and authoritative specifications have been verified. Keep English, Chinese and Thai consistent.
 
-Initial verified models: RS-W(P) II and RS-HPI(D). Published specifications limited to the manufacturer's stable, verified values in the current manuals. Different revisions report different weight and temperature, so those fields are intentionally omitted pending exact revision confirmation. Quotation confirms current configuration. The D model listing is a product offer, not a local inventory assertion.
+Verified catalog models: RS-W(P) II and RS-HPI(B). The previously misidentified D photo is explicitly corrected to B, based on the device screen and rear nameplate, corroborated by the manufacturer's section 1.3 front view. Do not list D until its own image and specifications are verified. These are product offers, not local inventory claims. Confirm current configuration and hardware revision when quoting.
 
-Manufacturer sources:
-- https://www.rocksea.com.cn/productDetail/35 (RS-W(P) II)
-- https://rocksea.com.cn/productDetail/34 (RS-HPI family)
-- RS low-strain manual, table 1.2, official down.rocksea.com.cn download, complete edition.
-- RS high-strain manual (2026 New Year edition), tables 1.1 and 1.2, official down.rocksea.com.cn download.
-Images: asset manifest records exact source and original extracted image streams. Technical article covers must remain relevant to the topic, rather than reusing sales photography indiscriminately.
+## Manufacturer specification evidence, verified 2026-12-09
+Source: https://down.rocksea.com.cn/download/%E5%8A%A8%E6%B5%8B%E4%BB%AA%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%EF%BC%88%E9%AB%98%E4%BD%8E%E5%BA%94%E5%8F%98%E3%80%81%E6%B3%A2%E9%80%9F%E3%80%81%E5%9C%B0%E8%84%89%E5%8A%A8%EF%BC%89.pdf
+- PDF page 4 (printed page 3), section 1.2, RS-W(P)II performance table: ADC 24 bit; display 8.4 in, 800 x 600; sampling interval 0.8 to 52428 microseconds; battery 11.1 V / 7 Ah.
+- PDF page 12 (printed page 11), section 1.3.1: front photo explicitly identified as RS-HPI(B), high- and low-strain applications.
+- PDF page 14 (printed page 13), RS-HPI(B) performance table: six channels; ADC 24 bit; display 8.4 in, 800 x 600; sampling interval 1.6 to 52428 microseconds with 0.8 microsecond steps; battery 11.1 V / 7 Ah.
+- Manufacturer table text retrieved directly through web document indexing. PDF screenshot endpoint failed; these are transcribed factual values, not locally downloaded page images. Do not claim that a complete PDF or screenshots were acquired. Original extracted image stream and previous review evidence retained separately. The stated upper bound 52428 is as printed, not rounded from a theoretical calculation.
+- Product family links: https://www.rocksea.com.cn/productDetail/35 and https://rocksea.com.cn/productDetail/34.
 
-Release: model/photo/spec alignment, localized content, image integrity and non-cropping checks, applicable independent reviews and production smoke tests.
-
-Exact specification references:
-- https://down.rocksea.com.cn/download/RS%E7%B3%BB%E5%88%97%E4%BD%8E%E5%BA%94%E5%8F%98%E5%9F%BA%E6%A1%A9%E5%8A%A8%E6%B5%8B%E4%BB%AA%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%E5%AE%8C%E6%95%B4%E7%89%88.pdf (printed page 7, table 1.2)
-- https://down.rocksea.com.cn/download/RS%E7%B3%BB%E5%88%97%E9%AB%98%E5%BA%94%E5%8F%98%E5%9F%BA%E6%A1%A9%E5%8A%A8%E6%B5%8B%E4%BB%AA%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%EF%BC%882026%E6%96%B0%E5%B9%B4%E7%89%88%EF%BC%89.pdf (printed pages 6–7, tables 1.1–1.2)
+Only model-specific facts above are published; no D-only claims or unsupported weight/temperature values. Technical article covers must remain relevant. Release requires image/model/spec alignment, locale and functional regression tests and independent review.

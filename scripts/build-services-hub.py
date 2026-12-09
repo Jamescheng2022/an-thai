@@ -40,9 +40,9 @@ CATS = [
         (5, {'en': 'Modernization', 'zh': '改造优化', 'th': 'ปรับปรุงโรงงาน'}),
     ]),
     ('instruments', 'testing-instruments.html', [
-        (1, {'en': 'Foundation testing', 'zh': '基础检测设备', 'th': 'อุปกรณ์ทดสอบฐานราก'}),
-        (2, {'en': 'Measurement', 'zh': '测量与监测', 'th': 'การวัดและติดตาม'}),
-        (3, {'en': 'Selection & support', 'zh': '选型与支持', 'th': 'การเลือกและสนับสนุน'}),
+        (1, {'en': 'RockSea pile testers', 'zh': '岩海基桩检测仪', 'th': 'เครื่องทดสอบเสาเข็ม RockSea'}),
+        (2, {'en': 'Other equipment & accessories', 'zh': '其他设备及配件', 'th': 'เครื่องมือและอุปกรณ์เสริมอื่น ๆ'}),
+        (3, {'en': 'Selection & technical support', 'zh': '选型与技术支持', 'th': 'การเลือกรุ่นและการสนับสนุนทางเทคนิค'}),
     ]),
     ('data', 'data-centers.html', [
         (1, {'en': 'Foundations', 'zh': '地基与桩基', 'th': 'ฐานราก'}),

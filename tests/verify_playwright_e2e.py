@@ -698,7 +698,7 @@ def run_tests():
                 assert ux_page.locator(".rs-product").count() == 2
                 for model, photo, interval in (
                     ("RS-W(P) II", "rs-wp-ii.webp", "0.8–52,428"),
-                    ("RS-HPI(D)", "rs-hpi-d.webp", "25.6–240"),
+                    ("RS-HPI(B)", "rs-hpi-b.webp", "1.6–52,428"),
                 ):
                     product = ux_page.locator(f'.rs-product[data-product-model="{model}"]')
                     assert product.count() == 1

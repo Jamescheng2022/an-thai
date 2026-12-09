@@ -11,11 +11,11 @@
   "cta_route": "instruments",
   "cta_label": "Request Equipment & Sensor Configuration",
   "cta_note": "Share your governing standard (active ASTM D1143/D1143M-26 or ASTM D4945-26, or historical withdrawn-2025 ASTM D5882-16 / D6760-16 where contract-specified), target capacity or pile depth, and site power conditions for calibrated hardware configuration.",
-  "image": "assets/images/insights/load-frame-extensometer.webp",
-  "image_alt": "Concrete cylinder in a load frame with clip-on extensometers",
-  "image_caption": "Concrete compression test with clip-on extensometers.",
-  "image_width": 619,
-  "image_height": 400,
+  "image": "assets/images/field-instruments.webp",
+  "image_alt": "Conceptual field pile testing analyzer and sensors",
+  "image_caption": "Pile testing instruments · Engineering illustration",
+  "image_width": 1200,
+  "image_height": 670,
   "sections": [
     {
       "heading": "Why field testing instruments must be specified as a calibrated measurement chain",
@@ -79,20 +79,15 @@
       ],
       "figures": [
         {
-          "image": "assets/images/enrichment/lab-triaxial-shear.webp",
-          "image_alt": "Triaxial shear cell with displacement transducers in a soil laboratory",
-          "caption": "Instrumented laboratory triaxial cell",
-          "declaration": "Photo: TomasSab, CC BY-SA 4.0",
-          "width": 1920,
-          "height": 1080
+          "image": "assets/images/enrichment/plate-load-jack-dial-gauges.webp",
+          "image_alt": "Hydraulic jack with dial gauges for displacement measurement",
+          "caption": "Load-test instrumentation.",
+          "declaration": "Industry reference",
+          "width": 336,
+          "height": 140
         }
       ],
-      "links": [
-        {
-          "label": "Laboratory photo: TomasSab, CC BY-SA 4.0 (resized)",
-          "url": "https://commons.wikimedia.org/wiki/File:Danish_triaxial_shear_test_apparatus,_in_action.jpg"
-        }
-      ]
+      "links": []
     }
   ],
   "faq": [

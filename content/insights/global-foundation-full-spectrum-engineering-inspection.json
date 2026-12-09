@@ -81,12 +81,12 @@
           "height": 318
         },
         {
-          "image": "assets/images/enrichment/kentledge-reference-full-system.webp",
-          "image_alt": "Static load test with sandbag ballast stacked on a steel reaction platform",
-          "caption": "Kentledge reaction platform",
-          "declaration": "Reference photo",
-          "width": 1068,
-          "height": 505
+          "image": "assets/images/static-load-clean.webp",
+          "image_alt": "Steel reaction beams above test piles",
+          "caption": "Static load reaction frame.",
+          "declaration": "Industry reference",
+          "width": 560,
+          "height": 302
         }
       ],
       "links": [
@@ -137,12 +137,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/bored-pile-core-compression-test.webp",
-          "image_alt": "Concrete cylinder in a compression frame with extensometers",
-          "caption": "Core compression testing",
-          "declaration": "Photo: Xb-70, public domain",
-          "width": 619,
-          "height": 750
+          "image": "assets/images/editorial/core-compression-concept.webp",
+          "image_alt": "Conceptual concrete core specimen between compression platens",
+          "caption": "Concrete core compression test.",
+          "declaration": "Engineering illustration",
+          "width": 1440,
+          "height": 850
         }
       ],
       "links": [
@@ -153,10 +153,6 @@
         {
           "label": "ASTM C1202: Electrical Indication of Concrete Resistance to Chloride Ion Penetration",
           "url": "https://store.astm.org/c1202-19.html"
-        },
-        {
-          "label": "Compression test photo: Xb-70, public domain",
-          "url": "https://commons.wikimedia.org/wiki/File:Concrete_Compression_Testing.jpg"
         }
       ]
     },
@@ -169,12 +165,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/enrichment/lab-triaxial-shear.webp",
-          "image_alt": "Triaxial shear cell with displacement transducers in a soil laboratory",
-          "caption": "Instrumented laboratory triaxial cell",
-          "declaration": "Photo: TomasSab, CC BY-SA 4.0",
-          "width": 1920,
-          "height": 1080
+          "image": "assets/images/enrichment/plate-load-jack-dial-gauges.webp",
+          "image_alt": "Hydraulic jack with dial gauges for displacement measurement",
+          "caption": "Load-test instrumentation.",
+          "declaration": "Industry reference",
+          "width": 336,
+          "height": 140
         }
       ],
       "links": [
@@ -185,10 +181,6 @@
         {
           "label": "ASTM D4945: High-Strain Dynamic Testing of Deep Foundations",
           "url": "https://store.astm.org/d4945-17.html"
-        },
-        {
-          "label": "Laboratory photo: TomasSab, CC BY-SA 4.0 (resized)",
-          "url": "https://commons.wikimedia.org/wiki/File:Danish_triaxial_shear_test_apparatus,_in_action.jpg"
         }
       ]
     }

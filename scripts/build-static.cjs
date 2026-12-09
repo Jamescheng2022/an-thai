@@ -21,6 +21,8 @@ for (const file of files) fs.copyFileSync(path.join(root, file), path.join(outpu
 if (fs.existsSync(path.join(root, 'assets'))) {
   const heldCasesDir = path.join(root, 'assets', 'images', 'cases');
   const legacyDownloadsDir = path.join(root, 'assets', 'downloads');
+  // Retired editorial photographs remain in source history, not the public artifact.
+  const retiredPhotos = new Set(["enrichment/lab-triaxial-shear-small.webp", "enrichment/lab-triaxial-shear.webp", "enrichment/se-bored-piling-rig.webp", "enrichment/geotech-cpt-lab-small.webp", "enrichment/geotech-cpt-lab.webp", "enrichment/kentledge-reference-full-system-small.webp", "enrichment/kentledge-reference-full-system.webp", "insights/bored-pile-csl-rebar-cage.webp", "insights/bored-pile-cage-installation.webp", "insights/bored-pile-core-drilling-verification.webp", "insights/bored-pile-csl-debonding-cover.webp", "insights/load-frame-extensometer.webp", "insights/bored-pile-core-compression-test.webp", "insights/static-load-vs-pda-thailand-pile-capacity-china-large-bags-field-photo.webp"].map((p) => path.join(root, 'assets', 'images', p)));
   const unusedPresetDirs = [
     path.join(root, 'assets', 'themes', 'presets', 'cinematic'),
     path.join(root, 'assets', 'themes', 'presets', 'storytelling'),
@@ -30,6 +32,7 @@ if (fs.existsSync(path.join(root, 'assets'))) {
     filter: (src) =>
       src !== heldCasesDir && !src.startsWith(heldCasesDir + path.sep) &&
       src !== legacyDownloadsDir && !src.startsWith(legacyDownloadsDir + path.sep) &&
+      !retiredPhotos.has(src) &&
       !unusedPresetDirs.some((d) => src === d || src.startsWith(d + path.sep))
   });
 }

@@ -53,8 +53,8 @@ CATS = [
 ]
 
 MEDIA = {
-    'testing': ('/assets/images/enrichment/kentledge-reference-full-system-small.webp', 640, 303, {
-        'en': ('Reference', 'Kentledge static pile load test reaction beam and ballast stack'),
+    'testing': ('/assets/images/static-load-clean.webp', 560, 302, {
+        'en': ('Reference', 'Static load reaction frame over test piles'),
         'zh': ('参考图', '堆载法静载试验配重与反力梁现场参考图'),
         'th': ('ภาพอ้างอิง', 'การทดสอบเสาเข็มด้วยน้ำหนักบรรทุกคงที่และคานรับแรง'),
     }),
@@ -68,10 +68,10 @@ MEDIA = {
         'zh': ('参考图', '水泥粉磨高压辊压机与传动平台'),
         'th': ('ภาพอ้างอิง', 'ชุดเครื่องอัดลูกกลิ้งแรงดันสูงและระบบขับเคลื่อนโรงงานปูน'),
     }),
-    'instruments': ('/assets/images/enrichment/geotech-cpt-lab-small.webp', 640, 501, {
-        'en': ('Reference', 'Laboratory cone penetrometer and geotechnical test apparatus'),
-        'zh': ('参考图', '岩土室内静力触探仪与土工试验设备'),
-        'th': ('ภาพอ้างอิง', 'เครื่องทดสอบดินและหัววัดแรงในห้องปฏิบัติการ'),
+    'instruments': ('/assets/images/field-instruments-small.webp', 640, 357, {
+        'en': ('Concept', 'Engineering illustration of a field pile-test analyzer'),
+        'zh': ('概念图', '基桩检测仪器工程示意图'),
+        'th': ('ภาพแนวคิด', 'ภาพประกอบเครื่องทดสอบเสาเข็ม'),
     }),
     'data': ('/assets/images/data-centers/dc-campus-cutaway-960.webp', 960, 536, {
         'en': ('Concept', 'Engineering illustration of data center piles, hall steel, chillers and pipe rack'),

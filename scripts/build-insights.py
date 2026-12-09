@@ -160,11 +160,7 @@ def load_articles(directory):
         articles.append(a)
     return sorted(articles, key=lambda a: (a['date'], a['slug']), reverse=True)
 
-# Covers under CC licences are credited on the article itself. Cards and share previews have no room
-# for that credit, so they show this brochure photograph instead.
-CREDIT_FREE_STAND_IN = {
-    'assets/images/insights/bored-pile-csl-debonding-cover.webp': ('assets/images/insights/pit-team-cover.webp', 'Field engineers carrying out low-strain pile testing', 1000, 604),
-}
+CREDIT_FREE_STAND_IN = {}
 
 def share_visual(a):
     return CREDIT_FREE_STAND_IN.get(a['image'], (a['image'], a['image_alt'], a.get('image_width'), a.get('image_height')))
@@ -180,7 +176,7 @@ def render(a, articles, shell):
          'mainEntityOfPage':url, 'inLanguage':'en'},
         {'@type':'BreadcrumbList', 'itemListElement':[
             {'@type':'ListItem', 'position':1, 'name':'Home', 'item':BASE},
-            {'@type':'ListItem', 'position':2, 'name':'Insights', 'item':BASE+'insights/'},
+            {'@type':'ListItem', 'position':2, 'name':'Feed', 'item':BASE+'insights/'},
             {'@type':'ListItem', 'position':3, 'name':a['title'], 'item':url}]}]
     faq = a.get('faq', [])
     if faq:
@@ -362,13 +358,13 @@ UPDATE_THUMBS = {
         },
     ),
     'instruments': (
-        '/assets/images/enrichment/geotech-cpt-lab-small.webp',
+        '/assets/images/field-instruments-small.webp',
         640,
-        501,
+        357,
         {
-            'en': 'Soil consistency and geotechnical laboratory apparatus',
-            'zh': '土工界限含水率与岩土实验室仪器',
-            'th': 'อุปกรณ์ห้องปฏิบัติการปฐพีกลศาสตร์และทดสอบดิน',
+            'en': 'Engineering illustration of a field pile-test analyzer',
+            'zh': '基桩检测仪器工程示意图',
+            'th': 'ภาพประกอบเครื่องทดสอบเสาเข็ม',
         },
     ),
     'powder': (
@@ -382,11 +378,11 @@ UPDATE_THUMBS = {
         },
     ),
     'testing': (
-        '/assets/images/enrichment/kentledge-reference-full-system-small.webp',
-        640,
-        303,
+        '/assets/images/static-load-clean.webp',
+        560,
+        302,
         {
-            'en': 'Kentledge static pile load test setup',
+            'en': 'Static load reaction frame',
             'zh': '堆载法静载荷试验反力系统',
             'th': 'ระบบน้ำหนักกดทับสำหรับทดสอบเสาเข็มแบบสถิต',
         },
@@ -424,6 +420,13 @@ def _thumb_alt(alt_map, lang):
     return str(alt_map)
 
 
+def illustration_badge(src, lang):
+    if 'field-instruments' not in src:
+        return ''
+    label = {'en':'AI illustration','zh':'AI 示意图','th':'ภาพประกอบ AI'}.get(lang,'AI illustration')
+    return '<span class="sr-feed-illustration-label">'+e(label)+'</span>'
+
+
 def build_update_card(item, mod, lang='en'):
     ui = UPDATE_UI.get(lang, UPDATE_UI['en'])
     title, summary, _ = mod._localized_item_copy(item, lang)
@@ -440,6 +443,7 @@ def build_update_card(item, mod, lang='en'):
         f'data-search="{e((title + " " + summary + " " + kicker + " " + loc_label + " " + item["category"] + (" testing equipment" if unit == "instruments" else "")).lower(), quote=True)}">'
         f'<a class="insight-card__media" href="{href}" tabindex="-1" aria-hidden="true">'
         f'<img src="{thumb_src}" alt="{e(talt)}" width="{tw}" height="{th}" loading="lazy" decoding="async">'
+        + illustration_badge(thumb_src, lang) +
         '</a>'
         '<div class="insight-card__body">'
         f'<div class="insight-card__meta">'
@@ -486,6 +490,7 @@ def build_cards(articles, lang='en', updates=None, updates_mod=None):
             f'<article class="insight-card" data-type="insight" data-sr-feed-item data-sr-feed-kind="insight" data-sr-feed-id="insight:{e(a["slug"], quote=True)}" data-article-units="{e(units, quote=True)}" data-search="{e(search_txt, quote=True)}">'
             f'<a class="insight-card__media" href="/insights/{a["slug"]}.html" tabindex="-1" aria-hidden="true">'
             f'<img src="{e(img_src, quote=True)}" alt="{e(img_alt)}" width="{img_w}" height="{img_h}" loading="lazy" decoding="async">'
+            + illustration_badge(img_src, lang) +
             '</a>'
             '<div class="insight-card__body">'
             '<div class="insight-card__meta">'

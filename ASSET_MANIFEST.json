@@ -1149,6 +1149,78 @@
       "description": "Diamond core barrel bits",
       "provenance": "Wikimedia Commons photograph by Dmitry G (CC BY-SA 3.0)",
       "kind": "third-party licensed photograph"
+    },
+    {
+      "path": "assets/images/editorial/csl-measurement-concept.webp",
+      "sha256": "fb89877538cde0dd3628dde4a8e8900080eb89b2583f87ea12112c4f1bf0664a",
+      "bytes": 24770,
+      "dimensions": [
+        1440,
+        850
+      ],
+      "description": "csl measurement concept",
+      "provenance": "Original AN-THAI editorial engineering illustration created 2026-12-09; conceptual, not project evidence or measured data",
+      "kind": "engineering illustration"
+    },
+    {
+      "path": "assets/images/editorial/csl-tube-interface.webp",
+      "sha256": "2cd2e2ef430858fe81707ba258f31e94e49c4168cb04557257859fc0b675cb26",
+      "bytes": 48068,
+      "dimensions": [
+        1440,
+        850
+      ],
+      "description": "csl tube interface",
+      "provenance": "Original AN-THAI editorial engineering illustration created 2026-12-09; conceptual, not project evidence or measured data",
+      "kind": "engineering illustration"
+    },
+    {
+      "path": "assets/images/editorial/csl-tube-pair-paths.webp",
+      "sha256": "7a816a0ce7041f03f7b3dd64e321be89e159e79dc892181aef0b1e7363fb8127",
+      "bytes": 44048,
+      "dimensions": [
+        1440,
+        850
+      ],
+      "description": "csl tube pair paths",
+      "provenance": "Original AN-THAI editorial engineering illustration created 2026-12-09; conceptual, not project evidence or measured data",
+      "kind": "engineering illustration"
+    },
+    {
+      "path": "assets/images/editorial/concrete-core-verification.webp",
+      "sha256": "048e685f4d125a9dd24181b6280c99c551be732fdf0726c839b2f79384e0f2b9",
+      "bytes": 28352,
+      "dimensions": [
+        1440,
+        850
+      ],
+      "description": "concrete core verification",
+      "provenance": "Original AN-THAI editorial engineering illustration created 2026-12-09; conceptual, not project evidence or measured data",
+      "kind": "engineering illustration"
+    },
+    {
+      "path": "assets/images/editorial/core-compression-concept.webp",
+      "sha256": "340d1f681bd1db56f1c21757dfb9a75b4514cb4c357b4ee1ec13aeac11e950b7",
+      "bytes": 26630,
+      "dimensions": [
+        1440,
+        850
+      ],
+      "description": "core compression concept",
+      "provenance": "Original AN-THAI editorial engineering illustration created 2026-12-09; conceptual, not project evidence or measured data",
+      "kind": "engineering illustration"
+    },
+    {
+      "path": "assets/images/editorial/static-load-measurement-concept.webp",
+      "sha256": "1b2c55b25f3e2f11424cc0b98c94569c677106931e25fe62f1b3efc9077b7032",
+      "bytes": 27262,
+      "dimensions": [
+        1440,
+        850
+      ],
+      "description": "static load measurement concept",
+      "provenance": "Original AN-THAI editorial engineering illustration created 2026-12-09; conceptual, not project evidence or measured data",
+      "kind": "engineering illustration"
     }
   ]
 }

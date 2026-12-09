@@ -871,3 +871,12 @@ Cutaway engineering illustration of a data center campus: bored piles through so
 Engineering illustration of a phased-array ultrasonic probe on a butt weld and a column base plate with anchor bolts || 对接焊缝上的相控阵超声探头与带锚栓柱脚底板的工程示意图 || ภาพประกอบหัวตรวจอัลตราโซนิกแบบเฟสอาเรย์บนรอยเชื่อมชนและแผ่นฐานเสาพร้อมสลักสมอ
 Pressure, soil and material testing apparatus in a partner laboratory || 合作实验室的压力、土工与材料试验设备 || เครื่องทดสอบแรงดัน ดิน และวัสดุในห้องปฏิบัติการพันธมิตร
 Iwan Troides || Iwan Troides || Iwan Troides
+
+Steel reaction beams over test piles || 试验桩上方的钢制反力梁 || คานเหล็กรับแรงปฏิกิริยาเหนือเสาเข็มทดสอบ
+Conceptual ultrasonic weld inspection and column base detail || 焊缝超声检测与柱脚构造示意 || ภาพประกอบการตรวจแนวเชื่อมด้วยคลื่นเสียงและฐานเสา
+Field personnel preparing a pile integrity test || 现场人员准备桩身完整性检测 || เจ้าหน้าที่เตรียมทดสอบความสมบูรณ์ของเสาเข็ม
+Industrial steel columns and crane girders || 工业钢柱与吊车梁 || เสาเหล็กและคานเครนโรงงาน
+Static load reaction frame over test piles || 试验桩静载反力架 || โครงรับแรงปฏิกิริยาสำหรับการทดสอบเสาเข็มแบบสถิต
+Conceptual ultrasonic weld inspection and steel connection details || 焊缝超声检测与钢结构连接示意 || ภาพประกอบการตรวจแนวเชื่อมและรอยต่อเหล็ก
+Engineering illustration of a portable pile test analyzer and pile-mounted sensors || 便携式基桩检测仪及桩身传感器示意 || ภาพประกอบเครื่องวิเคราะห์เสาเข็มและเซนเซอร์บนเสาเข็ม
+Hydraulic jack and settlement dial gauges || 液压千斤顶与沉降百分表 || แม่แรงไฮดรอลิกและไดอัลเกจวัดการทรุดตัว

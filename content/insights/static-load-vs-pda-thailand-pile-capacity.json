@@ -115,20 +115,20 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/static-load-vs-pda-thailand-pile-capacity-china-large-bags-field-photo.webp",
-          "image_alt": "Original 2023 China construction site photograph showing large netted earth bags arranged above heavy steel beams as kentledge reaction mass for a static pile load test",
-          "caption": "China field reference (2023): netted soil bags on a reaction platform. Not an AN-THAI Thailand project, and not proof of applied load.",
-          "declaration": "Reference photo",
-          "width": 920,
-          "height": 690
+          "image": "assets/images/static-load-clean.webp",
+          "image_alt": "Steel reaction beams supported by test piles",
+          "caption": "Static load reaction frame.",
+          "declaration": "Industry reference",
+          "width": 560,
+          "height": 302
         },
         {
-          "image": "assets/images/enrichment/kentledge-reference-full-system.webp",
-          "image_alt": "Static load test with sandbag ballast stacked on a steel reaction platform",
-          "caption": "Kentledge reaction platform",
-          "declaration": "Reference photo",
-          "width": 1068,
-          "height": 505
+          "image": "assets/images/enrichment/plate-load-jack-dial-gauges.webp",
+          "image_alt": "Hydraulic jack and settlement gauges",
+          "caption": "Load and displacement measurement.",
+          "declaration": "Industry reference",
+          "width": 336,
+          "height": 140
         }
       ],
       "links": [

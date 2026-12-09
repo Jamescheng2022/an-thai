@@ -4,11 +4,11 @@
   "description": "A practical field guide to anchor-pile tension, reaction-frame geometry, reference-beam thermal movement and ASTM D1143 / ISO 22477-1 testing considerations.",
   "author": "AN-THAI Engineering",
   "date": "2026-11-27",
-  "image": "assets/images/enrichment/kentledge-reference-full-system.webp",
-  "image_alt": "Static load test with sandbag ballast on a steel reaction platform",
-  "image_caption": "Static load reaction platform (reference photo)",
-  "image_width": 1068,
-  "image_height": 505,
+  "image": "assets/images/insights/static-load-vs-pda-thailand-pile-capacity-static-field-photo.webp",
+  "image_alt": "Steel reaction frame above test piles",
+  "image_caption": "Static load reaction frame · Industry reference",
+  "image_width": 575,
+  "image_height": 350,
   "cta_route": "engineering",
   "cta_label": "Discuss a Static Load Testing Plan",
   "cta_note": "Submit your pile schedule, reaction frame design, soil profile, and site geometry. AN-THAI provides independent engineering review of reaction safety factors, thermal protection plans, and ASTM D1143 / ISO 22477-1 testing compliance.",
@@ -112,12 +112,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/load-frame-extensometer.webp",
-          "image_alt": "Clip-on extensometers on a concrete cylinder in a load frame",
-          "caption": "Instrumented load measurement",
-          "declaration": "Photo: Xb-70, public domain",
-          "width": 619,
-          "height": 400
+          "image": "assets/images/editorial/static-load-measurement-concept.webp",
+          "image_alt": "Conceptual load cell and hydraulic jack between reaction beam and test pile",
+          "caption": "Axial load measurement chain.",
+          "declaration": "Engineering illustration",
+          "width": 1440,
+          "height": 850
         }
       ]
     }

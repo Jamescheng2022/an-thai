@@ -59,20 +59,15 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/bored-pile-csl-rebar-cage.webp",
-          "image_alt": "Bored-pile reinforcement cage with longitudinal bars and ring stiffeners",
-          "caption": "Reinforcement cage geometry",
-          "declaration": "Photo: Reinhold Möller (Ermell), CC BY-SA 4.0",
-          "width": 1000,
-          "height": 750
+          "image": "assets/images/editorial/csl-measurement-concept.webp",
+          "image_alt": "Conceptual crosshole sonic logging setup and access tubes",
+          "caption": "Alternative integrity testing method: CSL.",
+          "declaration": "Engineering illustration",
+          "width": 1440,
+          "height": 850
         }
       ],
-      "links": [
-        {
-          "label": "Cage photo: Reinhold Möller (Ermell), CC BY-SA 4.0 (resized)",
-          "url": "https://commons.wikimedia.org/wiki/File:Baustelle-H%C3%B6lzla-Rebar-6228085.jpg"
-        }
-      ]
+      "links": []
     },
     {
       "heading": "6. Does the conclusion separate evidence from uncertainty?",
@@ -88,20 +83,15 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/bored-pile-core-drilling-verification.webp",
-          "image_alt": "Diamond core barrel bits used to sample foundation concrete",
-          "caption": "Core sampling tooling",
-          "declaration": "Photo: Dmitry G, CC BY-SA 3.0",
-          "width": 1000,
-          "height": 745
+          "image": "assets/images/editorial/concrete-core-verification.webp",
+          "image_alt": "Conceptual targeted core barrel in a concrete pile",
+          "caption": "Targeted coring for diagnostic confirmation.",
+          "declaration": "Engineering illustration",
+          "width": 1440,
+          "height": 850
         }
       ],
-      "links": [
-        {
-          "label": "Core barrel photo: Dmitry G, CC BY-SA 3.0 (resized)",
-          "url": "https://commons.wikimedia.org/wiki/File:Diamond_core_hole_saw_%22LEC_68D%22.JPG"
-        }
-      ]
+      "links": []
     },
     {
       "heading": "A practical handover request",

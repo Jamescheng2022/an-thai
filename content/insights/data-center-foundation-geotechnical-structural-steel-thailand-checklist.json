@@ -53,12 +53,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/enrichment/kentledge-reference-full-system.webp",
-          "image_alt": "Static load test with sandbag ballast stacked on a steel reaction platform",
-          "caption": "Kentledge reaction platform",
-          "declaration": "Reference photo",
-          "width": 1068,
-          "height": 505
+          "image": "assets/images/enrichment/plate-load-jack-setup.webp",
+          "image_alt": "Plate load test with block reaction load and hydraulic jack",
+          "caption": "Plate load test setup.",
+          "declaration": "Industry reference",
+          "width": 508,
+          "height": 336
         }
       ],
       "links": [

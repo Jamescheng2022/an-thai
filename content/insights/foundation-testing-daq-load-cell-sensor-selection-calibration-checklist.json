@@ -11,11 +11,11 @@
   "cta_route": "instruments",
   "cta_label": "Request Equipment & Sensor Configuration",
   "cta_note": "Share your governing standard (active ASTM D1143/D1143M-26 or ASTM D4945-26, or historical withdrawn-2025 ASTM D5882-16 / D6760-16 where contract-specified), target capacity or pile depth, and site power conditions for calibrated hardware configuration.",
-  "image": "assets/images/rocksea/rs-wp-ii.webp",
-  "image_alt": "RockSea RS-W(P) II low-strain pile integrity tester",
-  "image_caption": "RockSea RS-W(P) II · Low-strain pile testing",
-  "image_width": 610,
-  "image_height": 474,
+  "image": "assets/images/editorial/static-load-measurement-concept.webp",
+  "image_alt": "Conceptual static load measurement chain showing reaction beam, load cell, hydraulic jack and readout",
+  "image_caption": "Static load measurement chain · Engineering illustration",
+  "image_width": 1000,
+  "image_height": 780,
   "sections": [
     {
       "heading": "Why field testing instruments must be specified as a calibrated measurement chain",

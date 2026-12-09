@@ -886,3 +886,7 @@ Conceptual static load measurement chain || 静载测量链示意图 || ภา�
 RockSea RS-W(P) II low-strain pile integrity tester || 岩海 RS-W(P) II 低应变基桩动测仪 || เครื่องทดสอบความสมบูรณ์ของเสาเข็ม RockSea RS-W(P) II
 
 RockSea RS-HPI(D) high-strain series manufacturer model || 岩海 RS-HPI(D) 高应变系列原厂型号 || เครื่องทดสอบความเครียดสูงรุ่น RockSea RS-HPI(D)
+
+RS-W(P) II || RS-W(P) II || RS-W(P) II
+
+RS-HPI(D) || RS-HPI(D) || RS-HPI(D)

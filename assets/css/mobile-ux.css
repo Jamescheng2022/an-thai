@@ -1529,7 +1529,6 @@
 /* SR Feed V1 presentation adapter: same content, two reading modes. */
 .insights-grid[data-sr-feed-layout="list"] {grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto;width:100%;gap:20px}
 .sr-feed-layout {display:flex;gap:8px;flex-wrap:wrap}
-.sr-feed-layout button {min-height:44px}
 @media(max-width:1023px) {
   .insights-grid[data-sr-feed-layout="cards"] {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
   .insights-grid[data-sr-feed-layout] .insight-card {grid-template-columns:minmax(0,1fr)!important;gap:8px;padding:0 0 12px;border-top:0!important}
@@ -1541,4 +1540,7 @@
   .insights-grid[data-sr-feed-layout="list"] .insight-card__desc {display:block;overflow:visible;-webkit-line-clamp:unset}
   .insights-grid[data-sr-feed-layout="list"] .insight-card__media {aspect-ratio:16/9}
   .insights-grid[data-sr-feed-layout="list"] .insight-card {border-top:1px solid var(--line)!important;padding-top:12px}
+  .sr-feed-layout button {min-height:44px}
+  .insights-grid[data-sr-feed-layout] .insight-card:first-child .insight-card__media {aspect-ratio:4/3;max-height:none}
+  .insights-grid[data-sr-feed-layout="list"] .insight-card:first-child .insight-card__media {aspect-ratio:16/9}
 }

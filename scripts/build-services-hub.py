@@ -73,10 +73,10 @@ MEDIA = {
         'zh': ('参考图', '岩土室内静力触探仪与土工试验设备'),
         'th': ('ภาพอ้างอิง', 'เครื่องทดสอบดินและหัววัดแรงในห้องปฏิบัติการ'),
     }),
-    'data': ('/assets/images/data-centers/dc-campus-section-schematic.svg', 1400, 620, {
-        'en': ('Schematic', 'Physical cross-section: piles, hall steel, chillers, pipe rack & monitoring'),
-        'zh': ('工程剖面', '数据中心桩基、钢构机房、冷机管廊与监测物理剖面示意'),
-        'th': ('แผนผังวิศวกรรม', 'หน้าตัดวิศวกรรมฐานราก โครงเหล็ก ระบบทำความเย็น และการตรวจวัด'),
+    'data': ('/assets/images/data-centers/dc-campus-cutaway-960.webp', 960, 536, {
+        'en': ('Concept', 'Engineering illustration of data center piles, hall steel, chillers and pipe rack'),
+        'zh': ('概念图', '数据中心桩基、机房钢构、冷机与管廊工程示意图'),
+        'th': ('ภาพแนวคิด', 'ภาพประกอบฐานราก โครงเหล็ก ระบบทำความเย็น และชั้นวางท่อของศูนย์ข้อมูล'),
     }),
 }
 

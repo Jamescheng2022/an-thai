@@ -396,13 +396,13 @@ INSIGHT_CARD_THUMB_OVERRIDES = {
         },
     ),
     'pile-integrity-test-report-review-checklist': (
-        '/assets/images/enrichment/pile-testing-methods-schematic.svg',
-        1200,
-        460,
+        '/assets/images/enrichment/pit-sensor-on-pile-head.webp',
+        302,
+        318,
         {
-            'en': 'Illustrative physical setups and schematic signal curves for SLT, PDA, CSL and geotechnical logging',
-            'zh': '静载、高应变、声波透射与地质监测物理布置与示意曲线图',
-            'th': 'ผังการติดตั้งจริงและกราฟสัญญาณจำลองสำหรับ SLT, PDA, CSL และการตรวจวัดธรณีเทคนิค',
+            'en': 'Low-strain integrity sensor on a prepared pile head',
+            'zh': '处理后的桩头上安装的低应变传感器',
+            'th': 'หัววัดความสมบูรณ์บนหัวเสาเข็มที่เตรียมแล้ว',
         },
     ),
 }

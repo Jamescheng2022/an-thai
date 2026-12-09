@@ -6,7 +6,7 @@
   "date": "2026-11-17",
   "image": "assets/images/insights/bored-pile-csl-debonding-cover.webp",
   "image_alt": "Rotary bored piling rig operating on an urban building deep foundation site in Southeast Asia",
-  "image_caption": "Rotary bored piling operations in Southeast Asian alluvial soils. (Wikimedia Commons / Iwan Troides, CC BY-SA 4.0)",
+  "image_caption": "Rotary bored piling. Photo: Iwan Troides, CC BY-SA 4.0",
   "image_width": 563,
   "image_height": 750,
   "sections": [
@@ -38,8 +38,8 @@
         {
           "image": "assets/images/insights/bored-pile-csl-rebar-cage.webp",
           "image_alt": "Cylindrical bored pile rebar cage showing longitudinal reinforcement and internal ring stiffeners",
-          "caption": "Bored pile reinforcement cage fabrication showing internal tube tie zones. Rigid wire-tying and alignment prevent tube movement during tremie concreting, but cannot eliminate hydration-induced thermal debonding.",
-          "declaration": "Documentary construction photograph by Ermell (Wikimedia Commons, CC BY-SA 4.0); illustrative reference of deep foundation cage assembly.",
+          "caption": "Access tubes tied to the cage stay aligned during concreting, but tying cannot prevent thermal debonding.",
+          "declaration": "Photo: Ermell, CC BY-SA 4.0",
           "width": 1000,
           "height": 750
         }
@@ -66,8 +66,8 @@
         {
           "image": "assets/images/insights/bored-pile-cage-installation.webp",
           "image_alt": "Heavy crane lowering deep foundation reinforcement cage into borehole",
-          "caption": "Lowering a reinforcement cage into a drilled foundation hole (reference photo from New York). On CSL piles, splices between access tube segments must remain watertight and unbent during lowering.",
-          "declaration": "Documentary field photograph by MTA Capital Construction Mega Projects (Wikimedia Commons, CC BY 2.0); illustrative deep foundation cage installation.",
+          "caption": "Tube splices must stay watertight and unbent while the cage is lowered (reference photo, New York).",
+          "declaration": "Photo: MTA Capital Construction, CC BY 2.0",
           "width": 750,
           "height": 1000
         }
@@ -91,16 +91,16 @@
         {
           "image": "assets/images/insights/bored-pile-core-drilling-verification.webp",
           "image_alt": "Diamond core drilling bit used for concrete core extraction",
-          "caption": "Rotary diamond core barrel used for full-depth verification coring when CSL acoustic signal anomalies cannot be resolved through multi-path analysis alone.",
-          "declaration": "Documentary tool photograph by Dmitry G (Wikimedia Commons, CC BY-SA 3.0); illustrative coring equipment for structural concrete verification.",
+          "caption": "Full-depth coring resolves anomalies that multi-path analysis cannot.",
+          "declaration": "Photo: Dmitry G, CC BY-SA 3.0",
           "width": 1000,
           "height": 745
         },
         {
           "image": "assets/images/insights/bored-pile-core-compression-test.webp",
           "image_alt": "Concrete core cylinder undergoing compressive strength testing in laboratory press",
-          "caption": "Compressive strength testing of extracted concrete core cylinders in accordance with ASTM C42, verifying structural load capacity when non-destructive acoustic logging yields disputed anomalies.",
-          "declaration": "Documentary testing photograph by Xb-70 (Wikimedia Commons, Public domain); illustrative concrete core testing reference.",
+          "caption": "Core strength testing to ASTM C42 for disputed anomalies.",
+          "declaration": "Photo: Xb-70, public domain",
           "width": 619,
           "height": 750
         }

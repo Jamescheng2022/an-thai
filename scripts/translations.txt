@@ -860,3 +860,14 @@ Kentledge static pile load test reaction beam and ballast blocks || 堆载静载
 Bored pile reinforcement cage arranged with longitudinal bars and spiral ties || 配置主筋与螺旋箍筋的钻孔灌注桩钢筋笼 || โครงเหล็กเสริมเสาเข็มเจาะพร้อมเหล็กแกนและปลอกเกลียว
 Erected long-span structural steel roof truss and bracing || 安装就位的大跨度钢结构屋面桁架与支撑体系 || โครงถักหลังคาเหล็กช่วงยาวและระบบค้ำยัน
 Shop welding inspection in structural steel fabrication facility || 钢结构制造车间内的焊接施工作业与检验 || การเชื่อมและตรวจสอบคุณภาพภายในโรงงานผลิตโครงสร้างเหล็ก
+CC BY-SA 3.0 || CC BY-SA 3.0 || CC BY-SA 3.0
+Dmitry G || Dmitry G || Dmitry G
+Ermell || Ermell || Ermell
+Hydraulic jack and dial gauges beneath a reaction beam during a load test || 载荷试验中反力梁下的液压千斤顶与百分表 || แม่แรงไฮดรอลิกและมาตรวัดใต้คานรับแรงระหว่างการทดสอบน้ำหนักบรรทุก
+Low-strain integrity sensor coupled to a prepared bored-pile head || 耦合在处理后灌注桩桩头上的低应变传感器 || หัววัดความสมบูรณ์ติดตั้งบนหัวเสาเข็มเจาะที่เตรียมแล้ว
+Diamond core barrel bits used to sample cured foundation concrete || 用于基础混凝土取芯的金刚石钻芯钻头 || หัวเจาะแก่นเพชรสำหรับเก็บตัวอย่างคอนกรีตฐานราก
+Integrity-test sensor and signal cable on a pile head || 桩头上的完整性检测传感器与信号线 || หัววัดทดสอบความสมบูรณ์และสายสัญญาณบนหัวเสาเข็ม
+Cutaway engineering illustration of a data center campus: bored piles through soft clay into sand, data hall steel frame, rooftop chillers, pipe rack, generator units and a braced excavation || 数据中心园区剖切工程示意图：穿越软黏土进入砂层的灌注桩、机房钢框架、屋顶冷机、管廊、发电机组与支护基坑 || ภาพตัดทางวิศวกรรมของศูนย์ข้อมูล: เสาเข็มเจาะผ่านดินเหนียวอ่อนสู่ชั้นทราย โครงเหล็กอาคาร เครื่องทำความเย็นบนหลังคา ชั้นวางท่อ ชุดเครื่องกำเนิดไฟฟ้า และบ่อขุดค้ำยัน
+Engineering illustration of a phased-array ultrasonic probe on a butt weld and a column base plate with anchor bolts || 对接焊缝上的相控阵超声探头与带锚栓柱脚底板的工程示意图 || ภาพประกอบหัวตรวจอัลตราโซนิกแบบเฟสอาเรย์บนรอยเชื่อมชนและแผ่นฐานเสาพร้อมสลักสมอ
+Pressure, soil and material testing apparatus in a partner laboratory || 合作实验室的压力、土工与材料试验设备 || เครื่องทดสอบแรงดัน ดิน และวัสดุในห้องปฏิบัติการพันธมิตร
+Iwan Troides || Iwan Troides || Iwan Troides

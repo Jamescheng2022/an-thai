@@ -25,12 +25,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/enrichment/sensor-to-daq-wiring.svg",
-          "image_alt": "Six numbered connections between test sensors, signal conditioning, data acquisition, calibration and power supply",
-          "caption": "Sensor-to-DAQ connections: 1 static load; 2 dynamic/PIT; 3 CSL; 4 DAQ; 5 calibration; 6 power.",
-          "declaration": "Engineering illustration",
-          "width": 1200,
-          "height": 520
+          "image": "assets/images/insights/pit-team-cover.webp",
+          "image_alt": "Field engineers carrying out low-strain pile testing",
+          "caption": "Low-strain integrity testing in progress",
+          "declaration": "Reference photo",
+          "width": 1000,
+          "height": 604
         }
       ],
       "links": [
@@ -79,12 +79,18 @@
       ],
       "figures": [
         {
-          "image": "assets/images/enrichment/structural-load-test-readout-archive.webp",
-          "image_alt": "Structural load testing frame connected to a portable digital readout",
-          "caption": "Load-test instrumentation and readout.",
-          "declaration": "Industry reference",
-          "width": 460,
-          "height": 346
+          "image": "assets/images/enrichment/lab-triaxial-shear.webp",
+          "image_alt": "Triaxial shear cell with displacement transducers in a soil laboratory",
+          "caption": "Instrumented laboratory triaxial cell",
+          "declaration": "Photo: TomasSab, CC BY-SA 4.0",
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "links": [
+        {
+          "label": "Laboratory photo: TomasSab, CC BY-SA 4.0 (resized)",
+          "url": "https://commons.wikimedia.org/wiki/File:Danish_triaxial_shear_test_apparatus,_in_action.jpg"
         }
       ]
     }

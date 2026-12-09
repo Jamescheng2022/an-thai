@@ -24,7 +24,7 @@ LOCALE_UI = {
         'lead': 'Explore our engineering disciplines, field testing capabilities, industrial equipment solutions and technical resources. Contact our team to discuss relevant project experience, technical documentation and solutions for your specific requirements.',
         'disciplinesTitle': 'Engineering Disciplines',
         'disciplines': [
-            ('/testing.html', '/assets/images/static-load-clean.webp', 560, 302, '01 · Testing & Engineering Services', 'Foundation testing (SLT axial compression ASTM D1143, uplift D3689, lateral D3966; PDA D4945, PIT, CSL), borehole GI, monitoring, Thai PE permit adaptation and owner-side QA.', 'Explore Testing Services →', 'Brochure photo'),
+            ('/testing.html', '/assets/images/static-load-clean.webp', 560, 302, '01 · Testing & Engineering Services', 'Foundation testing (SLT axial compression ASTM D1143, uplift D3689, lateral D3966; PDA D4945, PIT, CSL), borehole GI, monitoring, Thai PE permit adaptation and owner-side QA.', 'Explore Testing Services →', 'Reference photo'),
             ('/steel-procurement.html', '/assets/images/steel/steel-hero-photo.webp', 1440, 960, '02 · Steel Structures & Procurement', 'Direct supply or buyer-side independent procurement with EN 10204 3.1 MTC traceability, Tekla detailing, AWS D1.1 NDT and international delivery.', 'Explore Steel Solutions →', 'Reference photo'),
             ('/cement-mining-equipment.html', '/assets/images/enrichment/roller-press-hall.webp', 555, 510, '03 · Cement & Mining Engineering', 'Crushing and grinding circuits (VRM, ball mills, roller presses), overland belt conveyors, EP/EPC delivery, plant upgrades and wear spares.', 'Explore Industrial Projects →', 'Reference photo'),
             ('/testing-instruments.html', '/assets/images/enrichment/geotech-cpt-lab.webp', 1024, 801, '04 · Testing & Measurement Equipment', 'Static reaction jacks and load cells, PDA/PIT/CSL pile testers, LVDT displacement datums, inclinometers, piezometers and DAQ support.', 'Explore Equipment →', 'Reference photo'),
@@ -63,7 +63,7 @@ LOCALE_UI = {
         'lead': '了解我们的工程专业、现场检测能力、工业设备方案及技术资源。欢迎与我们的团队讨论相关项目经验、技术文件及项目需求。',
         'disciplinesTitle': '工程专业领域',
         'disciplines': [
-            ('/zh/testing.html', '/assets/images/static-load-clean.webp', 560, 302, '01 · 检测与工程技术服务', '桩基检测（静载轴向抗压 ASTM D1143 / 抗拔 D3689 / 水平 D3966、高应变 D4945、PIT、CSL）、岩土勘察、监测、泰国 PE 设计转化及业主方 QA。', '了解检测服务 →', '宣传册照片'),
+            ('/zh/testing.html', '/assets/images/static-load-clean.webp', 560, 302, '01 · 检测与工程技术服务', '桩基检测（静载轴向抗压 ASTM D1143 / 抗拔 D3689 / 水平 D3966、高应变 D4945、PIT、CSL）、岩土勘察、监测、泰国 PE 设计转化及业主方 QA。', '了解检测服务 →', '参考照片'),
             ('/zh/steel-procurement.html', '/assets/images/steel/steel-hero-photo.webp', 1440, 960, '02 · 钢结构与采购', '直接供货或买方独立采购，涵盖 Tekla 深化、EN 10204 3.1 材质可追溯、AWS D1.1 NDT 检验及国际交付。', '了解钢构方案 →', '参考照片'),
             ('/zh/cement-mining-equipment.html', '/assets/images/enrichment/roller-press-hall.webp', 555, 510, '03 · 水泥与矿山工程', '破碎筛分、立磨/球磨/辊压机粉磨系统、长距离带式输送机、EP/EPC 交付、工厂改造与耐磨备件。', '了解工业项目 →', '参考照片'),
             ('/zh/testing-instruments.html', '/assets/images/enrichment/geotech-cpt-lab.webp', 1024, 801, '04 · 检测与测量设备', '静载液压加载与荷载传感器、PDA/PIT/CSL 基桩测试主机、LVDT 位移、阵列测斜仪、孔隙水压力计及 DAQ 技术支持。', '了解设备 →', '参考照片'),
@@ -102,7 +102,7 @@ LOCALE_UI = {
         'lead': 'สำรวจสาขาวิศวกรรม ความสามารถในการทดสอบภาคสนาม โซลูชันอุปกรณ์อุตสาหกรรม และทรัพยากรทางเทคนิคของเรา ติดต่อทีมงานเพื่อหารือประสบการณ์ เอกสารเทคนิค และแนวทางที่เหมาะกับโครงการของคุณ',
         'disciplinesTitle': 'สาขางานวิศวกรรม',
         'disciplines': [
-            ('/th/testing.html', '/assets/images/static-load-clean.webp', 560, 302, '01 · บริการทดสอบและวิศวกรรม', 'ทดสอบฐานราก (SLT แรงอัดตามแนวแกน ASTM D1143 / แรงถอน D3689 / แรงด้านข้าง D3966, PDA D4945, PIT, CSL) เจาะสำรวจดิน ติดตามงาน ปรับแบบวิศวกรไทยและ QA เจ้าของโครงการ', 'ดูบริการทดสอบ →', 'ภาพจากโบรชัวร์'),
+            ('/th/testing.html', '/assets/images/static-load-clean.webp', 560, 302, '01 · บริการทดสอบและวิศวกรรม', 'ทดสอบฐานราก (SLT แรงอัดตามแนวแกน ASTM D1143 / แรงถอน D3689 / แรงด้านข้าง D3966, PDA D4945, PIT, CSL) เจาะสำรวจดิน ติดตามงาน ปรับแบบวิศวกรไทยและ QA เจ้าของโครงการ', 'ดูบริการทดสอบ →', 'ภาพอ้างอิง'),
             ('/th/steel-procurement.html', '/assets/images/steel/steel-hero-photo.webp', 1440, 960, '02 · โครงสร้างเหล็กและการจัดหา', 'จัดหาตรงหรือจัดหาอิสระ พร้อมตรวจสอบย้อนกลับ EN 10204 3.1 MTC งาน Tekla การตรวจ AWS D1.1 NDT และการส่งมอบ', 'ดูโซลูชันโครงสร้างเหล็ก →', 'ภาพอ้างอิง'),
             ('/th/cement-mining-equipment.html', '/assets/images/enrichment/roller-press-hall.webp', 555, 510, '03 · วิศวกรรมปูนซีเมนต์และเหมืองแร่', 'ระบบบดย่อยและวงจรบด (VRM, บอลมิลล์, โรลเลอร์เพรส) สายพานลำเลียง EP/EPC ปรับปรุงโรงงานและอะไหล่ทนสึก', 'ดูโครงการอุตสาหกรรม →', 'ภาพอ้างอิง'),
             ('/th/testing-instruments.html', '/assets/images/enrichment/geotech-cpt-lab.webp', 1024, 801, '04 · เครื่องมือทดสอบและวัด', 'แม่แรงและโหลดเซลล์ทดสอบสถิต ระบบ PDA/PIT/CSL เซนเซอร์ LVDT อินคลิโนมิเตอร์ พิโซมิเตอร์ และ DAQ', 'ดูอุปกรณ์ →', 'ภาพอ้างอิง'),

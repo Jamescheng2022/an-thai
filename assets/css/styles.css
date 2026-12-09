@@ -431,6 +431,9 @@ main { flex: 1; padding-bottom: 64px; }
 
 /* Strong CTA to contact.html */
 
+/* The article CTA needs these tokens: without them the dark panel and its main button render white on white. */
+.insight-cta{--navy:#071c2d;--signal:#a8541d}
+@media (min-width:1024px){.insight-cta .insight-cta__eyebrow{color:#f0a36b}}
 .insight-cta{margin-top:56px;padding:44px 38px;background:var(--navy);color:#fff;border-top:4px solid var(--signal);position:relative;overflow:hidden}
 
 .insight-cta__eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:850;color:var(--signal);margin-bottom:12px}

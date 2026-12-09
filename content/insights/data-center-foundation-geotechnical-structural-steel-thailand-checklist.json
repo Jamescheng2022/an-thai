@@ -14,7 +14,7 @@
   "cta_note": "Share your Thailand or EEC data center soil profile, foreign drawing basis, or structural steel package to coordinate foundation QA, statutory permit adaptation, or shop inspection.",
   "image": "assets/images/static-load-clean.webp",
   "image_alt": "Hydraulic reaction beam and anchor piles arranged for heavy static pile load testing in Thailand",
-  "image_caption": "Representative static pile load verification arrangement (Illustrative field reference).",
+  "image_caption": "Static load reaction frame (reference photo)",
   "image_width": 560,
   "image_height": 302,
   "sections": [
@@ -26,12 +26,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/data-centers/dc-campus-section-schematic.svg",
-          "image_alt": "Data center campus section showing piles, data hall, steel trusses, equipment yards and excavation monitoring",
-          "caption": "Data center civil and structural interfaces.",
-          "declaration": "Engineering illustration",
-          "width": 1400,
-          "height": 620
+          "image": "assets/images/data-centers/dc-campus-cutaway.webp",
+          "image_alt": "Cutaway illustration of data center piles, hall steel, chillers, pipe rack and braced excavation",
+          "caption": "Substructure and superstructure interfaces",
+          "declaration": "Engineering illustration (AI concept)",
+          "width": 2064,
+          "height": 1152
         }
       ],
       "links": [
@@ -53,12 +53,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/data-centers/dc-concept-foundation.webp",
-          "image_alt": "Conceptual cutaway of deep foundations, pile caps, floor slab and geotechnical monitoring",
-          "caption": "Foundation and monitoring concept.",
-          "declaration": "Engineering illustration",
-          "width": 1280,
-          "height": 960
+          "image": "assets/images/enrichment/kentledge-reference-full-system.webp",
+          "image_alt": "Static load test with sandbag ballast stacked on a steel reaction platform",
+          "caption": "Kentledge reaction platform",
+          "declaration": "Reference photo",
+          "width": 1068,
+          "height": 505
         }
       ],
       "links": [
@@ -91,12 +91,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/data-centers/dc-concept-steel.webp",
-          "image_alt": "Conceptual cutaway of steel portal frames, elevated pipe racks and equipment skids",
-          "caption": "Steel framing and equipment interfaces.",
-          "declaration": "Engineering illustration",
-          "width": 1280,
-          "height": 960
+          "image": "assets/images/steel/steel-truss.webp",
+          "image_alt": "Long-span steel roof truss and bracing",
+          "caption": "Long-span roof steel",
+          "declaration": "Reference photo",
+          "width": 850,
+          "height": 637
         }
       ],
       "links": [

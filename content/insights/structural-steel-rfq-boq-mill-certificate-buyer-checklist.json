@@ -13,7 +13,7 @@
   "cta_note": "Share IFC structural drawings, BOQ tonnages, target coating system, and destination port to compare direct steel supply or independent buyer-side factory QA.",
   "image": "assets/images/steel/steel-truss.webp",
   "image_alt": "Erected long-span industrial structural steel truss and bracing connections",
-  "image_caption": "Representative industrial structural steelwork reference (Illustrative field photo).",
+  "image_caption": "Structural steel roof truss (reference photo)",
   "image_width": 850,
   "image_height": 637,
   "sections": [
@@ -25,12 +25,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/steel-rfq-mtc-holdpoint-workflow.webp",
-          "image_alt": "Four-stage structural steel procurement hold points: RFQ/BOQ lock, EN 10204 3.1 MTC heat traceability, AWS D1.1 welding NDT, and pre-shipment packing tally",
-          "caption": "Four commercial and technical hold points governing export fabrication across industrial and data center steelwork.",
-          "declaration": "Engineering illustration",
-          "width": 1100,
-          "height": 680
+          "image": "assets/images/steel/steel-hero-photo.webp",
+          "image_alt": "Industrial hall steel columns, crane girders and roof trusses",
+          "caption": "Industrial steel frame",
+          "declaration": "Reference photo",
+          "width": 1440,
+          "height": 960
         }
       ],
       "links": [
@@ -52,12 +52,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/steel-mtc-grade-bolting-checklist.webp",
-          "image_alt": "Checklist separating EN 10204 3.1 mill certificate checks, cross-code grade substitution gates, and ASTM F3125 high-strength bolt lot segregation",
-          "caption": "Heat-number transfer and fastener lot controls required before shop fabrication and blast cleaning.",
-          "declaration": "Engineering illustration",
-          "width": 1100,
-          "height": 680
+          "image": "assets/images/steel/steel-welding.webp",
+          "image_alt": "Welding in a steel fabrication workshop",
+          "caption": "Fabrication welding",
+          "declaration": "Reference photo",
+          "width": 900,
+          "height": 506
         }
       ],
       "links": [
@@ -75,12 +75,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/paut-weld-flaw-vs-geometric-echo.webp",
-          "image_alt": "Technical illustration contrasting a true full-penetration weld root flaw indication against benign geometric backing echo during ultrasonic NDT",
-          "caption": "Distinguishing genuine lack-of-fusion discontinuities from backing-bar geometry during ultrasonic weld NDT.",
-          "declaration": "Engineering illustration",
-          "width": 1100,
-          "height": 680
+          "image": "assets/images/enrichment/steel-paut-baseplate-detail.webp",
+          "image_alt": "Engineering illustration of a phased-array probe on a butt weld and a column base plate",
+          "caption": "Weld ultrasonic scan and column base detail",
+          "declaration": "Engineering illustration (AI concept)",
+          "width": 1356,
+          "height": 686
         }
       ],
       "links": [

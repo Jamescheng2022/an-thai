@@ -1163,6 +1163,84 @@
       "kind": "vector schematic",
       "sha256": "e6fea05c9d239ffd10a1691f45f7cf163163012224ea79017de9760a5551fe43",
       "bytes": 7896
+    },
+    {
+      "path": "assets/images/data-centers/dc-campus-cutaway.webp",
+      "zip_source": "dc_campus_cutaway source render",
+      "dimensions": [
+        2064,
+        1152
+      ],
+      "sha256": "4ac8738fb7d6ee697eda1f2d8aed889969d0b6431ed1545191054c2be2cd7ab6",
+      "bytes": 219466,
+      "description": "Data center campus cutaway: piles, hall steel, chillers, pipe rack, braced excavation",
+      "provenance": "AI-generated concept illustration (AGY image tool, 2026-12-08), retouched; labelled on page as engineering illustration, not field evidence",
+      "kind": "engineering illustration"
+    },
+    {
+      "path": "assets/images/data-centers/dc-campus-cutaway-960.webp",
+      "zip_source": "assets/images/data-centers/dc-campus-cutaway.webp",
+      "dimensions": [
+        960,
+        536
+      ],
+      "sha256": "53b2b903fa0ed5fefb2b3e53c995d193442fa568f89e81e9b067c5bf5f3a953e",
+      "bytes": 60018,
+      "description": "Responsive variant of the data center campus cutaway",
+      "provenance": "AI-generated concept illustration (AGY image tool, 2026-12-08), retouched; labelled on page as engineering illustration, not field evidence",
+      "kind": "engineering illustration"
+    },
+    {
+      "path": "assets/images/enrichment/steel-paut-baseplate-detail.webp",
+      "zip_source": "steel_weld_paut_cutaway source render",
+      "dimensions": [
+        1356,
+        686
+      ],
+      "sha256": "c77c071def0eb21e9a69257e997cb5609e1ca1e09739cab0ad9cc50c7868cb47",
+      "bytes": 78934,
+      "description": "Weld ultrasonic scan and column base plate detail",
+      "provenance": "AI-generated concept illustration (AGY image tool, 2026-12-08), retouched; labelled on page as engineering illustration, not field evidence",
+      "kind": "engineering illustration"
+    },
+    {
+      "path": "assets/images/enrichment/pit-sensor-on-pile-head.webp",
+      "zip_source": "assets/images/insights/pit-field-sensor.webp",
+      "dimensions": [
+        302,
+        318
+      ],
+      "sha256": "37221e50a3d1e4494b561121debff6797b0bbf808d1c09b15a0eadd057902a6a",
+      "bytes": 40580,
+      "description": "Integrity sensor on a prepared pile head, slogan area cropped away",
+      "provenance": "Crop of an existing AN-THAI brochure photograph; not independent proof of project ownership",
+      "kind": "brochure photographic crop"
+    },
+    {
+      "path": "assets/images/enrichment/plate-load-jack-dial-gauges.webp",
+      "zip_source": "assets/images/plate-load.webp",
+      "dimensions": [
+        336,
+        140
+      ],
+      "sha256": "cd935f6b63ce970e60730fbc75dda637ee7fe82d2a891c4e68df132affb9f03b",
+      "bytes": 15660,
+      "description": "Hydraulic jack and dial gauges, caption bar cropped away",
+      "provenance": "Crop of an existing AN-THAI brochure photograph; not independent proof of project ownership",
+      "kind": "brochure photographic crop"
+    },
+    {
+      "path": "assets/images/enrichment/partner-lab-apparatus.webp",
+      "zip_source": "assets/images/lab-equipment.webp",
+      "dimensions": [
+        900,
+        223
+      ],
+      "sha256": "64ade5f051853a26f06cef134016c896a2a84cb9faeabd1b218b3bba7eb654d8",
+      "bytes": 33360,
+      "description": "Partner laboratory apparatus, panel labels cropped away",
+      "provenance": "Crop of an existing AN-THAI brochure photograph; not independent proof of project ownership",
+      "kind": "brochure photographic crop"
     }
   ]
 }

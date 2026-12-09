@@ -4,11 +4,11 @@
   "description": "Seven practical questions for reviewing a low-strain pile integrity report, its source records and the evidence behind the conclusion.",
   "author": "AN-THAI Engineering",
   "date": "2026-10-28",
-  "image": "assets/images/insights/pit-report-review-cover.svg",
-  "image_alt": "Conceptual graphic with an illustrative signal line, pile record, and engineering evidence review cards; not an actual test trace",
-  "image_caption": "Original conceptual editorial illustration. Not a real AN-THAI project, actual test record or acceptance signal.",
-  "image_width": 1200,
-  "image_height": 680,
+  "image": "assets/images/insights/pit-team-cover.webp",
+  "image_alt": "Field engineers carrying out low-strain pile testing",
+  "image_caption": "Low-strain integrity testing (reference photo)",
+  "image_width": 1000,
+  "image_height": 604,
   "sections": [
     {
       "heading": "Why a “Pass” label is not the whole answer",
@@ -18,15 +18,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/pit-report-review-scope.svg",
-          "image_alt": "Two-column diagram contrasting low-strain integrity screening insights with properties it does not directly establish",
-          "caption": "Low-strain response can contribute to an integrity review but does not directly establish bearing capacity or load–settlement behaviour.",
-          "declaration": "Engineering illustration · based on ASTM D5882-16 (historical)",
-          "width": 720,
-          "height": 930,
-          "mobile_image": "assets/images/insights/pit-report-review-scope-mobile.svg",
-          "mobile_width": 400,
-          "mobile_height": 596
+          "image": "assets/images/enrichment/pit-sensor-on-pile-head.webp",
+          "image_alt": "Integrity sensor coupled to a prepared bored-pile head",
+          "caption": "Sensor coupled to a prepared pile head",
+          "declaration": "Reference photo",
+          "width": 302,
+          "height": 318
         }
       ]
     },
@@ -46,19 +43,6 @@
       "heading": "3. Does the report describe how data were acquired?",
       "paragraphs": [
         "Look for the pile-head access and preparation, impact and sensor locations, instrumentation, and any relevant site constraints or instrument checks. Poor coupling or unsuitable impact conditions can affect the record. Meaningful deviations from the agreed test procedure belong in the technical record, not behind a one-word result."
-      ],
-      "figures": [
-        {
-          "image": "assets/images/insights/pit-report-review-traceability.svg",
-          "image_alt": "Five linked stages from pile identification through field records and acquisition to original signal files and signed report",
-          "caption": "A defensible handover links each acquisition record and interpretation to the same identified pile.",
-          "declaration": "Illustrative traceability diagram",
-          "width": 720,
-          "height": 1010,
-          "mobile_image": "assets/images/insights/pit-report-review-traceability-mobile.svg",
-          "mobile_width": 400,
-          "mobile_height": 723
-        }
       ]
     },
     {
@@ -75,15 +59,18 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/pit-report-review-triage.svg",
-          "image_alt": "Four-stage decision flow for an unusual trace: acquisition quality, pile context, explanations, and documented conclusion",
-          "caption": "Start with acquisition quality and context; the responsible engineer determines whether a repeat or complementary investigation is justified.",
-          "declaration": "Illustrative workflow · not to scale; no diagnostic thresholds",
-          "width": 720,
-          "height": 1020,
-          "mobile_image": "assets/images/insights/pit-report-review-triage-mobile.svg",
-          "mobile_width": 400,
-          "mobile_height": 647
+          "image": "assets/images/insights/bored-pile-csl-rebar-cage.webp",
+          "image_alt": "Bored-pile reinforcement cage with longitudinal bars and ring stiffeners",
+          "caption": "Reinforcement cage geometry",
+          "declaration": "Photo: Ermell, CC BY-SA 4.0",
+          "width": 1000,
+          "height": 750
+        }
+      ],
+      "links": [
+        {
+          "label": "Cage photo: Ermell, CC BY-SA 4.0 (resized)",
+          "url": "https://commons.wikimedia.org/wiki/File:Baustelle-H%C3%B6lzla-Rebar-6228085.jpg"
         }
       ]
     },
@@ -101,15 +88,18 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/pit-report-review-handover.svg",
-          "image_alt": "Six-part document pack: pile identifiers, design records, construction history, ground information, raw traces, and acceptance basis",
-          "caption": "A useful technical enquiry starts with a coherent evidence pack, not an unsupported request to change “Pass” to “Fail.”",
-          "declaration": "Illustrative checklist · project requirements vary",
-          "width": 720,
-          "height": 1080,
-          "mobile_image": "assets/images/insights/pit-report-review-handover-mobile.svg",
-          "mobile_width": 400,
-          "mobile_height": 849
+          "image": "assets/images/insights/bored-pile-core-drilling-verification.webp",
+          "image_alt": "Diamond core barrel bits used to sample foundation concrete",
+          "caption": "Core sampling tooling",
+          "declaration": "Photo: Dmitry G, CC BY-SA 3.0",
+          "width": 1000,
+          "height": 745
+        }
+      ],
+      "links": [
+        {
+          "label": "Core barrel photo: Dmitry G, CC BY-SA 3.0 (resized)",
+          "url": "https://commons.wikimedia.org/wiki/File:Diamond_core_hole_saw_%22LEC_68D%22.JPG"
         }
       ]
     },

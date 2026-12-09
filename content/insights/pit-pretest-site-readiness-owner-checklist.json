@@ -6,7 +6,7 @@
   "date": "2026-11-09",
   "image": "assets/images/insights/pit-team-cover.webp",
   "image_alt": "Genuine company-brochure field photographs of personnel documenting or preparing a pile test, provenance unverified for exact site and date",
-  "image_caption": "Existing AN-THAI brochure field images (low-resolution source, illustrative only). This photograph does not document a new or specific Thai client or the test discussed.",
+  "image_caption": "Low-strain integrity testing (reference photo)",
   "image_width": 1000,
   "image_height": 604,
   "sections": [
@@ -35,24 +35,22 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/pit-pretest-handover-five-files.svg",
-          "image_alt": "Five-part previsit document checklist for pile testing",
-          "caption": "Five items that make the testing request actionable; exact project records may differ.",
-          "declaration": "Original AN-THAI editorial SVG (2026-11-07); concept/checklist only, not a real site photograph, engineering drawing or test record.",
-          "width": 720,
-          "height": 990,
-          "source_visual_ids": [
-            "pit-pretest-owner-documents-diagram"
-          ],
-          "mobile_image": "assets/images/insights/pit-pretest-handover-five-files-mobile.svg",
-          "mobile_width": 480,
-          "mobile_height": 1120
+          "image": "assets/images/enrichment/se-bored-piling-rig.webp",
+          "image_alt": "Rotary bored piling rig and reinforcement cage crane on site",
+          "caption": "Rotary bored piling",
+          "declaration": "Photo: Iwan Troides, CC BY-SA 4.0",
+          "width": 563,
+          "height": 750
         }
       ],
       "links": [
         {
           "label": "Pile Dynamics: why PIT results need pile logs and soil profiles",
           "url": "https://www.pile.com/resources/faqs/faq-can-results-pit-tests-confirmed-comparing-piling-records/"
+        },
+        {
+          "label": "Rig photo: Iwan Troides, CC BY-SA 4.0 (resized)",
+          "url": "https://commons.wikimedia.org/wiki/File:Rotary_Bored_Piling.jpg"
         }
       ]
     },
@@ -64,15 +62,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/pit-field-sensor.webp",
-          "image_alt": "Existing brochure photograph showing low-strain test sensor and cable on a prepared concrete pile head",
-          "caption": "An existing field reference shows a sensor in contact with an exposed pile head. The location, date and test result are not independently verified.",
-          "declaration": "Company-supplied AN-THAI brochure photograph; illustrative reference only, not a new Thai project record, certified report or site-readiness instruction. Photo source is limited resolution.",
-          "width": 413,
-          "height": 500,
-          "source_visual_ids": [
-            "brochure-pit-sensor"
-          ]
+          "image": "assets/images/enrichment/pit-sensor-on-pile-head.webp",
+          "image_alt": "Integrity sensor coupled to a prepared bored-pile head",
+          "caption": "Sensor coupled to a prepared pile head",
+          "declaration": "Reference photo",
+          "width": 302,
+          "height": 318
         }
       ],
       "links": [
@@ -103,24 +98,22 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/pit-pretest-roles-handoff.svg",
-          "image_alt": "Pre-test responsibility handoff for owner, contractor, testing crew, and design engineer",
-          "caption": "A pre-mobilization responsibility map, not a contractual allocation of duties.",
-          "declaration": "Original AN-THAI editorial SVG (2026-11-07); concept/checklist only, not a real site photograph, engineering drawing or test record.",
-          "width": 720,
-          "height": 1030,
-          "source_visual_ids": [
-            "pit-pretest-owner-roles-diagram"
-          ],
-          "mobile_image": "assets/images/insights/pit-pretest-roles-handoff-mobile.svg",
-          "mobile_width": 480,
-          "mobile_height": 1170
+          "image": "assets/images/insights/bored-pile-cage-installation.webp",
+          "image_alt": "Crew guiding a reinforcement cage into a bored pile",
+          "caption": "Cage installation on site",
+          "declaration": "Photo: MTA Capital Construction, CC BY 2.0",
+          "width": 750,
+          "height": 1000
         }
       ],
       "links": [
         {
           "label": "Pile Dynamics: comparative records and cross-pile interpretation",
           "url": "https://www.pile.com/resources/faqs/faq-can-results-pit-tests-confirmed-comparing-piling-records/"
+        },
+        {
+          "label": "Cage installation photo: MTA Capital Construction Mega Projects, CC BY 2.0 (resized)",
+          "url": "https://commons.wikimedia.org/wiki/File:Installation_of_the_rebar_cage_into_the_excavated_foundation_hole_for_a_new_catenary_structure_in_Harold_Interlocking._(CH061A,_06-02-2018)_(42821311351).jpg"
         }
       ]
     },

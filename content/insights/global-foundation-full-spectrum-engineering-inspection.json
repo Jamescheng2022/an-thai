@@ -6,7 +6,7 @@
   "date": "2026-11-24",
   "image": "assets/images/hero-field-clean.webp",
   "image_alt": "Pile driving rig and static pile load test reaction frame in field conditions",
-  "image_caption": "Rotary piling rig and high-capacity static pile load test reaction steelwork (Illustrative field photo from AN-THAI brochure).",
+  "image_caption": "Piling hammer and static load reaction steelwork (reference photo)",
   "image_width": 530,
   "image_height": 318,
   "sections": [
@@ -73,20 +73,20 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/pit-impedance-shadowing-defect-masking.webp",
-          "image_alt": "Wave mechanics of low-strain pile integrity testing showing how a shallow impedance increase creates a shadow zone",
-          "caption": "Wave mechanics of low-strain integrity testing showing how a shallow impedance increase (+ΔZ) creates a severe shadow zone, masking deep structural necking.",
-          "declaration": "Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.",
-          "width": 1100,
-          "height": 680
+          "image": "assets/images/enrichment/pit-sensor-on-pile-head.webp",
+          "image_alt": "Integrity sensor coupled to a prepared bored-pile head",
+          "caption": "Sensor coupled to a prepared pile head",
+          "declaration": "Reference photo",
+          "width": 302,
+          "height": 318
         },
         {
-          "image": "assets/images/insights/megaton-slt-anchor-thermal-distortion.webp",
-          "image_alt": "Static load test reaction setup detailing reaction anchor upward soil shear zones and diurnal thermal beam distortion",
-          "caption": "Reaction setup for high-capacity static load testing, detailing anchor pile upward soil shear zones and diurnal thermal radiation distortion of the reference beam.",
-          "declaration": "Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.",
-          "width": 1100,
-          "height": 680
+          "image": "assets/images/enrichment/kentledge-reference-full-system.webp",
+          "image_alt": "Static load test with sandbag ballast stacked on a steel reaction platform",
+          "caption": "Kentledge reaction platform",
+          "declaration": "Reference photo",
+          "width": 1068,
+          "height": 505
         }
       ],
       "links": [
@@ -109,12 +109,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/paut-weld-flaw-vs-geometric-echo.webp",
-          "image_alt": "Phased Array Ultrasonic Testing S-scan sectorial sweep discriminating between true planar sidewall lack of fusion and benign geometric root reflections",
-          "caption": "Phased Array Ultrasonic Testing (PAUT) sectorial sweep (40°–70°) showing discrimination between true planar sidewall lack of fusion and benign geometric root reflections.",
-          "declaration": "Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.",
-          "width": 1100,
-          "height": 680
+          "image": "assets/images/enrichment/steel-paut-baseplate-detail.webp",
+          "image_alt": "Engineering illustration of a phased-array probe on a butt weld and a column base plate",
+          "caption": "Weld ultrasonic scan and column base detail",
+          "declaration": "Engineering illustration (AI concept)",
+          "width": 1356,
+          "height": 686
         }
       ],
       "links": [
@@ -137,12 +137,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/post-fire-concrete-forensic-damage-zone.webp",
-          "image_alt": "Post-fire reinforced concrete column forensic isotherms, microstructural degradation phases, and non-destructive testing verification matrix",
-          "caption": "Post-fire reinforced concrete column forensic isotherms, microstructural degradation phases, and multi-method non-destructive testing verification matrix.",
-          "declaration": "Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.",
-          "width": 1100,
-          "height": 680
+          "image": "assets/images/insights/bored-pile-core-compression-test.webp",
+          "image_alt": "Concrete cylinder in a compression frame with extensometers",
+          "caption": "Core compression testing",
+          "declaration": "Photo: Xb-70, public domain",
+          "width": 619,
+          "height": 750
         }
       ],
       "links": [
@@ -153,6 +153,10 @@
         {
           "label": "ASTM C1202: Electrical Indication of Concrete Resistance to Chloride Ion Penetration",
           "url": "https://store.astm.org/c1202-19.html"
+        },
+        {
+          "label": "Compression test photo: Xb-70, public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:Concrete_Compression_Testing.jpg"
         }
       ]
     },
@@ -165,12 +169,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/insights/iso17025-qa-chain-inspection-traceability.webp",
-          "image_alt": "Structured 5-stage quality assurance chain from traceable sensor calibration to technical review and auditable documentation",
-          "caption": "Structured 5-stage quality assurance chain from traceable sensor calibration to technical review and auditable documentation.",
-          "declaration": "Original engineering schematic diagram, CC BY 4.0 AN-THAI Engineering; illustrative reference.",
-          "width": 1100,
-          "height": 680
+          "image": "assets/images/enrichment/lab-triaxial-shear.webp",
+          "image_alt": "Triaxial shear cell with displacement transducers in a soil laboratory",
+          "caption": "Instrumented laboratory triaxial cell",
+          "declaration": "Photo: TomasSab, CC BY-SA 4.0",
+          "width": 1920,
+          "height": 1080
         }
       ],
       "links": [
@@ -181,6 +185,10 @@
         {
           "label": "ASTM D4945: High-Strain Dynamic Testing of Deep Foundations",
           "url": "https://store.astm.org/d4945-17.html"
+        },
+        {
+          "label": "Laboratory photo: TomasSab, CC BY-SA 4.0 (resized)",
+          "url": "https://commons.wikimedia.org/wiki/File:Danish_triaxial_shear_test_apparatus,_in_action.jpg"
         }
       ]
     }

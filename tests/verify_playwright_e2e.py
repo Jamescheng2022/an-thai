@@ -679,10 +679,10 @@ def run_tests():
             ux_page.goto(f"{base_url}/services/index.html", wait_until="networkidle")
             assert ux_page.locator('a[href*="testing.html#cap-1"]').count() >= 1, "Expected deep-link to testing.html#cap-1 on /services/"
 
-            # Verify detail pages replaced text posters with physical schematics & localized legends
+            # Verify detail pages use the reviewed photographs and engineering illustrations
             for loc_prefix in ("", "zh/", "th/"):
                 dc_html = (DIST / f"{loc_prefix}data-centers.html").read_text(encoding="utf-8")
-                assert "dc-campus-section-schematic.svg" in dc_html
+                assert "dc-campus-cutaway.webp" in dc_html
                 for banned_poster in (
                     "dc-thailand-delivery-architecture.webp",
                     "dc-soft-clay-foundation-verification.webp",
@@ -691,16 +691,18 @@ def run_tests():
                     assert banned_poster not in dc_html, f"Banned text poster {banned_poster} still on {loc_prefix}data-centers.html"
 
                 inst_html = (DIST / f"{loc_prefix}testing-instruments.html").read_text(encoding="utf-8")
-                assert "sensor-to-daq-wiring.svg" in inst_html
+                assert "pit-sensor-on-pile-head.webp" in inst_html
+                assert "-archive.webp" not in inst_html
                 for banned_poster in ("slt-pda-csl-instrument-selection-matrix.webp", "daq-sensor-calibration-architecture.webp"):
                     assert banned_poster not in inst_html, f"Banned text poster {banned_poster} still on {loc_prefix}testing-instruments.html"
 
                 test_html = (DIST / f"{loc_prefix}testing.html").read_text(encoding="utf-8")
-                assert "pile-testing-methods-schematic.svg" in test_html
+                assert "plate-load-jack-dial-gauges.webp" in test_html
+                assert "-archive.webp" not in test_html
                 assert "sanitized-testing-report-chain.svg" not in test_html
 
                 steel_html = (DIST / f"{loc_prefix}steel-procurement.html").read_text(encoding="utf-8")
-                assert "steel-weld-ndt-joint-schematic.svg" in steel_html
+                assert "steel-paut-baseplate-detail.webp" in steel_html
                 assert "steel-mtc-grade-bolting-checklist.webp" not in steel_html
                 assert "paut-weld-flaw-vs-geometric-echo.webp" not in steel_html
 

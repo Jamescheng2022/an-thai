@@ -1,0 +1,123 @@
+{
+  "slug": "geotechnical-investigation-data-handover",
+  "title": "Geotechnical Investigation: Reading Borehole, CPT and Vane Shear Evidence Together",
+  "description": "A technical review of borehole logs, CPT profiles and vane shear measurements for traceable industrial foundation ground models.",
+  "title_zh": "岩土勘察：如何联合使用钻孔、CPT 与十字板剪切资料",
+  "title_th": "การสำรวจธรณีเทคนิค: การใช้ข้อมูลหลุมเจาะ CPT และการทดสอบใบพัดร่วมกัน",
+  "description_zh": "整理钻孔、原位测试、试样与地下水数据，建立可复核的工业项目地层模型。",
+  "description_th": "จัดข้อมูลหลุมเจาะ การทดสอบภาคสนาม ตัวอย่างดิน และน้ำใต้ดินเพื่อสร้างแบบจำลองชั้นดิน",
+  "author": "AN-THAI Engineering",
+  "date": "2026-12-10",
+  "units": [
+    "testing"
+  ],
+  "cta_route": "engineering",
+  "cta_label": "Discuss Your Technical Requirements",
+  "cta_note": "Share the project scope, drawings and required deliverables for technical review.",
+  "sections": [
+    {
+      "heading": "Abstract",
+      "paragraphs": [
+        "A ground model should distinguish observations, measured test quantities and parameters derived by interpretation. This review examines the complementary roles of borehole logging, cone penetration testing (CPT) and field vane shear testing (VST), using an anonymized historical industrial-site investigation as the methodological basis and FHWA Geotechnical Engineering Circular No. 5 as general technical guidance. It addresses how records from multiple investigation stages can be reconciled without transferring numerical design values from one site to another."
+      ],
+      "figures": [],
+      "links": []
+    },
+    {
+      "heading": "1. Borehole logging and sampling",
+      "paragraphs": [
+        "Boreholes provide material descriptions, stratification, sample locations and results of in-situ tests performed at discrete depths. In the reviewed historical investigation, the boring logs bring together descriptions of soil layers, standard penetration test records, the locations of undisturbed samples, groundwater elevations and subsequent laboratory test results. Maintaining the original exploration position and elevation reference is essential when combining logs into a cross-section."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/research/field-geotechnical-drilling.webp",
+          "image_alt": "Field team carrying out geotechnical drilling",
+          "caption": "Field geotechnical drilling.",
+          "declaration": "Industry photograph",
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "links": []
+    },
+    {
+      "heading": "2. CPT: retain the measurements separately from correlations",
+      "paragraphs": [
+        "CPT profiles retain the measured cone resistance and local friction against depth. These records provide an independent line of evidence for identifying variations in the ground profile. A derived undrained shear strength is not the same quantity as measured cone resistance; it depends on the chosen correlation and the conditions under which it is applied.",
+        "The historical report explicitly notes scatter in its CPT-derived strength estimates across a large area and recommends retaining the original CPT logs. The important implication is methodological: examine the location-specific profiles before selecting a representative parameter. Do not treat an average correlation as a directly measured characteristic strength."
+      ],
+      "figures": [],
+      "links": []
+    },
+    {
+      "heading": "3. Vane shear results and material identification",
+      "paragraphs": [
+        "For appropriate soft cohesive soils, field vane measurements provide evidence of undrained shear response. The reviewed report distinguishes residual strength from peak strength adjusted using a plasticity-dependent correction. Retain the measured quantities, the correction method and the reported interpretation separately; a correction adopted in one investigation is not a universal factor for a different soil.",
+        "Sampling and laboratory testing provide material descriptions and independent evidence for interpreting in-situ results. The agreement, or disagreement, between material identification and in-situ response should be examined before attributing an engineering parameter to a layer."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/research/soil-core-review.webp",
+          "image_alt": "Engineering staff reviewing recovered soil samples in core boxes",
+          "caption": "Examination of recovered soil samples.",
+          "declaration": "Industry photograph",
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "links": []
+    },
+    {
+      "heading": "4. Reconciliation and uncertainty",
+      "paragraphs": [
+        "First, reconcile the plan locations and vertical reference of the investigation records. Next, compare the encountered materials with the original in-situ test profiles and laboratory evidence. Assign interpreted boundaries with reference to the available observations; where exploration locations reveal different strata, preserve the variation rather than concealing it with a single averaged profile. Clearly distinguish a measured value, a derived estimate and the adopted design parameter.",
+        "A useful handover separates the factual investigation records from the engineering interpretation. The factual record includes locations, elevations, original logs, sample identifiers, test results and groundwater observations. The interpretation identifies the adopted layers, parameter basis, limitations and remaining investigation needs. FHWA GEC No. 5 provides a general framework for planning, interpretation and reporting; the governing project requirements and responsible designer determine the applicable design criteria."
+      ],
+      "figures": [],
+      "links": []
+    },
+    {
+      "heading": "Conclusion and references",
+      "paragraphs": [
+        "Use boreholes, CPT and VST as complementary sources, not as interchangeable test results. A reviewable ground model preserves the traceability of each interpreted parameter and explains uncertainty across the site. The historical investigation is used here only to illustrate reporting and interpretation principles; no project-specific measurements, locations or design conclusions are reproduced."
+      ],
+      "figures": [],
+      "links": [
+        {
+          "label": "FHWA, Geotechnical Site Characterization, GEC No. 5 (FHWA-NHI-16-072, 2016)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/40558"
+        },
+        {
+          "label": "Dana Energy — photograph (WebP conversion / resizing)",
+          "url": "https://commons.wikimedia.org/wiki/File:Geotechnical-Drilling.jpg"
+        },
+        {
+          "label": "CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "label": "Oregon Department of Transportation — photograph (WebP conversion / resizing)",
+          "url": "https://commons.wikimedia.org/wiki/File:Core_Samples_(7896582158).jpg"
+        },
+        {
+          "label": "CC BY 2.0",
+          "url": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "label": "Alf van Beem — photograph (WebP conversion / resizing)",
+          "url": "https://commons.wikimedia.org/wiki/File:Geotech_site_investigation_rig_605_pic-002.JPG"
+        },
+        {
+          "label": "CC0 1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ]
+    }
+  ],
+  "image": "assets/images/research/geotechnical-investigation-rig.webp",
+  "image_alt": "Tracked geotechnical drilling and sounding rig",
+  "image_caption": "Geotechnical drilling and sounding equipment.",
+  "image_width": 1600,
+  "image_height": 1200,
+  "photo_first_review_note": "Two relevant photographs document field drilling and recovered soil samples. No authorized project CPT or vane shear photograph or raw plot was cleared; the technical analysis remains textual rather than using invented curves."
+}

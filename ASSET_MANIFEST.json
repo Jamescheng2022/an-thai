@@ -1317,6 +1317,76 @@
       "description": "Original conceptual external reaction frame and dynamic impact measurement comparison, no measured data or design dimensions",
       "provenance": "Original editorial illustration based on the measurement methods explained in the existing article; not a construction detail or actual project photograph",
       "kind": "engineering illustration"
+    },
+    {
+      "path": "assets/images/research/geotechnical-investigation-rig.webp",
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "bytes": 685630,
+      "sha256": "04ccdc3dc3f8a590444e8533e33ee69df23f170ed366732afbcf95ca6df62bc3",
+      "description": "Tracked geotechnical drilling and sounding rig, mast folded",
+      "provenance": "Alf van Beem; https://commons.wikimedia.org/wiki/File:Geotech_site_investigation_rig_605_pic-002.JPG; CC0 1.0; resized where needed and converted to WebP; photograph of industry context, not AN-THAI project evidence.",
+      "kind": "licensed reference photograph",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "path": "assets/images/research/soil-core-review.webp",
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "bytes": 788258,
+      "sha256": "980e9c09e2fdaa174c8e233c892406236b3ddf1b5a3aaaf573594e9ddbd2211e",
+      "description": "Engineers examining recovered soil cores",
+      "provenance": "Oregon Department of Transportation; https://commons.wikimedia.org/wiki/File:Core_Samples_(7896582158).jpg; CC BY 2.0; resized where needed and converted to WebP; photograph of industry context, not AN-THAI project evidence.",
+      "kind": "licensed reference photograph",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "path": "assets/images/research/field-geotechnical-drilling.webp",
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "bytes": 370702,
+      "sha256": "a0ce34c43d58291030e96ef14f55df9495950a12ca80ff1636009a7154f01b53",
+      "description": "Field team carrying out geotechnical drilling",
+      "provenance": "Dana Energy; https://commons.wikimedia.org/wiki/File:Geotechnical-Drilling.jpg; CC BY-SA 4.0; resized where needed and converted to WebP; photograph of industry context, not AN-THAI project evidence.",
+      "kind": "licensed reference photograph",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "path": "assets/images/research/spun-pile-installation-site.webp",
+      "dimensions": [
+        977,
+        733
+      ],
+      "bytes": 151670,
+      "sha256": "69a3268d16ee098a2dc3781e6b3d31563424ae56f9c9d58615ffe06665cd30aa",
+      "description": "Spun concrete pile installation site",
+      "provenance": "Crystalswung; https://commons.wikimedia.org/wiki/File:700mm_Diameter_Spun_Piles_Process.png; CC BY-SA 3.0; resized where needed and converted to WebP; photograph of industry context, not AN-THAI project evidence.",
+      "kind": "licensed reference photograph",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "path": "assets/images/research/spun-pile-driving-detail.webp",
+      "dimensions": [
+        775,
+        1162
+      ],
+      "bytes": 186254,
+      "sha256": "484e8146c895a56501ab441271ca4155c22af3375fa014108aa01e14e75eb3a1",
+      "description": "Close view of spun pile driving and exposed pile heads",
+      "provenance": "Crystalswung; https://commons.wikimedia.org/wiki/File:Spun_piling_In_Progress.png; CC BY-SA 3.0; resized where needed and converted to WebP; photograph of industry context, not AN-THAI project evidence.",
+      "kind": "licensed reference photograph",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
     }
   ]
 }

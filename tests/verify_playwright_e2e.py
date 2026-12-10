@@ -581,7 +581,7 @@ def run_tests():
                 assert page.locator('footer.site-footer a[href*="datawarehouse2.dbd.go.th"]').count() >= 1, f"Missing DBD link on {fpage}"
                 assert page.locator('footer.site-footer a[href*="about.html#credentials"]').count() >= 1, f"Missing about#credentials link on {fpage}"
 
-            # 5) Check vercel.json redirects & 50-URL sitemap integrity
+            # 5) Check redirects & exact sitemap membership
             vercel_cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
             redir_map = {r["source"]: r["destination"] for r in vercel_cfg.get("redirects", []) if r.get("statusCode") == 301}
             assert redir_map.get("/powder-equipment.html") == "/cement-mining-equipment.html"
@@ -589,7 +589,19 @@ def run_tests():
             assert redir_map.get("/th/powder-equipment.html") == "/th/cement-mining-equipment.html"
             assert redir_map.get("/equipment.html") == "/cement-mining-equipment.html"
             sitemap_locs = re.findall(r"<loc>([^<]+)</loc>", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
-            assert len(sitemap_locs) == 50, f"Expected 50 sitemap URLs, got {len(sitemap_locs)}"
+            base_paths = ("", "about.html", "brochures.html", "cement-mining-equipment.html",
+                          "contact.html", "data-centers.html", "insights/", "services/",
+                          "steel-procurement.html", "testing-instruments.html", "testing.html", "updates/")
+            expected_base_urls = {"https://an-thai.com/" + lang + route
+                                  for lang in ("", "zh/", "th/") for route in base_paths}
+            expected_article_urls = {"https://an-thai.com/insights/" + f.stem + ".html"
+                                     for f in (ROOT / "content" / "insights").glob("*.json")}
+            update_records = json.loads((ROOT / "content" / "updates.json").read_text(encoding="utf-8"))["items"]
+            expected_update_urls = {"https://an-thai.com/updates/" + u["slug"] + ".html"
+                                    for u in update_records if u.get("status") == "published" and u.get("verified") is True}
+            expected_urls = expected_base_urls | expected_article_urls | expected_update_urls
+            assert len(sitemap_locs) == len(set(sitemap_locs)), "Duplicate sitemap URLs"
+            assert set(sitemap_locs) == expected_urls, f"Sitemap mismatch: missing {expected_urls - set(sitemap_locs)}; unexpected {set(sitemap_locs) - expected_urls}"
             for req_loc in (
                 "https://an-thai.com/services/",
                 "https://an-thai.com/zh/services/",

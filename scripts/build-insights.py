@@ -200,14 +200,14 @@ def render(a, articles, shell):
                     f'<source media="(max-width: 600px)" srcset="/{e(fig["mobile_image"], quote=True)}" width="{fig["mobile_width"]}" height="{fig["mobile_height"]}">'
                     + img + '</picture>'
                 )
-            if '/editorial/' in fig['image'] and not any(x in fig['image'] for x in ('/pit-field-', '/dynamic-test-hammer')):
+            if '/editorial/' in fig['image'] and not any(x in fig['image'] for x in ('/pit-field-',)):
                 img = '<a class="engineering-figure-link" href="/'+e(fig['image'], quote=True)+'" target="_blank" rel="noopener" aria-label="Open full-size engineering diagram">'+img+'</a>'
             figures_html += (
                 '<figure class="insight-body-figure">' + img
                 + '<figcaption>'
                 f'<span class="figure-caption">{e(fig["caption"])}</span>'
                 f'<span class="figure-declaration">{e(fig["declaration"])}</span>'
-                + ('<a class="engineering-figure-expand" href="/'+e(fig['image'], quote=True)+'" target="_blank" rel="noopener">View full-size diagram</a>' if '/editorial/' in fig['image'] and not any(x in fig['image'] for x in ('/pit-field-', '/dynamic-test-hammer')) else '') +
+                + ('<a class="engineering-figure-expand" href="/'+e(fig['image'], quote=True)+'" target="_blank" rel="noopener">View full-size diagram</a>' if '/editorial/' in fig['image'] and not any(x in fig['image'] for x in ('/pit-field-',)) else '') +
                 '</figcaption></figure>'
             )
         links_html = ''
@@ -244,7 +244,7 @@ def render(a, articles, shell):
         'width':str(a['image_width']), 'height':str(a['image_height']),
         'sections':sections, 'faq':faqs, 'related':related_html}
     body = (ROOT/'templates/article.html').read_text(encoding='utf-8')
-    if '/editorial/' in a['image'] and not any(x in a['image'] for x in ('/pit-field-', '/dynamic-test-hammer')):
+    if '/editorial/' in a['image'] and not any(x in a['image'] for x in ('/pit-field-',)):
         body = body.replace('<figcaption class="insight-lead-caption">{{image_caption}}</figcaption>', '<figcaption class="insight-lead-caption">{{image_caption}} <a class="engineering-figure-expand" href="{{image}}" target="_blank" rel="noopener">View full-size diagram</a></figcaption>')
     for key, value in values.items(): body = body.replace('{{'+key+'}}', value)
     shell = re.sub(r'<main.*?</main>', lambda _:body, shell, flags=re.S)
@@ -365,8 +365,8 @@ UPDATE_THUMBS = {
         },
     ),
     'instruments': (
-        '/assets/images/rocksea/rs-wp-ii.webp', 610, 474,
-        {'en':'RockSea RS-W(P) II low-strain pile integrity tester', 'zh':'岩海 RS-W(P) II 低应变基桩动测仪', 'th':'เครื่องทดสอบเสาเข็ม RockSea RS-W(P) II'},
+        '/assets/images/enrichment/pit-sensor-on-pile-head.webp', 302, 318,
+        {'en':'Low-strain integrity sensor at a prepared pile head', 'zh':'桩头低应变完整性检测传感器', 'th':'หัววัดความสมบูรณ์ของเสาเข็มที่หัวเสาเข็ม'},
     ),
     'powder': (
         '/assets/images/enrichment/roller-press-hall-small.webp',
@@ -401,10 +401,13 @@ def _thumb_alt(alt_map, lang):
 
 
 def illustration_badge(src, lang):
-    if ('/editorial/' in src and ('phc-section' in src or 'csl-brochure' in src)) or '/data-centers/' in src:
-        label = {'en':'Concept','zh':'概念图','th':'ภาพแนวคิด'}.get(lang,'Concept')
-        return '<span class="sr-feed-illustration-label">'+e(label)+'</span>'
-    return ''
+    if '/data-centers/' in src:
+        label = {'en':'Rendering, not photo','zh':'效果图 · 非实景','th':'ภาพจำลอง ไม่ใช่ภาพถ่าย'}.get(lang,'Rendering, not photo')
+    elif '/editorial/' in src and ('phc-section' in src or 'csl-brochure' in src):
+        label = {'en':'Diagram','zh':'工程示意图','th':'ภาพประกอบทางวิศวกรรม'}.get(lang,'Diagram')
+    else:
+        return ''
+    return '<span class="sr-feed-illustration-label">'+e(label)+'</span>'
 
 
 def build_update_card(item, mod, lang='en'):

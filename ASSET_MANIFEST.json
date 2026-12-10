@@ -1307,16 +1307,16 @@
       "kind": "engineering illustration"
     },
     {
-      "path": "assets/images/editorial/dynamic-test-hammer.webp",
-      "provenance": "Authorized AN-THAI brochure photograph, clean crop from assets/images/insights/static-load-vs-pda-thailand-pile-capacity-pda-field-photo.webp; no project ownership claim",
-      "kind": "brochure photographic derivative",
+      "path": "assets/images/editorial/static-dynamic-measurement-layout.svg",
       "dimensions": [
-        258,
-        276
+        1440,
+        900
       ],
-      "bytes": 20314,
-      "sha256": "52166b6e27a073cb6a81d763daa9cafdcd35afc18fcd832fcd2f099819a9e507",
-      "description": "Upper part of field high-strain test hammer, cropped above brochure slogan"
+      "bytes": 5746,
+      "sha256": "b15991db3100d807f38e58282ede33a6a1d819e5c755efd5605a19e803012ee7",
+      "description": "Original conceptual external reaction frame and dynamic impact measurement comparison, no measured data or design dimensions",
+      "provenance": "Original editorial illustration based on the measurement methods explained in the existing article; not a construction detail or actual project photograph",
+      "kind": "engineering illustration"
     }
   ]
 }

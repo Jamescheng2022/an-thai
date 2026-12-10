@@ -11,11 +11,11 @@
   "cta_route": "instruments",
   "cta_label": "Request Equipment & Sensor Configuration",
   "cta_note": "Share your governing standard (active ASTM D1143/D1143M-26 or ASTM D4945-26, or historical withdrawn-2025 ASTM D5882-16 / D6760-16 where contract-specified), target capacity or pile depth, and site power conditions for calibrated hardware configuration.",
-  "image": "assets/images/rocksea/rs-hpi-b.webp",
-  "image_alt": "RockSea RS-HPI(B) pile testing instrument",
-  "image_caption": "RockSea RS-HPI(B) · Manufacturer product photograph",
-  "image_width": 436,
-  "image_height": 339,
+  "image": "assets/images/rocksea/rs-wp-ii.webp",
+  "image_alt": "RockSea RS-W(P) II low-strain pile integrity tester",
+  "image_caption": "RockSea RS-W(P) II · Manufacturer product photograph",
+  "image_width": 610,
+  "image_height": 474,
   "sections": [
     {
       "heading": "Why field testing instruments must be specified as a calibrated measurement chain",

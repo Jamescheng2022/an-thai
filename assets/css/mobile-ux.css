@@ -1659,5 +1659,3 @@ img[src*="/rocksea/"] {object-fit:contain!important;object-position:center!impor
 .insight-card__media img[src*="/editorial/pit-field-"] {
   object-fit:contain; background:#f6f7f3;
 }
-
-.insight-card__media img[src$="/dynamic-test-hammer.webp"] {object-fit:contain;background:#f6f7f3}

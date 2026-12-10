@@ -84,6 +84,9 @@ def count_words(a):
     full_text = ' '.join(str(chunk) for chunk in text_chunks)
     return len(re.findall(r"\b[A-Za-z0-9'-]+\b", full_text))
 
+# Adding a slug here needs an independent review of that article.
+PHOTO_FIRST_SLUGS = {'geotechnical-investigation-data-handover', 'instrumented-spun-piles-load-transfer'}
+
 def load_articles(directory):
     articles = []
     for source in sorted(directory.glob('*.json')):
@@ -156,6 +159,7 @@ def load_articles(directory):
         # The exception is intentionally narrow: two distinct body photographs, a specific rationale,
         # and the normal asset/duplication checks above still apply.
         if 'photo_first_review_note' in a:
+            assert a['slug'] in PHOTO_FIRST_SLUGS, (source, 'photo-first exception not approved for this article')
             note = a['photo_first_review_note']
             assert isinstance(note, str) and len(note.strip()) >= 60, (source, 'photo-first review rationale missing')
             assert len(body_figures) >= 2, (source, 'photo-first review requires two distinct body photographs')

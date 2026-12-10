@@ -239,6 +239,14 @@ with tempfile.TemporaryDirectory(prefix='.insights-check-', dir=root) as tempora
         except AssertionError: pass
         else: raise AssertionError("Photo-first exception accepted " + mutation)
     photo_source.unlink()
+    unlisted = copy.deepcopy(photo)
+    unlisted['slug'] = 'photo-first-unlisted'
+    unlisted_source = content/'photo-first-unlisted.json'
+    unlisted_source.write_text(json.dumps(unlisted), encoding='utf-8')
+    try: module.load_articles(content)
+    except AssertionError as err: assert 'not approved' in str(err), f'Unexpected error: {err}'
+    else: raise AssertionError('Photo-first exception accepted an unlisted article')
+    unlisted_source.unlink()
 
     # Test FAQ omitted -> no FAQPage in JSON-LD
     sample['faq'] = []

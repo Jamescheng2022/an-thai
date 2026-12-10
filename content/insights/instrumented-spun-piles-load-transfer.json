@@ -12,15 +12,23 @@
   "cta_note": "Share the project scope, available drawings and required deliverables for technical review.",
   "sections": [
     {
-      "heading": "A pile-head curve is a total response",
+      "heading": "Abstract",
       "paragraphs": [
-        "A conventional static load test measures the load and movement at the pile head. That total response combines shaft resistance, base resistance, pile shortening and soil deformation. It cannot, on its own, show how much resistance has been mobilized at each depth. Instrumented testing is useful when that distinction affects the design decision."
+        "A pile-head load–settlement curve verifies the combined response of the test pile and surrounding soil. It does not independently resolve the shaft and toe components. This technical review compares three instrumentation approaches for driven prestressed spun concrete piles, with particular attention to how an infilled core alters the test section. The discussion is based on the paper by Faisal Hj. Ali and Lee Sieng Kai, A New Instrumentation Method for Driven Prestressed Spun Concrete Piles; no new field measurements are presented."
+      ],
+      "figures": [],
+      "links": []
+    },
+    {
+      "heading": "1. The measurement problem",
+      "paragraphs": [
+        "An axial load applied at the pile head is transferred progressively to the soil through shaft resistance and to the ground beneath the toe. The head movement includes deformation of the pile itself as well as ground movement. Consequently, a single head-load versus head-displacement record cannot uniquely identify the depth distribution of the resistance. Instrumentation is required when the designer needs to evaluate that distribution rather than merely verify the specified acceptance load."
       ],
       "figures": [
         {
           "image": "assets/images/static-load-clean.webp",
-          "image_alt": "Steel reaction frame over test piles",
-          "caption": "External static loading arrangement; contextual photograph",
+          "image_alt": "Steel reaction frame above test piles",
+          "caption": "External reaction frame for a static load test.",
           "declaration": "Industry photograph",
           "width": 560,
           "height": 302
@@ -29,46 +37,71 @@
       "links": []
     },
     {
-      "heading": "Keep the test section representative",
+      "heading": "2. Comparison of instrumentation methods",
       "paragraphs": [
-        "A study by Faisal Hj. Ali and Lee Sieng Kai, A New Instrumentation Method for Driven Prestressed Spun Concrete Piles, compares embedded strain gauges, a grouted instrumented core and interval deformation measurement. The authors explain that filling a normally hollow spun pile with grout changes its section and stiffness. The grout and original concrete may also respond differently. A test carried out on that composite section should not automatically be interpreted as the response of an unfilled working pile."
-      ],
-      "figures": [],
-      "links": []
-    },
-    {
-      "heading": "Translate readings into engineering evidence",
-      "paragraphs": [
-        "Strain and shortening measurements have different gauge lengths. Interpretation of interval deformation depends on the actual section area and the stiffness used in the analysis. Before testing, agree the instrument levels, expected measurement range, pile joints and the method for establishing material stiffness. Retain the raw readings and explain the assumptions behind the derived load distribution. A reading at one depth is not by itself proof of local shaft resistance."
+        "Ali and Lee describe conventional embedded high-temperature-resistant strain gauges, which must withstand production, curing, handling and driving. The authors identify instrument survivability, cost and installation coordination as practical constraints. A commonly used alternative places an instrumented pipe or cage inside the hollow core and fills the remaining void with cement grout. This avoids some manufacturing-stage complications, but the additional material changes the axial section and stiffness. The grout and original concrete need not experience the same strain under load.",
+        "The paper also describes a post-installation global strain extensometer approach: deformation is measured over intervals between anchored levels, rather than at isolated short gauge lengths. The selection of measurement levels can be informed by as-built pile installation records and site investigation. This method should not be treated as universally interchangeable with embedded gauges, nor does the review establish a guaranteed performance advantage in every pile and ground condition."
       ],
       "figures": [
         {
-          "image": "assets/images/editorial/phc-interval-deformation.svg",
-          "image_alt": "Three anchor levels with deformation measured over each interval in a hollow pile",
-          "caption": "Interval deformation measurement, schematic only.",
-          "declaration": "Engineering illustration",
-          "width": 1000,
-          "height": 760
+          "image": "assets/images/research/spun-pile-driving-detail.webp",
+          "image_alt": "Spun concrete piles and driving equipment at the installation stage",
+          "caption": "Spun pile driving and exposed pile heads.",
+          "declaration": "Industry photograph",
+          "width": 775,
+          "height": 1162
         }
       ],
       "links": []
     },
     {
-      "heading": "Define the design question before mobilization",
+      "heading": "3. From measured deformation to section force",
       "paragraphs": [
-        "If the objective is acceptance at a specified load, the approved static test procedure may be sufficient. If the objective is to investigate shaft and base response, the instrumentation and interpretation plan should be agreed before installation."
+        "For an interval with length L and measured axial shortening ΔL, its average strain increment is ε = ΔL/L, using a consistent compression sign convention. Ali and Lee express the average axial force at the midpoint of an instrumented interval as P = ε × Ec × Ac, where Ec is the concrete secant modulus adopted for the section and Ac is the relevant concrete cross-sectional area. With modulus in N/mm² and area in mm², the force is in N.",
+        "The equation is an interpretation model, not a direct force measurement. In particular, the modulus and area must correspond to the actual test configuration; a grouted composite section cannot automatically use the same stiffness model as an unfilled annulus. Differences between inferred section forces can inform segment load-transfer interpretation, but the measurement intervals, joints, material response and uncertainty must be accounted for. The original measured values and calculation assumptions should remain available for review."
       ],
       "figures": [],
       "links": []
+    },
+    {
+      "heading": "4. Engineering implications and limitations",
+      "paragraphs": [
+        "Choose the measurement scheme according to the purpose of testing, the expected load-transfer mechanism and the planned pile installation method. Specify the instrument levels, calibration evidence, reading stability and method for selecting stiffness before testing. If the working pile differs materially from the instrumented pile, the designer must establish whether the inferred response is transferable. This review makes no claim that the cited historical test is an AN-THAI project or that its numerical results apply to a new site."
+      ],
+      "figures": [],
+      "links": []
+    },
+    {
+      "heading": "Conclusion and references",
+      "paragraphs": [
+        "An instrumented static test is valuable only when the interpreted force distribution is traceable to both the measurements and the actual structural section. Preserve the original pile geometry where appropriate, or explicitly model the differences introduced by instrumentation.",
+        "Technical source: Faisal Hj. Ali and Lee Sieng Kai, A New Instrumentation Method for Driven Prestressed Spun Concrete Piles, University of Malaya, sections on conventional, approximate and global strain instrumentation. The field photographs illustrate general installation context; they do not document the cited experiment."
+      ],
+      "figures": [],
+      "links": [
+        {
+          "label": "\"700mm Diameter Spun Piles Process\" — Crystalswung (WebP conversion)",
+          "url": "https://commons.wikimedia.org/wiki/File:700mm_Diameter_Spun_Piles_Process.png"
+        },
+        {
+          "label": "\"Spun piling In Progress\" — Crystalswung (WebP conversion)",
+          "url": "https://commons.wikimedia.org/wiki/File:Spun_piling_In_Progress.png"
+        },
+        {
+          "label": "Photo license: CC BY-SA 3.0",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
     }
   ],
   "title_zh": "PHC 管桩分段测量：如何理解桩身荷载传递",
   "title_th": "การวัดการถ่ายแรงในเสาเข็ม PHC: ข้อมูลจากการวัดตามช่วงเสาเข็ม",
   "description_zh": "从桩顶沉降、分段应变和截面刚度理解管桩荷载传递，避免把灌芯试桩等同于工作桩。",
   "description_th": "ทำความเข้าใจการถ่ายแรงจากการทรุดตัว ความเครียด และความแข็งของหน้าตัดเสาเข็ม",
-  "image": "assets/images/editorial/phc-section-instrumentation.svg",
-  "image_alt": "Original comparative engineering diagram of hollow and grouted spun pile sections",
-  "image_caption": "Conceptual comparison of original and modified pile sections",
-  "image_width": 1200,
-  "image_height": 720
+  "image": "assets/images/research/spun-pile-installation-site.webp",
+  "image_alt": "Spun concrete pile installation at a construction site",
+  "image_caption": "Spun pile installation · Industry photograph",
+  "image_width": 977,
+  "image_height": 733,
+  "photo_first_review_note": "Two relevant photographs explain the reaction arrangement and driven pile installation. No licensed photograph of the cited extensometer setup was verified; retain the analytical explanation rather than add a speculative instrument image."
 }

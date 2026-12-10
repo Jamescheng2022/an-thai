@@ -219,6 +219,35 @@ with tempfile.TemporaryDirectory(prefix='.insights-check-', dir=root) as tempora
     except AssertionError: pass
     else: raise AssertionError('Accepted >600 words with only 2 body figures')
 
+    # The photo-first exception is not a general minimum-image waiver.
+    photo = json.loads((root/'content/insights/instrumented-spun-piles-load-transfer.json').read_text(encoding='utf-8'))
+    photo_source = content/(photo['slug']+'.json')
+    source.write_text(json.dumps(sample), encoding='utf-8')
+    pit_source.unlink(missing_ok=True)
+    photo_source.write_text(json.dumps(photo), encoding='utf-8')
+    assert any(x['slug'] == photo['slug'] for x in module.load_articles(content))
+    for mutation in ("missing rationale", "one photograph", "diagram"):
+        bad = copy.deepcopy(photo)
+        if mutation == "missing rationale":
+            bad.pop("photo_first_review_note")
+        elif mutation == "one photograph":
+            bad["sections"][2]["figures"] = []
+        else:
+            bad["sections"][2]["figures"][0].update(image="assets/images/editorial/phc-interval-deformation.svg", width=1000, height=760, declaration="Engineering illustration")
+        photo_source.write_text(json.dumps(bad), encoding='utf-8')
+        try: module.load_articles(content)
+        except AssertionError: pass
+        else: raise AssertionError("Photo-first exception accepted " + mutation)
+    photo_source.unlink()
+    unlisted = copy.deepcopy(photo)
+    unlisted['slug'] = 'photo-first-unlisted'
+    unlisted_source = content/'photo-first-unlisted.json'
+    unlisted_source.write_text(json.dumps(unlisted), encoding='utf-8')
+    try: module.load_articles(content)
+    except AssertionError as err: assert 'not approved' in str(err), f'Unexpected error: {err}'
+    else: raise AssertionError('Photo-first exception accepted an unlisted article')
+    unlisted_source.unlink()
+
     # Test FAQ omitted -> no FAQPage in JSON-LD
     sample['faq'] = []
     assert 'FAQPage' not in module.render(sample, [sample], (fixture/'dist/insights.html').read_text(encoding='utf-8'))

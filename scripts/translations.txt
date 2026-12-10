@@ -901,3 +901,7 @@ RS-W(P) II || RS-W(P) II || RS-W(P) II
 
 RS-HPI(B) || RS-HPI(B) || RS-HPI(B)
 1.6–52,428 µs || 1.6–52,428 µs || 1.6–52,428 µs
+
+Spun concrete pile installation at a construction site || 施工现场的预制管桩沉桩 || การติดตั้งเสาเข็มคอนกรีตแบบหมุนเหวี่ยงในพื้นที่ก่อสร้าง
+
+Tracked geotechnical drilling and sounding rig || 履带式岩土钻探与原位测试设备 || เครื่องเจาะสำรวจและทดสอบธรณีเทคนิคแบบตีนตะขาบ

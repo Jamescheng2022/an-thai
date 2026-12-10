@@ -17,19 +17,19 @@
   "image_height": 477,
   "sections": [
     {
-      "heading": "Why missing feed-material data leads to undersized mills and baghouse bottlenecks",
+      "heading": "Feed properties and the grinding-system design basis",
       "paragraphs": [
-        "When plant owners issue a grinding or comminution RFQ stating only '100 t/h cement finish mill' or '50 t/h limestone grinding', equipment vendors must substitute generic hardness and wet-season moisture assumptions. In operation, unexpectedly high silica abrasion, wet-season feed stickiness, or finer Blaine requirements (ASTM C204) immediately choke separator air flow and overload main drives.",
-        "Locking four linked process-engineering domains—feed rock mechanics, comminution flowsheet, auxiliaries/dedusting utilities, and civil/EP handover boundaries—ensures comparable vendor bids and predictable commissioning."
+        "A grinding enquiry that specifies only a nominal throughput leaves the equipment supplier to assume the feed hardness, moisture and target product characteristics. When those assumptions differ from the actual duty, grinding power, drying requirements, separation performance and dust-handling capacity may differ from the design basis.",
+        "A useful process specification records the material properties, selected flowsheet, auxiliary systems and civil and electrical interface boundaries. These inputs provide a common basis for comparing quotations; they do not by themselves guarantee a particular commissioning outcome."
       ],
       "figures": [
         {
-          "image": "assets/images/enrichment/cement-grinding-circuit-flow.svg",
-          "image_alt": "Roller press and ball mill grinding circuit with recycle, dedusting and control connections",
-          "caption": "Closed-circuit roller press and ball mill grinding.",
-          "declaration": "Engineering illustration",
-          "width": 1120,
-          "height": 440
+          "image": "assets/images/enrichment/roller-press-hall.webp",
+          "image_alt": "Roller press equipment within an industrial plant",
+          "caption": "Roller press and associated plant equipment.",
+          "declaration": "Industry photograph",
+          "width": 555,
+          "height": 510
         }
       ],
       "links": [

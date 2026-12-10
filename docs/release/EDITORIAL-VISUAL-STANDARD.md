@@ -5,3 +5,11 @@
 - Manufacturer product pages continue to follow ROCKSEA-PRODUCT-CATALOG-POLICY.md. No mixing hardware variants.
 - Source-based technical posts distinguish evidence, engineering interpretation and project-specific acceptance. Preserve all existing article URLs and mark EN-only originals honestly while localizing Feed cards.
 - For each release, verify cover uniqueness, article-level figure relevance, source/privacy, three locales, image decode, responsive layout and link/SEO integrity.
+
+## Owner editorial direction — 2026-12-10
+- Select real project, equipment and laboratory photographs from rights-cleared company/partner records first. Next use genuinely relevant independently licensed industry photography. If neither exists, commission a high-quality, technically checked rendering, visibly described as a non-photo where confusion is possible. Simplified SVG is a last resort, only when an explanatory figure is indispensable; never use crude diagrams as default covers or decorative filler.
+- Professional technical reviews use an explicit research question, abstract, method or source basis, technical analysis, applicability/limitations, conclusion and references. Cite actual documents, distinguish published results from our engineering interpretation, do not imply original experimentation or peer review, and do not invent numerical results, standard clauses or case evidence.
+- Keep photo credits concise in the article references, with source, author, license link and derivative changes wherever required. Share-alike derivatives remain under the original license; do not imply endorsement or AN-THAI project ownership. Do not re-enable retired photos.
+- Review the actual images and every article as rendered on mobile and desktop. Do not publish a draft merely to meet a daily count. Existing content may be upgraded incrementally; missing authentic media must remain a clearly tracked blocker, not be disguised by irrelevant imagery.
+
+The visual-count check supports an explicit photo-first review note for a long technical review with at least two distinct body photographs when an additional relevant image cannot be cleared. Reviewers must verify the actual images and rationale; the note is not rendered publicly and does not relax source, license or duplicate checks.

@@ -1,0 +1,74 @@
+{
+  "slug": "instrumented-spun-piles-load-transfer",
+  "title": "Instrumented PHC Piles: What Load Transfer Measurements Really Tell Us",
+  "description": "Why measuring pile-head settlement alone does not describe shaft and toe resistance, and why the instrumented pile section matters.",
+  "author": "AN-THAI Engineering",
+  "date": "2026-12-10",
+  "units": [
+    "testing"
+  ],
+  "cta_route": "engineering",
+  "cta_label": "Discuss Your Technical Requirements",
+  "cta_note": "Share the project scope, available drawings and required deliverables for technical review.",
+  "sections": [
+    {
+      "heading": "A pile-head curve is a total response",
+      "paragraphs": [
+        "A conventional static load test measures the load and movement at the pile head. That total response combines shaft resistance, base resistance, pile shortening and soil deformation. It cannot, on its own, show how much resistance has been mobilized at each depth. Instrumented testing is useful when that distinction affects the design decision."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/static-load-clean.webp",
+          "image_alt": "Steel reaction frame over test piles",
+          "caption": "External static loading arrangement; contextual photograph",
+          "declaration": "Industry photograph",
+          "width": 560,
+          "height": 302
+        }
+      ],
+      "links": []
+    },
+    {
+      "heading": "Keep the test section representative",
+      "paragraphs": [
+        "A study by Faisal Hj. Ali and Lee Sieng Kai, A New Instrumentation Method for Driven Prestressed Spun Concrete Piles, compares embedded strain gauges, a grouted instrumented core and interval deformation measurement. The authors explain that filling a normally hollow spun pile with grout changes its section and stiffness. The grout and original concrete may also respond differently. A test carried out on that composite section should not automatically be interpreted as the response of an unfilled working pile."
+      ],
+      "figures": [],
+      "links": []
+    },
+    {
+      "heading": "Translate readings into engineering evidence",
+      "paragraphs": [
+        "Strain and shortening measurements have different gauge lengths. Interpretation of interval deformation depends on the actual section area and the stiffness used in the analysis. Before testing, agree the instrument levels, expected measurement range, pile joints and the method for establishing material stiffness. Retain the raw readings and explain the assumptions behind the derived load distribution. A reading at one depth is not by itself proof of local shaft resistance."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/editorial/phc-interval-deformation.svg",
+          "image_alt": "Three anchor levels with deformation measured over each interval in a hollow pile",
+          "caption": "Interval deformation measurement, schematic only.",
+          "declaration": "Engineering illustration",
+          "width": 1000,
+          "height": 760
+        }
+      ],
+      "links": []
+    },
+    {
+      "heading": "Define the design question before mobilization",
+      "paragraphs": [
+        "If the objective is acceptance at a specified load, the approved static test procedure may be sufficient. If the objective is to investigate shaft and base response, the instrumentation and interpretation plan should be agreed before installation."
+      ],
+      "figures": [],
+      "links": []
+    }
+  ],
+  "title_zh": "PHC 管桩分段测量：如何理解桩身荷载传递",
+  "title_th": "การวัดการถ่ายแรงในเสาเข็ม PHC: ข้อมูลจากการวัดตามช่วงเสาเข็ม",
+  "description_zh": "从桩顶沉降、分段应变和截面刚度理解管桩荷载传递，避免把灌芯试桩等同于工作桩。",
+  "description_th": "ทำความเข้าใจการถ่ายแรงจากการทรุดตัว ความเครียด และความแข็งของหน้าตัดเสาเข็ม",
+  "image": "assets/images/editorial/phc-section-instrumentation.svg",
+  "image_alt": "Original comparative engineering diagram of hollow and grouted spun pile sections",
+  "image_caption": "Conceptual comparison of original and modified pile sections",
+  "image_width": 1200,
+  "image_height": 720
+}

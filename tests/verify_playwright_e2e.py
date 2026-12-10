@@ -731,6 +731,13 @@ def run_tests():
                 card_cnt = ux_page.locator(".insights-grid .insight-card").count()
                 thumb_cnt = ux_page.locator(".insights-grid .insight-card .insight-card__media img").count()
                 assert thumb_cnt == card_cnt and card_cnt >= 14, f"Every Discover card needs thumbnail on {ins_route}: {thumb_cnt}/{card_cnt}"
+                cover_paths = ux_page.locator(".insights-grid .insight-card .insight-card__media img").evaluate_all("(imgs) => imgs.map(i => i.getAttribute('src'))")
+                assert len(set(cover_paths)) == card_cnt, f"Duplicate Feed cover paths: {ins_route}"
+                cover_hashes = [__import__("hashlib").sha256((DIST / src.lstrip("/")).read_bytes()).hexdigest() for src in cover_paths]
+                assert len(set(cover_hashes)) == card_cnt, f"Duplicate Feed cover bytes: {ins_route}"
+                assert all(ux_page.locator(f'[data-sr-feed-id="insight:{slug}"]').count() == 1 for slug in (
+                    "instrumented-spun-piles-load-transfer", "belt-conveyor-rfq-route-interface-checklist", "cement-grinding-drive-replacement-interfaces"
+                )), f"Missing new source-based article on {ins_route}"
                 assert ux_page.locator(".engineering-editorial-note").count() == 0, f"Redundant editorial notice on {ins_route}"
                 assert ux_page.locator('link[rel="canonical"]').get_attribute("href") == exp_canon
             for alias_rel, exp_canon in (

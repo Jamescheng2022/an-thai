@@ -1,3 +1,5 @@
 # SVG asset integrity: preserve manifest bytes on Windows and Linux.
 assets/images/enrichment/cement-grinding-circuit-flow*.svg text eol=lf
 assets/images/enrichment/sanitized-testing-report-chain*.svg text eol=lf
+
+assets/images/editorial/phc-*.svg text eol=lf

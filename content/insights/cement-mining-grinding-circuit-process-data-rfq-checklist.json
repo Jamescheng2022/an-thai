@@ -10,11 +10,11 @@
   "cta_route": "powder",
   "cta_label": "Submit Grinding or Plant Process Data",
   "cta_note": "Share feed material assay, Bond Work Index, moisture range, target t/h, and utility voltage to scope equipment supply, modernization, or EP/EPC delivery.",
-  "image": "assets/images/enrichment/cement-plant-conveyor-gallery.webp",
-  "image_alt": "Cement plant with an inclined steel truss conveyor gallery",
-  "image_caption": "Cement plant conveyor gallery (industry reference photo)",
-  "image_width": 497,
-  "image_height": 285,
+  "image": "assets/images/enrichment/cement-grinding-mill-hall.webp",
+  "image_alt": "Cement grinding equipment in an industrial hall",
+  "image_caption": "Grinding equipment and plant interfaces",
+  "image_width": 636,
+  "image_height": 477,
   "sections": [
     {
       "heading": "Why missing feed-material data leads to undersized mills and baghouse bottlenecks",
@@ -58,12 +58,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/enrichment/cement-grinding-mill-hall.webp",
-          "image_alt": "Roller press and ball mill in a grinding hall",
-          "caption": "Roller press and ball mill hall",
-          "declaration": "Industry reference photo",
-          "width": 636,
-          "height": 477
+          "image": "assets/images/enrichment/ball-mill-girth-gear.webp",
+          "image_alt": "Ball mill drive assembly",
+          "caption": "Grinding mill drive assembly",
+          "declaration": "Industry photograph",
+          "width": 493,
+          "height": 349
         }
       ]
     },
@@ -110,5 +110,9 @@
       "question": "Can AN-THAI support plant modernization as well as new EP or EPC lines?",
       "answer": "Yes. Depending on buyer requirements, AN-THAI supports individual equipment and spare parts supply, brownfield modernization and energy optimization, or coordinated EP and EPC project delivery."
     }
-  ]
+  ],
+  "title_zh": "水泥与矿物粉磨设备询价：关键工艺数据清单",
+  "title_th": "ข้อมูลกระบวนการสำหรับขอราคาเครื่องบดปูนซีเมนต์และแร่",
+  "description_zh": "粉磨设备选型应明确物料、粒度、含水率、产量及公用工程条件。",
+  "description_th": "ข้อมูลวัสดุ ขนาดอนุภาค ความชื้น กำลังผลิต และระบบสาธารณูปโภคสำหรับเลือกเครื่องบด"
 }

@@ -533,8 +533,8 @@ window.ANTHAI_I18N = {
     "pmScope1": "Comminution equipment",
     "fullSize": "Full size ↗",
     "creditResized": "resized",
-    "aiTag": "AI illustration",
-    "homeDcCap": "AI-generated concept rendering · Illustrative campus, not a client facility.",
+    "aiTag": "Concept",
+    "homeDcCap": "Data center campus concept",
     "testGalleryTitle": "Field Verification & Geotechnical Operations",
     "testGal1Cap": "Plate load test",
     "testGal2Cap": "Pile integrity testing (PIT)",
@@ -654,7 +654,7 @@ window.ANTHAI_I18N = {
     "pmRow4Col1": "Utilities, Dedusting & Civil",
     "pmRow4Col2": "Terrain profile for conveyors, grid LV/MV MCC voltage & baghouse stack limit",
     "pmRow4Col3": "Fixes steel gallery truss spans, ID fan pressure head & transformer foundation loads",
-    "dcHeroRefNote": "Hero image: AI concept rendering",
+    "dcHeroRefNote": "Data center campus concept",
     "dcCutStandards": "Standards & hold points",
     "dcCut1Detail": "ASTM D1586 SPT logs, static load testing (D1143 compression / D3689 uplift), PDA/CAPWAP (D4945), plus CSL/PIT screening (D6760-16/D5882-16 withdrawn 2025, per contract).",
     "dcCut2Detail": "EN 10204 3.1 MTC matched to piece marks, AWS D1.1/D1.1M (contract edition) weld UT/MT/VT inspection, ASTM A123 galvanizing DFT checks & phased container loading.",
@@ -737,7 +737,7 @@ window.ANTHAI_I18N = {
     "d2TypeUpdate": "Update",
     "d2TypeFilterAria": "Filter by content type",
     "d2NoMatches": "Nothing matches your search or filters.",
-    "dcFig1Cap": "Engineering illustration (AI concept)",
+    "dcFig1Cap": "Engineering illustration",
     "dcQaEyebrow": "02 / FIELD & STEEL EVIDENCE",
     "dcQaTitle": "Foundation & Structural Steel",
     "dcGal1Cap": "Static load reaction frame",
@@ -754,7 +754,7 @@ window.ANTHAI_I18N = {
     "testGal6Cap": "Jack and settlement dial gauges",
     "testGal7Cap": "PIT sensor on pile head",
     "testGal8Cap": "Bored-pile reinforcement cage",
-    "steelFig2Cap": "Engineering illustration (AI concept): weld UT and base plate"
+    "steelFig2Cap": "Weld inspection and base plate detail · Engineering illustration"
   },
   "ZH": {
     "brandSub": "泰国工程支持 · 地基至结构",
@@ -1290,8 +1290,8 @@ window.ANTHAI_I18N = {
     "pmScope1": "破碎与粉磨设备",
     "fullSize": "查看大图 ↗",
     "creditResized": "已缩放",
-    "aiTag": "AI 示意图",
-    "homeDcCap": "AI 生成概念效果图 · 园区示意，非客户项目。",
+    "aiTag": "概念图",
+    "homeDcCap": "数据中心园区概念图",
     "testGalleryTitle": "现场检测验证与岩土作业实景",
     "testGal1Cap": "平板载荷试验",
     "testGal2Cap": "低应变桩身完整性检测（PIT）",
@@ -1411,7 +1411,7 @@ window.ANTHAI_I18N = {
     "pmRow4Col1": "公用工程、环保收尘与土建边界",
     "pmRow4Col2": "带式输送机地形起伏断面、电网低压/中压 MCC 电压等级与袋式收尘器排放限值",
     "pmRow4Col3": "确定钢构廊道桁架跨距、系统主引风机全压裕量与车间设备基础荷载输入表",
-    "dcHeroRefNote": "首图：AI 概念效果图",
+    "dcHeroRefNote": "数据中心园区概念图",
     "dcCutStandards": "适用标准与质量停检点",
     "dcCut1Detail": "涵盖 ASTM D1586 SPT 钻孔柱状、静载试验（D1143 抗压 / D3689 抗拔）、PDA/CAPWAP（D4945）及按项目合同约定的 CSL/PIT（D6760-16/D5882-16，2025 年已撤销）筛查。",
     "dcCut2Detail": "构件编码与 EN 10204 3.1 材质证明书逐一映射、AWS D1.1/D1.1M（以合同版本为准） 焊缝 UT/MT/VT 无损检测、ASTM A123 镀锌膜厚检测与分批集装箱装运。",
@@ -1494,7 +1494,7 @@ window.ANTHAI_I18N = {
     "d2TypeUpdate": "动态",
     "d2TypeFilterAria": "按内容类型筛选",
     "d2NoMatches": "当前搜索或筛选无匹配内容。",
-    "dcFig1Cap": "工程示意图（AI 概念图）",
+    "dcFig1Cap": "工程示意图",
     "dcQaEyebrow": "02 / 现场与钢构物证参照",
     "dcQaTitle": "桩基与钢结构",
     "dcGal1Cap": "静载试验反力架",
@@ -1511,7 +1511,7 @@ window.ANTHAI_I18N = {
     "testGal6Cap": "千斤顶与沉降百分表",
     "testGal7Cap": "桩头低应变传感器",
     "testGal8Cap": "灌注桩钢筋笼",
-    "steelFig2Cap": "工程示意图（AI 概念图）：焊缝超声检测与柱脚底板"
+    "steelFig2Cap": "焊缝检测与柱脚构造示意"
   },
   "TH": {
     "brandSub": "ประเทศไทย · ฐานรากสู่โครงสร้าง",
@@ -2047,8 +2047,8 @@ window.ANTHAI_I18N = {
     "pmScope1": "อุปกรณ์บดย่อย",
     "fullSize": "ดูภาพขนาดเต็ม ↗",
     "creditResized": "ปรับขนาด",
-    "aiTag": "ภาพประกอบจาก AI",
-    "homeDcCap": "ภาพแนวคิดสร้างด้วย AI · เป็นภาพประกอบ ไม่ใช่โครงการของลูกค้า",
+    "aiTag": "ภาพแนวคิด",
+    "homeDcCap": "ภาพแนวคิดศูนย์ข้อมูล",
     "testGalleryTitle": "ภาพปฏิบัติงานทดสอบภาคสนามและงานปฐพี",
     "testGal1Cap": "การทดสอบแผ่นรับน้ำหนัก",
     "testGal2Cap": "การทดสอบความสมบูรณ์ของเสาเข็ม (PIT)",
@@ -2168,7 +2168,7 @@ window.ANTHAI_I18N = {
     "pmRow4Col1": "สาธารณูปโภค การดักฝุ่น และงานโยธา",
     "pmRow4Col2": "แนวระดับภูมิประเทศของสายพาน แรงดันไฟฟ้า LV/MV MCC และมาตรฐานฝุ่นปล่อง",
     "pmRow4Col3": "กำหนดช่วงสะพานเหล็ก แรงดันพัดลมดูดควันหลัก และน้ำหนักกระทำบนฐานรากเครื่องจักร",
-    "dcHeroRefNote": "ภาพหลัก: ภาพแนวคิดจาก AI",
+    "dcHeroRefNote": "ภาพแนวคิดศูนย์ข้อมูล",
     "dcCutStandards": "มาตรฐานและจุดตรวจสอบหลัก",
     "dcCut1Detail": "ข้อมูลเจาะสำรวจ ASTM D1586 SPT, Static Load (D1143 แรงอัด / D3689 แรงถอน), PDA/CAPWAP (D4945) และการตรวจ CSL/PIT (D6760-16/D5882-16 ยกเลิกปี 2025 อ้างอิงตามสัญญา)",
     "dcCut2Detail": "เอกสาร EN 10204 3.1 ผูกคู่รหัสชิ้นงาน การตรวจรอยเชื่อม AWS D1.1/D1.1M (ฉบับตามสัญญา) (UT/MT/VT) ความหนาชั้นสังกะสี ASTM A123 และการแพ็กตามเฟสติดตั้ง",
@@ -2251,7 +2251,7 @@ window.ANTHAI_I18N = {
     "d2TypeUpdate": "อัปเดต",
     "d2TypeFilterAria": "กรองตามประเภทเนื้อหา",
     "d2NoMatches": "ไม่พบรายการที่ตรงกับการค้นหาหรือตัวกรอง",
-    "dcFig1Cap": "ภาพประกอบทางวิศวกรรม (ภาพแนวคิดจาก AI)",
+    "dcFig1Cap": "ภาพประกอบทางวิศวกรรม",
     "dcQaEyebrow": "02 / หลักฐานงานสนามและโครงสร้างเหล็ก",
     "dcQaTitle": "ฐานรากและโครงสร้างเหล็ก",
     "dcGal1Cap": "โครงรับแรงปฏิกิริยาสำหรับการทดสอบสถิต",
@@ -2268,6 +2268,6 @@ window.ANTHAI_I18N = {
     "testGal6Cap": "แม่แรงและมาตรวัดการทรุดตัว",
     "testGal7Cap": "หัววัด PIT บนหัวเสาเข็ม",
     "testGal8Cap": "โครงเหล็กเสริมเสาเข็มเจาะ",
-    "steelFig2Cap": "ภาพประกอบทางวิศวกรรม (ภาพแนวคิดจาก AI): UT รอยเชื่อมและแผ่นฐานเสา"
+    "steelFig2Cap": "ภาพประกอบการตรวจแนวเชื่อมและฐานเสา"
   }
 };

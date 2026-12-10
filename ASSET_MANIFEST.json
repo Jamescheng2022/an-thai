@@ -1245,6 +1245,78 @@
       "description": "RockSea RS-HPI(B) high- and low-strain pile testing instrument",
       "provenance": "Wuhan RockSea official RS-series manual https://down.rocksea.com.cn/download/RS%E7%B3%BB%E5%88%97%E5%9F%BA%E6%A1%A9%E5%8A%A8%E6%B5%8B%E4%BB%AA%E6%96%B0%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf; original embedded image page 8, xref 141; fully decoded and visually verified from partial manual transfer; Owner authorized sister-company images 2026-12-09. Manufacturer photo identified by screen title and rear nameplate as RS-HPI(B); independently corroborated by complete official manual https://down.rocksea.com.cn/download/%E5%8A%A8%E6%B5%8B%E4%BB%AA%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%EF%BC%88%E9%AB%98%E4%BD%8E%E5%BA%94%E5%8F%98%E3%80%81%E6%B3%A2%E9%80%9F%E3%80%81%E5%9C%B0%E8%84%89%E5%8A%A8%EF%BC%89.pdf (PDF pages 12 and 14). Not proof of local inventory.",
       "kind": "manufacturer photo"
+    },
+    {
+      "path": "assets/images/editorial/pit-field-preparation.webp",
+      "dimensions": [
+        370,
+        604
+      ],
+      "bytes": 32444,
+      "sha256": "6b12b58a1a9279f67c49dda9fc85653591e6d988524c1fe5dd278220060b021f",
+      "description": "Separate field photo of personnel preparing an integrity measurement",
+      "provenance": "Crop of assets/images/insights/pit-team-cover.webp; owner-authorized AN-THAI brochure material, contextual image, no project ownership claim",
+      "kind": "brochure derivative"
+    },
+    {
+      "path": "assets/images/editorial/pit-field-measurement.webp",
+      "dimensions": [
+        610,
+        604
+      ],
+      "bytes": 69070,
+      "sha256": "6e8d78f2568894b2e3bd4adab508169787df178d4c755f63fed492006dc85bd4",
+      "description": "Separate field photo of personnel at the pile head",
+      "provenance": "Crop of assets/images/insights/pit-team-cover.webp; owner-authorized AN-THAI brochure material, contextual image, no project ownership claim",
+      "kind": "brochure derivative"
+    },
+    {
+      "path": "assets/images/editorial/csl-brochure-section.webp",
+      "dimensions": [
+        540,
+        626
+      ],
+      "bytes": 87250,
+      "sha256": "b3ad30e314bb5d657e02e4110a20a573d80efd2056a3094ee66ac381e93902eb",
+      "description": "Conceptual pile section with access tubes and ultrasonic probes",
+      "provenance": "Crop of authorized AN-THAI brochure illustration csl.webp; conceptual, not field photograph",
+      "kind": "brochure engineering illustration"
+    },
+    {
+      "path": "assets/images/editorial/phc-section-instrumentation.svg",
+      "dimensions": [
+        1200,
+        720
+      ],
+      "bytes": 3782,
+      "sha256": "116cece39270977a49cc8165904081a099e08e365d8e9bc046cae947fbe6ac91",
+      "description": "Original comparative illustration of hollow and grout-filled spun pile sections, no measured data or design dimensions",
+      "provenance": "Original editorial drawing based on Ali and Lee, A New Instrumentation Method for Driven Prestressed Spun Concrete Piles; conceptual, not copied source figure",
+      "kind": "engineering illustration"
+    },
+    {
+      "path": "assets/images/editorial/phc-interval-deformation.svg",
+      "dimensions": [
+        1000,
+        760
+      ],
+      "bytes": 2569,
+      "sha256": "d12a2a0b4bfe75fa67d7935a2c3a5f27b7ac6056d1aba2826619b038c6d6c8f4",
+      "description": "Original conceptual interval deformation measurement illustration with three anchor levels in a hollow pile; not a hardware installation design",
+      "provenance": "Original drawing based on interval measurement principle described by Ali and Lee; no reproduced figure or project data",
+      "kind": "engineering illustration"
+    },
+    {
+      "path": "assets/images/editorial/static-dynamic-measurement-layout.svg",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 5756,
+      "sha256": "b0765896219f97e5a82e5d8132af705259acdebc2fe21b1cbe5df83e50fe50cf",
+      "description": "Original conceptual external reaction frame and dynamic impact measurement comparison, no measured data or design dimensions",
+      "provenance": "Original editorial illustration based on the measurement methods explained in the existing article; not a construction detail or actual project photograph",
+      "kind": "engineering illustration"
     }
   ]
 }

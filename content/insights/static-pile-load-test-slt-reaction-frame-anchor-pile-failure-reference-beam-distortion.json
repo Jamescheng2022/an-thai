@@ -4,11 +4,11 @@
   "description": "A practical field guide to anchor-pile tension, reaction-frame geometry, reference-beam thermal movement and ASTM D1143 / ISO 22477-1 testing considerations.",
   "author": "AN-THAI Engineering",
   "date": "2026-11-27",
-  "image": "assets/images/insights/static-load-vs-pda-thailand-pile-capacity-static-field-photo.webp",
-  "image_alt": "Steel reaction frame above test piles",
-  "image_caption": "Static load reaction frame · Industry reference",
-  "image_width": 575,
-  "image_height": 350,
+  "image": "assets/images/static-load-clean.webp",
+  "image_alt": "Steel reaction beams over test piles",
+  "image_caption": "Static pile load-test reaction frame",
+  "image_width": 560,
+  "image_height": 302,
   "cta_route": "engineering",
   "cta_label": "Discuss a Static Load Testing Plan",
   "cta_note": "Submit your pile schedule, reaction frame design, soil profile, and site geometry. AN-THAI provides independent engineering review of reaction safety factors, thermal protection plans, and ASTM D1143 / ISO 22477-1 testing compliance.",
@@ -40,12 +40,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/static-load-clean.webp",
-          "image_alt": "Reaction beams anchored to piles around a test pile",
-          "caption": "Reaction beams over anchor piles",
-          "declaration": "Reference photo",
-          "width": 560,
-          "height": 302
+          "image": "assets/images/enrichment/sanitized-testing-report-chain.svg",
+          "image_alt": "Testing reporting workflow",
+          "caption": "Test records and engineering review workflow for checking reaction-system observations.",
+          "declaration": "Engineering illustration",
+          "width": 1120,
+          "height": 360
         }
       ],
       "links": [
@@ -66,7 +66,7 @@
         {
           "image": "assets/images/enrichment/plate-load-jack-setup.webp",
           "image_alt": "Reaction beam, concrete counterweight blocks and hydraulic jack in a load test",
-          "caption": "Reaction beam, counterweight and hydraulic jack",
+          "caption": "Plate load reaction arrangement; contextual example of support clearances, not a pile-test setup.",
           "declaration": "Reference photo",
           "width": 508,
           "height": 336

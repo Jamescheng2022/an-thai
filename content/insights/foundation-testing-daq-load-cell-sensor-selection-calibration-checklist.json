@@ -11,17 +11,17 @@
   "cta_route": "instruments",
   "cta_label": "Request Equipment & Sensor Configuration",
   "cta_note": "Share your governing standard (active ASTM D1143/D1143M-26 or ASTM D4945-26, or historical withdrawn-2025 ASTM D5882-16 / D6760-16 where contract-specified), target capacity or pile depth, and site power conditions for calibrated hardware configuration.",
-  "image": "assets/images/editorial/static-load-measurement-concept.webp",
-  "image_alt": "Conceptual static load measurement chain showing reaction beam, load cell, hydraulic jack and readout",
-  "image_caption": "Static load measurement chain · Engineering illustration",
-  "image_width": 1000,
-  "image_height": 780,
+  "image": "assets/images/rocksea/rs-wp-ii.webp",
+  "image_alt": "RockSea RS-W(P) II low-strain pile integrity tester",
+  "image_caption": "RockSea RS-W(P) II · Manufacturer product photograph",
+  "image_width": 610,
+  "image_height": 474,
   "sections": [
     {
       "heading": "Why field testing instruments must be specified as a calibrated measurement chain",
       "paragraphs": [
-        "Purchasing individual transducers, cables, or display loggers without matching full-scale range, sampling bandwidth, and calibration traceability creates blind spots during critical pile acceptance or structural monitoring campaigns. A 1000-tonne hydraulic jack reading pressure alone cannot isolate seal friction—only an in-line load cell verified against the calibrated readout proves real axial force at the pile head.",
-        "Treating sensor matching, DAQ signal conditioning, metrology calibration, and spare cables/training as one unified procurement scope ensures field teams capture defensible raw data on the first mobilization."
+        "Equipment selection starts with the complete measurement chain: sensor, cable, readout, calibration and measurement range. Hydraulic pressure alone is an indirect estimate of axial force; the approved test arrangement and calibrated measurement system determine how applied load is established.",
+        "Specify compatible channels, range, acquisition settings and calibration records together. Check the instrument configuration against the project method before mobilization."
       ],
       "figures": [
         {
@@ -47,7 +47,7 @@
     {
       "heading": "Matching sensors and datums across SLT, PDA, PIT, CSL, and monitoring",
       "paragraphs": [
-        "Static Load Testing (ASTM D1143/D1143M-26) requires an independent thermal-shielded settlement reference beam mounting LVDTs or high-resolution dial gauges alongside calibrated in-line load cells and synchronized multi-jack hydraulic manifolds.",
+        "Static load testing needs a suitable independent displacement reference, verified load measurement and an approved loading arrangement. Sensor placement and reference stability should follow the project method and governing specification.",
         "For high-strain dynamic testing (ASTM D4945-26), strain transducers and piezoelectric or piezoresistive accelerometers must survive hard-rock driving shock without saturating, whereas Cross-Hole Sonic Logging (historical ASTM D6760-16, withdrawn 2025 with no replacement; referenced when specified by contract) demands probe outer-diameter clearance matching Schedule 40 steel or PVC access tubes plus depth encoder calibration over the full waterproof cable length."
       ],
       "figures": [
@@ -93,11 +93,15 @@
   "faq": [
     {
       "question": "Why pair a hydraulic pressure gauge with an in-line load cell for ASTM D1143 tests?",
-      "answer": "Ram seal friction and eccentric reaction-beam loading cause hydraulic line pressure to overstate true pile-head force. An in-line load cell directly measures applied load independently of ram friction."
+      "answer": "Hydraulic pressure is an indirect force measurement and may be affected by friction and calibration. Verify the complete load-measurement system using the approved test procedure."
     },
     {
       "question": "Does AN-THAI provide configuration guidance before ordering testing hardware?",
       "answer": "Yes. Share your test standard, maximum capacity or bored-pile depth, tube diameter, and monitoring schedule so AN-THAI can confirm compatible sensors, DAQ channels, calibration documentation, and spares."
     }
-  ]
+  ],
+  "title_zh": "桩基检测设备选型：传感器、基准与校准",
+  "title_th": "การเลือกเครื่องทดสอบเสาเข็ม: เซนเซอร์ จุดอ้างอิง และการสอบเทียบ",
+  "description_zh": "静载、高应变和声波检测仪器的选型与校准检查。",
+  "description_th": "แนวทางเลือกและสอบเทียบเครื่องมือทดสอบสถิต ไดนามิก และอัลตราโซนิก"
 }

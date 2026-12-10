@@ -4,11 +4,11 @@
   "description": "A global engineering practice guide covering deep foundations, superstructures, steel NDT, materials testing, geotechnics and forensic structural inspection.",
   "author": "AN-THAI Engineering",
   "date": "2026-11-24",
-  "image": "assets/images/hero-field-clean.webp",
-  "image_alt": "Pile driving rig and static pile load test reaction frame in field conditions",
-  "image_caption": "Piling hammer and static load reaction steelwork (reference photo)",
-  "image_width": 530,
-  "image_height": 318,
+  "image": "assets/images/enrichment/partner-lab-apparatus.webp",
+  "image_alt": "Laboratory test apparatus",
+  "image_caption": "Laboratory testing equipment · Industry context",
+  "image_width": 900,
+  "image_height": 223,
   "sections": [
     {
       "heading": "Strategic positioning: The dual-core architecture for global infrastructure megaprojects",
@@ -192,7 +192,7 @@
     },
     {
       "question": "How do diurnal temperature swings distort static load test (SLT) settlement readings on long reference beams?",
-      "answer": "Long steel reference beams exposed to direct daytime sunlight develop vertical temperature gradients between upper and lower flanges. For an idealized 30-meter simply supported beam experiencing a 15°C gradient, thermal bowing can produce 2.5 mm to 4.0 mm of mid-span deflection over the daily cycle. This thermal drift can easily distort load-settlement interpretations unless reference beams are thermally insulated, shaded, and algebraically corrected using precision optical leveling from remote benchmarks."
+      "answer": "Temperature gradients through long reference beams can cause thermal bending and apparent movement. The magnitude depends on geometry, restraint, material and the actual temperature field. Monitor reference stability independently and follow the approved procedure when evaluating drift."
     },
     {
       "question": "How can engineers distinguish between Phased Array (PAUT) weld flaws and benign root geometry reflections?",

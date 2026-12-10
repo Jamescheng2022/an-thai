@@ -1,0 +1,79 @@
+{
+  "slug": "belt-conveyor-rfq-route-interface-checklist",
+  "title": "Industrial Belt Conveyor RFQs: Start with the Route, Not the Belt Width",
+  "description": "A practical enquiry checklist for bulk material conveyors, route geometry, drive and transfer interfaces, and structural supply boundaries.",
+  "author": "AN-THAI Engineering",
+  "date": "2026-12-10",
+  "units": [
+    "powder"
+  ],
+  "cta_route": "powder",
+  "cta_label": "Discuss Your Technical Requirements",
+  "cta_note": "Share the project scope, available drawings and required deliverables for technical review.",
+  "sections": [
+    {
+      "heading": "Send the material and duty information first",
+      "paragraphs": [
+        "An equipment list without material properties and operating duty is not enough to compare conveyor proposals. Describe the material, required throughput, moisture, size distribution, operating hours and any variation in the feed. A nominal capacity is a useful starting point, but the supplier must understand how the system will actually be loaded."
+      ],
+      "figures": [],
+      "links": []
+    },
+    {
+      "heading": "Issue a route and elevation profile",
+      "paragraphs": [
+        "Provide the start and end points, length, elevation changes, transfer locations and available site drawings. Mark access restrictions and the space reserved for maintenance. The route provides the basis for reviewing belt selection, drive arrangement and take-up; these are not independent choices."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/enrichment/cement-plant-bagfilters.webp",
+          "image_alt": "Industrial plant and handling interfaces",
+          "caption": "Plant connections and transfer interfaces",
+          "declaration": "Industry photograph",
+          "width": 504,
+          "height": 301
+        }
+      ],
+      "links": []
+    },
+    {
+      "heading": "Separate mechanical and structural supply boundaries",
+      "paragraphs": [
+        "A conveyor enquiry may include belts, idlers, pulleys, drives, take-up, feeders and chutes. It may also need galleries, trestles, transfer stations, platforms and access structures. Identify which party is responsible for each interface, including supports, electrical connections and instrumentation. Require agreed interface drawings before fabrication."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/enrichment/cement-plant-panorama.webp",
+          "image_alt": "Industrial cement plant panorama",
+          "caption": "Material handling within a larger process plant",
+          "declaration": "Industry photograph",
+          "width": 442,
+          "height": 264
+        }
+      ],
+      "links": []
+    },
+    {
+      "heading": "Compare quotations on the same scope",
+      "paragraphs": [
+        "Ask each supplier to identify its included equipment, exclusions, technical assumptions, documentation and inspection scope. Confirm the transport envelope and the installation sequence for structural modules. The enquiry should describe what will be supplied and how it connects to the rest of the plant, not just a price per meter."
+      ],
+      "figures": [],
+      "links": [
+        {
+          "label": "AN-THAI Cement & Mining Engineering brochure, conveying systems and industrial structures",
+          "url": "https://an-thai.com/assets/downloads/an-thai-cement-mining-brochure-en.pdf"
+        }
+      ]
+    }
+  ],
+  "title_zh": "工业带式输送机询价：先明确线路与接口",
+  "title_th": "การขอราคาสายพานลำเลียงอุตสาหกรรม: เริ่มจากเส้นทางและจุดเชื่อมต่อ",
+  "description_zh": "从物料性质、输送量、线路标高与转运接口定义输送机询价条件。",
+  "description_th": "กำหนดข้อมูลวัสดุ กำลังลำเลียง ระดับเส้นทาง และจุดถ่ายวัสดุก่อนขอราคา",
+  "image": "assets/images/enrichment/cement-plant-conveyor-gallery.webp",
+  "image_alt": "Cement plant conveyor gallery",
+  "image_caption": "Industrial conveyor gallery",
+  "image_width": 497,
+  "image_height": 285
+}

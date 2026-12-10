@@ -581,7 +581,7 @@ def run_tests():
                 assert page.locator('footer.site-footer a[href*="datawarehouse2.dbd.go.th"]').count() >= 1, f"Missing DBD link on {fpage}"
                 assert page.locator('footer.site-footer a[href*="about.html#credentials"]').count() >= 1, f"Missing about#credentials link on {fpage}"
 
-            # 5) Check vercel.json redirects & 50-URL sitemap integrity
+            # 5) Check redirects & exact sitemap membership
             vercel_cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
             redir_map = {r["source"]: r["destination"] for r in vercel_cfg.get("redirects", []) if r.get("statusCode") == 301}
             assert redir_map.get("/powder-equipment.html") == "/cement-mining-equipment.html"
@@ -589,7 +589,19 @@ def run_tests():
             assert redir_map.get("/th/powder-equipment.html") == "/th/cement-mining-equipment.html"
             assert redir_map.get("/equipment.html") == "/cement-mining-equipment.html"
             sitemap_locs = re.findall(r"<loc>([^<]+)</loc>", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
-            assert len(sitemap_locs) == 50, f"Expected 50 sitemap URLs, got {len(sitemap_locs)}"
+            base_paths = ("", "about.html", "brochures.html", "cement-mining-equipment.html",
+                          "contact.html", "data-centers.html", "insights/", "services/",
+                          "steel-procurement.html", "testing-instruments.html", "testing.html", "updates/")
+            expected_base_urls = {"https://an-thai.com/" + lang + route
+                                  for lang in ("", "zh/", "th/") for route in base_paths}
+            expected_article_urls = {"https://an-thai.com/insights/" + f.stem + ".html"
+                                     for f in (ROOT / "content" / "insights").glob("*.json")}
+            update_records = json.loads((ROOT / "content" / "updates.json").read_text(encoding="utf-8"))["items"]
+            expected_update_urls = {"https://an-thai.com/updates/" + u["slug"] + ".html"
+                                    for u in update_records if u.get("status") == "published" and u.get("verified") is True}
+            expected_urls = expected_base_urls | expected_article_urls | expected_update_urls
+            assert len(sitemap_locs) == len(set(sitemap_locs)), "Duplicate sitemap URLs"
+            assert set(sitemap_locs) == expected_urls, f"Sitemap mismatch: missing {expected_urls - set(sitemap_locs)}; unexpected {set(sitemap_locs) - expected_urls}"
             for req_loc in (
                 "https://an-thai.com/services/",
                 "https://an-thai.com/zh/services/",
@@ -731,6 +743,13 @@ def run_tests():
                 card_cnt = ux_page.locator(".insights-grid .insight-card").count()
                 thumb_cnt = ux_page.locator(".insights-grid .insight-card .insight-card__media img").count()
                 assert thumb_cnt == card_cnt and card_cnt >= 14, f"Every Discover card needs thumbnail on {ins_route}: {thumb_cnt}/{card_cnt}"
+                cover_paths = ux_page.locator(".insights-grid .insight-card .insight-card__media img").evaluate_all("(imgs) => imgs.map(i => i.getAttribute('src'))")
+                assert len(set(cover_paths)) == card_cnt, f"Duplicate Feed cover paths: {ins_route}"
+                cover_hashes = [__import__("hashlib").sha256((DIST / src.lstrip("/")).read_bytes()).hexdigest() for src in cover_paths]
+                assert len(set(cover_hashes)) == card_cnt, f"Duplicate Feed cover bytes: {ins_route}"
+                assert all(ux_page.locator(f'[data-sr-feed-id="insight:{slug}"]').count() == 1 for slug in (
+                    "instrumented-spun-piles-load-transfer", "belt-conveyor-rfq-route-interface-checklist", "cement-grinding-drive-replacement-interfaces"
+                )), f"Missing new source-based article on {ins_route}"
                 assert ux_page.locator(".engineering-editorial-note").count() == 0, f"Redundant editorial notice on {ins_route}"
                 assert ux_page.locator('link[rel="canonical"]').get_attribute("href") == exp_canon
             for alias_rel, exp_canon in (

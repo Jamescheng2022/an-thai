@@ -104,5 +104,9 @@
       "question": "How does AN-THAI separate direct steel supply from independent procurement?",
       "answer": "In direct supply AN-THAI coordinates full fabrication and delivery; in independent procurement AN-THAI acts strictly on the buyer side to audit candidate mills, benchmark quotes, and witness shop NDT before shipment release."
     }
-  ]
+  ],
+  "title_zh": "钢结构出口采购：询价、工程量清单与材质证明核验",
+  "title_th": "การจัดซื้อโครงสร้างเหล็กส่งออก: RFQ, BOQ และใบรับรองวัสดุ",
+  "description_zh": "从图纸、材料牌号、材质证明到焊缝检测与运输包装的采购检查清单。",
+  "description_th": "ตรวจสอบแบบ เกรดวัสดุ ใบรับรอง การตรวจแนวเชื่อม และบรรจุภัณฑ์ขนส่ง"
 }

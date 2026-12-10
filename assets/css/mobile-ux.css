@@ -1652,3 +1652,10 @@ img[src*="/rocksea/"] {object-fit:contain!important;object-position:center!impor
 .rs-product-specs dd {font-weight:700;text-align:right;margin:0;min-width:0;overflow-wrap:anywhere}
 .rs-product .rs-quote {align-self:flex-start}
 @media(max-width:640px){.rs-product-grid{grid-template-columns:1fr;gap:14px}}
+
+/* Editorial artwork and narrow manufacturer images retain their full content. */
+.insight-card__media img[src*="/editorial/phc-section-"],
+.insight-card__media img[src*="/editorial/csl-brochure-"],
+.insight-card__media img[src*="/editorial/pit-field-"] {
+  object-fit:contain; background:#f6f7f3;
+}

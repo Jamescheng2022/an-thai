@@ -4,11 +4,11 @@
   "description": "How Thai engineering teams can combine static load testing, PDA/CAPWAP and auditable field records to support better pile acceptance decisions.",
   "author": "AN-THAI Engineering",
   "date": "2026-11-01",
-  "image": "assets/images/insights/static-load-vs-pda-thailand-pile-capacity-static-field-photo.webp",
-  "image_alt": "Steel reaction frame and supports during a static pile load test",
-  "image_caption": "Static load reaction frame (reference photo)",
-  "image_width": 575,
-  "image_height": 350,
+  "image": "assets/images/rocksea/rs-hpi-b.webp",
+  "image_alt": "RockSea RS-HPI(B) high- and low-strain pile testing instrument",
+  "image_caption": "RockSea RS-HPI(B) · Manufacturer product photograph",
+  "image_width": 436,
+  "image_height": 339,
   "cta_route": "engineering",
   "cta_label": "Discuss a Project-Specific Pile Testing Plan",
   "cta_note": "Share your pile schedule, design loads, available boreholes, project specification and intended test objective. AN-THAI can discuss an appropriate scoped proposal; the designated engineer must approve the final method and acceptance criteria.",
@@ -21,12 +21,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/hero-field-clean.webp",
-          "image_alt": "Drop hammer on a test pile beside a static load reaction frame",
-          "caption": "Dynamic drop hammer and static reaction frame",
-          "declaration": "Reference photo",
-          "width": 530,
-          "height": 318
+          "image": "assets/images/editorial/static-dynamic-measurement-layout.svg",
+          "image_alt": "Conceptual side-by-side comparison of external static load and high-strain impact measurement arrangements",
+          "caption": "Static load and high-strain dynamic measurement arrangements, concept only.",
+          "declaration": "Engineering illustration",
+          "width": 1440,
+          "height": 900
         }
       ]
     },

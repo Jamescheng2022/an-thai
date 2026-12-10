@@ -200,14 +200,14 @@ def render(a, articles, shell):
                     f'<source media="(max-width: 600px)" srcset="/{e(fig["mobile_image"], quote=True)}" width="{fig["mobile_width"]}" height="{fig["mobile_height"]}">'
                     + img + '</picture>'
                 )
-            if '/editorial/' in fig['image']:
+            if '/editorial/' in fig['image'] and not any(x in fig['image'] for x in ('/pit-field-',)):
                 img = '<a class="engineering-figure-link" href="/'+e(fig['image'], quote=True)+'" target="_blank" rel="noopener" aria-label="Open full-size engineering diagram">'+img+'</a>'
             figures_html += (
                 '<figure class="insight-body-figure">' + img
                 + '<figcaption>'
                 f'<span class="figure-caption">{e(fig["caption"])}</span>'
                 f'<span class="figure-declaration">{e(fig["declaration"])}</span>'
-                + ('<a class="engineering-figure-expand" href="/'+e(fig['image'], quote=True)+'" target="_blank" rel="noopener">View full-size diagram</a>' if '/editorial/' in fig['image'] else '') +
+                + ('<a class="engineering-figure-expand" href="/'+e(fig['image'], quote=True)+'" target="_blank" rel="noopener">View full-size diagram</a>' if '/editorial/' in fig['image'] and not any(x in fig['image'] for x in ('/pit-field-',)) else '') +
                 '</figcaption></figure>'
             )
         links_html = ''
@@ -220,7 +220,9 @@ def render(a, articles, shell):
 
     sections = ''.join(render_section(s) for s in a['sections'])
     faqs = '<section class="insight-faq"><h2>Frequently asked questions</h2><div class="faq-list">'+''.join('<details open><summary>'+e(f['question'])+'</summary><p>'+e(f['answer'])+'</p></details>' for f in faq)+'</div></section>' if faq else ''
-    related = [x for x in articles if x['slug'] != a['slug']][:3]
+    unit_set = set(derive_units(a).split())
+    candidates = [x for x in articles if x['slug'] != a['slug']]
+    related = sorted(candidates, key=lambda x: len(unit_set.intersection(derive_units(x).split())), reverse=True)[:3]
     related_html = ''.join('<li><a href="/insights/'+x['slug']+'.html"><span>'+e(x['title'])+'</span><span class="arrow" aria-hidden="true">→</span></a></li>' for x in related)
     related_html = '<ul class="insight-related-list">'+related_html+'</ul>' if related else '<p><a class="arrow-link" href="/insights.html">Browse all Insights <span>→</span></a></p>'
     caption = e(a.get('image_caption') or a['image_alt'])
@@ -242,7 +244,7 @@ def render(a, articles, shell):
         'width':str(a['image_width']), 'height':str(a['image_height']),
         'sections':sections, 'faq':faqs, 'related':related_html}
     body = (ROOT/'templates/article.html').read_text(encoding='utf-8')
-    if '/editorial/' in a['image']:
+    if '/editorial/' in a['image'] and not any(x in a['image'] for x in ('/pit-field-',)):
         body = body.replace('<figcaption class="insight-lead-caption">{{image_caption}}</figcaption>', '<figcaption class="insight-lead-caption">{{image_caption}} <a class="engineering-figure-expand" href="{{image}}" target="_blank" rel="noopener">View full-size diagram</a></figcaption>')
     for key, value in values.items(): body = body.replace('{{'+key+'}}', value)
     shell = re.sub(r'<main.*?</main>', lambda _:body, shell, flags=re.S)
@@ -363,14 +365,8 @@ UPDATE_THUMBS = {
         },
     ),
     'instruments': (
-        '/assets/images/editorial/static-load-measurement-concept.webp',
-        1000,
-        780,
-        {
-            'en': 'Conceptual static load measurement chain',
-            'zh': '静载测量链示意图',
-            'th': 'ภาพประกอบระบบวัดแรงทดสอบสถิต',
-        },
+        '/assets/images/enrichment/pit-sensor-on-pile-head.webp', 302, 318,
+        {'en':'Low-strain integrity sensor at a prepared pile head', 'zh':'桩头低应变完整性检测传感器', 'th':'หัววัดความสมบูรณ์ของเสาเข็มที่หัวเสาเข็ม'},
     ),
     'powder': (
         '/assets/images/enrichment/roller-press-hall-small.webp',
@@ -395,28 +391,7 @@ UPDATE_THUMBS = {
 }
 
 # Replace text-heavy poster covers on the Discover card grid with physical photo/schematic thumbnails
-INSIGHT_CARD_THUMB_OVERRIDES = {
-    'static-pile-load-test-slt-reaction-frame-anchor-pile-failure-reference-beam-distortion': (
-        '/assets/images/enrichment/plate-load-jack-setup.webp',
-        508,
-        336,
-        {
-            'en': 'Reaction beam, concrete counterweight blocks and hydraulic jack in a static load test setup',
-            'zh': '静载试验中的反力钢梁、混凝土配重块与液压千斤顶',
-            'th': 'คานรับแรงปฏิกิริยา แท่งคอนกรีตถ่วงน้ำหนัก และแม่แรงไฮดรอลิกในการทดสอบน้ำหนักบรรทุกสถิต',
-        },
-    ),
-    'pile-integrity-test-report-review-checklist': (
-        '/assets/images/enrichment/pit-sensor-on-pile-head.webp',
-        302,
-        318,
-        {
-            'en': 'Low-strain integrity sensor on a prepared pile head',
-            'zh': '处理后的桩头上安装的低应变传感器',
-            'th': 'หัววัดความสมบูรณ์บนหัวเสาเข็มที่เตรียมแล้ว',
-        },
-    ),
-}
+INSIGHT_CARD_THUMB_OVERRIDES = {}
 
 
 def _thumb_alt(alt_map, lang):
@@ -426,9 +401,12 @@ def _thumb_alt(alt_map, lang):
 
 
 def illustration_badge(src, lang):
-    if '/editorial/' not in src:
+    if '/data-centers/' in src:
+        label = {'en':'Rendering, not photo','zh':'效果图 · 非实景','th':'ภาพจำลอง ไม่ใช่ภาพถ่าย'}.get(lang,'Rendering, not photo')
+    elif '/editorial/' in src and ('phc-section' in src or 'csl-brochure' in src):
+        label = {'en':'Diagram','zh':'工程示意图','th':'ภาพประกอบทางวิศวกรรม'}.get(lang,'Diagram')
+    else:
         return ''
-    label = {'en':'Diagram','zh':'示意图','th':'ภาพประกอบ'}.get(lang,'Diagram')
     return '<span class="sr-feed-illustration-label">'+e(label)+'</span>'
 
 
@@ -644,6 +622,7 @@ def generate():
     llms = ((dist/'llms.txt').read_text(encoding='utf-8') if (dist/'llms.txt').is_file() else (ROOT/'llms.txt').read_text(encoding='utf-8'))+'\n## Insights\n\n- '+BASE+'insights/\n'
     for a in articles:
         rendered = render(a, articles, shell)
+        rendered = re.sub(r"(?m)^[ \t]+$", "", rendered)
         (target/(a['slug']+'.html')).write_text(rendered, encoding='utf-8')
         (root_insights/(a['slug']+'.html')).write_text(rendered, encoding='utf-8')
         url = BASE+'insights/'+a['slug']+'.html'

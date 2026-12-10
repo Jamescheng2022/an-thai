@@ -1,0 +1,79 @@
+{
+  "slug": "cement-grinding-drive-replacement-interfaces",
+  "title": "Replacing a Grinding Mill Drive: Information to Confirm Before Ordering",
+  "description": "A procurement checklist for industrial grinding drive replacements, matching equipment interfaces, technical documentation and inspection scope.",
+  "author": "AN-THAI Engineering",
+  "date": "2026-12-10",
+  "units": [
+    "powder"
+  ],
+  "cta_route": "powder",
+  "cta_label": "Discuss Your Technical Requirements",
+  "cta_note": "Share the project scope, available drawings and required deliverables for technical review.",
+  "sections": [
+    {
+      "heading": "Treat the replacement as an interface problem",
+      "paragraphs": [
+        "A replacement drive is part of an existing grinding system. Begin with available equipment drawings, installed arrangement, required duty, operating conditions and the reason for replacement. Record the connection points to the driven equipment and to the existing supporting structure. A nameplate alone does not establish compatibility."
+      ],
+      "figures": [],
+      "links": []
+    },
+    {
+      "heading": "Confirm the mechanical and electrical package",
+      "paragraphs": [
+        "Identify the drive and auxiliary equipment included in the enquiry. Specify the existing installation envelope, interfaces and required control or instrumentation connections. Where drawings and installed dimensions disagree, establish the correct baseline before asking a supplier to manufacture or modify the replacement."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/enrichment/heavy-drive-fat-floor.webp",
+          "image_alt": "Industrial drive equipment and control equipment in a factory",
+          "caption": "Equipment and control interfaces during supply preparation",
+          "declaration": "Industry photograph",
+          "width": 497,
+          "height": 280
+        }
+      ],
+      "links": []
+    },
+    {
+      "heading": "Plan inspection and installation together",
+      "paragraphs": [
+        "Agree the documentation, inspection activities and any functional checks required for the selected package. Confirm the transport and lifting constraints and the site assembly interfaces. A quotation should identify which parts, spares and installation support are included; these should not be inferred from a general equipment description."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/enrichment/rotary-kiln-dryer-hall.webp",
+          "image_alt": "Large rotating industrial process equipment",
+          "caption": "Rotating equipment support and access interfaces",
+          "declaration": "Industry photograph",
+          "width": 568,
+          "height": 341
+        }
+      ],
+      "links": []
+    },
+    {
+      "heading": "Keep a record for the next maintenance cycle",
+      "paragraphs": [
+        "Retain agreed drawings, equipment lists and inspection records with the maintenance team. When a plant is being modernized rather than simply repaired, distinguish the existing operating requirement from the proposed future duty. AN-THAI coordinates technical clarification and supplier alignment for industrial equipment and replacement components."
+      ],
+      "figures": [],
+      "links": [
+        {
+          "label": "AN-THAI Cement & Mining Engineering brochure, specialist equipment and delivery",
+          "url": "https://an-thai.com/assets/downloads/an-thai-cement-mining-brochure-en.pdf"
+        }
+      ]
+    }
+  ],
+  "title_zh": "粉磨设备传动系统更换：下单前的技术核对",
+  "title_th": "การเปลี่ยนชุดขับเครื่องบด: ข้อมูลที่ต้องยืนยันก่อนสั่งซื้อ",
+  "description_zh": "核实传动设备的接口、工况、图纸、检验与交付范围，避免仅凭旧型号询价。",
+  "description_th": "ตรวจสอบจุดเชื่อมต่อ สภาวะทำงาน แบบ การตรวจสอบ และขอบเขตส่งมอบก่อนสั่งซื้อ",
+  "image": "assets/images/enrichment/ball-mill-girth-gear.webp",
+  "image_alt": "Grinding mill drive and ring gear assembly",
+  "image_caption": "Grinding mill drive assembly",
+  "image_width": 493,
+  "image_height": 349
+}

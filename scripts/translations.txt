@@ -626,6 +626,7 @@ Before Booking a Pile Integrity Test in Thailand: The Owner's Site-Readiness Pac
 Static pile load test with kentledge blocks and hydraulic jack || 使用配重块与液压千斤顶的桩基静载试验 || การทดสอบน้ำหนักสถิตเสาเข็มด้วยแท่งถ่วงและแม่แรงไฮดรอลิก
 Pile Integrity Testing & Measurement Equipment || 桩身完整性检测与测量设备 || อุปกรณ์ทดสอบความสมบูรณ์เสาเข็มและอุปกรณ์วัด
 Rotary pile drilling rig, foundation pile caps, steel truss span, and industrial process silos || 旋挖钻机、桩帽基础、钢桁架梁架设与工业料仓设施 || เครื่องเจาะเสาเข็มโรตารี ฐานรากเสาเข็ม โครงสร้างสะพานเหล็กถัก และไซโลอุตสาหกรรม
+Concept rendering of Rotary pile drilling rig, foundation pile caps, steel truss span, and industrial process silos || 概念效果图：旋挖钻机、桩帽基础、钢桁架梁架设与工业料仓设施 || ภาพจำลองแนวคิด: เครื่องเจาะเสาเข็มโรตารี ฐานรากเสาเข็ม โครงสร้างสะพานเหล็กถัก และไซโลอุตสาหกรรม
 Structural steel fabrication in a manufacturing workshop || 制造车间内的重型结构钢制作 || งานประกอบเหล็กโครงสร้างในโรงงานผลิต
 Welding inspection in a steel fabrication workshop || 钢结构制造车间焊缝检验 || งานตรวจสอบรอยเชื่อมในโรงงานประกอบเหล็ก
 Large span steel roof truss and space frame || 大跨度钢屋架与网架结构 || โครงถักหลังคาเหล็กช่วงพาดกว้างและสเปซเฟรม
@@ -633,10 +634,15 @@ Laboratory instruments in a geotechnical and material testing partner lab || 合
 Foundation investigation and structural testing capabilities overview || 地基勘察与结构检测工程能力全景 || ภาพรวมขีดความสามารถงานสำรวจดินและทดสอบโครงสร้าง
 Modern cable-stayed bridge and concrete viaduct piers in Bangkok || 曼谷现代斜拉桥与混凝土高架桥墩工程全景 || สะพานขึงและตอม่อทางยกระดับคอนกรีตสมัยใหม่ในกรุงเทพมหานคร
 Structural steel 3D connection modeling and shop drawing review || 结构钢三维节点深化建模与施工详图校核 || การสร้างแบบจำลองรอยต่อโครงสร้างเหล็ก 3 มิติและการตรวจแบบโรงงาน
+Concept rendering of Structural steel 3D connection modeling and shop drawing review || 概念效果图：结构钢三维节点深化建模与施工详图校核 || ภาพจำลองแนวคิด: การสร้างแบบจำลองรอยต่อโครงสร้างเหล็ก 3 มิติและการตรวจแบบโรงงาน
 Pre-Engineered Building portal-frame steel industrial warehouse || 预制门式刚架（PEB）重型钢结构工业厂房 || อาคารโรงงานอุตสาหกรรมโครงสร้างเหล็กสำเร็จรูป (PEB)
+Concept rendering of Pre-Engineered Building portal-frame steel industrial warehouse || 概念效果图：预制门式刚架（PEB）重型钢结构工业厂房 || ภาพจำลองแนวคิด: อาคารโรงงานอุตสาหกรรมโครงสร้างเหล็กสำเร็จรูป (PEB)
 Heavy welded structural steel H-beams and thick-plate box columns || 重型焊接 H 型钢与厚板箱型柱结构构件 || คานเหล็ก H-Beam ขนาดใหญ่และเสากล่องเหล็กแผ่นหนา
+Concept rendering of Heavy welded structural steel H-beams and thick-plate box columns || 概念效果图：重型焊接 H 型钢与厚板箱型柱结构构件 || ภาพจำลองแนวคิด: คานเหล็ก H-Beam ขนาดใหญ่และเสากล่องเหล็กแผ่นหนา
 Multi-tier petrochemical industrial structural steel pipe rack || 石化与工业装置多层钢结构管廊架 || โครงเหล็กแร็กท่ออุตสาหกรรมหลายชั้นสำหรับโรงงานปิโตรเคมี
+Concept rendering of Multi-tier petrochemical industrial structural steel pipe rack || 概念效果图：石化与工业装置多层钢结构管廊架 || ภาพจำลองแนวคิด: โครงเหล็กแร็กท่ออุตสาหกรรมหลายชั้นสำหรับโรงงานปิโตรเคมี
 Fabricated structural steel base plates, gusset plates, high-strength bolts, and anchor bolts || 钢结构柱脚底板、节点连接板、高强螺栓副与预埋地脚螺栓 || แผ่นฐานเสาเหล็ก เพลตต่อโครงสร้าง สลักเกลียวกำลังสูง และสมอบกยึดฐานราก
+Concept rendering of Fabricated structural steel base plates, gusset plates, high-strength bolts, and anchor bolts || 概念效果图：钢结构柱脚底板、节点连接板、高强螺栓副与预埋地脚螺栓 || ภาพจำลองแนวคิด: แผ่นฐานเสาเหล็ก เพลตต่อโครงสร้าง สลักเกลียวกำลังสูง และสมอบกยึดฐานราก
 # About credentials
 Licenses & Corporate Credentials || 许可证与企业资质 || ใบอนุญาตและข้อมูลนิติบุคคล
 Corporate Engineering Practice License || 企业工程执业许可证 || ใบอนุญาตประกอบวิชาชีพวิศวกรรมนิติบุคคล

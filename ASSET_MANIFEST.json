@@ -1387,6 +1387,62 @@
       "kind": "licensed reference photograph",
       "license": "CC BY-SA 3.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "path": "assets/images/research/galvanizing-tubes-over-zinc-bath.webp",
+      "dimensions": [
+        1200,
+        799
+      ],
+      "bytes": 146174,
+      "sha256": "740e314678fe9f9d8b871025101ade8c1a043cf9840ac51234753e89eb4f78bf",
+      "description": "Tubular members with round end plates suspended over a galvanizing bath",
+      "provenance": "Wertuose; https://commons.wikimedia.org/wiki/File:Sumgayit_Technologies_Park_-_hot-dip_galvanization_03.jpg; CC BY-SA 4.0; resized where needed and converted to WebP; photograph of industry context, not AN-THAI project evidence.",
+      "kind": "licensed reference photograph",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "path": "assets/images/research/galvanized-members-hung-on-wires.webp",
+      "dimensions": [
+        1200,
+        799
+      ],
+      "bytes": 192260,
+      "sha256": "a7174a7425a501e10a104f4182b9586690495b02a021a7bb73b8df5344f2899e",
+      "description": "Galvanized tubular members and angles hung on wires in a galvanizing hall",
+      "provenance": "Wertuose; https://commons.wikimedia.org/wiki/File:Sumgayit_Technologies_Park_-_hot-dip_galvanization_02.jpg; CC BY-SA 4.0; resized where needed and converted to WebP; photograph of industry context, not AN-THAI project evidence.",
+      "kind": "licensed reference photograph",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "path": "assets/images/research/galvanized-components-on-lifting-beam.webp",
+      "dimensions": [
+        1200,
+        799
+      ],
+      "bytes": 182142,
+      "sha256": "37d2ded52fe29f2248cd0c3131dd222e52b2509dd2bda26d7bdc8f0880638e57",
+      "description": "Rows of small galvanized components hanging from lifting beams",
+      "provenance": "Wertuose; https://commons.wikimedia.org/wiki/File:Sumgayit_Technologies_Park_-_hot-dip_galvanization_01.jpg; CC BY-SA 4.0; resized where needed and converted to WebP; photograph of industry context, not AN-THAI project evidence.",
+      "kind": "licensed reference photograph",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "path": "assets/images/research/galvanized-plate-spangle.webp",
+      "dimensions": [
+        539,
+        466
+      ],
+      "bytes": 31362,
+      "sha256": "7e35517aa1f89bc4fb3b2f22dbaad22afd3469521f9654c004bd62df27fd59df",
+      "description": "Close view of the spangle pattern on a hot-dip galvanized plate",
+      "provenance": "Arakin; https://commons.wikimedia.org/wiki/File:HotDipGalvanizingSurface.jpg; CC BY 2.5; resized where needed and converted to WebP; photograph of industry context, not AN-THAI project evidence.",
+      "kind": "licensed reference photograph",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/"
     }
   ]
 }

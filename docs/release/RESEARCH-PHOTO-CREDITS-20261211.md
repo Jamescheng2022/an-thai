@@ -1,0 +1,8 @@
+# Research photo credits — galvanizing review
+
+The WebP derivatives listed below are distributed under the same license as their originals. These are independent industry photographs, not AN-THAI project documentation.
+
+- [galvanizing-tubes-over-zinc-bath.webp](/assets/images/research/galvanizing-tubes-over-zinc-bath.webp) — "Sumgayit Technologies Park - hot-dip galvanization 03", Wertuose; [original](https://commons.wikimedia.org/wiki/File:Sumgayit_Technologies_Park_-_hot-dip_galvanization_03.jpg); [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); resized as needed, converted to WebP.
+- [galvanized-members-hung-on-wires.webp](/assets/images/research/galvanized-members-hung-on-wires.webp) — "Sumgayit Technologies Park - hot-dip galvanization 02", Wertuose; [original](https://commons.wikimedia.org/wiki/File:Sumgayit_Technologies_Park_-_hot-dip_galvanization_02.jpg); [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); resized as needed, converted to WebP.
+- [galvanized-components-on-lifting-beam.webp](/assets/images/research/galvanized-components-on-lifting-beam.webp) — "Sumgayit Technologies Park - hot-dip galvanization 01", Wertuose; [original](https://commons.wikimedia.org/wiki/File:Sumgayit_Technologies_Park_-_hot-dip_galvanization_01.jpg); [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); resized as needed, converted to WebP.
+- [galvanized-plate-spangle.webp](/assets/images/research/galvanized-plate-spangle.webp) — "HotDipGalvanizingSurface", Arakin; [original](https://commons.wikimedia.org/wiki/File:HotDipGalvanizingSurface.jpg); [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/); resized as needed, converted to WebP.

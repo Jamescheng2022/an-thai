@@ -1,6 +1,6 @@
 # 四站已发布文章与内容防重总台账 (Published Articles Anti-Duplication Ledger)
 
-> **状态**：实时维护台账 | **最新归档时间**：2026-11-27 | **跟踪总条目**：112 篇/章节
+> **状态**：实时维护台账 | **最新归档时间**：2026-12-11 | **跟踪总条目**：121 篇/章节
 
 本台账记录四个站点的全部已上线历史文章与内容，**作为每次选题第一步的强制比对依据**，严格杜绝同质化、主题重叠、标题近似和虚构选题。
 
@@ -70,7 +70,7 @@
 | 21 | `In-Depth Technical` | **Precast Square Pile Installation: Handling, Pitching, Pressing and Splicing** | [`precast-square-pile-installation-site-sequence`](https://precast.world/articles/precast-square-pile-installation-site-sequence) | 灌浆套筒脱空无损检测、接头端板公差、双T板张拉、模具脱模剂、防水与耐腐蚀 |
 
 
-## 3. An-Thai Engineering 全球基础工程与全领域检测评估 (Global Foundation & Full-Spectrum Engineering Inspection) (共 6 篇/技术手册)
+## 3. An-Thai Engineering 全球基础工程与全领域检测评估 (Global Foundation & Full-Spectrum Engineering Inspection) (共 15 篇/技术手册)
 | 序号 | 发布日期 | 技术洞察标题 | Slug / 链接 | 泰国地质与规范要点 |
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | 2026-11-17 | **Why CSL Sonic Logging Shows False Defects in Bangkok Bored Piles: The Acoustic Tube Debonding Trap** | [`bored-pile-csl-testing-tube-debonding-anomaly-thailand`](https://an-thai.com/insights/bored-pile-csl-testing-tube-debonding-anomaly-thailand.html) | How thermal contraction causes CSL tube debonding anomalies in Bangkok bored piles, and how Thai engineers distinguish debonding from genuine defects. |
@@ -79,7 +79,15 @@
 | 4 | 2026-11-01 | **Static Load Test vs PDA in Thailand: Building Trustworthy Pile Capacity Evidence** | [`static-load-vs-pda-thailand-pile-capacity`](https://an-thai.com/insights/static-load-vs-pda-thailand-pile-capacity.html) | How Thai engineers can combine static pile load tests, PDA/CAPWAP and auditable field records to make better pile acceptance decisions. |
 | 5 | 2026-11-24 | **Global Foundation & Full-Spectrum Engineering Inspection: Technical Field Manual & Global Practice Guide** <br>(全球桩基工程与全领域工程检测实战洞察) | [`global-foundation-full-spectrum-engineering-inspection`](https://an-thai.com/insights/global-foundation-full-spectrum-engineering-inspection.html) | 彻底打破地域局限（东南亚、中东、欧美、非洲、拉美）；双核驱动（深基础 + 7大工程试验品类全覆盖）；深挖 PIT 浅部扩颈遮蔽、大吨位 SLT 锚桩剪切与基准梁热位移失真、PAUT 根部错边假信号、火灾后 500°C 等温线损伤等现场痛点；严格对标 ASTM、ISO、EN、ACI、AWS 及 ISO/IEC 17025 实验室全流程质量溯源体系。 |
 | 6 | 2026-11-27 | **Megaton Static Pile Load Testing (SLT): Reaction Anchor Pile Pull-Out, Reference Beam Thermal Deflection, and Zone-of-Influence Distortion** <br>(大吨位基桩静载试验现场三大物理盲区：反力锚桩抗拔脱锚、基准梁热位移与地层影响区沉降失真实战指南) | [`static-pile-load-test-slt-reaction-frame-anchor-pile-failure-reference-beam-distortion`](https://an-thai.com/insights/static-pile-load-test-slt-reaction-frame-anchor-pile-failure-reference-beam-distortion.html) | 深度聚焦 400t-1500t 大吨位静载试验反力架系统物理破坏盲区：锚桩受拉泊松比侧阻退化与横梁侧倾偏心剪力（FS_tension >= 2.0）；基准梁地层沉降漏斗与锚桩隆起影响区干涉（ASTM D1143 §8.3.1/§9.1.1 与 ISO 22477-1 §4.4 净距门禁）；太阳辐射温差（delta T = 15~25°C）诱发 20~30 米钢梁跨中 43.2mm 理论热弯拱（向上起拱抬升表架产生虚假下沉）与几何水准仪直接闭合复测表架支座；压重平台（Kentledge）与锚桩选型对比；千斤顶高压密封圈 5%~12% 机械摩擦回滞与一体化系统标定规范（ASTM D1143 §§8.2.3–8.2.6 / ISO 22477-1 §4.5）。联动 Rayong EEC 600t 工程实战规程案例。 |
-
+| 7 | 2026-12-04 | **Cement & Mineral Grinding RFQ Checklist: Essential Process Data for Accurate Sizing** | [`cement-mining-grinding-circuit-process-data-rfq-checklist`](https://an-thai.com/insights/cement-mining-grinding-circuit-process-data-rfq-checklist.html) | Essential ore, Bond Work Index, moisture, target fineness (Blaine/P80), dedusting, and utility inputs needed for cement & mining grinding equipment RFQs. |
+| 8 | 2026-12-04 | **Data Center Construction in Thailand: Substructure QA, PE Permits & Steel Supply Checklist** | [`data-center-foundation-geotechnical-structural-steel-thailand-checklist`](https://an-thai.com/insights/data-center-foundation-geotechnical-structural-steel-thailand-checklist.html) | Engineering checklist for Thailand data center projects covering Bangkok soft-clay pile QA (SLT/PDA/CSL), Thai PE permits, structural steel, and monitoring. |
+| 9 | 2026-12-04 | **Foundation Testing Equipment & DAQ Selection: Sensor, Datum & Calibration Checklist** | [`foundation-testing-daq-load-cell-sensor-selection-calibration-checklist`](https://an-thai.com/insights/foundation-testing-daq-load-cell-sensor-selection-calibration-checklist.html) | Engineering procurement checklist for SLT load cells, LVDT displacement datums, PDA strain/accelerometers, CSL probes, and calibrated DAQ systems. |
+| 10 | 2026-12-04 | **Structural Steel Export Procurement Checklist: RFQ, BOQ, EN 10204 3.1 & AWS D1.1** | [`structural-steel-rfq-boq-mill-certificate-buyer-checklist`](https://an-thai.com/insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html) | Buyer checklist for structural steel supply and independent procurement covering IFC lock, EN 10204 3.1 MTCs, cross-code grades, AWS D1.1 NDT, and packing. |
+| 11 | 2026-12-10 | **Industrial Belt Conveyor RFQs: Start with the Route, Not the Belt Width** | [`belt-conveyor-rfq-route-interface-checklist`](https://an-thai.com/insights/belt-conveyor-rfq-route-interface-checklist.html) | A practical enquiry checklist for bulk material conveyors, route geometry, drive and transfer interfaces, and structural supply boundaries. |
+| 12 | 2026-12-10 | **Replacing a Grinding Mill Drive: Information to Confirm Before Ordering** | [`cement-grinding-drive-replacement-interfaces`](https://an-thai.com/insights/cement-grinding-drive-replacement-interfaces.html) | A procurement checklist for industrial grinding drive replacements, matching equipment interfaces, technical documentation and inspection scope. |
+| 13 | 2026-12-10 | **Geotechnical Investigation: Reading Borehole, CPT and Vane Shear Evidence Together** | [`geotechnical-investigation-data-handover`](https://an-thai.com/insights/geotechnical-investigation-data-handover.html) | A technical review of borehole logs, CPT profiles and vane shear measurements for traceable industrial foundation ground models. |
+| 14 | 2026-12-10 | **Instrumented PHC Piles: What Load Transfer Measurements Really Tell Us** | [`instrumented-spun-piles-load-transfer`](https://an-thai.com/insights/instrumented-spun-piles-load-transfer.html) | Why measuring pile-head settlement alone does not describe shaft and toe resistance, and why the instrumented pile section matters. |
+| 15 | 2026-12-11 | **Hot-Dip Galvanized Steelwork: What to Settle Before Fabrication** | [`hot-dip-galvanized-steelwork-design-review-before-fabrication`](https://an-thai.com/insights/hot-dip-galvanized-steelwork-design-review-before-fabrication.html) | Vent holes, steel chemistry, coating specification, inspection and repair: decisions to close before galvanized steel is cut and welded. （待合并发布） |
 
 ## 4. NoGodOwnsMe 原创正典小说与剧情漫画 (共 58 条正典资产)
 | 序号 | 类型 | 正典章节 / 漫画 / 档案名称 | 文件路径 / 标识 | 商业化与阅读边界 |

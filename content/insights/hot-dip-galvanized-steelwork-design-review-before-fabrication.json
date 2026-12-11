@@ -1,0 +1,182 @@
+{
+  "slug": "hot-dip-galvanized-steelwork-design-review-before-fabrication",
+  "title": "Hot-Dip Galvanized Steelwork: What to Settle Before Fabrication",
+  "description": "Vent holes, steel chemistry, coating specification, inspection and repair: decisions to close before galvanized steel is cut and welded.",
+  "author": "AN-THAI Engineering",
+  "date": "2026-12-11",
+  "units": [
+    "steel"
+  ],
+  "cta_route": "steel",
+  "cta_label": "Send Your Galvanized Steel Package",
+  "cta_note": "Share drawings, member list, steel grades, coating specification and delivery destination so the open galvanizing questions can be listed before pricing.",
+  "image": "assets/images/research/galvanizing-tubes-over-zinc-bath.webp",
+  "image_alt": "Tubular members with round end plates suspended over a galvanizing bath",
+  "image_caption": "Tubular members at a galvanizing bath · Industry photograph",
+  "image_width": 1200,
+  "image_height": 799,
+  "sections": [
+    {
+      "heading": "Short answer",
+      "paragraphs": [
+        "Settle five things before shop drawings are released: which coating standard governs, how every hollow or enclosed part vents and drains, which steel chemistry will be supplied, whether the pieces fit the galvanizer’s kettle without avoidable distortion, and how coating is inspected and repaired. Most of these cannot be corrected cheaply after welding, and fewer still after export shipment to a Thai or Eastern Economic Corridor site.",
+        "This review is for buyers and engineers ordering batch-galvanized fabrications such as pipe racks, platforms, handrails and equipment supports. It summarises published guidance and adds our own procurement judgement. It reports no tests or project results."
+      ],
+      "figures": [],
+      "links": []
+    },
+    {
+      "heading": "1. Name one governing coating standard",
+      "paragraphs": [
+        "ASTM A123/A123M-24 specifies zinc coating by the hot-dip process on iron and steel products, including fabricated structural steel. It does not apply to wire, pipe, tube or sheet galvanized on specialized or continuous lines, or to steel thinner than 22 gage (0.76 mm). Hardware that is centrifuged to remove excess zinc falls under ASTM A153/A153M.",
+        "ISO 1461:2022 is the corresponding ISO specification for fabricated articles. Name the one your design authority requires, with its edition. Do not combine acceptance limits from both, and list bolts, pre-galvanized tube and sheet items separately."
+      ],
+      "figures": [],
+      "links": [
+        {
+          "label": "ASTM A123/A123M-24",
+          "url": "https://store.astm.org/a0123_a0123m-24.html"
+        },
+        {
+          "label": "ISO 1461:2022",
+          "url": "https://www.iso.org/standard/81435.html"
+        }
+      ]
+    },
+    {
+      "heading": "2. Draw the vent and drain holes",
+      "paragraphs": [
+        "Vent and drain openings are a safety item, not a cosmetic one. The American Galvanizers Association (AGA) explains that solution trapped in overlapping surfaces or closed sections can flash to steam in the molten zinc, with pressure that can rupture the fabrication. ASTM A385/A385M-22 states that assemblies shall be designed so that no air is trapped during immersion.",
+        "Put the openings on the shop drawings: high point for venting and low point for draining, in the orientation the part will hang. AGA recommends cropping the corners of gussets and stiffeners, and gives minimum sizes for crops and holes; hollow sections have separate details. Ask the galvanizer to mark up the drawings and the structural engineer to accept any opening that affects a connection or section."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/research/galvanized-members-hung-on-wires.webp",
+          "image_alt": "Galvanized tubular members and angles hung on wires in a galvanizing hall",
+          "caption": "Members are processed hanging, so hole position depends on lifting orientation.",
+          "declaration": "Industry photograph",
+          "width": 1200,
+          "height": 799
+        }
+      ],
+      "links": [
+        {
+          "label": "AGA: Venting and Draining",
+          "url": "https://galvanizeit.org/knowledgebase/article/venting-and-draining"
+        },
+        {
+          "label": "ASTM A385/A385M-22",
+          "url": "https://store.astm.org/a0385_a0385m-22.html"
+        },
+        {
+          "label": "Photo: \"Sumgayit Technologies Park - hot-dip galvanization 02\" — Wertuose, CC BY-SA 4.0 (resized, WebP)",
+          "url": "https://commons.wikimedia.org/wiki/File:Sumgayit_Technologies_Park_-_hot-dip_galvanization_02.jpg"
+        }
+      ]
+    },
+    {
+      "heading": "3. Check the steel chemistry on the mill certificate",
+      "paragraphs": [
+        "The same bath can produce a bright coating on one member and a dull, thick, rough coating on the next. AGA, referring to ASTM A385, recommends silicon below 0.04% or between 0.15% and 0.22%, phosphorus below 0.04%, carbon below 0.25% and manganese below 1.3%. Phosphorus above 0.04% can give rough, thick coatings that are susceptible to delamination.",
+        "These are recommendations for coating behaviour, not structural grade limits: a compliant grade can still fall outside them. Ask for heat analyses before material is released, tell the galvanizer about reactive heats, and avoid mixing very different steels in one visible assembly if uniform appearance matters."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/research/galvanized-plate-spangle.webp",
+          "image_alt": "Close view of the spangle pattern on a hot-dip galvanized plate",
+          "caption": "Surface pattern varies; appearance alone does not show coating thickness.",
+          "declaration": "Reference image: scanned plate surface",
+          "width": 539,
+          "height": 466
+        }
+      ],
+      "links": [
+        {
+          "label": "AGA: Evaluating Steel Chemistry Prior to Galvanizing",
+          "url": "https://galvanizeit.org/knowledgebase/article/evaluating-steel-chemistry-prior-to-galvanizing"
+        },
+        {
+          "label": "Photo: \"HotDipGalvanizingSurface\" — Arakin, CC BY 2.5 (resized, WebP)",
+          "url": "https://commons.wikimedia.org/wiki/File:HotDipGalvanizingSurface.jpg"
+        }
+      ]
+    },
+    {
+      "heading": "4. Size and detail the pieces for the process",
+      "paragraphs": [
+        "Ask for the usable kettle length, depth and width and the crane limit before fixing the member breakdown. A piece that needs two partial immersions, or a bolted splice instead, is a design and price decision to make early.",
+        "Heating and cooling can relieve stresses built in by rolling, cold forming and welding. As a practical rule, review thin plates welded to heavy members, large flat panels and strongly asymmetric weldments with the galvanizer. Agree trial fit-up where dimensions are critical. For severely cold-worked items, and high-strength steels where the engineer judges it relevant, ask the engineer to address embrittlement using ASTM A143/A143M."
+      ],
+      "figures": [],
+      "links": [
+        {
+          "label": "ASTM A143/A143M-07(2020)",
+          "url": "https://store.astm.org/a0143_a0143m-07r20.html"
+        }
+      ]
+    },
+    {
+      "heading": "5. Put inspection, repair and delivery in the order",
+      "paragraphs": [
+        "State where the shipment is inspected and by whom: coating thickness by the method of the governing standard, uncoated areas, drainage spikes on mating faces, blocked bolt holes and threads, distortion, and piece marks that remain readable. Agree how the marks are applied, because ordinary paint marking can interfere with surface preparation.",
+        "ASTM A780/A780M-20 covers repair of damaged and uncoated areas with low-melting zinc alloy rods or powders, zinc-dust paints or sprayed zinc, and limits the repair extent to what the contracting parties agree. Write that limit, the method and who repairs site welding or cutting damage into the order. If the steel will also be painted, specify the surface preparation and who accepts it. Pack and store with drainage and airflow so that tightly stacked parts do not stay wet."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/research/galvanized-components-on-lifting-beam.webp",
+          "image_alt": "Rows of small galvanized components hanging from lifting beams",
+          "caption": "Many similar small parts make piece identification a delivery issue.",
+          "declaration": "Industry photograph",
+          "width": 1200,
+          "height": 799
+        }
+      ],
+      "links": [
+        {
+          "label": "ASTM A780/A780M-20",
+          "url": "https://store.astm.org/a0780_a0780m-20.html"
+        },
+        {
+          "label": "Photo: \"Sumgayit Technologies Park - hot-dip galvanization 01\" — Wertuose, CC BY-SA 4.0 (resized, WebP)",
+          "url": "https://commons.wikimedia.org/wiki/File:Sumgayit_Technologies_Park_-_hot-dip_galvanization_01.jpg"
+        }
+      ]
+    },
+    {
+      "heading": "Limitations and conclusion",
+      "paragraphs": [
+        "This is not a corrosion-life estimate, a structural design check or a substitute for the full standards. Service environment, coating duration, fire protection, fatigue and bolted-joint slip resistance need project-specific review. Confirm editions against the contract before use.",
+        "The useful deliverable before fabrication is a short signed list: governing standard, marked-up vent and drain drawings, heat chemistry, member size limits, inspection points and repair rules. An open item on that list is cheaper than a rejected truckload."
+      ],
+      "figures": [],
+      "links": [
+        {
+          "label": "Photo: \"Sumgayit Technologies Park - hot-dip galvanization 03\" — Wertuose, CC BY-SA 4.0 (resized, WebP)",
+          "url": "https://commons.wikimedia.org/wiki/File:Sumgayit_Technologies_Park_-_hot-dip_galvanization_03.jpg"
+        },
+        {
+          "label": "Photo license: CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "label": "Photo license: CC BY 2.5",
+          "url": "https://creativecommons.org/licenses/by/2.5/"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is a dull grey coating automatically a reason to reject?",
+      "answer": "Not by appearance alone. Steel chemistry can produce matte grey coatings. Judge the part against the thickness, continuity and finish requirements of the specified standard, and agree any appearance requirement in advance."
+    },
+    {
+      "question": "Can vent holes be added at the galvanizing plant?",
+      "answer": "Do not rely on it. Holes can affect strength, sealing and appearance, so show them on shop drawings and have changes approved by the responsible engineer."
+    }
+  ],
+  "title_zh": "热浸镀锌钢结构：下料制作前应确定哪些事项",
+  "title_th": "โครงสร้างเหล็กชุบสังกะสีแบบจุ่มร้อน: เรื่องที่ต้องสรุปก่อนเริ่มผลิต",
+  "description_zh": "下料焊接前先确定镀锌标准、排气排液孔、钢材化学成分、构件尺寸、验收与修补要求。",
+  "description_th": "สรุปมาตรฐานเคลือบ รูระบายอากาศและของเหลว เคมีเหล็ก การตรวจรับ และการซ่อม ก่อนตัดและเชื่อมเหล็ก"
+}

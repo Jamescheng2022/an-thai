@@ -5,8 +5,7 @@
   "author": "AN-THAI Engineering",
   "date": "2026-12-11",
   "units": [
-    "steel",
-    "data-center"
+    "steel"
   ],
   "cta_route": "steel",
   "cta_label": "Send Your Galvanized Steel Package",
@@ -47,7 +46,7 @@
     {
       "heading": "2. Draw the vent and drain holes",
       "paragraphs": [
-        "Vent and drain openings are a safety item, not a cosmetic one. The American Galvanizers Association (AGA) explains that solution trapped in a sealed cavity can flash to steam in the molten zinc, with pressure that can rupture the fabrication. ASTM A385/A385M-22 states that assemblies shall be designed so that no air is trapped during immersion.",
+        "Vent and drain openings are a safety item, not a cosmetic one. The American Galvanizers Association (AGA) explains that solution trapped in overlapping surfaces or closed sections can flash to steam in the molten zinc, with pressure that can rupture the fabrication. ASTM A385/A385M-22 states that assemblies shall be designed so that no air is trapped during immersion.",
         "Put the openings on the shop drawings: high point for venting and low point for draining, in the orientation the part will hang. AGA recommends cropping the corners of gussets and stiffeners, and gives minimum sizes for crops and holes; hollow sections have separate details. Ask the galvanizer to mark up the drawings and the structural engineer to accept any opening that affects a connection or section."
       ],
       "figures": [
@@ -86,7 +85,7 @@
           "image": "assets/images/research/galvanized-plate-spangle.webp",
           "image_alt": "Close view of the spangle pattern on a hot-dip galvanized plate",
           "caption": "Surface pattern varies; appearance alone does not show coating thickness.",
-          "declaration": "Industry photograph",
+          "declaration": "Reference image: scanned plate surface",
           "width": 539,
           "height": 466
         }
@@ -106,7 +105,7 @@
       "heading": "4. Size and detail the pieces for the process",
       "paragraphs": [
         "Ask for the usable kettle length, depth and width and the crane limit before fixing the member breakdown. A piece that needs two partial immersions, or a bolted splice instead, is a design and price decision to make early.",
-        "Heating and cooling can relieve stresses built in by rolling, cold forming and welding. As a practical rule, review thin plates welded to heavy members, large flat panels and strongly asymmetric weldments with the galvanizer. Agree trial fit-up where dimensions are critical. For severely cold-worked or high-strength items, ask the engineer to address embrittlement using ASTM A143/A143M."
+        "Heating and cooling can relieve stresses built in by rolling, cold forming and welding. As a practical rule, review thin plates welded to heavy members, large flat panels and strongly asymmetric weldments with the galvanizer. Agree trial fit-up where dimensions are critical. For severely cold-worked items, and high-strength steels where the engineer judges it relevant, ask the engineer to address embrittlement using ASTM A143/A143M."
       ],
       "figures": [],
       "links": [

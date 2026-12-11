@@ -1,0 +1,80 @@
+{
+  "slug": "construction-materials-testing-case-2026",
+  "title": "Six Construction Material Categories: A 2026 Laboratory Testing Case Record",
+  "description": "A de-identified engineering case covering aggregate, sand, cement, concrete, steel and admixture laboratory testing in Thailand.",
+  "author": "AN-THAI Engineering",
+  "date": "2026-12-11",
+  "image": "assets/images/insights/construction-materials-testing-case-2026-cover.webp",
+  "image_alt": "Editorial cover with cropped concrete specimen photograph from a laboratory report",
+  "image_caption": "Concrete specimens from the case records; identifying details and measured values withheld.",
+  "image_width": 900,
+  "image_height": 650,
+  "sections": [
+    {
+      "heading": "A coordinated materials testing package",
+      "paragraphs": [
+        "For industrial construction, a material-testing programme is more useful when the individual reports can be traced to a common project specification and sample register. This 2026 case record brings together six report files spanning 21 pages across coarse aggregate, sand, cement, concrete specimens, steel and concrete admixtures.",
+        "The supplied laboratory records were issued by the civil engineering and science laboratories of King Mongkut’s Institute of Technology Ladkrabang (KMITL). The reports identify different submitting parties, including AN-THAI Engineering and an associated engineering testing company. AN-THAI presents the collection as a record of engineering service work; laboratory testing and report issuance remain the responsibility of the issuing laboratories."
+      ]
+    },
+    {
+      "heading": "Aggregate and sand: characterising the constituents",
+      "paragraphs": [
+        "The coarse aggregate records cover Los Angeles abrasion, particle shape, specific gravity and absorption, and sieve analysis. The sand records cover clay lumps and friable particles, material finer than 75 micrometres, organic impurities and sieve analysis. These measurements help the project team evaluate the material against its specified requirements; no acceptance conclusion is inferred here."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/construction-materials-testing-case-2026-aggregate.webp",
+          "image_alt": "Cropped original coarse aggregate sieve-analysis title and column headings",
+          "caption": "Coarse aggregate sieve analysis: report fields retained, project and numerical data removed.",
+          "declaration": "Source: laboratory report, de-identified excerpt",
+          "width": 1000,
+          "height": 430
+        }
+      ]
+    },
+    {
+      "heading": "Cement and concrete: from constituent to specimen",
+      "paragraphs": [
+        "Cement records include normal consistency and Vicat setting-time testing. Concrete records include compressive strength measurements of cube specimens. The project’s specified strength, test age, sampling plan and acceptance criteria must be established before results can support an acceptance decision."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/construction-materials-testing-case-2026-cement.webp",
+          "image_alt": "Cropped original cement setting-time test title and measurement table headings",
+          "caption": "Vicat setting-time report excerpt; measured penetration and setting times are withheld.",
+          "declaration": "Source: laboratory report, de-identified excerpt",
+          "width": 1000,
+          "height": 430
+        }
+      ]
+    },
+    {
+      "heading": "Steel and concrete admixtures",
+      "paragraphs": [
+        "Steel tensile-test reports record dimensions and mechanical properties, including yield and ultimate tensile performance and elongation. The admixture report covers appearance, pH, density and solid content. These physicochemical checks are not, by themselves, a demonstration of water-reduction performance or compliance with a particular admixture standard."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/construction-materials-testing-case-2026-steel.webp",
+          "image_alt": "Steel test specimens photographed in the tensile test report",
+          "caption": "Original steel specimen photograph cropped from the laboratory report.",
+          "declaration": "Source: laboratory report, de-identified photograph",
+          "width": 752,
+          "height": 496
+        }
+      ]
+    },
+    {
+      "heading": "Planning a materials testing enquiry",
+      "paragraphs": [
+        "Owners, contractors and QA/QC engineers can prepare a material list, applicable project specifications, sample quantities, sampling responsibilities, test ages and desired reporting schedule before requesting a quotation. AN-THAI can coordinate the agreed scope and appropriate laboratory service route. The issued reports apply to the tested samples; project acceptance remains subject to the governing specification and responsible engineer.",
+        "For client confidentiality, the project identity, sample sources, dates of individual tests, report identifiers, signatures, seals and measured values are not reproduced. The images are non-certifying editorial excerpts, not substitute test reports. Contact AN-THAI through the Testing & Engineering Services enquiry route to discuss your project requirements."
+      ]
+    }
+  ],
+  "faq": [],
+  "cta_route": "engineering",
+  "cta_label": "Discuss a Materials Testing Enquiry",
+  "cta_note": "Share your material list, specifications, sample quantities and required test ages to plan the testing scope."
+}

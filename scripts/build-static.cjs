@@ -63,6 +63,7 @@ if (fs.existsSync(path.join(root, 'insights'))) fs.cpSync(path.join(root, 'insig
 
 // Run localizer (generates static /zh/ and /th/ pages)
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/localize.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
+require('./build-corporate-film.cjs')(root, output, features.corporateFilm);
 
 // Run full insights compiler (compiles content/insights/*.json into full articles in dist/insights/)
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/build-insights.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});

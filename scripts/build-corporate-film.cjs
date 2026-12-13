@@ -6,22 +6,19 @@ const { createHash } = require('node:crypto');
 
 const labels = {
   en: {
-    watch: 'Watch the company film', title: 'Under Load · AN-THAI Engineering',
-    close: 'Close', play: 'Play', pause: 'Pause', unmute: 'Turn sound on', mute: 'Mute',
-    seek: 'Playback position', error: 'The film could not load. Select Play to try again.',
-    credits: 'Photo credits', photoUse: 'Cropped and animated reference photos',
+    watch: 'Watch the company film', title: 'Under Load',
+    close: 'Close film', play: 'Play film', error: 'The film could not load. Select Play to try again.',
+    credits: 'Film credits', photoUse: 'Cropped and animated reference photos',
   },
   th: {
-    watch: 'ชมวิดีโอแนะนำบริษัท', title: 'เมื่อฐานรากรับน้ำหนัก · AN-THAI Engineering',
-    close: 'ปิด', play: 'เล่น', pause: 'หยุดชั่วคราว', unmute: 'เปิดเสียง', mute: 'ปิดเสียง',
-    seek: 'ตำแหน่งการเล่น', error: 'โหลดวิดีโอไม่สำเร็จ กดเล่นเพื่อลองอีกครั้ง',
-    credits: 'เครดิตภาพถ่าย', photoUse: 'ภาพถ่ายอ้างอิงที่ครอบตัดและทำให้เคลื่อนไหว',
+    watch: 'ชมวิดีโอแนะนำบริษัท', title: 'เมื่อฐานรากรับน้ำหนัก',
+    close: 'ปิดวิดีโอ', play: 'เล่นวิดีโอ', error: 'โหลดวิดีโอไม่สำเร็จ กดเล่นเพื่อลองอีกครั้ง',
+    credits: 'เครดิตวิดีโอ', photoUse: 'ภาพถ่ายอ้างอิงที่ครอบตัดและทำให้เคลื่อนไหว',
   },
   zh: {
-    watch: '观看安泰宣传片', title: '荷载之下 · 安泰工程',
-    close: '关闭', play: '播放', pause: '暂停', unmute: '开启声音', mute: '静音',
-    seek: '播放进度', error: '影片加载失败，请点击播放重试。',
-    credits: '照片来源', photoUse: '经裁切及动画处理的参考照片',
+    watch: '观看安泰宣传片', title: '荷载之下',
+    close: '关闭影片', play: '播放影片', error: '影片加载失败，请点击播放重试。',
+    credits: '影片素材署名', photoUse: '经裁切及动画处理的参考照片',
   },
 };
 
@@ -32,30 +29,33 @@ function renderHome(html, language, film) {
   return html
     .replace('</head>', '  <link rel="stylesheet" href="/assets/css/corporate-film.css">\n</head>')
     .replace('<!-- corporate-film-trigger -->',
-      `<a class="btn btn-ghost-light corporate-film-trigger" href="${video}" data-film-trigger>${l.watch}</a>`)
+      `<a class="btn btn-ghost-light corporate-film-trigger" href="${video}" data-film-trigger>${l.watch}</a>
+      <a class="corporate-film-credit-link" href="#corporate-film-credits">${l.credits}</a>`)
+    .replace('<!-- corporate-film-credits -->', `
+    <section class="container corporate-film-credits" id="corporate-film-credits" aria-labelledby="corporate-film-credit-title" tabindex="-1">
+      <h2 id="corporate-film-credit-title">${l.credits}</h2>
+      <p>${l.photoUse} · Crystalswung · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+      <ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:700mm_Diameter_Spun_Piles_Process.png" lang="en">700mm Diameter Spun Piles Process</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Spun_piling_In_Progress.png" lang="en">Spun piling In Progress</a></li>
+      </ul>
+    </section>`)
     .replace('<!-- corporate-film-player -->', `
     <dialog class="corporate-film" aria-labelledby="corporate-film-title"
-      data-film-player data-poster="${poster}" data-repeat-days="${film.repeatDays}"
-      data-play="${l.play}" data-pause="${l.pause}" data-unmute="${l.unmute}" data-mute="${l.mute}">
+      data-film-player data-poster="${poster}" data-repeat-days="${film.repeatDays}">
       <header class="corporate-film-heading">
         <h2 id="corporate-film-title">${l.title}</h2>
-        <button type="button" data-film-close autofocus>${l.close}</button>
+        <button type="button" class="corporate-film-close" data-film-close aria-label="${l.close}" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
       </header>
-      <video muted playsinline preload="none" aria-labelledby="corporate-film-title"></video>
-      <div class="corporate-film-controls">
-        <button type="button" data-film-play>${l.play}</button>
-        <button type="button" data-film-sound>${l.unmute}</button>
-        <input type="range" data-film-seek aria-label="${l.seek}" min="0" max="1" step="0.1" value="0" disabled>
+      <div class="corporate-film-screen">
+        <video controls muted playsinline preload="none" aria-labelledby="corporate-film-title"></video>
+        <button type="button" class="corporate-film-play" data-film-play aria-label="${l.play}" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
       </div>
       <p data-film-error role="status" hidden>${l.error}</p>
-      <details class="corporate-film-credits">
-        <summary>${l.credits}</summary>
-        <p>${l.photoUse} · Crystalswung · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
-        <ul>
-          <li><a href="https://commons.wikimedia.org/wiki/File:700mm_Diameter_Spun_Piles_Process.png" lang="en">700mm Diameter Spun Piles Process</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Spun_piling_In_Progress.png" lang="en">Spun piling In Progress</a></li>
-        </ul>
-      </details>
     </dialog>
     <script defer src="/assets/js/corporate-film.js"></script>`);
 }
@@ -79,7 +79,7 @@ module.exports = function buildCorporateFilm(root, output, film) {
   for (const language of Object.keys(labels)) {
     const homepage = path.join(output, language === 'en' ? '' : language, 'index.html');
     const html = fs.readFileSync(homepage, 'utf8');
-    if (!html.includes('<!-- corporate-film-trigger -->') || !html.includes('<!-- corporate-film-player -->')) {
+    if (!['trigger', 'credits', 'player'].every((marker) => html.includes(`<!-- corporate-film-${marker} -->`))) {
       throw new Error(`Corporate film markers missing from ${language} homepage`);
     }
     fs.writeFileSync(homepage, renderHome(html, language, film));

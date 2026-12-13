@@ -7,10 +7,8 @@
 
   const video = dialog.querySelector('video');
   const play = dialog.querySelector('[data-film-play]');
-  const sound = dialog.querySelector('[data-film-sound]');
-  const seek = dialog.querySelector('[data-film-seek]');
   const error = dialog.querySelector('[data-film-error]');
-  const { poster, repeatDays, play: playLabel, pause, mute, unmute } = dialog.dataset;
+  const { poster, repeatDays } = dialog.dataset;
   const storageKey = 'anthai:corporate-film:shown';
   const repeatInterval = Number(repeatDays) * 24 * 60 * 60 * 1000;
   let playbackAttempt = 0;
@@ -18,35 +16,32 @@
 
   trigger.setAttribute('aria-haspopup', 'dialog');
 
-  function syncControls() {
-    play.textContent = video.paused ? playLabel : pause;
-    sound.textContent = video.muted ? unmute : mute;
-    const ready = Number.isFinite(video.duration) && video.duration > 0;
-    seek.disabled = !ready;
-    seek.max = ready ? video.duration : 1;
-    seek.value = ready ? video.currentTime : 0;
-  }
-
   function stop() {
     playbackAttempt += 1;
     clearTimeout(startTimeout);
     video.pause();
     video.removeAttribute('src');
     video.load();
-    syncControls();
   }
 
   function showPoster(attempt, showError) {
     if (!dialog.open || attempt !== playbackAttempt) return;
+    const restorePlayFocus = document.activeElement === video;
     stop();
+    video.controls = false;
+    play.hidden = false;
     error.hidden = !showError;
+    if (restorePlayFocus) play.focus({ preventScroll: true });
   }
 
   function start(automatic) {
     const attempt = ++playbackAttempt;
     clearTimeout(startTimeout);
     error.hidden = true;
+    video.controls = true;
     if (!video.hasAttribute('src')) video.src = trigger.href;
+    if (document.activeElement === play) video.focus({ preventScroll: true });
+    play.hidden = true;
     startTimeout = setTimeout(() => showPoster(attempt, !automatic), automatic ? 4500 : 15000);
     video.play().then(() => {
       if (attempt === playbackAttempt) clearTimeout(startTimeout);
@@ -67,12 +62,26 @@
     video.poster = poster;
     video.muted = true;
     error.hidden = true;
-    syncControls();
+    video.controls = false;
+    play.hidden = false;
     dialog.showModal();
     if (eligibleForAutoplay()) start(automatic);
   }
 
+  function exitFullscreen() {
+    if (video.webkitDisplayingFullscreen) {
+      video.webkitExitFullscreen();
+      return true;
+    }
+    if (document.fullscreenElement === video) {
+      document.exitFullscreen().catch(() => {});
+      return true;
+    }
+    return false;
+  }
+
   function close() {
+    exitFullscreen();
     stop();
     dialog.close();
     trigger.focus({ preventScroll: true });
@@ -88,25 +97,13 @@
   dialog.querySelector('[data-film-close]').addEventListener('click', close);
   dialog.addEventListener('cancel', (event) => {
     event.preventDefault();
-    close();
+    if (!exitFullscreen()) close();
   });
   video.addEventListener('ended', close);
   video.addEventListener('error', () => {
     if (video.error) showPoster(playbackAttempt, true);
   });
-  for (const event of ['play', 'pause', 'volumechange', 'loadedmetadata', 'timeupdate']) {
-    video.addEventListener(event, syncControls);
-  }
-  play.addEventListener('click', () => {
-    if (video.paused) start(false);
-    else video.pause();
-  });
-  sound.addEventListener('click', () => {
-    video.muted = !video.muted;
-  });
-  seek.addEventListener('input', () => {
-    video.currentTime = Number(seek.value);
-  });
+  play.addEventListener('click', () => start(false));
 
   function recordFirstVisit() {
     try {

@@ -142,6 +142,7 @@ html[data-theme] .hero.corporate-film-hero,
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center 36%;
   border-radius: inherit;
 }
 
@@ -162,6 +163,16 @@ html[data-theme] .hero.corporate-film-hero,
 .corporate-film-cover:hover span { background: #112433; }
 .corporate-film-cover svg { width: 28px; height: 28px; }
 
+.corporate-film-illustration {
+  position: absolute;
+  inset: auto auto 8px 8px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgb(7 17 26 / 82%);
+  color: #fff;
+  font-size: .6875rem;
+}
+
 @media (min-width: 1024px) {
   .corporate-film-hero .m-hero-sub {
     display: block;
@@ -176,6 +187,7 @@ html[data-theme] .hero.corporate-film-hero,
     gap: 6px;
   }
 
+  .corporate-film-cover img { aspect-ratio: 2.25; }
 }
 
 @media (min-width: 700px) and (max-width: 1023px) and (orientation: landscape) {

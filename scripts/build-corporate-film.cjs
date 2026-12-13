@@ -6,17 +6,20 @@ const { createHash } = require('node:crypto');
 
 const labels = {
   en: {
-    watch: 'Play film', title: 'Under Load', cover: 'Steel reaction beams above piles at a static load test site',
+    watch: 'Play film', title: 'Under Load', cover: 'Concept illustration of an industrial site with a steel bridge',
+    illustration: 'Concept illustration',
     close: 'Close film', play: 'Play film', error: 'The film could not load. Select Play to try again.',
     credits: 'Film credits', photoUse: 'Cropped and animated reference photos',
   },
   th: {
-    watch: 'เล่นวิดีโอ', title: 'เมื่อฐานรากรับน้ำหนัก', cover: 'คานเหล็กเหนือเสาเข็ม ณ จุดทดสอบรับน้ำหนักแบบสถิต',
+    watch: 'เล่นวิดีโอ', title: 'เมื่อฐานรากรับน้ำหนัก', cover: 'ภาพแนวคิดพื้นที่อุตสาหกรรมและสะพานเหล็ก',
+    illustration: 'ภาพแนวคิด',
     close: 'ปิดวิดีโอ', play: 'เล่นวิดีโอ', error: 'โหลดวิดีโอไม่สำเร็จ กดเล่นเพื่อลองอีกครั้ง',
     credits: 'เครดิตวิดีโอ', photoUse: 'ภาพถ่ายอ้างอิงที่ครอบตัดและทำให้เคลื่อนไหว',
   },
   zh: {
-    watch: '播放影片', title: '荷载之下', cover: '静载试验现场的桩基与钢制反力梁',
+    watch: '播放影片', title: '荷载之下', cover: '钢桥与工业厂区概念示意图',
+    illustration: '概念示意图',
     close: '关闭影片', play: '播放影片', error: '影片加载失败，请点击播放重试。',
     credits: '影片素材署名', photoUse: '经裁切及动画处理的参考照片',
   },
@@ -26,19 +29,20 @@ function renderHome(html, language, film) {
   const l = labels[language];
   const video = '/assets/media/' + film.video;
   const poster = '/assets/media/' + film.poster;
-  const cover = '/assets/images/static-load-clean.webp';
   return html
     .replace('</head>', '  <link rel="stylesheet" href="/assets/css/corporate-film.css">\n</head>')
-    .replace(/<link rel="preload" as="image" href="\/assets\/images\/hero-engineering(?:-small)?\.webp"[^>]*>\s*/g, '')
-    .replace('https://an-thai.com/assets/images/hero-engineering-share.jpg', 'https://an-thai.com' + cover)
     .replace('class="hero hero--content-sized"', 'class="hero hero--content-sized corporate-film-hero"')
     .replace(/<!-- corporate-film-hero-fallback -->[\s\S]*?<!-- \/corporate-film-hero-fallback -->/, '')
     .replace('<!-- corporate-film-cover -->', `
       <a class="corporate-film-cover" href="${video}" aria-label="${l.watch}" data-film-trigger>
-        <img src="${cover}" alt="${l.cover}" width="560" height="302" fetchpriority="high">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/assets/images/hero-engineering-small.webp">
+          <img src="/assets/images/hero-engineering.webp" alt="${l.cover}" width="900" height="687" fetchpriority="high">
+        </picture>
         <span aria-hidden="true">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         </span>
+        <small class="corporate-film-illustration">${l.illustration}</small>
       </a>`)
     .replace('<!-- corporate-film-credits -->', `
     <details class="corporate-film-credits" id="corporate-film-credits">

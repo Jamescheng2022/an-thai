@@ -1,0 +1,1689 @@
+{
+  "observed_at": "2026-12-14T00:25:08.361890+00:00",
+  "base": "https://an-thai.com",
+  "sitemap_status": 200,
+  "sitemap_count": 56,
+  "sitemap_private_paths": [],
+  "robots_status": 200,
+  "robots": "User-agent: *\nAllow: /\nDisallow: /cases/case-template.html\nDisallow: /studio/\n\nSitemap: https://an-thai.com/sitemap.xml\n\n# AI-readable company facts: https://an-thai.com/llms.txt\n",
+  "llms_status": 200,
+  "llms_urls": [
+    "https://an-thai.com/contact.html#direct-qr",
+    "https://an-thai.com/testing.html",
+    "https://an-thai.com/data-centers.html",
+    "https://an-thai.com/steel-procurement.html",
+    "https://an-thai.com/cement-mining-equipment.html",
+    "https://an-thai.com/testing-instruments.html",
+    "https://an-thai.com/brochures.html?doc=anthai-testing-engineering-cn-en",
+    "https://an-thai.com/brochures.html?doc=anthai-cement-mining-en",
+    "https://an-thai.com/insights/",
+    "https://an-thai.com/updates/",
+    "https://an-thai.com/about.html",
+    "https://an-thai.com/contact.html",
+    "https://an-thai.com/insights/",
+    "https://an-thai.com/insights/hot-dip-galvanized-steelwork-design-review-before-fabrication.html",
+    "https://an-thai.com/insights/construction-materials-testing-case-2026.html",
+    "https://an-thai.com/insights/instrumented-spun-piles-load-transfer.html",
+    "https://an-thai.com/insights/geotechnical-investigation-data-handover.html",
+    "https://an-thai.com/insights/cement-grinding-drive-replacement-interfaces.html",
+    "https://an-thai.com/insights/belt-conveyor-rfq-route-interface-checklist.html",
+    "https://an-thai.com/insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html",
+    "https://an-thai.com/insights/foundation-testing-daq-load-cell-sensor-selection-calibration-checklist.html",
+    "https://an-thai.com/insights/data-center-foundation-geotechnical-structural-steel-thailand-checklist.html",
+    "https://an-thai.com/insights/cement-mining-grinding-circuit-process-data-rfq-checklist.html",
+    "https://an-thai.com/insights/static-pile-load-test-slt-reaction-frame-anchor-pile-failure-reference-beam-distortion.html",
+    "https://an-thai.com/insights/global-foundation-full-spectrum-engineering-inspection.html",
+    "https://an-thai.com/insights/bored-pile-csl-testing-tube-debonding-anomaly-thailand.html",
+    "https://an-thai.com/insights/pit-pretest-site-readiness-owner-checklist.html",
+    "https://an-thai.com/insights/static-load-vs-pda-thailand-pile-capacity.html",
+    "https://an-thai.com/insights/pile-integrity-test-report-review-checklist.html",
+    "https://an-thai.com/updates/",
+    "https://an-thai.com/updates/thailand-data-center-engineering-steel-support-launched.html",
+    "https://an-thai.com/updates/cement-mining-engineering-brochure-and-grinding-rfq-guide-released.html",
+    "https://an-thai.com/updates/structural-steel-en-10204-3-1-buyer-hold-points-published.html",
+    "https://an-thai.com/updates/foundation-testing-daq-sensor-calibration-buyer-checklist.html",
+    "https://an-thai.com/brochures.html?doc=anthai-testing-engineering-cn-en",
+    "https://an-thai.com/brochures.html?doc=anthai-cement-mining-en"
+  ],
+  "bots": {
+    "Googlebot": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    "Bingbot": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    "GPTBot": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    "OAI-SearchBot": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    "ClaudeBot": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    }
+  },
+  "content_negotiation": [
+    {
+      "accept": "text/html",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "vary": null,
+      "cache": "public, max-age=0, must-revalidate",
+      "body_sample": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"v"
+    },
+    {
+      "accept": "text/markdown",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "vary": null,
+      "cache": "public, max-age=0, must-revalidate",
+      "body_sample": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"v"
+    },
+    {
+      "accept": "text/html",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "vary": null,
+      "cache": "public, max-age=0, must-revalidate",
+      "body_sample": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"v"
+    }
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "final_url": "https://an-thai.com/",
+      "canonical": [
+        "https://an-thai.com/"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/",
+        "zh-CN": "https://an-thai.com/zh/",
+        "th": "https://an-thai.com/th/",
+        "x-default": "https://an-thai.com/"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/about.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/about.html",
+      "canonical": [
+        "https://an-thai.com/about.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/about.html",
+        "zh-CN": "https://an-thai.com/zh/about.html",
+        "th": "https://an-thai.com/th/about.html",
+        "x-default": "https://an-thai.com/about.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/brochures.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/brochures.html",
+      "canonical": [
+        "https://an-thai.com/brochures.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/brochures.html",
+        "zh-CN": "https://an-thai.com/zh/brochures.html",
+        "th": "https://an-thai.com/th/brochures.html",
+        "x-default": "https://an-thai.com/brochures.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/cases/",
+      "status": 200,
+      "final_url": "https://an-thai.com/cases/",
+      "canonical": [
+        "https://an-thai.com/cases/"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/cases/",
+        "zh-CN": "https://an-thai.com/zh/cases/",
+        "th": "https://an-thai.com/th/cases/",
+        "x-default": "https://an-thai.com/cases/"
+      },
+      "schema_types": [
+        "CollectionPage",
+        "Organization"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/cement-mining-equipment.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/cement-mining-equipment.html",
+      "canonical": [
+        "https://an-thai.com/cement-mining-equipment.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/cement-mining-equipment.html",
+        "zh-CN": "https://an-thai.com/zh/cement-mining-equipment.html",
+        "th": "https://an-thai.com/th/cement-mining-equipment.html",
+        "x-default": "https://an-thai.com/cement-mining-equipment.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/contact.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/contact.html",
+      "canonical": [
+        "https://an-thai.com/contact.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/contact.html",
+        "zh-CN": "https://an-thai.com/zh/contact.html",
+        "th": "https://an-thai.com/th/contact.html",
+        "x-default": "https://an-thai.com/contact.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/data-centers.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/data-centers.html",
+      "canonical": [
+        "https://an-thai.com/data-centers.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/data-centers.html",
+        "zh-CN": "https://an-thai.com/zh/data-centers.html",
+        "th": "https://an-thai.com/th/data-centers.html",
+        "x-default": "https://an-thai.com/data-centers.html"
+      },
+      "schema_types": [
+        "Answer",
+        "BreadcrumbList",
+        "Country",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService",
+        "Question",
+        "Service"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/",
+      "canonical": [
+        "https://an-thai.com/insights/"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/insights/",
+        "zh-CN": "https://an-thai.com/zh/insights/",
+        "th": "https://an-thai.com/th/insights/",
+        "x-default": "https://an-thai.com/insights/"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/belt-conveyor-rfq-route-interface-checklist.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/belt-conveyor-rfq-route-interface-checklist.html",
+      "canonical": [
+        "https://an-thai.com/insights/belt-conveyor-rfq-route-interface-checklist.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ListItem",
+        "Organization"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/bored-pile-csl-testing-tube-debonding-anomaly-thailand.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/bored-pile-csl-testing-tube-debonding-anomaly-thailand.html",
+      "canonical": [
+        "https://an-thai.com/insights/bored-pile-csl-testing-tube-debonding-anomaly-thailand.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "Question"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/cement-grinding-drive-replacement-interfaces.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/cement-grinding-drive-replacement-interfaces.html",
+      "canonical": [
+        "https://an-thai.com/insights/cement-grinding-drive-replacement-interfaces.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ListItem",
+        "Organization"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/cement-mining-grinding-circuit-process-data-rfq-checklist.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/cement-mining-grinding-circuit-process-data-rfq-checklist.html",
+      "canonical": [
+        "https://an-thai.com/insights/cement-mining-grinding-circuit-process-data-rfq-checklist.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "Question"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/construction-materials-testing-case-2026.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/construction-materials-testing-case-2026.html",
+      "canonical": [
+        "https://an-thai.com/insights/construction-materials-testing-case-2026.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ListItem",
+        "Organization"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/data-center-foundation-geotechnical-structural-steel-thailand-checklist.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/data-center-foundation-geotechnical-structural-steel-thailand-checklist.html",
+      "canonical": [
+        "https://an-thai.com/insights/data-center-foundation-geotechnical-structural-steel-thailand-checklist.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "Question"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/foundation-testing-daq-load-cell-sensor-selection-calibration-checklist.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/foundation-testing-daq-load-cell-sensor-selection-calibration-checklist.html",
+      "canonical": [
+        "https://an-thai.com/insights/foundation-testing-daq-load-cell-sensor-selection-calibration-checklist.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "Question"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/geotechnical-investigation-data-handover.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/geotechnical-investigation-data-handover.html",
+      "canonical": [
+        "https://an-thai.com/insights/geotechnical-investigation-data-handover.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ListItem",
+        "Organization"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/global-foundation-full-spectrum-engineering-inspection.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/global-foundation-full-spectrum-engineering-inspection.html",
+      "canonical": [
+        "https://an-thai.com/insights/global-foundation-full-spectrum-engineering-inspection.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "Question"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/hot-dip-galvanized-steelwork-design-review-before-fabrication.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/hot-dip-galvanized-steelwork-design-review-before-fabrication.html",
+      "canonical": [
+        "https://an-thai.com/insights/hot-dip-galvanized-steelwork-design-review-before-fabrication.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "Question"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/instrumented-spun-piles-load-transfer.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/instrumented-spun-piles-load-transfer.html",
+      "canonical": [
+        "https://an-thai.com/insights/instrumented-spun-piles-load-transfer.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ListItem",
+        "Organization"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/pile-integrity-test-report-review-checklist.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/pile-integrity-test-report-review-checklist.html",
+      "canonical": [
+        "https://an-thai.com/insights/pile-integrity-test-report-review-checklist.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "Question"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/pit-pretest-site-readiness-owner-checklist.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/pit-pretest-site-readiness-owner-checklist.html",
+      "canonical": [
+        "https://an-thai.com/insights/pit-pretest-site-readiness-owner-checklist.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "Question"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/static-load-vs-pda-thailand-pile-capacity.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/static-load-vs-pda-thailand-pile-capacity.html",
+      "canonical": [
+        "https://an-thai.com/insights/static-load-vs-pda-thailand-pile-capacity.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "Question"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/static-pile-load-test-slt-reaction-frame-anchor-pile-failure-reference-beam-distortion.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/static-pile-load-test-slt-reaction-frame-anchor-pile-failure-reference-beam-distortion.html",
+      "canonical": [
+        "https://an-thai.com/insights/static-pile-load-test-slt-reaction-frame-anchor-pile-failure-reference-beam-distortion.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "Question"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html",
+      "canonical": [
+        "https://an-thai.com/insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "Question"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/services/",
+      "status": 200,
+      "final_url": "https://an-thai.com/services/",
+      "canonical": [
+        "https://an-thai.com/services/"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/services/",
+        "zh-CN": "https://an-thai.com/zh/services/",
+        "th": "https://an-thai.com/th/services/",
+        "x-default": "https://an-thai.com/services/"
+      },
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ListItem"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/steel-procurement.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/steel-procurement.html",
+      "canonical": [
+        "https://an-thai.com/steel-procurement.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/steel-procurement.html",
+        "zh-CN": "https://an-thai.com/zh/steel-procurement.html",
+        "th": "https://an-thai.com/th/steel-procurement.html",
+        "x-default": "https://an-thai.com/steel-procurement.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/testing-instruments.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/testing-instruments.html",
+      "canonical": [
+        "https://an-thai.com/testing-instruments.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/testing-instruments.html",
+        "zh-CN": "https://an-thai.com/zh/testing-instruments.html",
+        "th": "https://an-thai.com/th/testing-instruments.html",
+        "x-default": "https://an-thai.com/testing-instruments.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/testing.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/testing.html",
+      "canonical": [
+        "https://an-thai.com/testing.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/testing.html",
+        "zh-CN": "https://an-thai.com/zh/testing.html",
+        "th": "https://an-thai.com/th/testing.html",
+        "x-default": "https://an-thai.com/testing.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/th/",
+      "status": 200,
+      "final_url": "https://an-thai.com/th/",
+      "canonical": [
+        "https://an-thai.com/th/"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/",
+        "zh-CN": "https://an-thai.com/zh/",
+        "th": "https://an-thai.com/th/",
+        "x-default": "https://an-thai.com/"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/th/about.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/th/about.html",
+      "canonical": [
+        "https://an-thai.com/th/about.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/about.html",
+        "zh-CN": "https://an-thai.com/zh/about.html",
+        "th": "https://an-thai.com/th/about.html",
+        "x-default": "https://an-thai.com/about.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/th/brochures.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/th/brochures.html",
+      "canonical": [
+        "https://an-thai.com/th/brochures.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/brochures.html",
+        "zh-CN": "https://an-thai.com/zh/brochures.html",
+        "th": "https://an-thai.com/th/brochures.html",
+        "x-default": "https://an-thai.com/brochures.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/th/cases/",
+      "status": 200,
+      "final_url": "https://an-thai.com/th/cases/",
+      "canonical": [
+        "https://an-thai.com/th/cases/"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/cases/",
+        "zh-CN": "https://an-thai.com/zh/cases/",
+        "th": "https://an-thai.com/th/cases/",
+        "x-default": "https://an-thai.com/cases/"
+      },
+      "schema_types": [
+        "CollectionPage",
+        "Organization"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/th/cement-mining-equipment.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/th/cement-mining-equipment.html",
+      "canonical": [
+        "https://an-thai.com/th/cement-mining-equipment.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/cement-mining-equipment.html",
+        "zh-CN": "https://an-thai.com/zh/cement-mining-equipment.html",
+        "th": "https://an-thai.com/th/cement-mining-equipment.html",
+        "x-default": "https://an-thai.com/cement-mining-equipment.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/th/contact.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/th/contact.html",
+      "canonical": [
+        "https://an-thai.com/th/contact.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/contact.html",
+        "zh-CN": "https://an-thai.com/zh/contact.html",
+        "th": "https://an-thai.com/th/contact.html",
+        "x-default": "https://an-thai.com/contact.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/th/data-centers.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/th/data-centers.html",
+      "canonical": [
+        "https://an-thai.com/th/data-centers.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/data-centers.html",
+        "zh-CN": "https://an-thai.com/zh/data-centers.html",
+        "th": "https://an-thai.com/th/data-centers.html",
+        "x-default": "https://an-thai.com/data-centers.html"
+      },
+      "schema_types": [
+        "Answer",
+        "BreadcrumbList",
+        "Country",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService",
+        "Question",
+        "Service"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/th/insights/",
+      "status": 200,
+      "final_url": "https://an-thai.com/th/insights/",
+      "canonical": [
+        "https://an-thai.com/th/insights/"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/insights/",
+        "zh-CN": "https://an-thai.com/zh/insights/",
+        "th": "https://an-thai.com/th/insights/",
+        "x-default": "https://an-thai.com/insights/"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/th/services/",
+      "status": 200,
+      "final_url": "https://an-thai.com/th/services/",
+      "canonical": [
+        "https://an-thai.com/th/services/"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/services/",
+        "zh-CN": "https://an-thai.com/zh/services/",
+        "th": "https://an-thai.com/th/services/",
+        "x-default": "https://an-thai.com/services/"
+      },
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ListItem"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/th/steel-procurement.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/th/steel-procurement.html",
+      "canonical": [
+        "https://an-thai.com/th/steel-procurement.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/steel-procurement.html",
+        "zh-CN": "https://an-thai.com/zh/steel-procurement.html",
+        "th": "https://an-thai.com/th/steel-procurement.html",
+        "x-default": "https://an-thai.com/steel-procurement.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/th/testing-instruments.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/th/testing-instruments.html",
+      "canonical": [
+        "https://an-thai.com/th/testing-instruments.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/testing-instruments.html",
+        "zh-CN": "https://an-thai.com/zh/testing-instruments.html",
+        "th": "https://an-thai.com/th/testing-instruments.html",
+        "x-default": "https://an-thai.com/testing-instruments.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/th/testing.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/th/testing.html",
+      "canonical": [
+        "https://an-thai.com/th/testing.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/testing.html",
+        "zh-CN": "https://an-thai.com/zh/testing.html",
+        "th": "https://an-thai.com/th/testing.html",
+        "x-default": "https://an-thai.com/testing.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/th/updates/",
+      "status": 200,
+      "final_url": "https://an-thai.com/th/updates/",
+      "canonical": [
+        "https://an-thai.com/th/updates/"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/updates/",
+        "zh-CN": "https://an-thai.com/zh/updates/",
+        "th": "https://an-thai.com/th/updates/",
+        "x-default": "https://an-thai.com/updates/"
+      },
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ListItem"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/updates/",
+      "status": 200,
+      "final_url": "https://an-thai.com/updates/",
+      "canonical": [
+        "https://an-thai.com/updates/"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/updates/",
+        "zh-CN": "https://an-thai.com/zh/updates/",
+        "th": "https://an-thai.com/th/updates/",
+        "x-default": "https://an-thai.com/updates/"
+      },
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ListItem"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/updates/cement-mining-engineering-brochure-and-grinding-rfq-guide-released.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/updates/cement-mining-engineering-brochure-and-grinding-rfq-guide-released.html",
+      "canonical": [
+        "https://an-thai.com/updates/cement-mining-engineering-brochure-and-grinding-rfq-guide-released.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ListItem",
+        "Organization"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/updates/foundation-testing-daq-sensor-calibration-buyer-checklist.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/updates/foundation-testing-daq-sensor-calibration-buyer-checklist.html",
+      "canonical": [
+        "https://an-thai.com/updates/foundation-testing-daq-sensor-calibration-buyer-checklist.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ListItem",
+        "Organization"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/updates/structural-steel-en-10204-3-1-buyer-hold-points-published.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/updates/structural-steel-en-10204-3-1-buyer-hold-points-published.html",
+      "canonical": [
+        "https://an-thai.com/updates/structural-steel-en-10204-3-1-buyer-hold-points-published.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ListItem",
+        "Organization"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/updates/thailand-data-center-engineering-steel-support-launched.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/updates/thailand-data-center-engineering-steel-support-launched.html",
+      "canonical": [
+        "https://an-thai.com/updates/thailand-data-center-engineering-steel-support-launched.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {},
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ListItem",
+        "Organization"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/zh/",
+      "status": 200,
+      "final_url": "https://an-thai.com/zh/",
+      "canonical": [
+        "https://an-thai.com/zh/"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/",
+        "zh-CN": "https://an-thai.com/zh/",
+        "th": "https://an-thai.com/th/",
+        "x-default": "https://an-thai.com/"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/zh/about.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/zh/about.html",
+      "canonical": [
+        "https://an-thai.com/zh/about.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/about.html",
+        "zh-CN": "https://an-thai.com/zh/about.html",
+        "th": "https://an-thai.com/th/about.html",
+        "x-default": "https://an-thai.com/about.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/zh/brochures.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/zh/brochures.html",
+      "canonical": [
+        "https://an-thai.com/zh/brochures.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/brochures.html",
+        "zh-CN": "https://an-thai.com/zh/brochures.html",
+        "th": "https://an-thai.com/th/brochures.html",
+        "x-default": "https://an-thai.com/brochures.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/zh/cases/",
+      "status": 200,
+      "final_url": "https://an-thai.com/zh/cases/",
+      "canonical": [
+        "https://an-thai.com/zh/cases/"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/cases/",
+        "zh-CN": "https://an-thai.com/zh/cases/",
+        "th": "https://an-thai.com/th/cases/",
+        "x-default": "https://an-thai.com/cases/"
+      },
+      "schema_types": [
+        "CollectionPage",
+        "Organization"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/zh/cement-mining-equipment.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/zh/cement-mining-equipment.html",
+      "canonical": [
+        "https://an-thai.com/zh/cement-mining-equipment.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/cement-mining-equipment.html",
+        "zh-CN": "https://an-thai.com/zh/cement-mining-equipment.html",
+        "th": "https://an-thai.com/th/cement-mining-equipment.html",
+        "x-default": "https://an-thai.com/cement-mining-equipment.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/zh/contact.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/zh/contact.html",
+      "canonical": [
+        "https://an-thai.com/zh/contact.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/contact.html",
+        "zh-CN": "https://an-thai.com/zh/contact.html",
+        "th": "https://an-thai.com/th/contact.html",
+        "x-default": "https://an-thai.com/contact.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/zh/data-centers.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/zh/data-centers.html",
+      "canonical": [
+        "https://an-thai.com/zh/data-centers.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/data-centers.html",
+        "zh-CN": "https://an-thai.com/zh/data-centers.html",
+        "th": "https://an-thai.com/th/data-centers.html",
+        "x-default": "https://an-thai.com/data-centers.html"
+      },
+      "schema_types": [
+        "Answer",
+        "BreadcrumbList",
+        "Country",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService",
+        "Question",
+        "Service"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/zh/insights/",
+      "status": 200,
+      "final_url": "https://an-thai.com/zh/insights/",
+      "canonical": [
+        "https://an-thai.com/zh/insights/"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/insights/",
+        "zh-CN": "https://an-thai.com/zh/insights/",
+        "th": "https://an-thai.com/th/insights/",
+        "x-default": "https://an-thai.com/insights/"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/zh/services/",
+      "status": 200,
+      "final_url": "https://an-thai.com/zh/services/",
+      "canonical": [
+        "https://an-thai.com/zh/services/"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/services/",
+        "zh-CN": "https://an-thai.com/zh/services/",
+        "th": "https://an-thai.com/th/services/",
+        "x-default": "https://an-thai.com/services/"
+      },
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ListItem"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/zh/steel-procurement.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/zh/steel-procurement.html",
+      "canonical": [
+        "https://an-thai.com/zh/steel-procurement.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/steel-procurement.html",
+        "zh-CN": "https://an-thai.com/zh/steel-procurement.html",
+        "th": "https://an-thai.com/th/steel-procurement.html",
+        "x-default": "https://an-thai.com/steel-procurement.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/zh/testing-instruments.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/zh/testing-instruments.html",
+      "canonical": [
+        "https://an-thai.com/zh/testing-instruments.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/testing-instruments.html",
+        "zh-CN": "https://an-thai.com/zh/testing-instruments.html",
+        "th": "https://an-thai.com/th/testing-instruments.html",
+        "x-default": "https://an-thai.com/testing-instruments.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/zh/testing.html",
+      "status": 200,
+      "final_url": "https://an-thai.com/zh/testing.html",
+      "canonical": [
+        "https://an-thai.com/zh/testing.html"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/testing.html",
+        "zh-CN": "https://an-thai.com/zh/testing.html",
+        "th": "https://an-thai.com/th/testing.html",
+        "x-default": "https://an-thai.com/testing.html"
+      },
+      "schema_types": [
+        "Country",
+        "Organization",
+        "PostalAddress",
+        "ProfessionalService"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    },
+    {
+      "path": "/zh/updates/",
+      "status": 200,
+      "final_url": "https://an-thai.com/zh/updates/",
+      "canonical": [
+        "https://an-thai.com/zh/updates/"
+      ],
+      "canonical_matches": true,
+      "alternates": {
+        "en": "https://an-thai.com/updates/",
+        "zh-CN": "https://an-thai.com/zh/updates/",
+        "th": "https://an-thai.com/th/updates/",
+        "x-default": "https://an-thai.com/updates/"
+      },
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ListItem"
+      ],
+      "schema_parse_error": false,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": null,
+        "server": "Vercel",
+        "cf-ray": null
+      }
+    }
+  ]
+}

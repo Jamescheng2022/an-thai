@@ -17,12 +17,22 @@ function reply(obj, path, head) {
     "X-Robots-Tag": "noindex, nofollow",
   }});
 }
+async function approved(req, env) {
+  const token = env.PREVIEW_TOKEN;
+  const supplied = /^Bearer ([A-Za-z0-9_-]{32,128})$/.exec(req.headers.get("Authorization") ?? "")?.[1];
+  if (typeof token !== "string" || !/^[A-Za-z0-9_-]{32,128}$/.test(token) || !supplied) return false;
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", encoder.encode(token), {name:"HMAC",hash:"SHA-256"}, false, ["sign","verify"]);
+  const expected = await crypto.subtle.sign("HMAC", key, encoder.encode(token));
+  return crypto.subtle.verify("HMAC", key, expected, encoder.encode(supplied));
+}
 export default { async fetch(req, env) {
   const url = new URL(req.url);
   if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", {status:405,headers:{Allow:"GET, HEAD"}});
   const file = mapped(url.pathname);
   try {
     if (!env.ORIGIN || !env.PREVIEW_HOST || url.hostname !== env.PREVIEW_HOST) return new Response("Preview only", {status:404});
+    if (!await approved(req, env)) return new Response("Unauthorized", {status:401,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow"}});
     const origin = new URL(env.ORIGIN);
     if (origin.protocol !== "https:" || origin.hostname === url.hostname || origin.username || origin.password || origin.pathname !== "/" || origin.search || origin.hash) throw new Error("invalid origin");
     if (file && allowed(file)) {

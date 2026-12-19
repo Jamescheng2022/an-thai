@@ -6,8 +6,9 @@ const hash = "1".repeat(64);
 const files = { "insights/test.html": { sha256: hash, bytes: 3 } };
 const prefix = "anthai/releases/" + revision + "/";
 let active = revision;
+const token = "synthetic-test-token-not-for-live-access";
 const env = {
-  PREVIEW_HOST: "test.invalid", ORIGIN: "https://origin.invalid",
+  PREVIEW_TOKEN: token, PREVIEW_HOST: "test.invalid", ORIGIN: "https://origin.invalid",
   DB: { prepare(sql) {
     assert.match(sql, /SELECT active_revision/);
     return { bind(site) {
@@ -29,7 +30,11 @@ globalThis.fetch = async (url, init) => {
   forwarded.push([url.href, init]);
   return new Response("baseline", { headers: { "Set-Cookie": "test=x" } });
 };
-const req = (path, init) => new Request("https://test.invalid" + path, init);
+const req = (path, init = {}) => new Request("https://test.invalid" + path, {...init,headers:{...init.headers,Authorization:"Bearer " + token}});
+let denied = await worker.fetch(new Request("https://test.invalid/insights/test.html"), env);
+assert.equal(denied.status, 401);
+denied = await worker.fetch(new Request("https://test.invalid/insights/test.html",{headers:{Authorization:"Bearer "+"b".repeat(32)}}), env);
+assert.equal(denied.status, 401);
 let r = await worker.fetch(req("/insights/test.html"), env);
 assert.equal(r.status, 200);
 assert.equal(await r.text(), "yes");

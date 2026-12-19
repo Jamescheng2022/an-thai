@@ -48,7 +48,7 @@ export default { async fetch(req, env) {
           const entry = data.files[file];
           if (!entry || !REV.test(entry.sha256) || !Number.isSafeInteger(entry.bytes) || entry.bytes < 0) throw new Error("invalid manifest entry");
           const obj = await env.ASSETS.get(prefix + "files/" + file);
-          if (!obj || obj.size !== entry.bytes || obj.customMetadata?.sha256 !== entry.sha256) throw new Error("missing or invalid asset");
+          if (!obj || obj.size !== entry.bytes || (obj.customMetadata?.sha256 ?? Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await (await env.ASSETS.get(prefix + "files/" + file)).arrayBuffer())),x=>x.toString(16).padStart(2,"0")).join("")) !== entry.sha256) throw new Error("missing or invalid asset");
           return reply(obj, file, req.method === "HEAD");
         }
       }

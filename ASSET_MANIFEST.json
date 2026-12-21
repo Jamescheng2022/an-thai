@@ -1443,6 +1443,76 @@
       "kind": "licensed reference photograph",
       "license": "CC BY 2.5",
       "license_url": "https://creativecommons.org/licenses/by/2.5/"
+    },
+    {
+      "path": "assets/images/research/ut-pipeline-weld.webp",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "bytes": 194722,
+      "sha256": "bf186251b97b0433016c9c173108282967a6adc94f684e70d8ed2f6ff67f1a9b",
+      "description": "Technician scanning a steel pipe weld using a portable phased-array ultrasonic instrument and magnetic-wheel scanner frame",
+      "provenance": "w:en:User:Davidmack; https://commons.wikimedia.org/wiki/File:Ultrasonic_pipeline_test.jpg; Public domain; resized to 1200x900 and converted to WebP; photograph of industry context, not AN-THAI project evidence.",
+      "kind": "licensed reference photograph",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Ultrasonic_pipeline_test.jpg"
+    },
+    {
+      "path": "assets/images/research/ut-flaw-detector-unit.webp",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "bytes": 68182,
+      "sha256": "850b0cc515ff87ea5b298b9fd973e10b1a98c55a9f55389b6a120c98071c898c",
+      "description": "Portable digital ultrasonic flaw detector showing top-mounted LEMO coaxial probe connector and control keypad",
+      "provenance": "Plenumchamber; https://commons.wikimedia.org/wiki/File:GE_USM_35X_DAC_LEMO_type_NDT_tool.jpg; Public domain; resized to 1200x900 and converted to WebP; photograph of industry context, not AN-THAI inventory or brand endorsement.",
+      "kind": "licensed reference photograph",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:GE_USM_35X_DAC_LEMO_type_NDT_tool.jpg"
+    },
+    {
+      "path": "assets/images/research/ut-calibration-blocks.webp",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "bytes": 74730,
+      "sha256": "e78a190bfc9ab2b973a321381aa05c4f2e6d3149fd1a067dcd24807d36b066f0",
+      "description": "Ultrasonic NDT calibration blocks including an angle-beam reference block, a four-step thickness wedge, and a cylindrical dual-step reference block",
+      "provenance": "SV1XV; https://commons.wikimedia.org/wiki/File:UT_calibration_blocks.jpg; CC0 1.0; resized to 1200x900 and converted to WebP; photograph of industry context, not AN-THAI project evidence.",
+      "kind": "licensed reference photograph",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "path": "assets/images/research/ut-tofd-weld-probes.webp",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "bytes": 252162,
+      "sha256": "f3d6badc7398ecb5710cecb9cbbb93b1c947425c48b219f20a7b814409bae612",
+      "description": "Inspector holding a manually guided TOFD ultrasonic dual-probe pair with couplant feed tubes against a weathered steel plate",
+      "provenance": "CEphoto, Uwe Aranas; https://commons.wikimedia.org/wiki/File:TOFD-ManuallyGuidedSensors.jpg; CC BY-SA 3.0; resized to 1200x900 and converted to WebP; photograph of industry context, not AN-THAI project evidence.",
+      "kind": "licensed reference photograph",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "path": "assets/images/insights/ut-selection-holdpoint-matrix.webp",
+      "dimensions": [
+        1200,
+        904
+      ],
+      "bytes": 146556,
+      "sha256": "5f0b331553afb8f0b1a30b0ffb798dbe8307f8898d4d17c107959824edd37f5e",
+      "description": "Original engineering reference matrix comparing ultrasonic NDT instrument classes, active ISO/ASTM/AWS standards (checked December 2026), and Thailand/EEC RFQ hold points",
+      "provenance": "Created in-house by AN-THAI Engineering Co., Ltd. (Thailand) from verified ISO/ASTM/AWS standard catalogs and procurement judgement; non-photo technical schematic.",
+      "kind": "original engineering schematic",
+      "license": "AN-THAI proprietary site asset",
+      "license_url": "https://an-thai.com/insights/ultrasonic-ndt-weld-thickness-instrument-selection-calibration-thailand.html"
     }
   ]
 }

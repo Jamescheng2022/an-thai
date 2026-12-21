@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {articleResponse,readerPath} from './read_release.mjs';
+const revision='a'.repeat(64);
+const key='zh/insights/demo.html',body=new TextEncoder().encode('中文正文');
+const manifest={site:'anthai',revision,files:{[key]:{bytes:body.length,sha256:createHash('sha256').update(body).digest('hex')}}};
+const mk=(found=body)=>({ARTICLE_DB:{prepare(){return {bind(){return {first:async()=>({active_revision:revision})}}}}},ARTICLE_BUCKET:{get:async k=>k.endsWith('/manifest.json')?{size:123,json:async()=>manifest}:k.endsWith('/files/'+key)?{size:found.length,arrayBuffer:async()=>found}:null}});
+test('router allows all three locale sets, never home, services or writes',async()=>{for(const l of ['', 'zh/', 'th/']){assert.equal(readerPath('/'+l+'insights/'),l+'insights/index.html');assert.equal(readerPath('/'+l+'insights/demo.html'),l+'insights/demo.html');}for(const p of ['/','/zh/','/testing/','/api/publish','/insights/%64emo.html']) assert.equal(readerPath(p),null);assert.equal(await articleResponse(new Request('https://an-thai.com/'+key,{method:'POST'}),mk()),null);});
+test('localized byte-verified content and HEAD match',async()=>{const u='https://an-thai.com/'+key;const r=await articleResponse(new Request(u),mk());assert.equal(await r.text(),'中文正文');assert.equal((await articleResponse(new Request(u,{method:'HEAD'}),mk())).body,null);});
+test('unlisted and corrupt files fall through',async()=>{const u='https://an-thai.com/';assert.equal(await articleResponse(new Request(u+'insights/missing.html'),mk()),null);const corrupt=new Uint8Array(body);corrupt[0]^=1;assert.equal(await articleResponse(new Request(u+key),mk(corrupt)),null);});

@@ -1,0 +1,185 @@
+{
+  "slug": "cement-plant-bag-filter-replacement-filter-bag-cage-rfq-checklist",
+  "title": "Cement Plant Bag Filter Replacement in Thailand: Filter Bag and Cage RFQ Checklist",
+  "description": "What to send before ordering replacement filter bags and cages for a cement plant: gas data, fibre choice, dimensions, sample checks and hold points.",
+  "author": "AN-THAI Engineering",
+  "date": "2026-12-22",
+  "units": [
+    "powder"
+  ],
+  "cta_route": "powder",
+  "cta_label": "Send a Bag Filter Enquiry",
+  "cta_note": "Send the collector location and duty, a drawing or measured bag and cage sizes, operating and upset gas temperatures, gas and dust data, the reason for replacement, quantity and delivery site.",
+  "image": "assets/images/research/bagfilter-pulse-jet-round-unit.webp",
+  "image_alt": "Round pulse-jet bag filter with a pulse valve header, hopper and support legs standing in an equipment workshop",
+  "image_caption": "Round pulse-jet filter unit in a manufacturer workshop, shown for its layout only · Photo: RICHI Manufacture, CC BY 4.0",
+  "image_width": 1200,
+  "image_height": 675,
+  "sections": [
+    {
+      "heading": "Short answer",
+      "paragraphs": [
+        "Do not order replacement filter bags from the old part number or the bag size alone. Fix four things first: the gas and dust conditions including upsets, the fibre and finish, the measured fit between bag, cage and tube sheet, and the acceptance checks on delivery. Supplier fabric charts give a starting point (for example, 135 °C maximum continuous for polyester and 260 °C for fibreglass or PTFE), but temperature alone does not select a bag.",
+        "This guide is for maintenance, process and purchasing teams at cement, grinding and mineral plants in Thailand and Southeast Asia replacing bags in pulse-jet collectors. Reverse-air and reverse-gas collectors use different bag construction and need their own drawings. AN-THAI Engineering Co., Ltd. (Bangkok, Thailand) did not test any fabric for this article."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/enrichment/cement-plant-bagfilters.webp",
+          "image_alt": "Cement plant exterior with bag filters, process ducting and an inclined conveyor",
+          "caption": "Bag filters sit on many duties around one plant, so one bag specification rarely suits them all.",
+          "declaration": "Industry reference photo",
+          "width": 504,
+          "height": 301
+        }
+      ],
+      "links": [
+        {
+          "label": "AN-THAI Cement & Mining Engineering",
+          "url": "https://an-thai.com/cement-mining-equipment.html"
+        }
+      ]
+    },
+    {
+      "heading": "1. Find out why the old bags failed",
+      "paragraphs": [
+        "A like-for-like order repeats the failure if the cause was in the process. Before quoting, record where the damage is and when it appeared. Holes near the bottom can point to abrasion from the gas inlet or bags touching each other; damage along cage wires points to flex or a worn cage; stiff or brittle cloth suggests heat or chemical attack; a hard, caked surface suggests moisture or dew-point crossing. These are leads to investigate, not a diagnosis.",
+        "Pull two or three failed bags from different rows, mark their position, photograph the tube sheet side and dust side, and keep the differential pressure and temperature trend for the weeks before failure. Ask the supplier or an independent laboratory whether a used-bag analysis is worthwhile before changing the fibre."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/research/bagfilter-pulse-header-rectangular-unit.webp",
+          "image_alt": "Rectangular pulse-jet dust collector with a compressed-air header and a row of pulse valves above two access doors",
+          "caption": "The pulse header, valves and blowpipes belong in the same inspection: poor cleaning can look like a bag quality problem.",
+          "declaration": "Industry photograph · BerylAva, CC BY-SA 4.0 · not an AN-THAI installation",
+          "width": 1200,
+          "height": 674
+        }
+      ]
+    },
+    {
+      "heading": "2. Screen the fibre against the whole gas condition",
+      "paragraphs": [
+        "State normal, maximum continuous and short surge temperature separately, with surge duration. Then give moisture content, acid dew point where relevant, SO2, NOx, oxygen and alkaline dust. Parker’s published BHA chart rates polyester poor in moist heat, PPS poor at 15% oxygen and above, fibreglass poor against mineral acids, and aramid fair against mineral acids.",
+        "Suppliers do not rate every property the same way, and membranes, finishes and blends change behaviour. Treat the matrix as a screen for questions, then ask each bidder to confirm the offered felt or woven cloth in writing against your gas data. If a filter media comparison test matters, ISO 11057:2011 and ASTM D6830-02(2022) are laboratory methods for comparing pulse-cleaned media; their results do not predict full-scale emissions or bag life."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/bag-filter-fibre-screening-matrix.webp",
+          "image_alt": "Table comparing polyester, PPS, aramid, P84, fibreglass and PTFE felt on maximum continuous temperature, moist heat, mineral acid, alkali and high-oxygen resistance",
+          "caption": "Fibre screening matrix based on the Parker BHA fabric chart. Ratings are general guidance, not a site-specific guarantee.",
+          "declaration": "Original engineering reference graphic · Non-photo",
+          "width": 1200,
+          "height": 732,
+          "mobile_image": "assets/images/insights/bag-filter-fibre-screening-matrix-mobile.webp",
+          "mobile_width": 720,
+          "mobile_height": 1222
+        }
+      ],
+      "links": [
+        {
+          "label": "Parker BHA filter bag fabric characteristics chart (PDF)",
+          "url": "https://directory.powderbulksolids.com/sites/powderbulksolids.com/files/Parker%20BHA%20Fabric-Filter-Bags-and-Cages%20-Fact-Sheet.pdf"
+        },
+        {
+          "label": "ISO 11057:2011 test method for cleanable filter media",
+          "url": "https://www.iso.org/standard/50020.html"
+        },
+        {
+          "label": "ASTM D6830 filter media test method",
+          "url": "https://webstore.ansi.org/standards/astm/astmd6830022022"
+        }
+      ]
+    },
+    {
+      "heading": "3. Measure the fit: bag, cage and tube sheet",
+      "paragraphs": [
+        "Send a drawing where one exists, and verify it against a sample. For each collector give: bag length and diameter or flat width; top construction (snap-band, flange or ring) and tube-sheet hole diameter and plate thickness; bottom type and wear strip; cage length, outside diameter, number of vertical wires, ring spacing, wire gauge, one-piece or split; and cage material or coating such as galvanized or stainless steel.",
+        "Cages deserve their own line in the quotation. Bent wires, broken welds and corrosion cut new cloth. Fibreglass is weak in flex abrasion and needs closer wire support, so a change from felt to fibreglass can require new cages. Check clean-air plenum headroom before choosing one-piece cages. Cartridge elements are a different design: converting from bags changes the collector duty and needs an engineering review, not a catalogue swap."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/research/bagfilter-cartridge-collector-open.webp",
+          "image_alt": "Compact dust collector with its access door open showing white pleated cartridge filter elements",
+          "caption": "Pleated cartridges in a compact collector, shown for contrast. They are not interchangeable with round bags on cages.",
+          "declaration": "Industry photograph · Tpclean, CC0, not an AN-THAI product",
+          "width": 900,
+          "height": 946
+        }
+      ]
+    },
+    {
+      "heading": "4. Thailand procurement Hold-Point checklist",
+      "paragraphs": [
+        "Hold Point 1, before the RFQ: collector tag and duty (kiln, cooler, mill, silo, transfer point), air volume, temperatures, gas and dust data, failure record, quantity with spares, and the particulate limit taken from the plant’s current permit, EIA conditions and applicable Ministry of Industry notification. This guide deliberately states no limit value.",
+        "Hold Point 2, before the order: written fibre, felt weight, finish or membrane; dimensioned bag and cage drawings; stated temperature limits; what any life or emission statement depends on; spare quantity; and who pays if the fit is wrong.",
+        "Hold Point 3, before bulk production: approve a sample bag on a sample cage in an actual tube-sheet hole. Hold Point 4, on receipt: check batch labels against the packing list, spot-measure dimensions, confirm packaging is dry and undamaged, and store bags away from sun and moisture.",
+        "Hold Point 5, at installation and start-up: inspect the tube sheet and cages, follow the fitting procedure, leak-test with fluorescent powder where the supplier and plant agree, and confirm pre-coating, pulse pressure and start-up temperature so the bags do not meet condensing gas. Record the baseline differential pressure."
+      ],
+      "links": [
+        {
+          "label": "Cement & mineral grinding RFQ checklist",
+          "url": "https://an-thai.com/insights/cement-mining-grinding-circuit-process-data-rfq-checklist.html"
+        },
+        {
+          "label": "Contact AN-THAI (English)",
+          "url": "https://an-thai.com/contact.html"
+        },
+        {
+          "label": "Contact AN-THAI (Thai)",
+          "url": "https://an-thai.com/th/contact.html"
+        }
+      ]
+    },
+    {
+      "heading": "Limits of this guide and AN-THAI’s role",
+      "paragraphs": [
+        "This is a procurement planning guide, not a filter design, emissions test or compliance opinion. Hot-work, confined-space entry, isolation and combustible dust controls follow the plant’s own safety procedures.",
+        "AN-THAI discusses cement and mining equipment enquiries and supplier coordination. It does not claim to manufacture filter bags or cages, hold a distributorship for any brand named here, or operate an emissions testing laboratory. Third-party photographs show general equipment, not AN-THAI projects or stock."
+      ],
+      "links": [
+        {
+          "label": "Photo: \"Pulse Dust Collector\" by RICHI Manufacture, CC BY 4.0 (resized)",
+          "url": "https://commons.wikimedia.org/wiki/File:Pulse_Dust_Collector.jpg"
+        },
+        {
+          "label": "Photo: \"Pulse dust collector\" by BerylAva, CC BY-SA 4.0 (resized)",
+          "url": "https://commons.wikimedia.org/wiki/File:Pulse_dust_collector.jpg"
+        },
+        {
+          "label": "Photo: \"Dust collector\" by Tpclean, CC0 (resized)",
+          "url": "https://commons.wikimedia.org/wiki/File:Dust_collector_-_t%E1%BB%A7_l%E1%BB%8Dc(h%C3%BAt)_b%E1%BB%A5i_c%C3%B4ng_nghi%E1%BB%87p.jpg"
+        },
+        {
+          "label": "License: CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "label": "License: CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I order filter bags using only length and diameter?",
+      "answer": "It is risky. Also confirm the top construction, tube-sheet hole and plate thickness, bottom type, cage dimensions and wire count, fibre, finish, and the gas conditions. Verify with a sample fitted in the actual tube sheet before bulk production."
+    },
+    {
+      "question": "Is a higher temperature fibre always better?",
+      "answer": "No. Fibres differ in resistance to moisture, acids, alkalis, oxygen and flex. On the Parker BHA chart PPS is rated poor at 15% oxygen and above although it resists acids well, and fibreglass has a 260 °C rating but weak flex abrasion."
+    },
+    {
+      "question": "Should cages be replaced together with the bags?",
+      "answer": "Inspect every cage. Replace cages that are bent, corroded, have broken welds or sharp points, or do not match the new bag or fibre. Include a cage quantity in the quotation so the shutdown is not held up."
+    },
+    {
+      "question": "What should a Thai plant send to AN-THAI for an enquiry?",
+      "answer": "Collector duty and location, drawings or measured sizes, temperatures, gas and dust data, photos of failed bags and the tube sheet, quantity, required shutdown date and delivery province."
+    }
+  ],
+  "title_zh": "泰国水泥厂袋式收尘器换袋：滤袋与袋笼询价清单",
+  "title_th": "เปลี่ยนถุงกรองฝุ่นโรงปูนซีเมนต์ในไทย: เช็กลิสต์ขอใบเสนอราคาถุงกรองและโครงถุง",
+  "description_zh": "水泥厂更换滤袋和袋笼前应提供的工况数据、纤维选型、尺寸配合、样袋确认与到货、安装验收停点。",
+  "description_th": "ข้อมูลก๊าซ การเลือกเส้นใย ขนาดถุงและโครง การตรวจตัวอย่าง และจุดตรวจรับก่อนสั่งเปลี่ยนถุงกรองฝุ่นโรงปูน"
+}

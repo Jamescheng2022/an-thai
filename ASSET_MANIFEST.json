@@ -1513,6 +1513,76 @@
       "kind": "original engineering schematic",
       "license": "AN-THAI proprietary site asset",
       "license_url": "https://an-thai.com/insights/ultrasonic-ndt-weld-thickness-instrument-selection-calibration-thailand.html"
+    },
+    {
+      "path": "assets/images/research/bagfilter-pulse-jet-round-unit.webp",
+      "dimensions": [
+        1200,
+        675
+      ],
+      "bytes": 80350,
+      "sha256": "fd29ebaf7d717b2f2f46daaf2c8e149f30a1ce232a051d88c619030efe83f81d",
+      "description": "Round pulse-jet bag filter in an equipment workshop",
+      "provenance": "RICHI Manufacture; https://commons.wikimedia.org/wiki/File:Pulse_Dust_Collector.jpg; CC BY 4.0; resized and converted to WebP; industry context, not AN-THAI inventory or endorsement.",
+      "kind": "licensed reference photograph",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "path": "assets/images/research/bagfilter-pulse-header-rectangular-unit.webp",
+      "dimensions": [
+        1200,
+        674
+      ],
+      "bytes": 75706,
+      "sha256": "7a2ae26467607393441378003846f133b59b1851e9336f6c8f66338a057a619e",
+      "description": "Rectangular pulse-jet dust collector with pulse valve header",
+      "provenance": "BerylAva; https://commons.wikimedia.org/wiki/File:Pulse_dust_collector.jpg; CC BY-SA 4.0; resized and converted to WebP; industry context, not AN-THAI inventory or endorsement.",
+      "kind": "licensed reference photograph",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "path": "assets/images/research/bagfilter-cartridge-collector-open.webp",
+      "dimensions": [
+        900,
+        946
+      ],
+      "bytes": 40124,
+      "sha256": "650ab8aa3a1cf79bb67f236f2ff71bea6e8b78a2838e4adba9012874537645be",
+      "description": "Open compact cartridge dust collector",
+      "provenance": "Tpclean; https://commons.wikimedia.org/wiki/File:Dust_collector_-_t%E1%BB%A7_l%E1%BB%8Dc(h%C3%BAt)_b%E1%BB%A5i_c%C3%B4ng_nghi%E1%BB%87p.jpg; CC0 1.0; resized and converted to WebP; industry context, not AN-THAI inventory or endorsement.",
+      "kind": "licensed reference photograph",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "path": "assets/images/insights/bag-filter-fibre-screening-matrix.webp",
+      "dimensions": [
+        1200,
+        732
+      ],
+      "bytes": 66234,
+      "sha256": "5dfece29c0ebfcf7f359e3cc379e6b64b68f6d845b5e90bdc698733e20fd76ba",
+      "description": "Filter fibre screening matrix",
+      "provenance": "AN-THAI original graphic summarising ratings published in the Parker BHA Filter Bag Fabric Characteristics Chart (2018); non-photo.",
+      "kind": "original engineering schematic",
+      "license": "AN-THAI proprietary site asset",
+      "license_url": "https://an-thai.com/insights/cement-plant-bag-filter-replacement-filter-bag-cage-rfq-checklist.html"
+    },
+    {
+      "path": "assets/images/insights/bag-filter-fibre-screening-matrix-mobile.webp",
+      "dimensions": [
+        720,
+        1222
+      ],
+      "bytes": 96752,
+      "sha256": "16a2d1d74dad4e2406f7339015286b4be323d348b7089b2d4e4b039e3d39c2ab",
+      "description": "Filter fibre screening matrix, mobile layout",
+      "provenance": "AN-THAI original graphic summarising ratings published in the Parker BHA Filter Bag Fabric Characteristics Chart (2018); non-photo.",
+      "kind": "original engineering schematic",
+      "license": "AN-THAI proprietary site asset",
+      "license_url": "https://an-thai.com/insights/cement-plant-bag-filter-replacement-filter-bag-cage-rfq-checklist.html"
     }
   ]
 }

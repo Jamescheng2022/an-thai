@@ -15,6 +15,10 @@ Procurement judgement (not standard clauses): failure-pattern leads, hold points
 
 Capability boundary: no claim of bag/cage manufacture, brand distributorship or emissions laboratory.
 
-Images: 3 Wikimedia Commons photographs (docs/release/RESEARCH-PHOTO-CREDITS-20261222.md), 1 existing AN-THAI brochure photograph (cement-plant-bagfilters, Owner confirmed 2026-12-09), 1 original non-photo matrix (desktop + mobile). Each inspected visually.
+Images: 3 Wikimedia Commons photographs (docs/release/RESEARCH-PHOTO-CREDITS-20261222.md), 1 existing AN-THAI brochure photograph (see below), 1 original non-photo matrix (desktop + mobile). Each inspected visually.
+
+Brochure photograph permission: `assets/images/enrichment/cement-plant-bagfilters.webp` (AN-THAI Cement & Mining Engineering brochure, p2). Rights holder: the AN-THAI Owner. On 2026-12-09 the Owner confirmed that the cement and mining brochure is Owner-owned and that six brochure-derived photographs, this one by name, may be used publicly (command-center OWNER_GATES.md item 29). The confirmation does not name a photographer; none is credited.
+
+Release status at review: PR #62 open, not live. Vercel Preview deployments for an-thai are disabled (command-center decision 2026-11-27), so verification uses a local build of the reviewed commit; production is read back after merge. The ledger row in this branch takes effect only on merge.
 
 Known gap: article body is English; feed title and description are EN/ZH/TH.

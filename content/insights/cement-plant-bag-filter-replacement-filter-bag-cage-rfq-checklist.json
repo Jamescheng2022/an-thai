@@ -27,7 +27,7 @@
           "image": "assets/images/enrichment/cement-plant-bagfilters.webp",
           "image_alt": "Cement plant exterior with bag filters, process ducting and an inclined conveyor",
           "caption": "Bag filters sit on many duties around one plant, so one bag specification rarely suits them all.",
-          "declaration": "Industry reference photo",
+          "declaration": "Photograph from the AN-THAI cement and mining brochure · industry reference, not a documented AN-THAI project",
           "width": 504,
           "height": 301
         }
@@ -49,7 +49,7 @@
         {
           "image": "assets/images/research/bagfilter-pulse-header-rectangular-unit.webp",
           "image_alt": "Rectangular pulse-jet dust collector with a compressed-air header and a row of pulse valves above two access doors",
-          "caption": "The pulse header, valves and blowpipes belong in the same inspection: poor cleaning can look like a bag quality problem.",
+          "caption": "The pulse header and valves above the access doors belong in the same inspection, as do the blowpipes inside (not visible here): poor cleaning can look like a bag quality problem.",
           "declaration": "Industry photograph · BerylAva, CC BY-SA 4.0 · not an AN-THAI installation",
           "width": 1200,
           "height": 674
@@ -60,7 +60,8 @@
       "heading": "2. Screen the fibre against the whole gas condition",
       "paragraphs": [
         "State normal, maximum continuous and short surge temperature separately, with surge duration. Then give moisture content, acid dew point where relevant, SO2, NOx, oxygen and alkaline dust. Parker’s published BHA chart rates polyester poor in moist heat, PPS poor at 15% oxygen and above, fibreglass poor against mineral acids, and aramid fair against mineral acids.",
-        "Suppliers do not rate every property the same way, and membranes, finishes and blends change behaviour. Treat the matrix as a screen for questions, then ask each bidder to confirm the offered felt or woven cloth in writing against your gas data. If a filter media comparison test matters, ISO 11057:2011 and ASTM D6830-02(2022) are laboratory methods for comparing pulse-cleaned media; their results do not predict full-scale emissions or bag life."
+        "Suppliers do not rate every property the same way, and membranes, finishes and blends change behaviour. Treat the matrix as a screen for questions, then ask each bidder to confirm the offered felt or woven cloth in writing against your gas data. If a filter media comparison test matters, ISO 11057:2011 and ASTM D6830-02(2022) are laboratory methods for comparing pulse-cleaned media; their results do not predict full-scale emissions or bag life.",
+        "The same ratings as text, in the order maximum continuous temperature; moist heat; mineral acid; alkali; oxygen at 15% and above. Polyester: 135 °C; poor; fair; fair; excellent. PPS: 190 °C; good; excellent; excellent; poor. Aramid: 204 °C; good; fair; good; excellent. P84: 260 °C; good; good; fair; excellent. Fibreglass: 260 °C; excellent; poor; fair; excellent. PTFE felt: 260 °C; excellent; excellent; excellent; excellent."
       ],
       "figures": [
         {
@@ -94,7 +95,7 @@
       "heading": "3. Measure the fit: bag, cage and tube sheet",
       "paragraphs": [
         "Send a drawing where one exists, and verify it against a sample. For each collector give: bag length and diameter or flat width; top construction (snap-band, flange or ring) and tube-sheet hole diameter and plate thickness; bottom type and wear strip; cage length, outside diameter, number of vertical wires, ring spacing, wire gauge, one-piece or split; and cage material or coating such as galvanized or stainless steel.",
-        "Cages deserve their own line in the quotation. Bent wires, broken welds and corrosion cut new cloth. Fibreglass is weak in flex abrasion and needs closer wire support, so a change from felt to fibreglass can require new cages. Check clean-air plenum headroom before choosing one-piece cages. Cartridge elements are a different design: converting from bags changes the collector duty and needs an engineering review, not a catalogue swap."
+        "Cages deserve their own line in the quotation. Bent wires, broken welds and corrosion cut new cloth. Fibreglass is weak in flex abrasion and needs closer wire support, so a change from felt to fibreglass can require new cages. Check clean-air plenum headroom before choosing one-piece cages. Cartridge elements are a different design: converting from bags changes the filter area and cleaning arrangement and needs an engineering review, not a catalogue swap."
       ],
       "figures": [
         {
@@ -178,8 +179,8 @@
       "answer": "Collector duty and location, drawings or measured sizes, temperatures, gas and dust data, photos of failed bags and the tube sheet, quantity, required shutdown date and delivery province."
     }
   ],
-  "title_zh": "泰国水泥厂袋式收尘器换袋：滤袋与袋笼询价清单",
-  "title_th": "เปลี่ยนถุงกรองฝุ่นโรงปูนซีเมนต์ในไทย: เช็กลิสต์ขอใบเสนอราคาถุงกรองและโครงถุง",
-  "description_zh": "水泥厂更换滤袋和袋笼前应提供的工况数据、纤维选型、尺寸配合、样袋确认与到货、安装验收停点。",
-  "description_th": "ข้อมูลก๊าซ การเลือกเส้นใย ขนาดถุงและโครง การตรวจตัวอย่าง และจุดตรวจรับก่อนสั่งเปลี่ยนถุงกรองฝุ่นโรงปูน"
+  "title_zh": "泰国水泥厂袋式除尘器换袋：滤袋与滤袋骨架询价清单",
+  "title_th": "เปลี่ยนถุงกรองฝุ่นโรงปูนซีเมนต์ในไทย: เช็กลิสต์ขอใบเสนอราคาถุงกรองและโครงรองรับถุงกรอง",
+  "description_zh": "水泥厂更换滤袋和滤袋骨架前应提供的工况数据、纤维选型、尺寸配合、投产前样袋确认，以及到货及安装验收要点。",
+  "description_th": "ข้อมูลก๊าซ เส้นใย และขนาดถุงกับโครงรองรับถุงกรอง อนุมัติตัวอย่างก่อนผลิต และจุดตรวจเมื่อรับของและติดตั้ง สำหรับโรงปูน"
 }

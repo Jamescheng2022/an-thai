@@ -36,12 +36,11 @@ def photo(s,l,hero=False):
 def photo_caption(s,l):
     path,w,h,author,source,alt=PHOTOS[s['icon']]
     if not source:
-        historic={'en':'Historical field reference · not an AN-THAI project','zh':'历史工程现场参考 · 非安泰承建项目','th':'ภาพอ้างอิงจากโครงการในอดีต ไม่ใช่โครงการของ AN-THAI'}
-        return f'{esc(alt[l])} · {esc(historic[l])}'
-    return f'{esc(alt[l])} · {esc(UI[l]["art"])} · <a href="{esc(source,quote=True)}" target="_blank" rel="noopener noreferrer">{esc(author)}</a>'
+        return esc(alt[l])
+    return f'{esc(alt[l])} · <a href="{esc(source,quote=True)}" target="_blank" rel="noopener noreferrer">{esc(author)}</a>'
 def extra_field_photo(s,l):
     if s['icon']!='solar': return ''
-    caption={'en':'Precast concrete pile installation for solar foundations · historical field reference','zh':'光伏基础预制混凝土桩施工 · 历史现场参考','th':'งานติดตั้งเสาเข็มคอนกรีตสำเร็จรูปสำหรับฐานรากโซลาร์เซลล์ · ภาพอ้างอิงในอดีต'}[l]
+    caption={'en':'Precast concrete pile installation for solar foundations','zh':'光伏基础预制混凝土桩施工','th':'งานติดตั้งเสาเข็มคอนกรีตสำเร็จรูปสำหรับฐานรากโซลาร์เซลล์'}[l]
     return f'<figure class="exp-field-photo"><img src="/assets/images/engineering-services/solar-pile-installation.webp" width="1280" height="950" alt="{esc(caption,quote=True)}" loading="eager" decoding="async"><figcaption class="exp-caption">{esc(caption)}</figcaption></figure>'
 def contact(l,s): return prefix(l)+'/contact.html?route=testing&category='+quote(s['en']['short'],safe='')+'#enquiry-form'
 def list_html(values): return '<ul class="exp-list">'+''.join('<li>'+esc(v)+'</li>' for v in values)+'</ul>'
@@ -103,7 +102,7 @@ def render(l,s):
 def add_crosslinks(l):
     folder=DIST/prefix(l).lstrip('/')
     u=UI[l];p=folder/'services/index.html'
-    cards=''.join(f'<article class="d2-hub-card"><a class="d2-hub-media" href="{route(l,s["slug"])}">{photo(s,l)}</a><div class="d2-hub-body"><a class="d2-hub-head" href="{route(l,s["slug"])}"><span class="d2-hub-name">{esc(s[l]["short"])}</span><span aria-hidden="true">→</span></a><span class="exp-hub-photo-note">{esc(u["art"])}</span></div></article>' for s in DATA)
+    cards=''.join(f'<article class="d2-hub-card"><a class="d2-hub-media" href="{route(l,s["slug"])}">{photo(s,l)}</a><div class="d2-hub-body"><a class="d2-hub-head" href="{route(l,s["slug"])}"><span class="d2-hub-name">{esc(s[l]["short"])}</span><span aria-hidden="true">→</span></a></div></article>' for s in DATA)
     block=f'<section class="exp-hub" id="specialized-services"><div class="container"><h2 class="h2">{esc(u["special"])}</h2><div class="d2-hub-grid">{cards}</div></div></section>'
     write(p,css(p.read_text(encoding='utf-8').replace('</main>',block+'</main>',1)))
     # Retain the existing five navigation destinations and add concise, discoverable in-page links.

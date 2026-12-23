@@ -36,6 +36,8 @@ for prefix,lang in LANGS.items():
         assert alts=={**{code:f'{BASE}/{p}services/{s["slug"]}/' for p,code in LANGS.items()},'x-default':f'{BASE}/services/{s["slug"]}/'}
         ids=[a['id'] for t,a in d.tags if 'id' in a]; assert len(ids)==len(set(ids)),path
         assert sum(t=='details' for t,a in d.tags)>=4
+        raw=(DIST/path.strip('/')/'index.html').read_text(encoding='utf-8')
+        assert all(x not in raw for x in ['Historical field reference', 'not an AN-THAI project', '非安泰承建项目', '历史现场参考', 'ไม่ใช่โครงการของ AN-THAI', 'ภาพอ้างอิงในอดีต'])
         anchors=[a for t,a in d.tags if t=='a']
         for a in anchors:
             link=a.get('href','')

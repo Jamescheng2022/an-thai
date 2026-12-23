@@ -1669,6 +1669,78 @@
       "description": "Existing industrial steel building and pipework",
       "provenance": "Owner-supplied site photography for service-page illustration; not a claim of project completion or asset ownership. Optimized WebP, metadata removed.",
       "kind": "owner-provided site photograph"
+    },
+    {
+      "path": "assets/images/research/anchor-bolts-cast-in-foundation.webp",
+      "dimensions": [
+        640,
+        414
+      ],
+      "bytes": 46402,
+      "sha256": "db912582cddada52609a20d9e489efc545b6028d9e14595171a7d1de1d473733",
+      "description": "Cast-in anchor bolts on a wind turbine foundation",
+      "provenance": "Walter Baxter, CC BY-SA 2.0, Wikimedia Commons/geograph",
+      "kind": "licensed third-party photograph"
+    },
+    {
+      "path": "assets/images/research/total-station-on-tripod-site.webp",
+      "dimensions": [
+        1000,
+        1280
+      ],
+      "bytes": 107908,
+      "sha256": "6c9bbc62b680762979b54dfd6889b80bb279db0117d20f9a4f26661a7639fe11",
+      "description": "Total station on a construction site",
+      "provenance": "Cvstr, CC BY 4.0, Wikimedia Commons; cropped",
+      "kind": "licensed third-party photograph"
+    },
+    {
+      "path": "assets/images/insights/anchor-bolt-asbuilt-checks.webp",
+      "dimensions": [
+        1200,
+        655
+      ],
+      "bytes": 62382,
+      "sha256": "09b9c937c175e4a6a639388e0a53edf8e7caaedf145ee5aaf65748db0efd08d6",
+      "description": "anchor bolt asbuilt checks",
+      "provenance": "Original AN-THAI table graphic",
+      "kind": "original non-photo graphic"
+    },
+    {
+      "path": "assets/images/insights/anchor-bolt-asbuilt-checks-mobile.webp",
+      "dimensions": [
+        720,
+        1178
+      ],
+      "bytes": 88870,
+      "sha256": "790d4148733ad33429551cdfaedc1dccfaf6635a9e88ff251ea104e4c8eeee43",
+      "description": "anchor bolt asbuilt checks mobile",
+      "provenance": "Original AN-THAI table graphic",
+      "kind": "original non-photo graphic"
+    },
+    {
+      "path": "assets/images/insights/anchor-bolt-handover-hold-points.webp",
+      "dimensions": [
+        1200,
+        687
+      ],
+      "bytes": 66430,
+      "sha256": "bee1b04335ce3fb935e04e8b2554ce029415f297abb470b87e0bbd3f07c48438",
+      "description": "anchor bolt handover hold points",
+      "provenance": "Original AN-THAI table graphic",
+      "kind": "original non-photo graphic"
+    },
+    {
+      "path": "assets/images/insights/anchor-bolt-handover-hold-points-mobile.webp",
+      "dimensions": [
+        720,
+        1178
+      ],
+      "bytes": 94236,
+      "sha256": "c0dab1c3c1506925e0ef42d5874dfcb39aa792630ed5eaf72c0da23a2ea2720b",
+      "description": "anchor bolt handover hold points mobile",
+      "provenance": "Original AN-THAI table graphic",
+      "kind": "original non-photo graphic"
     }
   ]
 }

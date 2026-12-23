@@ -1,6 +1,6 @@
 # 四站已发布文章与内容防重总台账 (Published Articles Anti-Duplication Ledger)
 
-> **状态**：实时维护台账 | **最新归档时间**：2026-12-22 | **跟踪总条目**：123 篇/章节
+> **状态**：实时维护台账 | **最新归档时间**：2026-12-23 | **跟踪总条目**：124 篇/章节
 
 本台账记录四个站点的全部已上线历史文章与内容，**作为每次选题第一步的强制比对依据**，严格杜绝同质化、主题重叠、标题近似和虚构选题。
 
@@ -70,7 +70,7 @@
 | 21 | `In-Depth Technical` | **Precast Square Pile Installation: Handling, Pitching, Pressing and Splicing** | [`precast-square-pile-installation-site-sequence`](https://precast.world/articles/precast-square-pile-installation-site-sequence) | 灌浆套筒脱空无损检测、接头端板公差、双T板张拉、模具脱模剂、防水与耐腐蚀 |
 
 
-## 3. An-Thai Engineering 全球基础工程与全领域检测评估 (Global Foundation & Full-Spectrum Engineering Inspection) (共 17 篇/技术手册)
+## 3. An-Thai Engineering 全球基础工程与全领域检测评估 (Global Foundation & Full-Spectrum Engineering Inspection) (共 18 篇/技术手册)
 | 序号 | 发布日期 | 技术洞察标题 | Slug / 链接 | 泰国地质与规范要点 |
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | 2026-11-17 | **Why CSL Sonic Logging Shows False Defects in Bangkok Bored Piles: The Acoustic Tube Debonding Trap** | [`bored-pile-csl-testing-tube-debonding-anomaly-thailand`](https://an-thai.com/insights/bored-pile-csl-testing-tube-debonding-anomaly-thailand.html) | How thermal contraction causes CSL tube debonding anomalies in Bangkok bored piles, and how Thai engineers distinguish debonding from genuine defects. |
@@ -90,6 +90,7 @@
 | 15 | 2026-12-11 | **Hot-Dip Galvanized Steelwork: What to Settle Before Fabrication** | [`hot-dip-galvanized-steelwork-design-review-before-fabrication`](https://an-thai.com/insights/hot-dip-galvanized-steelwork-design-review-before-fabrication.html) | Vent holes, steel chemistry, coating specification, inspection and repair: decisions to close before galvanized steel is cut and welded. |
 | 16 | 2026-12-21 | **Ultrasonic NDT Instruments for Structural Steel in Thailand: Flaw Detector, Thickness Gauge & Calibration Checklist** | [`ultrasonic-ndt-weld-thickness-instrument-selection-calibration-thailand`](https://an-thai.com/insights/ultrasonic-ndt-weld-thickness-instrument-selection-calibration-thailand.html) | Thailand & EEC procurement guide for ultrasonic flaw detectors, thickness gauges, PAUT/TOFD and calibration blocks against ISO 17640:2018, ISO 16809:2025, ISO 2400:2025, ISO 22232-1/-3:2020, ASTM E164-24, E797/E797M-21, E317-21 & AWS D1.1/D1.1M:2025. |
 | 17 | 2026-12-22 | **Cement Plant Bag Filter Replacement in Thailand: Filter Bag and Cage RFQ Checklist** | [`cement-plant-bag-filter-replacement-filter-bag-cage-rfq-checklist`](https://an-thai.com/insights/cement-plant-bag-filter-replacement-filter-bag-cage-rfq-checklist.html) | Filter bag and cage replacement RFQ: gas data, fibre screening (Parker BHA chart), fit dimensions, failure evidence and receiving/start-up hold points; ISO 11057:2011, ASTM D6830-02(2022). |
+| 18 | 2026-12-23 | **Anchor Bolt and Base Plate Handover Before Steel Erection in Thailand** | [`anchor-bolt-base-plate-handover-before-steel-erection-thailand`](https://an-thai.com/insights/anchor-bolt-base-plate-handover-before-steel-erection-thailand.html) | 地脚螺栓复测、柱脚交接与灌浆停检点（钢结构） |
 
 ## 4. NoGodOwnsMe 原创正典小说与剧情漫画 (共 58 条正典资产)
 | 序号 | 类型 | 正典章节 / 漫画 / 档案名称 | 文件路径 / 标识 | 商业化与阅读边界 |

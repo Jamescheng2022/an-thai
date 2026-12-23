@@ -16,4 +16,4 @@ Capability boundary: steel supply and coordination enquiries only; no survey, ac
 
 Images: two Wikimedia Commons photographs (docs/release/RESEARCH-PHOTO-CREDITS-20261223.md), two original non-photo tables with mobile versions.
 
-Release status: candidate, not published.
+Release status: candidate (draft PR #63), not published. The ledger row and count are marked as candidate until publication is verified.

@@ -19,7 +19,7 @@
     {
       "heading": "Short answer",
       "paragraphs": [
-        "Do not release steel erection on the statement that the foundations are finished. Ask for three written items: an as-built survey of every anchor bolt group and bearing level, evidence that the concrete has the strength the erection loads need, and closure of every bolt repair approved by the structural engineer. Take numerical tolerances from the standard and edition named in your contract, for example EN 1090-2 or AISC 303, not from site habit.",
+        "Do not release steel erection on the statement that the foundations are finished. Ask for four written items: an as-built survey of every anchor bolt group and bearing level, evidence that the concrete has the strength the erection loads need, closure of every erection-critical deviation and bolt repair to the structural engineer’s approval, and the temporary support and bracing that the erection plan requires for each column. Take numerical tolerances from the standard and edition named in your contract, for example EN 1090-2 or AISC 303, not from site habit.",
         "This checklist is for owners, main contractors and purchasing teams building factories, warehouses and plant structures in Thailand, including projects where the steel is fabricated abroad. It is not a design check and it does not replace Thai legal requirements or the engineer’s instructions."
       ]
     },
@@ -38,12 +38,12 @@
       ],
       "figures": [
         {
-          "image": "assets/images/research/total-station-on-tripod-site.webp",
-          "image_alt": "Total station mounted on a tripod on an open construction site",
+          "image": "assets/images/research/total-station-and-prism-on-tripods.webp",
+          "image_alt": "Total station and survey prism set up on two tripods beside traffic cones",
           "caption": "A total station is one way to record bolt positions from shared control points.",
-          "declaration": "Industry photograph · Cvstr, CC BY 4.0, cropped · not an AN-THAI site or product",
-          "width": 1000,
-          "height": 1280
+          "declaration": "Industry photograph · Syced, CC0 · not an AN-THAI site or equipment",
+          "width": 1200,
+          "height": 900
         },
         {
           "image": "assets/images/insights/anchor-bolt-asbuilt-checks.webp",
@@ -62,14 +62,14 @@
       "heading": "3. Treat a misplaced bolt as an engineering question",
       "paragraphs": [
         "Do not let the crew bend a bolt, enlarge or slot a base plate hole, or weld an extension to make a column fit. Raise a non-conformance with the survey figures and photos, and wait for a written remedy from the structural engineer of record. Then survey the repaired base again.",
-        "The United States rule for steel erection is a useful benchmark even where it does not apply. OSHA 29 CFR 1926.755 requires at least four anchor rods for each column, requires the engineer of record’s approval before rods are repaired, replaced or field-modified, and requires written notification to the erector before the column is erected. OSHA 1926.752 also requires written notification of concrete strength before erection starts."
+        "The United States rule for steel erection is a useful benchmark even where it does not apply. OSHA 29 CFR 1926.755 requires at least four anchor rods for each column, requires the engineer of record’s approval before rods are repaired, replaced or field-modified, and, if rods were repaired, replaced or modified, requires the controlling contractor to notify the erector in writing before that column is erected. Under OSHA 1926.752 the erector also needs written notice that the concrete has reached the stated strength threshold, based on field-cured test samples, before erection starts."
       ]
     },
     {
       "heading": "4. Release, align, then grout",
       "paragraphs": [
-        "Hand over in writing, base by base or area by area. The erector should be able to see which bases are released, which are held and why. State how columns will sit before grouting, on leveling nuts or shim packs as the design requires, and how long the structure may stand on them.",
-        "Grout only after line, level and plumb are accepted. Record the grout product, batch, mixing and curing, and follow the manufacturer’s data sheet for surface preparation and temperature, which matters in hot or rainy site conditions."
+        "Hand over in writing, base by base or area by area. The erector should be able to see which bases are released, which are held and why. State how columns will sit before grouting, on leveling nuts or shim packs as the design requires, what temporary guys or bracing keep them stable, and how long the structure may stand in that condition. Do not release a base while an erection-critical deviation is open or the temporary support is not confirmed.",
+        "Grout only after line, level and plumb are accepted and the project’s approval to grout is given. Record the grout product, batch, mixing and curing, and follow the manufacturer’s data sheet for surface preparation and temperature, which matters in hot or rainy site conditions."
       ],
       "figures": [
         {
@@ -122,16 +122,12 @@
           "url": "https://commons.wikimedia.org/wiki/File:Fixing_bolts_on_a_wind_turbine_foundation_-_geograph.org.uk_-_1240451.jpg"
         },
         {
-          "label": "Photo: Cvstr, CC BY 4.0 (cropped, resized)",
-          "url": "https://commons.wikimedia.org/wiki/File:Active_total_station_on_a_construction_site.jpg"
+          "label": "Photo: Syced, CC0 (resized)",
+          "url": "https://commons.wikimedia.org/wiki/File:Surveying_prism_and_total_station,_for_land_surveying,_in_Shibuya-ku.jpg"
         },
         {
           "label": "License: CC BY-SA 2.0",
           "url": "https://creativecommons.org/licenses/by-sa/2.0/"
-        },
-        {
-          "label": "License: CC BY 4.0",
-          "url": "https://creativecommons.org/licenses/by/4.0/"
         }
       ]
     }
@@ -154,8 +150,8 @@
       "answer": "After line, level and plumb are accepted and the engineer or specification permits it. Keep the grout batch and curing record."
     }
   ],
-  "title_zh": "泰国钢结构吊装前的地脚螺栓与柱脚交接清单",
+  "title_zh": "泰国钢结构吊装前的地脚螺栓与柱脚底板交接清单",
   "title_th": "ส่งมอบสลักเกลียวยึดฐานรากและแผ่นฐานเสาก่อนติดตั้งโครงสร้างเหล็กในประเทศไทย",
   "description_zh": "地脚螺栓复测、柱脚标高、混凝土强度、偏差处理与灌浆的五个停检点，避免在未核实的基础上开始钢结构吊装。",
-  "description_th": "เช็กลิสต์สำรวจหลังเทคอนกรีตและจุดตรวจ 5 ขั้น สำหรับสลักเกลียวยึดฐานราก ฐานเสา และการเกราต์ ก่อนเริ่มติดตั้งโครงสร้างเหล็ก"
+  "description_th": "เช็กลิสต์สำรวจหลังเทคอนกรีตและจุดหยุดตรวจก่อนปล่อยงาน 5 จุด สำหรับสลักเกลียวยึดฐานราก ฐานเสา และการเกราต์ ก่อนเริ่มติดตั้งโครงสร้างเหล็ก"
 }

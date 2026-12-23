@@ -1683,15 +1683,15 @@
       "kind": "licensed third-party photograph"
     },
     {
-      "path": "assets/images/research/total-station-on-tripod-site.webp",
+      "path": "assets/images/research/total-station-and-prism-on-tripods.webp",
       "dimensions": [
-        1000,
-        1280
+        1200,
+        900
       ],
-      "bytes": 107908,
-      "sha256": "6c9bbc62b680762979b54dfd6889b80bb279db0117d20f9a4f26661a7639fe11",
-      "description": "Total station on a construction site",
-      "provenance": "Cvstr, CC BY 4.0, Wikimedia Commons; cropped",
+      "bytes": 188262,
+      "sha256": "b7d16afa4261c523d96c57b99be2d34725258ccc8d5f1b440b0e7dd547503421",
+      "description": "Total station and prism on tripods",
+      "provenance": "Syced, CC0 1.0, Wikimedia Commons; resized",
       "kind": "licensed third-party photograph"
     },
     {
@@ -1722,10 +1722,10 @@
       "path": "assets/images/insights/anchor-bolt-handover-hold-points.webp",
       "dimensions": [
         1200,
-        687
+        719
       ],
-      "bytes": 66430,
-      "sha256": "bee1b04335ce3fb935e04e8b2554ce029415f297abb470b87e0bbd3f07c48438",
+      "bytes": 72916,
+      "sha256": "e64b32fed024860ade73ef94997f390da1780ef4db4f5f9ec1fbbdf76951a9aa",
       "description": "anchor bolt handover hold points",
       "provenance": "Original AN-THAI table graphic",
       "kind": "original non-photo graphic"
@@ -1734,10 +1734,10 @@
       "path": "assets/images/insights/anchor-bolt-handover-hold-points-mobile.webp",
       "dimensions": [
         720,
-        1178
+        1215
       ],
-      "bytes": 94236,
-      "sha256": "c0dab1c3c1506925e0ef42d5874dfcb39aa792630ed5eaf72c0da23a2ea2720b",
+      "bytes": 100726,
+      "sha256": "5e76cf5018226ff0863417334b6b28c988e6c0e241319b5963257a24e4e3e69e",
       "description": "anchor bolt handover hold points mobile",
       "provenance": "Original AN-THAI table graphic",
       "kind": "original non-photo graphic"

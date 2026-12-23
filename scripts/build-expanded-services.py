@@ -25,7 +25,7 @@ def route(l,slug): return prefix(l)+'/services/'+slug+'/'
 # Photos are contextual, not evidence of own projects. Retain verified source credit.
 PHOTOS={
  'piping':('/assets/images/research/ut-pipeline-weld.webp',1200,900,'Davidmack / Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Ultrasonic_pipeline_test.jpg',{'en':'Ultrasonic inspection of a pipe weld','zh':'管道焊缝超声检测','th':'การตรวจสอบรอยเชื่อมท่อด้วยคลื่นอัลตราโซนิก'}),
- 'solar':('/assets/images/engineering-services/solar-field-reference.webp',1280,960,'David Kosling / USDA','https://commons.wikimedia.org/wiki/File:Photovoltaic_Panels_Reap_Solar_Energy_on_Farms_(20240809-USDA-RD-DCK-0329).jpg',{'en':'Ground-mounted solar photovoltaic array','zh':'地面集中式光伏阵列','th':'แผงโซลาร์เซลล์ติดตั้งบนพื้นดิน'}),
+ 'solar':('/assets/images/engineering-services/solar-foundations-installed.webp',1280,720,'','',{'en':'Solar mounting structure on concrete pile foundations','zh':'混凝土桩基上的光伏组件支架','th':'โครงสร้างติดตั้งแผงโซลาร์เซลล์บนฐานรากเสาเข็มคอนกรีต'}),
  'steel':('/assets/images/steel/steel-welding.webp',900,506,'Cemrecan Yurtman / Unsplash','https://unsplash.com/photos/welder-working-on-a-piece-of-metal-in-a-factory-JpzMc-FMUes',{'en':'Steel welding in a fabrication workshop','zh':'钢结构加工车间焊接','th':'งานเชื่อมเหล็กในโรงงานผลิต'}),
  'factory':('/assets/images/steel/steel-hero-photo.webp',1440,960,'Declan Sun / Unsplash','https://unsplash.com/photos/industrial-interior-with-metal-beams-and-an-overhead-crane-TJ8YzRIiNfg',{'en':'Existing industrial hall and crane girders','zh':'工业厂房及吊车梁','th':'โถงโรงงานและคานรองรับเครน'})
 }
@@ -35,7 +35,14 @@ def photo(s,l,hero=False):
     return f'<img src="{path}" width="{w}" height="{h}" alt="{esc(alt[l],quote=True)}" decoding="async"'+(' fetchpriority="high"' if hero else ' loading="lazy"')+'>'
 def photo_caption(s,l):
     path,w,h,author,source,alt=PHOTOS[s['icon']]
+    if not source:
+        historic={'en':'Historical field reference · not an AN-THAI project','zh':'历史工程现场参考 · 非安泰承建项目','th':'ภาพอ้างอิงจากโครงการในอดีต ไม่ใช่โครงการของ AN-THAI'}
+        return f'{esc(alt[l])} · {esc(historic[l])}'
     return f'{esc(alt[l])} · {esc(UI[l]["art"])} · <a href="{esc(source,quote=True)}" target="_blank" rel="noopener noreferrer">{esc(author)}</a>'
+def extra_field_photo(s,l):
+    if s['icon']!='solar': return ''
+    caption={'en':'Precast concrete pile installation for solar foundations · historical field reference','zh':'光伏基础预制混凝土桩施工 · 历史现场参考','th':'งานติดตั้งเสาเข็มคอนกรีตสำเร็จรูปสำหรับฐานรากโซลาร์เซลล์ · ภาพอ้างอิงในอดีต'}[l]
+    return f'<figure class="exp-field-photo"><img src="/assets/images/engineering-services/solar-pile-installation.webp" width="1280" height="950" alt="{esc(caption,quote=True)}" loading="eager" decoding="async"><figcaption class="exp-caption">{esc(caption)}</figcaption></figure>'
 def contact(l,s): return prefix(l)+'/contact.html?route=testing&category='+quote(s['en']['short'],safe='')+'#enquiry-form'
 def list_html(values): return '<ul class="exp-list">'+''.join('<li>'+esc(v)+'</li>' for v in values)+'</ul>'
 def href_list(l,items):
@@ -68,7 +75,7 @@ def render(l,s):
         <div><span class="tag-pill">{esc(u['region'])}</span><h1>{esc(d['title'])}</h1><p>{esc(d['intro'])}</p><a class="btn btn-accent" href="{esc(link,quote=True)}">{esc(u['quote'])} →</a></div>
         <figure class="exp-photo">{photo(s,l,True)}<figcaption class="exp-caption">{photo_caption(s,l)}</figcaption></figure>
       </section>
-      <section class="exp-section"><h2 class="h2">{esc(u['applications'])}</h2><div class="exp-cards">{cards}</div></section>
+      <section class="exp-section"><h2 class="h2">{esc(u['applications'])}</h2><div class="exp-cards">{cards}</div>{extra_field_photo(s,l)}</section>
       <section class="exp-section"><h2 class="h2">{esc(u['scope'])}</h2><div class="exp-boundary">{esc(d['boundary'])}</div></section>
       <section class="exp-section grid-2"><div><h2 class="h2">{esc(u['deliverables'])}</h2>{list_html(d['deliverables'])}</div>
         <div class="exp-cta"><h2 class="h2">{esc(u['inputs'])}</h2>{list_html(d['inputs'])}<a class="btn btn-accent" href="{esc(link,quote=True)}">{esc(u['contact'])} →</a></div></section>

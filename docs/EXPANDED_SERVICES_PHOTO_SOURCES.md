@@ -10,3 +10,7 @@ The four service images are real licensed industry reference photographs, not An
 | Factory retrofit assessment | `/assets/images/steel/steel-hero-photo.webp` | [Declan Sun / Unsplash](https://unsplash.com/photos/industrial-interior-with-metal-beams-and-an-overhead-crane-TJ8YzRIiNfg), Unsplash License, existing reviewed site asset. |
 
 All images are served locally, no third-party remote hotlinks. Project photographs should replace reference images only when the company has documented permission and accurate context.
+
+## 2026-12-23: owner archive replacement
+
+The solar page and service card now use `solar-foundations-installed.webp` from the owner-provided historical solar industry imagery; the page additionally shows `solar-pile-installation.webp` from the same archive. These are reference field records, **not AN-THAI completed projects**; no claim about ownership, project country, pile load tests, or current site safety procedures is made. Source originals, private Drive URLs and EXIF/GPS are intentionally excluded from the public repository. Prior public-domain generic solar imagery is retained only as an unused asset.

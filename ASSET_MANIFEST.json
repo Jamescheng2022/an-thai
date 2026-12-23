@@ -1597,6 +1597,30 @@
       "kind": "licensed reference photograph",
       "license": "Public domain (USDA)",
       "license_url": "https://commons.wikimedia.org/wiki/File:Photovoltaic_Panels_Reap_Solar_Energy_on_Farms_(20240809-USDA-RD-DCK-0329).jpg"
+    },
+    {
+      "path": "assets/images/engineering-services/solar-foundations-installed.webp",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "bytes": 84774,
+      "sha256": "9492a07f9be981d970bf498e9998d272076c4b68f52ff75bfbdf74d50aaf8843",
+      "description": "Historical photovoltaic mounting structure on concrete piles over a pond",
+      "provenance": "Owner-provided historical industry photo archive; reference imagery only, not an AN-THAI completed project. WebP derivative without source metadata.",
+      "kind": "owner-provided historical reference photograph"
+    },
+    {
+      "path": "assets/images/engineering-services/solar-pile-installation.webp",
+      "dimensions": [
+        1280,
+        950
+      ],
+      "bytes": 150224,
+      "sha256": "b20d8cb3f3040a5231eda43c51f3b7978470675e21a9eb7517a3325d2210a530",
+      "description": "Historical precast concrete pile installation across a ground-mounted solar project",
+      "provenance": "Owner-provided historical industry photo archive; reference imagery only, not an AN-THAI completed project. WebP derivative without source metadata.",
+      "kind": "owner-provided historical reference photograph"
     }
   ]
 }

@@ -62,7 +62,7 @@
       "heading": "3. Treat a misplaced bolt as an engineering question",
       "paragraphs": [
         "Do not let the crew bend a bolt, enlarge or slot a base plate hole, or weld an extension to make a column fit. Raise a non-conformance with the survey figures and photos, and wait for a written remedy from the structural engineer of record. Then survey the repaired base again.",
-        "The United States rule for steel erection is a useful benchmark even where it does not apply. OSHA 29 CFR 1926.755 requires at least four anchor rods for each column, requires the engineer of record’s approval before rods are repaired, replaced or field-modified, and, if rods were repaired, replaced or modified, requires the controlling contractor to notify the erector in writing before that column is erected. Under OSHA 1926.752 the erector also needs written notice that the concrete has reached the stated strength threshold, based on field-cured test samples, before erection starts."
+        "The United States rule for steel erection is a useful benchmark even where it does not apply. OSHA 29 CFR 1926.755 requires at least four anchor rods for each column, requires the engineer of record’s approval before rods are repaired, replaced or field-modified, and, if rods were repaired, replaced or modified, requires the controlling contractor to notify the erector in writing before that column is erected. Under OSHA 1926.752, before authorizing erection the controlling contractor must ensure the erector has written notice that concrete in the footings, piers and walls has reached, based on appropriate ASTM testing of field-cured samples, either 75% of the intended minimum compressive design strength or sufficient strength to support the erection loads."
       ]
     },
     {
@@ -78,10 +78,10 @@
           "caption": "Five hold points. Adjust the signing roles to the contract.",
           "declaration": "Original engineering reference graphic · Non-photo",
           "width": 1200,
-          "height": 687,
+          "height": 719,
           "mobile_image": "assets/images/insights/anchor-bolt-handover-hold-points-mobile.webp",
           "mobile_width": 720,
-          "mobile_height": 1178
+          "mobile_height": 1252
         }
       ],
       "links": [

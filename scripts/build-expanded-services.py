@@ -24,10 +24,10 @@ def prefix(l): return '' if l=='en' else '/'+l
 def route(l,slug): return prefix(l)+'/services/'+slug+'/'
 # Photos are contextual, not evidence of own projects. Retain verified source credit.
 PHOTOS={
- 'piping':('/assets/images/research/ut-pipeline-weld.webp',1200,900,'Davidmack / Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Ultrasonic_pipeline_test.jpg',{'en':'Ultrasonic inspection of a pipe weld','zh':'管道焊缝超声检测','th':'การตรวจสอบรอยเชื่อมท่อด้วยคลื่นอัลตราโซนิก'}),
+ 'piping':('/assets/images/engineering-services/piping-radiography-equipment.webp',1280,876,'','',{'en':'Radiography equipment at industrial piping','zh':'工业管道射线检测设备','th':'อุปกรณ์ตรวจสอบด้วยรังสีสำหรับท่ออุตสาหกรรม'}),
  'solar':('/assets/images/engineering-services/solar-foundations-installed.webp',1280,720,'','',{'en':'Solar mounting structure on concrete pile foundations','zh':'混凝土桩基上的光伏组件支架','th':'โครงสร้างติดตั้งแผงโซลาร์เซลล์บนฐานรากเสาเข็มคอนกรีต'}),
- 'steel':('/assets/images/steel/steel-welding.webp',900,506,'Cemrecan Yurtman / Unsplash','https://unsplash.com/photos/welder-working-on-a-piece-of-metal-in-a-factory-JpzMc-FMUes',{'en':'Steel welding in a fabrication workshop','zh':'钢结构加工车间焊接','th':'งานเชื่อมเหล็กในโรงงานผลิต'}),
- 'factory':('/assets/images/steel/steel-hero-photo.webp',1440,960,'Declan Sun / Unsplash','https://unsplash.com/photos/industrial-interior-with-metal-beams-and-an-overhead-crane-TJ8YzRIiNfg',{'en':'Existing industrial hall and crane girders','zh':'工业厂房及吊车梁','th':'โถงโรงงานและคานรองรับเครน'})
+ 'steel':('/assets/images/engineering-services/structural-steel-weld-inspection.webp',1280,960,'','',{'en':'Field inspection of a structural steel connection','zh':'钢结构连接节点现场检测','th':'การตรวจสอบจุดต่อโครงสร้างเหล็กหน้างาน'}),
+ 'factory':('/assets/images/engineering-services/existing-industrial-building.webp',1280,949,'','',{'en':'Existing industrial building and pipework','zh':'既有工业厂房及管道','th':'อาคารโรงงานเดิมและระบบท่อ'})
 }
 def image(s): return PHOTOS[s['icon']][0]
 def photo(s,l,hero=False):
@@ -39,9 +39,14 @@ def photo_caption(s,l):
         return esc(alt[l])
     return f'{esc(alt[l])} · <a href="{esc(source,quote=True)}" target="_blank" rel="noopener noreferrer">{esc(author)}</a>'
 def extra_field_photo(s,l):
-    if s['icon']!='solar': return ''
-    caption={'en':'Precast concrete pile installation for solar foundations','zh':'光伏基础预制混凝土桩施工','th':'งานติดตั้งเสาเข็มคอนกรีตสำเร็จรูปสำหรับฐานรากโซลาร์เซลล์'}[l]
-    return f'<figure class="exp-field-photo"><img src="/assets/images/engineering-services/solar-pile-installation.webp" width="1280" height="950" alt="{esc(caption,quote=True)}" loading="eager" decoding="async"><figcaption class="exp-caption">{esc(caption)}</figcaption></figure>'
+    extra={
+        'solar':('solar-pile-installation.webp',1280,950,{'en':'Precast concrete pile installation for solar foundations','zh':'光伏基础预制混凝土桩施工','th':'งานติดตั้งเสาเข็มคอนกรีตสำเร็จรูปสำหรับฐานรากโซลาร์เซลล์'}),
+        'piping':('piping-ultrasonic-field.webp',1280,948,{'en':'Ultrasonic field examination of a pipe weld','zh':'管道焊缝现场超声检测','th':'การตรวจสอบรอยเชื่อมท่อหน้างานด้วยคลื่นอัลตราโซนิก'})
+    }
+    if s['icon'] not in extra: return ''
+    name,w,h,caption=extra[s['icon']]
+    caption=caption[l]
+    return f'<figure class="exp-field-photo"><img src="/assets/images/engineering-services/{name}" width="{w}" height="{h}" alt="{esc(caption,quote=True)}" loading="eager" decoding="async"><figcaption class="exp-caption">{esc(caption)}</figcaption></figure>'
 def contact(l,s): return prefix(l)+'/contact.html?route=testing&category='+quote(s['en']['short'],safe='')+'#enquiry-form'
 def list_html(values): return '<ul class="exp-list">'+''.join('<li>'+esc(v)+'</li>' for v in values)+'</ul>'
 def href_list(l,items):

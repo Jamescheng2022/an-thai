@@ -1621,6 +1621,54 @@
       "description": "Historical precast concrete pile installation across a ground-mounted solar project",
       "provenance": "Owner-provided historical industry photo archive; reference imagery only, not an AN-THAI completed project. WebP derivative without source metadata.",
       "kind": "owner-provided historical reference photograph"
+    },
+    {
+      "path": "assets/images/engineering-services/piping-radiography-equipment.webp",
+      "dimensions": [
+        1280,
+        876
+      ],
+      "bytes": 114510,
+      "sha256": "1bcf8c48cb5c93ec76c2edf2ce22259816bea2862ff3187c57b60c6b364bcfa9",
+      "description": "Radiography equipment beside industrial process piping",
+      "provenance": "Owner-supplied site photography for service-page illustration; not a claim of project completion or asset ownership. Optimized WebP, metadata removed.",
+      "kind": "owner-provided site photograph"
+    },
+    {
+      "path": "assets/images/engineering-services/piping-ultrasonic-field.webp",
+      "dimensions": [
+        1280,
+        948
+      ],
+      "bytes": 80032,
+      "sha256": "5f05ade5fe7ac30fc5a1fa83f5ce0fe4222fccf07d349d2f990f84179032f42e",
+      "description": "Portable ultrasonic test instrument at a pipe weld",
+      "provenance": "Owner-supplied site photography for service-page illustration; not a claim of project completion or asset ownership. Optimized WebP, metadata removed.",
+      "kind": "owner-provided site photograph"
+    },
+    {
+      "path": "assets/images/engineering-services/structural-steel-weld-inspection.webp",
+      "dimensions": [
+        1280,
+        960
+      ],
+      "bytes": 233432,
+      "sha256": "35ba75c6fd84e1758925f6564a5c3b7e0cb30cd6a2e8a56a22d92a1c1e0631e4",
+      "description": "On-site instrument inspection of structural steel connection",
+      "provenance": "Owner-supplied site photography for service-page illustration; not a claim of project completion or asset ownership. Optimized WebP, metadata removed.",
+      "kind": "owner-provided site photograph"
+    },
+    {
+      "path": "assets/images/engineering-services/existing-industrial-building.webp",
+      "dimensions": [
+        1280,
+        949
+      ],
+      "bytes": 97440,
+      "sha256": "2c979f02de6b28ff717b58bea5d67775729729e96f50383215f04db56e263e53",
+      "description": "Existing industrial steel building and pipework",
+      "provenance": "Owner-supplied site photography for service-page illustration; not a claim of project completion or asset ownership. Optimized WebP, metadata removed.",
+      "kind": "owner-provided site photograph"
     }
   ]
 }

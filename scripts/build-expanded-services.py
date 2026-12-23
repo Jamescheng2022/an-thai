@@ -16,17 +16,30 @@ DATA=json.loads((ROOT/'content/expanded-services.json').read_text(encoding='utf-
 BY_SLUG={s['slug']:s for s in DATA}
 LANGS={'en':'en','zh':'zh-CN','th':'th'}
 UI={
- 'en':dict(home='Home',services='Services',special='Specialised engineering services',applications='Applications and capabilities',scope='Engineering scope & requirements',deliverables='Typical deliverables',quote='Request a quotation',inputs='What to prepare for a quotation',faq='Frequently asked questions',references='Technical references',related='Related services',art='Engineering illustration · not a project photograph',contact='Contact AN-THAI',explore='Explore services',see='Learn more',region='THAILAND · ENGINEERING SERVICES',language='Language'),
- 'zh':dict(home='首页',services='工程服务',special='专项工程与检测服务',applications='应用与服务范围',scope='工程与验收依据',deliverables='典型交付物',quote='获取项目报价',inputs='询价前准备的资料',faq='常见问题',references='技术规范与来源',related='相关服务',art='原创工程示意图 · 非项目现场照片',contact='联系安泰',explore='查看服务',see='查看服务',region='泰国 · 工程检测与技术服务',language='语言'),
- 'th':dict(home='หน้าแรก',services='บริการ',special='บริการวิศวกรรมเฉพาะทาง',applications='ประเภทงานและขอบเขตบริการ',scope='ข้อกำหนดด้านวิศวกรรม',deliverables='เอกสารและผลการดำเนินงาน',quote='ขอใบเสนอราคา',inputs='ข้อมูลสำหรับขอใบเสนอราคา',faq='คำถามที่พบบ่อย',references='มาตรฐานและแหล่งอ้างอิง',related='บริการที่เกี่ยวข้อง',art='ภาพประกอบทางวิศวกรรม ไม่ใช่ภาพถ่ายโครงการจริง',contact='ติดต่อ AN-THAI',explore='ดูบริการ',see='ดูรายละเอียด',region='ประเทศไทย · บริการวิศวกรรม',language='ภาษา')
+ 'en':dict(home='Home',services='Services',special='Specialised engineering services',applications='Applications and capabilities',scope='Engineering scope & requirements',deliverables='Typical deliverables',quote='Request a quotation',inputs='What to prepare for a quotation',faq='Frequently asked questions',references='Technical references',related='Related services',art='Reference photograph',contact='Contact AN-THAI',explore='Explore services',see='Learn more',region='THAILAND · ENGINEERING SERVICES',language='Language'),
+ 'zh':dict(home='首页',services='工程服务',special='专项工程与检测服务',applications='应用与服务范围',scope='工程与验收依据',deliverables='典型交付物',quote='获取项目报价',inputs='询价前准备的资料',faq='常见问题',references='技术规范与来源',related='相关服务',art='行业参考照片',contact='联系安泰',explore='查看服务',see='查看服务',region='泰国 · 工程检测与技术服务',language='语言'),
+ 'th':dict(home='หน้าแรก',services='บริการ',special='บริการวิศวกรรมเฉพาะทาง',applications='ประเภทงานและขอบเขตบริการ',scope='ข้อกำหนดด้านวิศวกรรม',deliverables='เอกสารและผลการดำเนินงาน',quote='ขอใบเสนอราคา',inputs='ข้อมูลสำหรับขอใบเสนอราคา',faq='คำถามที่พบบ่อย',references='มาตรฐานและแหล่งอ้างอิง',related='บริการที่เกี่ยวข้อง',art='ภาพถ่ายอ้างอิงอุตสาหกรรม',contact='ติดต่อ AN-THAI',explore='ดูบริการ',see='ดูรายละเอียด',region='ประเทศไทย · บริการวิศวกรรม',language='ภาษา')
 }
 def prefix(l): return '' if l=='en' else '/'+l
 def route(l,slug): return prefix(l)+'/services/'+slug+'/'
-def image(s): return '/assets/images/engineering-services/'+s['icon']+'.svg'
+# Photos are contextual, not evidence of own projects. Retain verified source credit.
+PHOTOS={
+ 'piping':('/assets/images/research/ut-pipeline-weld.webp',1200,900,'Davidmack / Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Ultrasonic_pipeline_test.jpg',{'en':'Ultrasonic inspection of a pipe weld','zh':'管道焊缝超声检测','th':'การตรวจสอบรอยเชื่อมท่อด้วยคลื่นอัลตราโซนิก'}),
+ 'solar':('/assets/images/engineering-services/solar-field-reference.webp',1280,960,'David Kosling / USDA','https://commons.wikimedia.org/wiki/File:Photovoltaic_Panels_Reap_Solar_Energy_on_Farms_(20240809-USDA-RD-DCK-0329).jpg',{'en':'Ground-mounted solar photovoltaic array','zh':'地面集中式光伏阵列','th':'แผงโซลาร์เซลล์ติดตั้งบนพื้นดิน'}),
+ 'steel':('/assets/images/steel/steel-welding.webp',900,506,'Cemrecan Yurtman / Unsplash','https://unsplash.com/photos/welder-working-on-a-piece-of-metal-in-a-factory-JpzMc-FMUes',{'en':'Steel welding in a fabrication workshop','zh':'钢结构加工车间焊接','th':'งานเชื่อมเหล็กในโรงงานผลิต'}),
+ 'factory':('/assets/images/steel/steel-hero-photo.webp',1440,960,'Declan Sun / Unsplash','https://unsplash.com/photos/industrial-interior-with-metal-beams-and-an-overhead-crane-TJ8YzRIiNfg',{'en':'Existing industrial hall and crane girders','zh':'工业厂房及吊车梁','th':'โถงโรงงานและคานรองรับเครน'})
+}
+def image(s): return PHOTOS[s['icon']][0]
+def photo(s,l,hero=False):
+    path,w,h,author,source,alt=PHOTOS[s['icon']]
+    return f'<img src="{path}" width="{w}" height="{h}" alt="{esc(alt[l],quote=True)}" decoding="async"'+(' fetchpriority="high"' if hero else ' loading="lazy"')+'>'
+def photo_caption(s,l):
+    path,w,h,author,source,alt=PHOTOS[s['icon']]
+    return f'{esc(alt[l])} · {esc(UI[l]["art"])} · <a href="{esc(source,quote=True)}" target="_blank" rel="noopener noreferrer">{esc(author)}</a>'
 def contact(l,s): return prefix(l)+'/contact.html?route=testing&category='+quote(s['en']['short'],safe='')+'#enquiry-form'
 def list_html(values): return '<ul class="exp-list">'+''.join('<li>'+esc(v)+'</li>' for v in values)+'</ul>'
 def href_list(l,items):
-    return '<div class="exp-linklist">'+''.join(f'<a href="{route(l,s["slug"])}">{esc(s[l]["short"])} <span aria-hidden="true">↗</span></a>' for s in items)+'</div>'
+    return '<div class="exp-linklist">'+''.join(f'<a href="{route(l,s["slug"])}">{esc(s[l]["short"])} <span aria-hidden="true">→</span></a>' for s in items)+'</div>'
 def css(text):
     if '/assets/css/expanded-services.css' not in text:
         text=text.replace('</head>','<link rel="stylesheet" href="/assets/css/expanded-services.css" />\n</head>',1)
@@ -48,12 +61,12 @@ def render(l,s):
     link=contact(l,s)
     cards=''.join(f'<article class="exp-card"><h3>{esc(h)}</h3><p>{esc(body)}</p></article>' for h,body in d['cards'])
     questions=''.join(f'<details class="acc-item"><summary>{esc(q)} <span aria-hidden="true" class="acc-icon">+</span></summary><div class="acc-panel">{esc(a)}</div></details>' for q,a in d['faq'])
-    refs=''.join(f'<a href="{esc(href,quote=True)}" rel="noopener noreferrer" target="_blank">{esc(title)} ↗</a>' for title,href in s['references'])
+    refs=''.join(f'<a href="{esc(href,quote=True)}" rel="noopener noreferrer" target="_blank">{esc(title)} →</a>' for title,href in s['references'])
     main=f'''<main id="main-content"><div class="container exp-service">
       <nav class="exp-crumb" aria-label="{esc(u['services'])}"><a href="{prefix(l)}/">{esc(u['home'])}</a><span aria-hidden="true">/</span><a href="{prefix(l)}/services/">{esc(u['services'])}</a><span aria-hidden="true">/</span><span aria-current="page">{esc(d['short'])}</span></nav>
       <section class="exp-hero">
         <div><span class="tag-pill">{esc(u['region'])}</span><h1>{esc(d['title'])}</h1><p>{esc(d['intro'])}</p><a class="btn btn-accent" href="{esc(link,quote=True)}">{esc(u['quote'])} →</a></div>
-        <figure><img src="{image(s)}" width="960" height="540" alt="{esc(d['short']+' · '+u['art'],quote=True)}"><figcaption class="exp-caption">{esc(u['art'])}</figcaption></figure>
+        <figure class="exp-photo">{photo(s,l,True)}<figcaption class="exp-caption">{photo_caption(s,l)}</figcaption></figure>
       </section>
       <section class="exp-section"><h2 class="h2">{esc(u['applications'])}</h2><div class="exp-cards">{cards}</div></section>
       <section class="exp-section"><h2 class="h2">{esc(u['scope'])}</h2><div class="exp-boundary">{esc(d['boundary'])}</div></section>
@@ -75,7 +88,7 @@ def render(l,s):
     graph=[{'@type':'Organization','@id':BASE+'/#organization','name':'AN-THAI Engineering Company Limited','url':BASE+'/'},
            {'@type':'Service','@id':url+'#service','name':d['title'],'description':d['intro'],'provider':{'@id':BASE+'/#organization'},'areaServed':{'@type':'Country','name':'Thailand'},'url':url,'inLanguage':LANGS[l]},
            {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':name,'item':href} for i,(name,href) in enumerate([(u['home'],BASE+prefix(l)+'/'),(u['services'],BASE+prefix(l)+'/services/'),(d['short'],url)])]}]
-    meta=f'<link rel="canonical" href="{url}" />{alternates}<meta name="description" content="{esc(d["intro"],quote=True)}"><meta property="og:site_name" content="AN-THAI Engineering"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(d["intro"],quote=True)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary"><script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c')+'</script>'
+    meta=f'<link rel="canonical" href="{url}" />{alternates}<meta name="description" content="{esc(d["intro"],quote=True)}"><meta property="og:site_name" content="AN-THAI Engineering"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(d["intro"],quote=True)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE+image(s)}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c')+'</script>'
     out=out.replace('</head>',meta+'</head>',1)
     nav='<nav class="lang-switch" aria-label="'+esc(u['language'],quote=True)+'">'+''.join(f'<a href="{route(k,slug)}" class="lang-btn" data-language="{k}" data-lang="{k.upper()}" lang="{lc}" hreflang="{lc}" aria-pressed="{str(k==l).lower()}"'+(' aria-current="true"' if k==l else '')+'>'+{'en':'EN','zh':'中文','th':'ไทย'}[k]+'</a>' for k,lc in LANGS.items())+'</nav>'
     out=re.sub(r'<nav class="lang-switch"[^>]*>.*?</nav>',lambda _:nav,out,flags=re.S)
@@ -83,13 +96,13 @@ def render(l,s):
 def add_crosslinks(l):
     folder=DIST/prefix(l).lstrip('/')
     u=UI[l];p=folder/'services/index.html'
-    cards=''.join(f'<article class="d2-hub-card"><a class="d2-hub-media" href="{route(l,s["slug"])}"><img src="{image(s)}" width="960" height="540" alt="{esc(s[l]["short"]+" · "+u["art"],quote=True)}" loading="lazy"><span class="d2-hub-tag">{esc(u["art"].split(" · ")[0])}</span></a><div class="d2-hub-body"><a class="d2-hub-head" href="{route(l,s["slug"])}"><span class="d2-hub-name">{esc(s[l]["short"])}</span><span aria-hidden="true">↗</span></a></div></article>' for s in DATA)
+    cards=''.join(f'<article class="d2-hub-card"><a class="d2-hub-media" href="{route(l,s["slug"])}">{photo(s,l)}</a><div class="d2-hub-body"><a class="d2-hub-head" href="{route(l,s["slug"])}"><span class="d2-hub-name">{esc(s[l]["short"])}</span><span aria-hidden="true">→</span></a><span class="exp-hub-photo-note">{esc(u["art"])}</span></div></article>' for s in DATA)
     block=f'<section class="exp-hub" id="specialized-services"><div class="container"><h2 class="h2">{esc(u["special"])}</h2><div class="d2-hub-grid">{cards}</div></div></section>'
     write(p,css(p.read_text(encoding='utf-8').replace('</main>',block+'</main>',1)))
     # Retain the existing five navigation destinations and add concise, discoverable in-page links.
     for fname,slugs in [('index.html',[]),('testing.html',list(BY_SLUG)),('data-centers.html',['piping-weld-ndt','steel-weld-ndt']),('steel-procurement.html',['steel-weld-ndt'])]:
         f=folder/fname;out=f.read_text(encoding='utf-8')
-        links=href_list(l,[BY_SLUG[x] for x in slugs]) if slugs else f'<div class="exp-linklist"><a href="{prefix(l)}/services/#specialized-services">{esc(u["explore"])} <span aria-hidden="true">↗</span></a></div>'
+        links=href_list(l,[BY_SLUG[x] for x in slugs]) if slugs else f'<div class="exp-linklist"><a href="{prefix(l)}/services/#specialized-services">{esc(u["explore"])} <span aria-hidden="true">→</span></a></div>'
         section=f'<section class="section exp-inline" id="specialized-services-entry"><div class="container"><h2 class="h2">{esc(u["special"])}</h2>{links}</div></section>'
         if fname=='index.html':
             # Right after established home service matrix, ahead of Insights.

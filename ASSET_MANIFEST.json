@@ -1583,6 +1583,20 @@
       "kind": "original engineering schematic",
       "license": "AN-THAI proprietary site asset",
       "license_url": "https://an-thai.com/insights/cement-plant-bag-filter-replacement-filter-bag-cage-rfq-checklist.html"
+    },
+    {
+      "path": "assets/images/engineering-services/solar-field-reference.webp",
+      "dimensions": [
+        1280,
+        960
+      ],
+      "bytes": 438122,
+      "sha256": "0ab69c53e16213b719f6b4a2e8b827c52729faf166cfc9c18dea7f0f2b002c08",
+      "description": "Completed ground-mounted solar array in an agricultural landscape",
+      "provenance": "David Kosling / USDA, 9 August 2024, Wikimedia Commons; resized and WebP converted. Reference photograph, not AN-THAI project.",
+      "kind": "licensed reference photograph",
+      "license": "Public domain (USDA)",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Photovoltaic_Panels_Reap_Solar_Energy_on_Farms_(20240809-USDA-RD-DCK-0329).jpg"
     }
   ]
 }

@@ -1,0 +1,34 @@
+/* Four specialist service hubs; reuse AN-THAI typography, colours and controls. */
+.exp-service {padding: 26px 0 48px;}
+.exp-crumb {font-size:12px;color:var(--ink-muted);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.exp-crumb a,.exp-link {text-decoration:underline;text-underline-offset:3px;}
+.exp-hero {display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center;padding:22px 0 28px;border-bottom:1px solid var(--line-soft);}
+.exp-hero h1 {font-size:clamp(27px,4.2vw,44px);line-height:1.18;letter-spacing:-.025em;margin:12px 0;}
+.exp-hero p {font-size:clamp(15px,1.5vw,18px);line-height:1.6;margin:0 0 18px;color:var(--ink-muted);}
+.exp-hero figure {margin:0;}
+.exp-hero img {display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px;}
+.exp-caption {color:var(--ink-muted);font-size:11px;margin-top:6px;}
+.exp-section {padding-top:28px;}
+.exp-section .h2 {margin-bottom:14px;}
+.exp-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;}
+.exp-card {display:block;background:var(--surface);border:1px solid var(--line-soft);border-radius:5px;padding:18px;min-width:0;}
+.exp-card h3 {font-size:17px;margin:0 0 9px;line-height:1.35;}
+.exp-card p {margin:0;color:var(--ink-muted);font-size:14px;line-height:1.6;}
+.exp-boundary {border-left:3px solid var(--accent);background:var(--surface);padding:14px 18px;line-height:1.65;color:var(--ink-muted);font-size:14px;}
+.exp-list {padding-inline-start:22px;margin:0;line-height:1.7;font-size:14px;}
+.exp-list li+li {margin-top:6px;}
+.exp-linklist {display:flex;gap:8px;flex-wrap:wrap;}
+.exp-linklist a {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:var(--surface);border:1px solid var(--line-soft);border-radius:4px;font-size:13px;font-weight:700;}
+.exp-linklist a:hover {border-color:var(--accent);color:var(--accent);}
+.exp-cta {padding:20px;border:1px solid var(--line);background:var(--surface);border-radius:5px;}
+.exp-cta .btn {margin-top:14px;}
+.exp-refs {display:grid;gap:7px;font-size:13px;overflow-wrap:anywhere;}
+.exp-refs a {text-decoration:underline;text-underline-offset:3px;}
+.exp-hub {padding:24px 0 6px;}
+.exp-hub h2 {margin:0 0 14px;}
+.exp-hub .d2-hub-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));}
+.exp-hub .d2-hub-card .d2-hub-name {font-size:16px;line-height:1.35;}
+.exp-inline {padding-block:16px;}
+.exp-inline .h2 {margin-bottom:10px;}
+@media(min-width:850px){.exp-hero {grid-template-columns:minmax(0,1fr) minmax(0, .95fr);gap:32px;}}
+@media(max-width:600px){.exp-service{padding-top:18px}.exp-hero{padding-top:10px}.exp-section{padding-top:22px}.exp-inline{padding-block:14px}.exp-linklist a{flex:1 1 100%;min-width:0}.exp-hub .d2-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.exp-hub .d2-hub-body{padding:10px}.exp-hub .d2-hub-card .d2-hub-name{font-size:14px}.exp-hub .d2-hub-head{min-height:45px}}

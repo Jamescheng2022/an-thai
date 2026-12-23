@@ -77,6 +77,9 @@ require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/
 // Build Services hub (dist/services/, /zh/services/, /th/services/)
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/build-services-hub.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
 
+// Compile specialised engineering detail pages and contextual links
+require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/build-expanded-services.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
+
 // Reconcile full dist/sitemap.xml, dist/llms.txt, and client CTA slug allowlist cleanly
 require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/finalize-seo.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
 
@@ -588,5 +591,7 @@ if (process.env.VERCEL_ENV === 'preview') {
   })(output);
   fs.writeFileSync(path.join(output, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 }
+
+require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/check-expanded-services.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
 
 console.log('Static website packaged in dist, including V5.3 Services, Cases & Insights (Studio isolated for internal staging).');

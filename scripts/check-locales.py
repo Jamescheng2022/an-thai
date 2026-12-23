@@ -25,9 +25,12 @@ repo_root = Path(__file__).resolve().parent.parent
 insight_count = len(list((repo_root/'content/insights').glob('*.json')))
 updates_data = json.loads((repo_root/'content/updates.json').read_text(encoding='utf-8'))
 pub_update_count = sum(1 for u in updates_data.get('items', []) if u.get('status') == 'published' and u.get('verified') is True)
-expected_docs = (15 * 3) + 3 + 3 + 3 + insight_count + 3 + pub_update_count
+expanded_services = json.loads((repo_root/'content/expanded-services.json').read_text(encoding='utf-8'))
+expected_docs = (15 * 3) + 3 + 3 + 3 + insight_count + 3 + pub_update_count + 3 * len(expanded_services)
 assert len(docs) == expected_docs, f"Expected {expected_docs} docs, got {len(docs)}"
 for loc_prefix in ('', 'zh/', 'th/'):
+    for service in expanded_services:
+        assert f'{loc_prefix}services/{service["slug"]}/index.html' in docs
     assert f'{loc_prefix}services/index.html' in docs, f'Missing {loc_prefix}services/index.html'
     assert f'{loc_prefix}cement-mining-equipment.html' in docs, f'Missing {loc_prefix}cement-mining-equipment.html'
     assert f'{loc_prefix}data-centers.html' in docs, f'Missing {loc_prefix}data-centers.html'

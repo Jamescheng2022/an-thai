@@ -17,6 +17,16 @@ fs.rmSync(output, {recursive: true, force: true});
 fs.mkdirSync(output, {recursive: true});
 for (const file of files) fs.copyFileSync(path.join(root, file), path.join(output, file));
 
+// SR Chat website proof: SR Chat checks https://an-thai.com/.well-known/sourcerating-verify.txt for the code it gave
+// the company. Only this one file is published from .well-known/.
+const srProof = path.join(root, '.well-known', 'sourcerating-verify.txt');
+if (fs.existsSync(srProof)) {
+  const proof = fs.readFileSync(srProof, 'utf8');
+  if (!/^sourcerating-verify=[0-9a-f]{32}\s*$/.test(proof)) throw new Error('Bad .well-known/sourcerating-verify.txt');
+  fs.mkdirSync(path.join(output, '.well-known'), {recursive: true});
+  fs.copyFileSync(srProof, path.join(output, '.well-known', 'sourcerating-verify.txt'));
+}
+
 // Copy public asset and content directories (exclude internal studio/, api/, review-only leads, raw cases registry, rights-held external case banners, unlinked legacy draft downloads, and non-default presets retained only in themes/ library; V1.1 branch includes sourcerating-embed-adapter.js & sr-bridge-mock.js)
 if (fs.existsSync(path.join(root, 'assets'))) {
   const heldCasesDir = path.join(root, 'assets', 'images', 'cases');

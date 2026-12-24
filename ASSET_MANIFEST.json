@@ -1712,8 +1712,8 @@
         1200,
         580
       ],
-      "bytes": 68218,
-      "sha256": "a9614f1bae49bec31e5fdbc8b0e9db6fd2c09b503b61c46c6062f04590eba4f1",
+      "bytes": 67726,
+      "sha256": "e8357fc9cb61e821b07d04ec6b45588cbfa114f6992ea3d9583178d0401714f2",
       "description": "Concrete NDT instrument selection schematic",
       "provenance": "Original AN-THAI engineering schematic, 2026-12-24",
       "kind": "original engineering schematic"
@@ -1724,8 +1724,8 @@
         640,
         1133
       ],
-      "bytes": 69414,
-      "sha256": "f03d9a15a48536bb5785bd7dcf269792776f34010c812f1b522188f594b5f51e",
+      "bytes": 68952,
+      "sha256": "7d722f376ef3b5db99ae8ec4e37aa2e2bfbb50b7233052649a5427c645fd529e",
       "description": "Concrete NDT instrument selection schematic",
       "provenance": "Original AN-THAI engineering schematic, 2026-12-24",
       "kind": "original engineering schematic"

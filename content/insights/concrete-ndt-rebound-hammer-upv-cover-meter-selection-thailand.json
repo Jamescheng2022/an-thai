@@ -23,7 +23,7 @@
     {
       "heading": "Short answer",
       "paragraphs": [
-        "Buy or hire by the question, not by the instrument name: a rebound hammer compares near-surface concrete, ultrasonic pulse velocity (UPV) looks for differences through a member, and a cover meter locates reinforcement and estimates cover. None of the three alone should accept or reject structural concrete; a strength estimate needs a correlation with tested specimens, normally cores from the structure.",
+        "Specify by the question, not by the instrument name: a rebound hammer compares near-surface concrete, ultrasonic pulse velocity (UPV) looks for differences through a member, and a cover meter locates reinforcement and estimates cover. None of the three is a basis for accepting or rejecting structural concrete; a strength estimate needs a correlation with tested specimens, normally cores from the structure.",
         "For work in Thailand, confirm which standard and edition the contract, structural engineer or client names (ASTM, EN, BS or a Thai requirement) before ordering. This guide from AN-THAI Engineering Company Limited (Thailand) covers selection and purchasing, not a test procedure or a structural assessment."
       ]
     },
@@ -49,9 +49,9 @@
     {
       "heading": "A rebound number is not a strength",
       "paragraphs": [
-        "ASTM C805/C805M-25 states that the rebound method is not suitable as the basis for acceptance or rejection of concrete. It can be used to estimate in-place strength only when a correlation has been developed for the concrete concerned: at least two replicate cores from at least six locations with different rebound numbers, at locations with surface texture and exposure similar to the areas being estimated.",
+        "ASTM C805/C805M-25 states that the rebound method is not suitable as the basis for acceptance or rejection of concrete. It can be used to estimate in-place strength only when a correlation has been developed for the concrete concerned and the hammer used: at least two replicate cores from at least six locations with different rebound numbers, at locations with surface texture and exposure similar to the areas being estimated.",
         "The conversion curve supplied with a hammer gives, at most, an indication of relative strength. Instruments of the same nominal design can also read differently, so use one identified hammer for a survey or compare hammers before mixing their data.",
-        "EN projects use EN 12504-2:2021 to obtain the rebound number and EN 13791:2019 to assess in-situ compressive strength. Do not combine ASTM and EN acceptance rules in one report without the engineer’s written instruction."
+        "EN projects use EN 12504-2:2021 to obtain the rebound number and EN 13791:2019 to assess in-situ compressive strength. Do not mix ASTM and EN correlation or assessment methods in one report without the engineer’s written instruction."
       ],
       "figure": {
         "image": "assets/images/insights/concrete-ndt-strength-correlation-holdpoints.webp",
@@ -62,7 +62,7 @@
         "height": 580,
         "mobile_image": "assets/images/insights/concrete-ndt-strength-correlation-holdpoints-mobile.webp",
         "mobile_width": 640,
-        "mobile_height": 1133
+        "mobile_height": 1103
       }
     },
     {
@@ -102,7 +102,7 @@
     {
       "heading": "Related AN-THAI pages and sources",
       "paragraphs": [
-        "See the testing instruments page for equipment enquiries and the services page for engineering support. Model, supply scope, calibration arrangements and support are confirmed in each quotation."
+        "The testing instruments page covers AN-THAI equipment enquiries, mainly pile testing systems, and the services page covers engineering support. For a rebound hammer, UPV tester or cover meter, send your requirement; availability, model, calibration arrangements and support are confirmed only in a written quotation."
       ],
       "links": [
         {
@@ -127,11 +127,15 @@
         },
         {
           "label": "EN 12504-2:2021, rebound number",
-          "url": "https://standards.iteh.ai/catalog/standards/cen/70c293c6-822f-42bc-8438-3f555fd5709f/en-12504-2-2021"
+          "url": "https://www.thenbs.com/publicationindex/documents/details?Pub=BSI&DocId=333059"
         },
         {
           "label": "EN 12504-4:2021, ultrasonic pulse velocity",
-          "url": "https://standards.iteh.ai/catalog/standards/cen/d91d5fe0-8798-446b-a0d5-15d48f18634a/en-12504-4-2021"
+          "url": "https://knowledge.bsigroup.com/products/testing-concrete-in-structures-determination-of-ultrasonic-pulse-velocity"
+        },
+        {
+          "label": "EN 13791:2019, in-situ compressive strength (BSI)",
+          "url": "https://knowledge.bsigroup.com/products/assessment-of-in-situ-compressive-strength-in-structures-and-precast-concrete-components"
         },
         {
           "label": "BS 1881-204:1988, electromagnetic covermeters",
@@ -140,6 +144,10 @@
         {
           "label": "Cover photo: Habib M’henni, CC BY-SA 3.0, resized (Wikimedia Commons)",
           "url": "https://commons.wikimedia.org/wiki/File:Scl%C3%A9rom%C3%A8tre_%C3%A0_b%C3%A9ton_m%C3%A9canique.jpg"
+        },
+        {
+          "label": "Photo licence: CC BY-SA 3.0",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/"
         }
       ]
     }
@@ -147,7 +155,7 @@
   "faq": [
     {
       "question": "Can a rebound hammer replace concrete cores?",
-      "answer": "No. It can screen uniformity and, with a correlation developed against cores from the same concrete, help estimate strength. ASTM C805/C805M-25 does not allow it as the basis for acceptance or rejection."
+      "answer": "No. It can screen uniformity and, with a correlation developed against cores from the same concrete, help estimate strength. ASTM C805/C805M-25 states that the method is not suitable as the basis for acceptance or rejection of concrete."
     },
     {
       "question": "Can UPV measure concrete strength?",

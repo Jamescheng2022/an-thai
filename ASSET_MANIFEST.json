@@ -1669,6 +1669,90 @@
       "description": "Existing industrial steel building and pipework",
       "provenance": "Owner-supplied site photography for service-page illustration; not a claim of project completion or asset ownership. Optimized WebP, metadata removed.",
       "kind": "owner-provided site photograph"
+    },
+    {
+      "path": "assets/images/research/mechanical-rebound-hammer.webp",
+      "dimensions": [
+        1200,
+        693
+      ],
+      "bytes": 24110,
+      "sha256": "d5dcf43eed8e62bb2c92657235f85cdd0ca4d821433624fad60d587f9ce7c046",
+      "description": "Mechanical concrete rebound hammer",
+      "provenance": "Habib M'henni, CC BY-SA 3.0, Wikimedia Commons; resized",
+      "kind": "licensed third-party photograph"
+    },
+    {
+      "path": "assets/images/insights/concrete-ndt-instrument-question-matrix.webp",
+      "dimensions": [
+        1200,
+        553
+      ],
+      "bytes": 67158,
+      "sha256": "6c1cb58e9cdf00d10c90797a36bf06e2f4357331482f3a40e29727e19fbf4268",
+      "description": "Concrete NDT instrument selection schematic",
+      "provenance": "Original AN-THAI engineering schematic, 2026-12-24",
+      "kind": "original engineering schematic"
+    },
+    {
+      "path": "assets/images/insights/concrete-ndt-instrument-question-matrix-mobile.webp",
+      "dimensions": [
+        640,
+        1178
+      ],
+      "bytes": 66526,
+      "sha256": "c8a59da44960b01dd0587398e76d372f7755da2d35346eb881d144506e125e7b",
+      "description": "Concrete NDT instrument selection schematic",
+      "provenance": "Original AN-THAI engineering schematic, 2026-12-24",
+      "kind": "original engineering schematic"
+    },
+    {
+      "path": "assets/images/insights/concrete-ndt-strength-correlation-holdpoints.webp",
+      "dimensions": [
+        1200,
+        580
+      ],
+      "bytes": 68218,
+      "sha256": "a9614f1bae49bec31e5fdbc8b0e9db6fd2c09b503b61c46c6062f04590eba4f1",
+      "description": "Concrete NDT instrument selection schematic",
+      "provenance": "Original AN-THAI engineering schematic, 2026-12-24",
+      "kind": "original engineering schematic"
+    },
+    {
+      "path": "assets/images/insights/concrete-ndt-strength-correlation-holdpoints-mobile.webp",
+      "dimensions": [
+        640,
+        1133
+      ],
+      "bytes": 69414,
+      "sha256": "f03d9a15a48536bb5785bd7dcf269792776f34010c812f1b522188f594b5f51e",
+      "description": "Concrete NDT instrument selection schematic",
+      "provenance": "Original AN-THAI engineering schematic, 2026-12-24",
+      "kind": "original engineering schematic"
+    },
+    {
+      "path": "assets/images/insights/concrete-ndt-reading-bias-factors.webp",
+      "dimensions": [
+        1200,
+        559
+      ],
+      "bytes": 52410,
+      "sha256": "b7ad6d9e3cbef02932e99abab72b8a5136f40eb40154188b52223a3d6d5d8960",
+      "description": "Concrete NDT instrument selection schematic",
+      "provenance": "Original AN-THAI engineering schematic, 2026-12-24",
+      "kind": "original engineering schematic"
+    },
+    {
+      "path": "assets/images/insights/concrete-ndt-reading-bias-factors-mobile.webp",
+      "dimensions": [
+        640,
+        1244
+      ],
+      "bytes": 52448,
+      "sha256": "d251a8ccfd233e35cf54c1170b8b358ea842f0b3d1110d039448ad29a8f36d34",
+      "description": "Concrete NDT instrument selection schematic",
+      "provenance": "Original AN-THAI engineering schematic, 2026-12-24",
+      "kind": "original engineering schematic"
     }
   ]
 }

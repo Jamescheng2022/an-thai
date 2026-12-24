@@ -1,0 +1,165 @@
+{
+  "slug": "concrete-ndt-rebound-hammer-upv-cover-meter-selection-thailand",
+  "title": "Rebound Hammer, UPV or Cover Meter? Choosing Concrete Test Instruments in Thailand",
+  "description": "Choose a rebound hammer, pulse velocity tester or cover meter by the question to be answered, with correlation, verification and handover hold points.",
+  "title_zh": "回弹仪、超声波仪还是钢筋保护层仪？泰国混凝土现场检测仪器选型",
+  "description_zh": "按要回答的工程问题选择回弹仪、超声波脉冲速度仪或保护层仪，明确强度相关性、仪器核查与到货交接停检点。",
+  "title_th": "รีบาวด์แฮมเมอร์ UPV หรือเครื่องวัดระยะหุ้มเหล็ก: เลือกเครื่องมือทดสอบคอนกรีตในไทย",
+  "description_th": "เลือกเครื่องมือตามคำถามที่ต้องตอบ พร้อมจุดตรวจเรื่องการเทียบกำลังคอนกรีต การทวนสอบเครื่อง และการรับมอบ",
+  "author": "AN-THAI Engineering",
+  "date": "2026-12-24",
+  "units": [
+    "instruments"
+  ],
+  "cta_route": "instruments",
+  "cta_label": "Send an Instrument Enquiry",
+  "cta_note": "Send the question you need to answer, member type and thickness, access to one or two faces, reinforcement drawings, the standard named in your contract, quantity and delivery location.",
+  "image": "assets/images/research/mechanical-rebound-hammer.webp",
+  "image_alt": "Mechanical concrete rebound hammer with a rebound scale and conversion chart on its body",
+  "image_caption": "A mechanical rebound hammer. A chart on the body is not a correlation for your concrete · Photo: Habib M’henni, CC BY-SA 3.0",
+  "image_width": 1200,
+  "image_height": 693,
+  "sections": [
+    {
+      "heading": "Short answer",
+      "paragraphs": [
+        "Buy or hire by the question, not by the instrument name: a rebound hammer compares near-surface concrete, ultrasonic pulse velocity (UPV) looks for differences through a member, and a cover meter locates reinforcement and estimates cover. None of the three alone should accept or reject structural concrete; a strength estimate needs a correlation with tested specimens, normally cores from the structure.",
+        "For work in Thailand, confirm which standard and edition the contract, structural engineer or client names (ASTM, EN, BS or a Thai requirement) before ordering. This guide from AN-THAI Engineering Company Limited (Thailand) covers selection and purchasing, not a test procedure or a structural assessment."
+      ]
+    },
+    {
+      "heading": "Which instrument answers which question",
+      "paragraphs": [
+        "Rebound hammer: suited to screening many points for uniformity, outlining suspect areas and choosing core positions. It needs only one face, but it responds to the surface layer.",
+        "Ultrasonic pulse velocity: suited to comparing internal quality and locating possible voids, cracks or deteriorated zones. Direct transmission through two opposite faces is usually easiest to interpret. If only one face is accessible, say so in the enquiry, because the arrangement and the confidence in the result change.",
+        "Cover meter: suited to mapping bar positions before coring or drilling and to checking cover against the drawing. It does not measure concrete strength or show whether a bar is corroding."
+      ],
+      "figure": {
+        "image": "assets/images/insights/concrete-ndt-instrument-question-matrix.webp",
+        "image_alt": "Matrix comparing rebound hammer, ultrasonic pulse velocity and cover meter by question, access needed and limits",
+        "caption": "Selection by question, access and limit.",
+        "declaration": "Engineering schematic by AN-THAI",
+        "width": 1200,
+        "height": 553,
+        "mobile_image": "assets/images/insights/concrete-ndt-instrument-question-matrix-mobile.webp",
+        "mobile_width": 640,
+        "mobile_height": 1178
+      }
+    },
+    {
+      "heading": "A rebound number is not a strength",
+      "paragraphs": [
+        "ASTM C805/C805M-25 states that the rebound method is not suitable as the basis for acceptance or rejection of concrete. It can be used to estimate in-place strength only when a correlation has been developed for the concrete concerned: at least two replicate cores from at least six locations with different rebound numbers, at locations with surface texture and exposure similar to the areas being estimated.",
+        "The conversion curve supplied with a hammer gives, at most, an indication of relative strength. Instruments of the same nominal design can also read differently, so use one identified hammer for a survey or compare hammers before mixing their data.",
+        "EN projects use EN 12504-2:2021 to obtain the rebound number and EN 13791:2019 to assess in-situ compressive strength. Do not combine ASTM and EN acceptance rules in one report without the engineer’s written instruction."
+      ],
+      "figure": {
+        "image": "assets/images/insights/concrete-ndt-strength-correlation-holdpoints.webp",
+        "image_alt": "Four hold points from hammer verification through core correlation to recorded limits of use",
+        "caption": "Correlation hold points under ASTM C805/C805M-25.",
+        "declaration": "Engineering schematic by AN-THAI",
+        "width": 1200,
+        "height": 580,
+        "mobile_image": "assets/images/insights/concrete-ndt-strength-correlation-holdpoints-mobile.webp",
+        "mobile_width": 640,
+        "mobile_height": 1133
+      }
+    },
+    {
+      "heading": "What UPV can and cannot tell you",
+      "paragraphs": [
+        "ASTM C597-22 states that its results are not to be considered a means of measuring strength. A relationship between velocity and strength may be developed from tests on specimens of the same concrete, and applies only to that concrete and the conditions covered.",
+        "Three effects mislead comparisons. Saturated concrete can give a velocity up to about 5% higher than dry concrete. Reinforcing steel near the path can raise the measured velocity. Cracks can lengthen the travel path and lower the apparent velocity. Record moisture condition, path length, transducer arrangement and nearby bars, not only the velocity."
+      ],
+      "figure": {
+        "image": "assets/images/insights/concrete-ndt-reading-bias-factors.webp",
+        "image_alt": "Factors that can shift rebound number, pulse velocity and cover readings",
+        "caption": "Record the conditions with the readings.",
+        "declaration": "Engineering schematic by AN-THAI",
+        "width": 1200,
+        "height": 559,
+        "mobile_image": "assets/images/insights/concrete-ndt-reading-bias-factors-mobile.webp",
+        "mobile_width": 640,
+        "mobile_height": 1244
+      }
+    },
+    {
+      "heading": "Cover meter: state the reinforcement you expect",
+      "paragraphs": [
+        "Electromagnetic cover meters are the subject of BS 1881-204:1988. Cover and bar-size readings depend on the instrument being set for the reinforcement present; congested, lapped or layered bars and other embedded metal can distort them. Where a result affects a repair or a dispute, ask the engineer to approve a local opening to confirm cover and diameter.",
+        "Austenitic stainless steel and non-metallic reinforcement may not respond like carbon steel. Name the bar material in the enquiry and ask the supplier to confirm in writing what the model can detect, to what depth and with what stated accuracy."
+      ]
+    },
+    {
+      "heading": "Quotation and receiving hold points",
+      "paragraphs": [
+        "Hold point 1, quotation: the model, standard and edition, measuring range, probe or transducer frequency, data export format, training scope and interface languages are written down.",
+        "Hold point 2, accessories: the hammer test anvil and grinding stone; the UPV reference bar, transducers, cables and couplant; the cover meter check block or stated function check; batteries and chargers.",
+        "Hold point 3, verification: serial numbers match the certificate or verification record, its date and results are acceptable to the project, and it is clear who verifies the instrument next and where.",
+        "Hold point 4, first use: the named operator completes the function check, takes readings on a known location and exports a file that shows date, location and instrument identity. Do not release the instrument to the survey until that record opens correctly."
+      ]
+    },
+    {
+      "heading": "Related AN-THAI pages and sources",
+      "paragraphs": [
+        "See the testing instruments page for equipment enquiries and the services page for engineering support. Model, supply scope, calibration arrangements and support are confirmed in each quotation."
+      ],
+      "links": [
+        {
+          "label": "AN-THAI testing instruments",
+          "url": "https://an-thai.com/testing-instruments.html"
+        },
+        {
+          "label": "AN-THAI engineering services",
+          "url": "https://an-thai.com/services.html"
+        },
+        {
+          "label": "ASTM C805/C805M-25, rebound number",
+          "url": "https://store.astm.org/c0805_c0805m-25.html"
+        },
+        {
+          "label": "ASTM C597-22, pulse velocity through concrete",
+          "url": "https://store.astm.org/c0597-22.html"
+        },
+        {
+          "label": "ASTM C42/C42M-20, drilled cores",
+          "url": "https://store.astm.org/c0042_c0042m-20.html"
+        },
+        {
+          "label": "EN 12504-2:2021, rebound number",
+          "url": "https://standards.iteh.ai/catalog/standards/cen/70c293c6-822f-42bc-8438-3f555fd5709f/en-12504-2-2021"
+        },
+        {
+          "label": "EN 12504-4:2021, ultrasonic pulse velocity",
+          "url": "https://standards.iteh.ai/catalog/standards/cen/d91d5fe0-8798-446b-a0d5-15d48f18634a/en-12504-4-2021"
+        },
+        {
+          "label": "BS 1881-204:1988, electromagnetic covermeters",
+          "url": "https://www.thenbs.com/PublicationIndex/documents/details?Pub=BSI&DocId=14457"
+        },
+        {
+          "label": "Cover photo: Habib M’henni, CC BY-SA 3.0, resized (Wikimedia Commons)",
+          "url": "https://commons.wikimedia.org/wiki/File:Scl%C3%A9rom%C3%A8tre_%C3%A0_b%C3%A9ton_m%C3%A9canique.jpg"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can a rebound hammer replace concrete cores?",
+      "answer": "No. It can screen uniformity and, with a correlation developed against cores from the same concrete, help estimate strength. ASTM C805/C805M-25 does not allow it as the basis for acceptance or rejection."
+    },
+    {
+      "question": "Can UPV measure concrete strength?",
+      "answer": "Not directly. ASTM C597-22 says the results are not a means of measuring strength. A project-specific relationship may be developed from tests on specimens of the same concrete."
+    },
+    {
+      "question": "Do I need access to both faces for UPV?",
+      "answer": "Opposite faces allow direct transmission, which is usually easiest to interpret. One-face arrangements are possible but should be declared in the plan and report."
+    },
+    {
+      "question": "What should I send for a quotation?",
+      "answer": "The question to answer, member type and thickness, access, reinforcement drawings, the contract standard, quantity, delivery location and any training or verification needed."
+    }
+  ]
+}

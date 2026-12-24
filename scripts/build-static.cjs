@@ -578,7 +578,8 @@ if (srInquiry.enabled === true) {
   const base = new URL(srInquiry.baseUrl);
   if (base.protocol !== 'https:' || new URL(srInquiry.src).origin !== base.origin) throw new Error('srChatInquiry must load over https from its own base origin');
   if (!/^co-[a-z0-9]+-[a-z0-9]+$/.test(String(srInquiry.workspace || ''))) throw new Error('Invalid srChatInquiry workspace');
-  const tag = `<script defer src="/assets/js/sr-chat-inquiry.js" data-src="${escHtml(srInquiry.src)}" data-base-url="${escHtml(base.origin)}" data-workspace="${escHtml(srInquiry.workspace)}"></script>`;
+  // Right after the contact button and async, so no other script on the page can hold it back.
+  const tag = `<script async src="/assets/js/sr-chat-inquiry.js" data-src="${escHtml(srInquiry.src)}" data-base-url="${escHtml(base.origin)}" data-workspace="${escHtml(srInquiry.workspace)}"></script>`;
   let pages = 0;
   (function addInquiryButton(dir) {
     for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
@@ -587,7 +588,9 @@ if (srInquiry.enabled === true) {
       if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
       const html = fs.readFileSync(file, 'utf8');
       if (!html.includes('class="m-fab"')) continue; // redirect stubs carry no contact entry
-      fs.writeFileSync(file, html.replace(/<\/body>/i, `${tag}\n</body>`));
+      const out = html.replace(/(<a class="m-fab"[\s\S]*?<\/a>)/, (fab) => `${fab}\n  ${tag}`);
+      if (out === html) throw new Error(`srChatInquiry: contact button not found in ${file}`);
+      fs.writeFileSync(file, out);
       pages += 1;
     }
   })(output);

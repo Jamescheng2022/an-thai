@@ -6,5 +6,11 @@
     "sha256": "b504e33ed660657d2df026bbd059250963c716cc7f01b36a679c64ec46be8755",
     "poster": "an-thai-corporate-film-95b6ca3a.webp",
     "repeatDays": 7
+  },
+  "srChatInquiry": {
+    "enabled": true,
+    "src": "https://sr-chat-preview.sourcerating.com/sr-widget.js",
+    "baseUrl": "https://sr-chat-preview.sourcerating.com",
+    "workspace": "co-1673fe39-abdd89"
   }
 }

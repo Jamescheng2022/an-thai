@@ -1659,3 +1659,32 @@ img[src*="/rocksea/"] {object-fit:contain!important;object-position:center!impor
 .insight-card__media img[src*="/editorial/pit-field-"] {
   object-fit:contain; background:#f6f7f3;
 }
+
+/* ---------- SR Chat inquiry button (assets/js/sr-chat-inquiry.js) ----------
+   The widget sets inline styles, hence !important. */
+.sr-chat-launcher {
+  z-index: 55 !important; /* below drawers, the PDF reader and the analytics prompt */
+}
+
+@media (max-width: 1023px) {
+  .sr-chat-launcher {
+    display: none !important;
+  }
+
+  .sr-chat-frame {
+    right: 12px !important;
+    bottom: calc(128px + env(safe-area-inset-bottom, 0px)) !important;
+    width: min(400px, calc(100vw - 24px)) !important;
+    max-height: calc(100vh - 196px - env(safe-area-inset-bottom, 0px)) !important;
+    max-height: calc(100dvh - 196px - env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .sr-chat-open .m-fab svg {
+    display: none;
+  }
+
+  .sr-chat-open .m-fab::before {
+    content: "\00d7";
+    font: 400 30px/1 var(--font-sans);
+  }
+}

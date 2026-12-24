@@ -571,6 +571,29 @@ if (srSiteContract.enabled !== false || srSiteContract.chat.enabled !== false) t
     }
   }
 })(output);
+// Visitor inquiry button (SR Chat). Separate from the sr-site-contract feed/chat integration above, which stays off.
+// Way back: set srChatInquiry.enabled to false in config/features.json.
+const srInquiry = features.srChatInquiry || {};
+if (srInquiry.enabled === true) {
+  const base = new URL(srInquiry.baseUrl);
+  if (base.protocol !== 'https:' || new URL(srInquiry.src).origin !== base.origin) throw new Error('srChatInquiry must load over https from its own base origin');
+  if (!/^co-[a-z0-9]+-[a-z0-9]+$/.test(String(srInquiry.workspace || ''))) throw new Error('Invalid srChatInquiry workspace');
+  const tag = `<script defer src="/assets/js/sr-chat-inquiry.js" data-src="${escHtml(srInquiry.src)}" data-base-url="${escHtml(base.origin)}" data-workspace="${escHtml(srInquiry.workspace)}"></script>`;
+  let pages = 0;
+  (function addInquiryButton(dir) {
+    for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+      const file = path.join(dir, entry.name);
+      if (entry.isDirectory()) { addInquiryButton(file); continue; }
+      if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+      const html = fs.readFileSync(file, 'utf8');
+      if (!html.includes('class="m-fab"')) continue; // redirect stubs carry no contact entry
+      fs.writeFileSync(file, html.replace(/<\/body>/i, `${tag}\n</body>`));
+      pages += 1;
+    }
+  })(output);
+  if (!pages) throw new Error('srChatInquiry enabled but no page received the button');
+  console.log(`PASS: SR Chat inquiry button added to ${pages} pages`);
+}
 fs.writeFileSync(path.join(output, 'ads.txt'), 'google.com, pub-4813203643604350, DIRECT, f08c47fec0942fa0\n');
 
 // Enforce strict noindex + Disallow on Vercel Preview builds (V1.1 isolated staging)

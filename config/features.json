@@ -8,7 +8,7 @@
     "repeatDays": 7
   },
   "srChatInquiry": {
-    "enabled": false,
+    "enabled": true,
     "src": "https://sr-chat-preview.sourcerating.com/sr-widget.js",
     "baseUrl": "https://sr-chat-preview.sourcerating.com",
     "workspace": "co-1673fe39-abdd89"

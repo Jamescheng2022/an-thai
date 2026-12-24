@@ -15,8 +15,6 @@
   var root = document.documentElement;
   var fab = document.querySelector('.m-fab[data-sr-chat-entry]');
   var frame = null;
-  var launcher = null;
-  var closedLook = null;
 
   function isOpen() {
     return !!(frame && frame.isConnected && frame.style.visibility === 'visible');
@@ -26,12 +24,6 @@
     var open = isOpen();
     root.classList.toggle('sr-chat-open', open);
     if (fab) fab.setAttribute('aria-expanded', open ? 'true' : 'false');
-    // The widget (as of Dec 2026) leaves its button showing a cross after closing; put the original look back.
-    if (!open && launcher && launcher.getAttribute('aria-label') !== closedLook.label) {
-      launcher.replaceChildren.apply(launcher, closedLook.nodes.map(function (n) { return n.cloneNode(true); }));
-      launcher.setAttribute('aria-label', closedLook.label);
-      launcher.style.padding = closedLook.padding;
-    }
   }
 
   function watchFrame() {
@@ -51,16 +43,8 @@
   function onReady(before) {
     if (!window.SRWidget) return;
     Array.prototype.forEach.call(document.body.children, function (el) {
-      if (el.tagName === 'BUTTON' && before.indexOf(el) === -1) launcher = el;
+      if (el.tagName === 'BUTTON' && before.indexOf(el) === -1) el.classList.add('sr-chat-launcher');
     });
-    if (launcher) {
-      launcher.classList.add('sr-chat-launcher');
-      closedLook = {
-        nodes: Array.prototype.map.call(launcher.childNodes, function (n) { return n.cloneNode(true); }),
-        label: launcher.getAttribute('aria-label') || '',
-        padding: launcher.style.padding
-      };
-    }
     if (!fab) return;
     fab.setAttribute('role', 'button');
     sync();

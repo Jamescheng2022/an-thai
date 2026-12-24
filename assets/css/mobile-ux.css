@@ -1661,28 +1661,15 @@ img[src*="/rocksea/"] {object-fit:contain!important;object-position:center!impor
 }
 
 /* ---------- SR Chat inquiry button (assets/js/sr-chat-inquiry.js) ----------
-   The widget sets inline styles, hence !important. */
+   The widget sets inline styles, hence !important. On phones and low windows (width <= 480px or height <= 600px)
+   the widget opens its panel full screen with its own close button; nothing here changes that. */
 .sr-chat-launcher {
   z-index: 55 !important; /* below drawers, the PDF reader and the analytics prompt */
-}
-
-.sr-chat-frame {
-  /* This site sizes every box with its border included. The chat page answers each resize with its inner height,
-     so the 2px of border made the panel shrink step by step to its 320px minimum. */
-  box-sizing: content-box !important;
 }
 
 @media (max-width: 1023px) {
   .sr-chat-launcher {
     display: none !important;
-  }
-
-  .sr-chat-frame {
-    right: 12px !important;
-    bottom: calc(128px + env(safe-area-inset-bottom, 0px)) !important;
-    width: min(400px, calc(100vw - 24px)) !important;
-    max-height: calc(100vh - 196px - env(safe-area-inset-bottom, 0px)) !important;
-    max-height: calc(100dvh - 196px - env(safe-area-inset-bottom, 0px)) !important;
   }
 
   .sr-chat-open .m-fab svg {
@@ -1695,10 +1682,11 @@ img[src*="/rocksea/"] {object-fit:contain!important;object-position:center!impor
   }
 }
 
-/* Narrow phones: the human check inside the chat is 300px wide, so give the panel the full width. */
-@media (max-width: 480px) {
+/* Tablets: the panel sits above the round contact button and the bottom tabs. */
+@media (min-width: 481px) and (max-width: 1023px) and (min-height: 601px) {
   .sr-chat-frame {
-    right: 4px !important;
-    width: calc(100vw - 8px) !important;
+    right: 12px !important;
+    bottom: calc(128px + env(safe-area-inset-bottom, 0px)) !important;
+    max-height: calc(100vh - 198px - env(safe-area-inset-bottom, 0px)) !important;
   }
 }

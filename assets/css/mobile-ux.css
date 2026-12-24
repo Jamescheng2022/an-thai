@@ -1688,3 +1688,11 @@ img[src*="/rocksea/"] {object-fit:contain!important;object-position:center!impor
     font: 400 30px/1 var(--font-sans);
   }
 }
+
+/* Narrow phones: the human check inside the chat is 300px wide, so give the panel the full width. */
+@media (max-width: 480px) {
+  .sr-chat-frame {
+    right: 4px !important;
+    width: calc(100vw - 8px) !important;
+  }
+}

@@ -1666,6 +1666,12 @@ img[src*="/rocksea/"] {object-fit:contain!important;object-position:center!impor
   z-index: 55 !important; /* below drawers, the PDF reader and the analytics prompt */
 }
 
+.sr-chat-frame {
+  /* This site sizes every box with its border included. The chat page answers each resize with its inner height,
+     so the 2px of border made the panel shrink step by step to its 320px minimum. */
+  box-sizing: content-box !important;
+}
+
 @media (max-width: 1023px) {
   .sr-chat-launcher {
     display: none !important;

@@ -1,7 +1,7 @@
 {
   "slug": "weld-rt-ut-paut-compliance-crosswalk-thailand-epc",
   "title": "Weld RT vs UT and PAUT in Thailand: Standards Crosswalk, OAP Compliance and Handover Checklist for EPCs",
-  "description": "Choose RT, UT or PAUT for Thailand piping and steel welds: ASME, AWS, ISO and GB/NB crosswalk, OAP permits, substitution rules and five hold points.",
+  "description": "Choose RT, UT or PAUT for Thailand piping and steel welds: ASME, AWS, ISO and GB/NB references, dual OAP routes, substitution rules and five hold points.",
   "author": "AN-THAI Engineering",
   "date": "2026-12-25",
   "units": [
@@ -20,8 +20,8 @@
     {
       "heading": "Short answer",
       "paragraphs": [
-        "Do not swap radiographic testing (RT) for ultrasonic testing (UT) on a Thailand factory project—or test an ASME-governed weld against Chinese GB/T or NB/T acceptance clauses—without written approval in the Inspection and Test Plan (ITP). Structural steel follows codes such as AWS D1.1/D1.1M:2025 (Clause 8), process piping follows ASME B31.3:2024, and building services piping follows ASME B31.9:2025. Where RT is executed in Thailand, industrial X-ray radiography machines are regulated radiation generators under Thailand’s Nuclear Energy for Peace Act B.E. 2559 (2016) and (No. 2) B.E. 2562 (2019), so work must be coordinated through an appropriately licensed Thai radiography team.",
-        "This practical compliance guide is written for Chinese EPC contractors, mechanical and steel-structure subcontractors, and plant owners building or expanding industrial facilities in Thailand and the Eastern Economic Corridor (EEC). AN-THAI Engineering Company Limited (Bangkok, Thailand; DBD 0105568029775, COE 3201/68) coordinates engineering interfaces and handover with qualified executing bodies; it is unrelated to any company of a similar name outside Thailand."
+        "Do not change from radiographic testing (RT) to ultrasonic testing (UT) on a Thailand factory project—or apply Chinese GB/T or NB/T acceptance clauses to an ASME- or AWS-governed weld—without checking which construction-code route authorizes that method and locking it in the Inspection and Test Plan (ITP). Structural steel follows codes such as AWS D1.1/D1.1M:2025 (Clause 8), process piping follows ASME B31.3:2024 (for example, ¶341.4.1(b)(1) permits RT under ¶344.5 or UT under ¶344.6 for the applicable Normal Fluid Service sample), and building services piping follows ASME B31.9:2025 (¶936.1 defaults to visual examination unless the engineering design specifies otherwise).",
+        "Where RT is executed in Thailand, two separate licensing routes apply under the Nuclear Energy for Peace Act B.E. 2559 (2016) and (No. 2) B.E. 2562 (2019), administered by the Office of Atoms for Peace (OAP): portable field X-ray generators require a Section 26 licence, while sealed-source gamma radiography requires a Section 19 radioactive-material licence. This guide is for Chinese EPC contractors, mechanical and steel subcontractors, and plant owners in Thailand and the EEC. AN-THAI Engineering Company Limited (Bangkok, Thailand; DBD 0105568029775, COE 3201/68) coordinates engineering interfaces and handover with qualified executing bodies; it is unrelated to any company of a similar name outside Thailand."
       ],
       "figures": [
         {
@@ -52,8 +52,8 @@
       "heading": "1. Do not apply one welding code across steel frames and process piping",
       "paragraphs": [
         "A common procurement mistake on overseas factory builds is issuing a single NDT enquiry that mixes steel frame columns, pipe racks, diesel fuel lines, steam headers and chilled-water loops under one blanket standard. Structural steel and pressure or utility piping sit under different construction codes with different flaw limits, technique rules and documentation chains.",
-        "AWS D1.1/D1.1M:2025 governs structural steel welds within its scope: visual acceptance sits in Clause 8 Table 8.1, conventional shear-wave UT sits in Clause 8.13 (Tables 8.2 and 8.3 for statically and cyclically loaded nontubular connections), and encoded phased array UT (PAUT) sits in Normative Annex H for groove welds from 5 mm to 200 mm thick (excluding tubular T-, Y- and K-connections). By contrast, ASME B31.3 (2024 Edition) governs process piping and ASME B31.9 (2025 Edition) governs building services piping. Meanwhile, ASME BPVC Section V (2025 Edition, published July 2025) only defines how to perform RT (Article 2) or UT/PAUT (Article 4)—it never grants permission on its own to substitute UT for RT, nor does it set acceptance limits.",
-        "The same boundary applies when Chinese design packages arrive in Thailand. NB/T 47013.2-2015 (+XG1-2018), NB/T 47013.3-2023, NB/T 47013.15-2021, GB/T 3323.1/.2-2019 and GB/T 11345-2023 are internally consistent Chinese standards, but their quality levels, IQI/block calibrations and flaw-sizing rules cannot be copied clause-by-clause into an ASME or AWS acceptance table without formal design reconciliation approved by the owner and Engineer of Record."
+        "AWS D1.1/D1.1M:2025 governs structural steel welds within its scope: visual acceptance sits in Clause 8 Table 8.1, conventional shear-wave UT sits in Clause 8.13 (Tables 8.2 and 8.3 for statically and cyclically loaded nontubular connections), and encoded phased array UT (PAUT) sits in Normative Annex H for groove welds from 5 mm to 200 mm thick (excluding tubular T-, Y- and K-connections). By contrast, ASME B31.3 (2024 Edition) governs process piping and ASME B31.9 (2025 Edition) governs building services piping (where ¶936.1 defaults to visual examination unless the engineering design specifies volumetric or other NDT). ASME BPVC Section V (2025 Edition, published July 2025) only defines how to perform RT (Article 2) or UT/PAUT (Article 4)—it never grants permission on its own to choose or substitute a method, nor does it set acceptance limits.",
+        "The same boundary applies when Chinese design packages arrive in Thailand. Chinese pressure-equipment and weld-testing standards—NB/T 47013.2-2015 (+XG1-2018) for film RT, NB/T 47013.11-2023 for digital imaging (DR), NB/T 47013.14-2023 for computed radiography (CR), NB/T 47013.3-2023 for UT, NB/T 47013.15-2021 for PAUT, GB/T 3323.1/.2-2019 and GB/T 11345-2023—are internally consistent Chinese references, not interchangeable drop-ins for ASME or AWS clauses. Any reconciliation of quality levels, calibration blocks or flaw-sizing rules requires formal written approval by the owner and Engineer of Record."
       ],
       "figures": [
         {
@@ -83,22 +83,22 @@
     {
       "heading": "2. RT vs conventional UT vs encoded PAUT: comparison and standards crosswalk",
       "paragraphs": [
-        "Each volumetric method answers a slightly different physics question, creates a different audit trail and carries a different impact on a live Thai industrial estate. Select the method based on weld geometry, expected flaw type, permanent-record requirement and site safety constraints—not unit price per joint alone.",
-        "Text summary of the comparison matrix. Radiographic Testing (RT, film or digital CR/DDA): best for volumetric discontinuities such as slag, porosity and root concavity, though tight planar cracks or lack of fusion angled off-beam can be missed; produces a permanent film or DICONDE file with Image Quality Indicator (IQI) verification; requires an OAP license, Radiation Safety Officer (RSO), exclusion zone and shift coordination in Thailand; widely used on small-bore and thin-wall piping where ultrasonic probes struggle. Standard references: ASME BPVC Sec V Art. 2, B31.3:2024, B31.9:2025, AWS D1.1:2025 Cl. 8.12, ISO 17636-1:2022 (film), ISO 17636-2:2022 (digital), ISO 10675-1:2021 (acceptance); Chinese equivalents (do not mix clauses): NB/T 47013.2-2015 (+XG1-2018), GB/T 3323.1-2019 (film), GB/T 3323.2-2019 (digital).",
-        "Conventional UT (manual A-scan shear wave): strong on planar cracks, lack of fusion and side-wall defects, less informative for fine rounded porosity; zero radiation zone, requiring clean couplant contact and removal of loose spatter or flaking coating; operator-dependent with manual logs only, so it normally cannot substitute for RT where permanent auditable records are required; common on structural full-penetration welds 8 mm and thicker. Standard references: ASME BPVC Sec V Art. 4, B31.3 Para. 344.6, AWS D1.1:2025 Cl. 8.13 (Tables 8.2/8.3), ISO 17640:2018 (technique), ISO 11666:2018 (acceptance), ISO 2400:2025 (calibration block No. 1); Chinese equivalents: NB/T 47013.3-2023, GB/T 11345-2023.",
-        "Encoded PAUT (phased array A/B/C/S-scan): combines multi-angle planar flaw detection with through-wall height sizing and stores encoded electronic scan files linked to each weld ID; zero radiation exclusion zone, though encoder clearance, clean surface and an approved scan plan are mandatory; typical code scope starts at 6 mm under ISO 13588:2019 and covers 5–200 mm groove welds under AWS D1.1:2025 Normative Annex H (excluding tubular T/Y/K). Standard references: ASME BPVC Sec V Art. 4 appendices, AWS D1.1:2025 Annex H, ISO 13588:2019; Chinese equivalent: NB/T 47013.15-2021. Personnel certification across methods typically references ISO 9712:2021 (third-party) or ASNT SNT-TC-1A:2024 (employer written practice) as required by the contract."
+        "Each volumetric method answers a slightly different physics question, creates a different audit trail and carries a different impact on a live Thai industrial estate. Select the method based on the authorizing construction code, weld geometry, expected flaw type, record requirement and site safety constraints—not unit price per joint alone.",
+        "Text summary of the comparison matrix. Radiographic Testing (RT, film or digital CR/DDA): best for volumetric discontinuities such as slag, porosity and root concavity, though tight planar cracks or lack of fusion angled off-beam can be missed; produces a permanent film or DICONDE file with Image Quality Indicator (IQI) verification; in Thailand, requires either an OAP Section 26 licence (field X-ray generator) or a Section 19 radioactive-material licence (sealed-source gamma), plus a named RSO and exclusion zone; widely used on small-bore and thin-wall piping where ultrasonic probes struggle. References: construction codes B31.3:2024 (¶341.4.1 / ¶344.5), B31.9:2025 (¶936.1 visual default unless design specifies RT), AWS D1.1:2025 Cl. 8.12; method BPVC Sec V:2025 Art. 2; ISO 17636-1:2022 (film), ISO 17636-2:2022 (digital), ISO 10675-1:2021 (acceptance). Chinese references (do not mix clauses): NB/T 47013.2-2015+XG1-2018 (film), NB/T 47013.11-2023 (digital / DR), NB/T 47013.14-2023 (CR), GB/T 3323.1/.2-2019.",
+        "Conventional UT (manual A-scan shear wave): strong on planar cracks, lack of fusion and side-wall defects, less informative for fine rounded porosity; zero radiation zone, requiring clean couplant contact and removal of loose spatter or flaking coating; produces operator-dependent written reports and indication records only (not an encoded film-equivalent), yet remains a valid code option where explicitly authorized—such as ASME B31.3:2024 ¶341.4.1(b)(1) using ¶344.6.2(a) amplitude-and-length acceptance or structural steel welds ≥ 8 mm under AWS D1.1:2025 Cl. 8.13 (Tables 8.2/8.3). References: BPVC Sec V:2025 Art. 4 (method), ISO 17640:2018 (technique), ISO 11666:2018 (acceptance), ISO 2400:2025 (block No. 1). Chinese references: NB/T 47013.3-2023, GB/T 11345-2023.",
+        "Encoded PAUT (phased array A/B/C/S-scan): combines multi-angle planar flaw detection with through-wall height sizing and stores encoded electronic scan files linked to each weld ID; zero radiation exclusion zone, though encoder clearance, clean surface and an approved scan plan are mandatory. Scope qualifiers matter: ISO 13588:2019 applies its ≥ 6 mm minimum thickness to simple-geometry, full-penetration joints in low-alloy or fine-grained steels (it is a technique reference—invoking acceptance levels such as ISO 19285:2017 separately), while AWS D1.1:2025 Normative Annex H covers 5–200 mm groove welds excluding tubular T/Y/K. Code substitution routes include B31.3 ¶344.6.2(b) / Appendix R when its requirements are met, or for pressure vessels UW-51(a)(4) → UW-53(b) → Section VIII Division 2 §7.5.5. Chinese reference: NB/T 47013.15-2021. Personnel certification across methods typically references ISO 9712:2021 (third-party) or ASNT SNT-TC-1A:2024 (employer written practice) as required by contract."
       ],
       "figures": [
         {
           "image": "assets/images/insights/weld-rt-ut-paut-standards-matrix.webp",
-          "image_alt": "Comparison matrix contrasting radiographic testing (RT), conventional ultrasonic testing (UT) and encoded phased array UT (PAUT) across flaw sensitivity, permanent records, Thailand OAP safety impact, thickness scope and ASME, AWS, ISO and Chinese GB/NB standard editions",
-          "caption": "RT vs conventional UT vs encoded PAUT crosswalk for Thailand piping and structural steel projects. Confirm exact editions in the contract specification.",
+          "image_alt": "Comparison matrix contrasting radiographic testing (RT), conventional ultrasonic testing (UT) and encoded phased array UT (PAUT) across flaw sensitivity, permanent records, dual Thailand OAP licensing routes, thickness and geometry scope, ASME/AWS/ISO standards and Chinese NB/T and GB/T references",
+          "caption": "RT vs conventional UT vs encoded PAUT crosswalk for Thailand piping and structural steel projects. Confirm exact editions and authorized code route in the contract specification.",
           "declaration": "Original engineering reference graphic · Non-photo",
           "width": 1200,
-          "height": 907,
+          "height": 982,
           "mobile_image": "assets/images/insights/weld-rt-ut-paut-standards-matrix-mobile.webp",
           "mobile_width": 720,
-          "mobile_height": 888
+          "mobile_height": 936
         }
       ],
       "links": [
@@ -117,49 +117,60 @@
       ]
     },
     {
-      "heading": "3. Four conditions required before replacing RT with UT or PAUT",
+      "heading": "3. Choosing UT or PAUT instead of RT: follow the specific code route",
       "paragraphs": [
-        "EPC schedules often push to replace RT with UT to avoid clearing an active factory floor during night shifts. Historically, ASME allowed this substitution on pressure vessels through Code Case 2235, and later absorbed those principles directly into construction-code main bodies (such as BPVC Section VIII Division 1 UW-51(a)(4) pointing to Division 2 rules) alongside piping rules in ASME B31.3 Paragraph 344.6 and relevant code cases. Across codes, a compliant substitution is never a verbal shortcut—it depends on four documented gates.",
-        "First, explicit written permission from the referencing construction code, owner and Engineer of Record (plus any insurer or local authority having jurisdiction where pressure equipment is regulated). Second, encoded, computer-based data acquisition—such as encoded PAUT or TOFD—so an independent auditor can replay the raw electronic scan against the weld ID, replacing the role of radiographic film. Third, a written procedure and performance demonstration supported by qualified personnel holding the method-specific certification required by contract (for example, ISO 9712:2021 or ASNT SNT-TC-1A:2024 Level II/III endorsements). Fourth, matching acceptance criteria: evaluate encoded UT data using the fracture-mechanics or ultrasonic sizing criteria specified for that substitution route rather than traditional radiographic slag-length charts."
+        "EPC schedules frequently ask to use UT or PAUT instead of RT to avoid clearing an active factory floor during night shifts. There is no single universal rule across all codes—the right documentation, recording and qualification requirements depend on which paragraph authorizes UT for that service and component.",
+        "For process piping under ASME B31.3:2024, ¶341.4.1(b)(1) permits either RT (¶344.5) or UT (¶344.6) for the applicable Normal Fluid Service sample. Inside ¶344.6, two distinct acceptance routes exist: ¶344.6.2(a) sets amplitude-and-length acceptance criteria (allowing conventional UT written reports and indication logs where that route applies), while ¶344.6.2(b) invokes Appendix R (fracture-mechanics-based sizing) when its additional requirements—such as demonstrated sizing capability and required data recording—are satisfied. By contrast, when replacing mandatory RT on an ASME pressure vessel, a stricter chain applies: Section VIII Division 1 UW-51(a)(4) directs the examination to UW-53(b) and Division 2 §7.5.5, which mandate encoded computer-based data acquisition, demonstrated procedures/personnel and flaw-height acceptance criteria (historically introduced through Code Case 2235, and for piping historically complemented by B31 Case 181).",
+        "In practice, lock four items in writing before mobilizing: (1) the exact construction-code paragraph authorizing UT or PAUT for the fluid service or structural joint class (with written owner / Engineer of Record approval and any regulator or insurer concurrence where applicable); (2) the required recording format (written report and indication records for authorized conventional UT, or encoded digital scan files where the chosen route requires them); (3) the written procedure and personnel qualification required for that route (e.g., ISO 9712:2021 or ASNT SNT-TC-1A:2024 endorsements, plus performance demonstration if invoked); and (4) the matching acceptance criteria—never judging UT or PAUT data against RT slag-length charts."
       ]
     },
     {
-      "heading": "4. Thailand site compliance for RT: Office of Atoms for Peace (OAP)",
+      "heading": "4. Thailand OAP compliance: two separate RT licensing routes",
       "paragraphs": [
-        "In Thailand, ionizing radiation sources and X-ray generators are regulated by the Office of Atoms for Peace (OAP) under the Nuclear Energy for Peace Act B.E. 2559 (2016) and its amendment (No. 2) B.E. 2562 (2019). Section 26 mandates licensing before possessing or using a regulated radiation generator unless a specific ministerial exemption applies. While the B.E. 2563 (2020) exemption rule covers certain low-risk, fully enclosed cabinet or stationary industrial X-ray gauges under a notification pathway, portable field industrial radiography machines used on piping and steel welds are not exempt—they require formal OAP licensing, safety evaluation and inspection.",
-        "For Chinese EPCs mobilizing from abroad, do not assume a portable X-ray crawler or generator bought in China can be shipped in a tool container and operated immediately at a Thai site. Coordinate radiography with an appropriately licensed Thai RT executing team that holds current OAP permits, appoints a certified Radiation Safety Officer (RSO), brings calibrated radiation survey meters and personal dosimeters, and agrees barricaded exclusion-zone boundaries, warning beacons and night-shift exposure windows with the industrial estate and plant EHS manager."
+        "Under Thailand’s Nuclear Energy for Peace Act B.E. 2559 (2016) and its amendment (No. 2) B.E. 2562 (2019), administered by the Office of Atoms for Peace (OAP), industrial radiography is regulated under two distinct licensing routes—checking the wrong one during mobilization creates a serious compliance gap.",
+        "Route A — Portable field X-ray generators (Section 26): X-ray industrial radiography machines are regulated radiation generators requiring a Section 26 licence before possession or use. The Ministerial Regulation B.E. 2563 (2020) notification pathway under Section 26 paragraph 2 exempts from full licensing only specific lower-risk categories—such as fully enclosed, non-human-use equipment below its stated energy/voltage threshold, certain handheld security/analytical units, and fixed industrial X-ray gauges—NOT open-field portable radiography machines used on piping or steel frames.",
+        "Route B — Sealed-source gamma radiography (Section 19): Gamma radiography projectors containing radioactive sealed sources are regulated as radioactive materials under Section 19, NOT as radiation generators under Section 26. The B.E. 2563 (2020) generator notification rule does not apply to radioactive sources. Applicable import, export, transport, possession and use licences must cover the specific source and executing team before mobilization.",
+        "For Chinese EPCs, never ship an unlicensed X-ray generator or gamma projector into Thailand assuming it can operate immediately on site. Coordinate RT only through an appropriately licensed Thai radiography executing team whose licence explicitly matches the actual equipment (Section 26 X-ray generator or Section 19 sealed source), confirms a certified Radiation Safety Officer (RSO), brings calibrated survey meters and personal dosimeters, and agrees exclusion-zone barricades, warning beacons and shift clearance with the industrial estate and plant EHS manager."
       ],
       "links": [
         {
-          "label": "Thailand Office of Atoms for Peace (OAP) — Radiation Generator Licensing",
+          "label": "Thailand OAP — Radiation Generator Licensing (Section 26)",
           "url": "https://www.oap.go.th/regulation/radiation-generator/"
         },
         {
-          "label": "Thailand Office of Atoms for Peace (OAP) Portal",
-          "url": "https://www.oap.go.th/"
+          "label": "Thailand OAP — Radioactive Material Licensing (Section 19)",
+          "url": "https://www.oap.go.th/regulation/radioactive-material/"
+        },
+        {
+          "label": "Thailand OAP — Nuclear Energy for Peace Act (Consolidated Unofficial Translation, PDF)",
+          "url": "https://www.oap.go.th/wp-content/uploads/2024/08/UnofficialTranslation-NuclearEnergyForPeaceActAsAmended-19-9-24.pdf"
+        },
+        {
+          "label": "Thailand OAP — Ministerial Regulation B.E. 2563 on Notified Radiation Generators (PDF)",
+          "url": "https://www.oap.go.th/wp-content/uploads/2022/12/Ministerial-Regulation-RadGensToBeNotified.pdf"
         }
       ]
     },
     {
       "heading": "5. Five Hold Points for Thailand EPC weld NDT handover",
       "paragraphs": [
-        "HP-1, Code and ITP lock (before fabrication): Separate structural steel frames (AWS D1.1) from process or utility piping (ASME B31.3 / B31.9). Pin the exact code edition, acceptance level, % spot or 100% examination extent and any approved UT-for-RT substitution clause in a signed ITP and weld map matrix.",
-        "HP-2, Procedure and personnel certs (before mobilization): Approve written RT, UT or PAUT procedures and any PAUT scan plan. Check current technician certificates (ISO 9712:2021 or SNT-TC-1A:2024 as required) and confirm the actual executing inspection body and authorized signatory.",
-        "HP-3, OAP permit and site preparation (before exposure or scan): For RT, keep a copy of the executing team’s Thai OAP license on site, name the RSO, post barricades and survey readings, and confirm shift clearance in the permit-to-work. For UT and PAUT, check weld cap condition, loose spatter, coating attenuation, surface temperature and probe or encoder clearance.",
-        "HP-4, Sensitivity, calibration and witness (during testing): For RT, verify IQI wire or hole visibility, optical density or signal-to-noise ratio (SNR), and geometric unsharpness on film or digital exposures. For UT and PAUT, witness reference-block checks at start and end of shift and confirm raw encoded data is backed up immediately.",
-        "HP-5, Repair traceability and bilingual handover (before close-out): Tie every weld ID to its raw film, DICONDE file or encoded PAUT scan. Log any cut-out, repair weld and re-test against the original weld identifier, keep zero open NCRs, and compile the executing body’s signed report with an EN/TH/ZH document index when the owner or lender requires multilingual handover."
+        "HP-1, Code and scope lock (before fabrication): Separate structural steel frames (AWS D1.1) from process or utility piping (ASME B31.3 / B31.9). Pin the exact code edition, authorizing paragraph/route, acceptance level and any UT-for-RT substitution rule. Define inspection sampling unambiguously: record the inspection lot, weld selection rule, total weld count and per-weld examined length or circumference separately—never conflate a percentage of welds selected with 100% length examination on each selected weld.",
+        "HP-2, Procedure and personnel certs (before mobilization): Approve written RT, UT or PAUT procedures and any PAUT scan plan. Check current technician certificates (ISO 9712:2021 or SNT-TC-1A:2024 as required by contract) and confirm the actual executing inspection body and authorized signatory.",
+        "HP-3, OAP route and site preparation (before exposure or scan): For RT, identify the actual equipment type first—portable X-ray generator (Section 26) or sealed-source gamma projector (Section 19)—and verify that the executing body’s Thai OAP licence covers that exact route, along with any applicable import and transport clearances, named RSO, calibrated survey meter, barricades and shift permit-to-work. For UT and PAUT, check weld cap condition, loose spatter, coating attenuation, surface temperature and probe or encoder clearance.",
+        "HP-4, Sensitivity, calibration and witness (during testing): For RT, verify IQI wire or hole visibility, optical density or signal-to-noise ratio (SNR), and geometric unsharpness on film or digital exposures. For UT and PAUT, witness reference-block checks at start and end of shift; back up raw electronic scan files immediately where the approved procedure requires encoded acquisition.",
+        "HP-5, Repair traceability and bilingual handover (before close-out): Tie every examined weld ID to its applicable primary record—RT film/DICONDE image, conventional UT written report and indication records, or encoded PAUT/TOFD data file. Log any cut-out, repair weld and re-test against the original weld identifier, keep zero open NCRs, and compile the executing body’s signed report with an EN/TH/ZH document index when the owner or lender requires multilingual handover."
       ],
       "figures": [
         {
           "image": "assets/images/insights/weld-ndt-thailand-holdpoints.webp",
-          "image_alt": "Five-gate horizontal workflow diagram for Thailand EPC weld NDT handover from HP-1 Code and ITP Lock through HP-2 Procedure and Certs, HP-3 OAP and Site Prep, HP-4 Sensitivity and Witness, to HP-5 Repair Traceability and Bilingual Handover",
-          "caption": "Five Hold Points from ITP code lock to traceable handover dossier for piping and steel weld NDT in Thailand.",
+          "image_alt": "Five-gate horizontal workflow diagram for Thailand EPC weld NDT handover from HP-1 Code and Scope Lock through HP-2 Procedure and Certs, HP-3 OAP Route and Site Prep, HP-4 Sensitivity and Witness, to HP-5 Repair Traceability and Bilingual Handover",
+          "caption": "Five Hold Points from code and sampling lock to traceable handover dossier for piping and steel weld NDT in Thailand.",
           "declaration": "Original engineering reference graphic · Non-photo",
           "width": 1200,
-          "height": 558,
+          "height": 570,
           "mobile_image": "assets/images/insights/weld-ndt-thailand-holdpoints-mobile.webp",
           "mobile_width": 720,
-          "mobile_height": 1066
+          "mobile_height": 1075
         }
       ],
       "links": [
@@ -184,35 +195,35 @@
     {
       "heading": "Limits of this guide and AN-THAI’s role",
       "paragraphs": [
-        "This guide is for project planning, procurement framing and handover coordination. Standards and regulatory references were checked from public catalogue and official agency pages on 2026-12-25; full commercial code texts were not purchased, and Thai project-specific permit conditions, contract specifications and Engineer of Record approvals always govern.",
-        "AN-THAI Engineering Company Limited (Bangkok, Thailand; DBD 0105568029775, COE 3201/68) coordinates inspection scope, weld lists, qualified testing interfaces and reporting handover. It does not claim to hold an OAP radiation-generator license in its own name, operate an in-house ISO/IEC 17025 accredited NDT laboratory, or replace the Authorized Inspector or Engineer of Record. Formal test reports are always issued and signed by the actual executing, qualified inspection body. Owner-supplied site photographs illustrate general inspection activities and are not claims of documented project completion."
+        "This guide is for project planning, procurement framing and handover coordination. Standards and regulatory references were checked from public catalogue pages, publicly accessible code excerpts and official Thai OAP documents on 2026-12-25; full commercial code texts were not purchased, and project-specific permit conditions, contract specifications and Engineer of Record approvals always govern.",
+        "AN-THAI Engineering Company Limited (Bangkok, Thailand; DBD 0105568029775, COE 3201/68) coordinates inspection scope, weld lists, qualified testing interfaces and reporting handover. It does not claim to hold an OAP radiation-generator or radioactive-material licence in its own name, operate an in-house ISO/IEC 17025 accredited NDT laboratory, or replace the Authorized Inspector or Engineer of Record. Formal test reports are always issued and signed by the actual executing, qualified inspection body. Owner-supplied site photographs illustrate general inspection activities and are not claims of documented project completion."
       ]
     }
   ],
   "faq": [
     {
-      "question": "Can Chinese EPCs replace RT with UT or PAUT on Thailand factory piping welds?",
-      "answer": "Only when the governing construction code, owner and Engineer of Record approve it in writing. Normally, manual amplitude-only UT cannot replace RT; substitution requires encoded data acquisition (such as PAUT or TOFD), a qualified written procedure, certified personnel and matching acceptance criteria."
+      "question": "Can Chinese EPCs use UT or PAUT instead of RT on Thailand factory piping welds?",
+      "answer": "It depends on the authorizing construction-code paragraph and the approved ITP. For example, ASME B31.3:2024 ¶341.4.1(b)(1) permits RT (¶344.5) or UT (¶344.6) for Normal Fluid Service samples; ¶344.6.2(a) covers conventional amplitude-and-length acceptance, while ¶344.6.2(b) invokes Appendix R when its requirements are met. Stricter vessel replacements (such as Section VIII Div. 1 UW-51(a)(4) → UW-53(b) → Div. 2 §7.5.5) mandate encoded data acquisition and demonstrated procedures. Confirm the exact route, recording format and acceptance criteria in writing before fabrication."
     },
     {
       "question": "Can we inspect ASME B31.3 or AWS D1.1 welds using Chinese GB/T or NB/T acceptance levels?",
-      "answer": "No direct clause mixing is permitted. Chinese standards (GB/T 3323, GB/T 11345, NB/T 47013) follow different quality tiers and sizing conventions from ASME and AWS codes. Any code equivalency or substitution must be formally approved in writing by the project Engineer of Record before fabrication."
+      "answer": "No direct clause mixing is permitted. Chinese references (NB/T 47013 series, GB/T 3323, GB/T 11345) follow different quality tiers and sizing conventions from ASME and AWS codes. Any code equivalency or reconciliation must be formally approved in writing by the project Engineer of Record before fabrication."
     },
     {
-      "question": "Does industrial X-ray weld radiography require a license in Thailand?",
-      "answer": "Yes. Portable industrial X-ray radiography machines are regulated radiation generators under Thailand’s Nuclear Energy for Peace Act B.E. 2559 (2016) and (No. 2) B.E. 2562 (2019), Section 26, administered by the Office of Atoms for Peace (OAP). Coordinate RT only through an appropriately licensed Thai radiography team with a named RSO."
+      "question": "Which Thailand OAP licence is needed for weld radiography — X-ray vs gamma?",
+      "answer": "There are two separate routes under Thailand’s Nuclear Energy for Peace Act B.E. 2559 (2016) and (No. 2) B.E. 2562 (2019). Portable field X-ray generators require a Section 26 licence (they are not exempt under the B.E. 2563 notification rule). Sealed-source gamma radiography projectors require a Section 19 radioactive-material licence, including applicable import and transport clearances. Always verify that the executing team’s licence matches the exact equipment mobilized."
     },
     {
-      "question": "Does AWS D1.1:2025 cover industrial pressure piping welds?",
-      "answer": "No. AWS D1.1/D1.1M:2025 applies to structural steel welds (Clause 8, with PAUT in Normative Annex H for 5–200 mm groove welds excluding tubular T/Y/K). Process piping typically follows ASME B31.3:2024 and building services piping follows ASME B31.9:2025."
+      "question": "Does AWS D1.1:2025 cover industrial pressure piping or building services piping?",
+      "answer": "No. AWS D1.1/D1.1M:2025 applies to structural steel welds (Clause 8, with PAUT in Normative Annex H for 5–200 mm groove welds excluding tubular T/Y/K). Process piping typically follows ASME B31.3:2024, and building services piping follows ASME B31.9:2025 (where ¶936.1 defaults to visual examination unless the engineering design specifies otherwise)."
     },
     {
       "question": "What should we send AN-THAI to scope weld NDT coordination in Thailand?",
-      "answer": "Send the province or industrial estate, whether the scope is structural steel or piping, fluid/service (if piping), material grade and wall/plate thickness range, estimated weld count and % coverage, governing code edition or draft ITP, drawing/weld-list readiness and target dates."
+      "answer": "Send the province or industrial estate, whether the scope is structural steel or piping, fluid/service (if piping), material grade and wall/plate thickness range, inspection lot, weld count, selection rule and per-weld coverage, governing code edition or draft ITP, drawing/weld-list readiness and target dates."
     }
   ],
-  "title_zh": "泰国工厂管道与钢结构焊缝 RT 与 UT/PAUT 检测合规：中泰美欧标准衔接与验收清单",
+  "title_zh": "泰国工厂管道与钢结构焊缝 RT 与 UT/PAUT 检测合规：ASME、AWS、ISO 与中国 GB/NB 标准对照及 OAP 许可清单",
   "title_th": "การตรวจแนวเชื่อมด้วย RT เทียบกับ UT และ PAUT ในประเทศไทย: เทียบมาตรฐาน ใบอนุญาต OAP และจุดตรวจส่งมอบงานสำหรับ EPC",
-  "description_zh": "面向在泰中资 EPC 与建厂业主：对比射线 RT、超声 UT 与相控阵 PAUT，梳理 ASME、AWS、ISO 与 GB/NB 标准衔接、OAP 辐射许可、以超代射条件及双语交接要点。",
+  "description_zh": "面向在泰中资 EPC 与建厂业主：对比 RT、UT 与 PAUT，提供 ASME、AWS、ISO 与中国 GB/NB 标准对照、OAP 双路径许可（§26 X 射线 / §19 放射源）、以超代射条款及五大交接控制点。",
   "description_th": "คู่มือเลือกวิธีตรวจแนวเชื่อมท่อและโครงสร้างเหล็กในไทย เทียบมาตรฐาน ASME AWS ISO และ GB/NB เงื่อนไขใบอนุญาต OAP การใช้ UT แทน RT และจุดตรวจส่งมอบ"
 }

@@ -1669,6 +1669,78 @@
       "description": "Existing industrial steel building and pipework",
       "provenance": "Owner-supplied site photography for service-page illustration; not a claim of project completion or asset ownership. Optimized WebP, metadata removed.",
       "kind": "owner-provided site photograph"
+    },
+    {
+      "path": "assets/images/steel/steel-warehouse.webp",
+      "dimensions": [
+        900,
+        1219
+      ],
+      "bytes": 111940,
+      "sha256": "af3e31f0704cf383850ecca5d56d16d338d270a1eb69b23e7e75b697c9de1723",
+      "description": "Large empty industrial warehouse interior with structural steel columns, mezzanine walkways and crane girders",
+      "provenance": "Unsplash photograph by Declan Sun (Unsplash License), documented in docs/STEEL_PAGE_PHOTO_SOURCES.md; illustrative reference, not a documented AN-THAI project.",
+      "kind": "licensed reference photograph"
+    },
+    {
+      "path": "assets/images/steel/steel-truss.webp",
+      "dimensions": [
+        850,
+        637
+      ],
+      "bytes": 47158,
+      "sha256": "92e811808d45f742e6b6790e154d721f3d2c0026a1882a65aded84754da67389",
+      "description": "Long-span tubular steel roof truss supporting translucent membrane panels",
+      "provenance": "Unsplash photograph by Neon Wang (Unsplash License), documented in docs/STEEL_PAGE_PHOTO_SOURCES.md; illustrative reference, not a documented AN-THAI project.",
+      "kind": "licensed reference photograph"
+    },
+    {
+      "path": "assets/images/insights/peb-vs-conventional-steel-frame-matrix.webp",
+      "dimensions": [
+        1200,
+        836
+      ],
+      "bytes": 125358,
+      "sha256": "037b3a29729df5907bca26b0413ded3b11533a187b6b42b2b817cf6a789de474",
+      "description": "Original comparison matrix contrasting PEB welded tapered portals and conventional hot-rolled H-beam or truss frames across eight Thailand & EEC engineering and RFQ factors (desktop)",
+      "provenance": "AN-THAI original engineering reference graphic rendered from verified public standards metadata (2026-12-26). Non-photo.",
+      "kind": "original engineering reference graphic"
+    },
+    {
+      "path": "assets/images/insights/peb-vs-conventional-steel-frame-matrix-mobile.webp",
+      "dimensions": [
+        720,
+        1788
+      ],
+      "bytes": 121210,
+      "sha256": "aba1948a00a8a48003a778c4318d1b38cb4f59d85581770a17e1cf6d2884232c",
+      "description": "Original comparison matrix contrasting PEB welded tapered portals and conventional hot-rolled H-beam or truss frames across eight Thailand & EEC engineering and RFQ factors (mobile)",
+      "provenance": "AN-THAI original engineering reference graphic rendered from verified public standards metadata (2026-12-26). Non-photo.",
+      "kind": "original engineering reference graphic"
+    },
+    {
+      "path": "assets/images/insights/thailand-steel-rfq-holdpoints.webp",
+      "dimensions": [
+        1200,
+        540
+      ],
+      "bytes": 69896,
+      "sha256": "ed8fb50bf53776ffb2d4494d386d10c173723e20ca2ad64ee7a14fe45f3be138",
+      "description": "Original five-gate workflow diagram for Thailand & EEC industrial steel building RFQ hold points HP-1 through HP-5 (desktop)",
+      "provenance": "AN-THAI original engineering workflow graphic (2026-12-26). Non-photo.",
+      "kind": "original engineering reference graphic"
+    },
+    {
+      "path": "assets/images/insights/thailand-steel-rfq-holdpoints-mobile.webp",
+      "dimensions": [
+        720,
+        1020
+      ],
+      "bytes": 61440,
+      "sha256": "ab727cd09df0b2f71312e9eb86be0abfa3b8e5ee2c83813941357467227faac5",
+      "description": "Original five-gate workflow diagram for Thailand & EEC industrial steel building RFQ hold points HP-1 through HP-5 (mobile)",
+      "provenance": "AN-THAI original engineering workflow graphic (2026-12-26). Non-photo.",
+      "kind": "original engineering reference graphic"
     }
   ]
 }

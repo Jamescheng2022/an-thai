@@ -32,7 +32,8 @@ module.exports = function buildCompanyPosts(root, output, config) {
 
     // The frame comes first, from the updates page as it is without any block: same header, menu, footer and chat button.
     const page = fs.readFileSync(path.join(dir, 'updates/index.html'), 'utf8');
-    let frame = page.replace(/<main\b[\s\S]*<\/main>/, '<!--POST_MAIN-->')
+    // The analytics tag is only in production builds (scripts/inject-analytics.cjs), so the frame leaves it out and api/updates.js adds it.
+    let frame = page.replace(/<script id="ga4-loader"[^>]*><\/script>\s*/, '').replace(/<main\b[\s\S]*<\/main>/, '<!--POST_MAIN-->')
       .replace(/<title>[\s\S]*?<\/title>\s*/i, '<!--POST_HEAD-->\n').replace(/<link rel="(?:canonical|alternate)"[^>]*>\s*/g, '')
       .replace(/<meta (?:name="(?:description|robots|twitter:[a-z]+)"|property="og:[a-z_:]+")[^>]*>\s*/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, '')
       .replace('</head>', `${css}\n</head>`).replace(/<\/body>/i, `${js}\n</body>`);

@@ -39,7 +39,9 @@ function page(lang, id, { head, main, status }) {
   const own = (k) => `${LANGS[k].prefix}/updates/p/${id}`;
   const frame = s.html.replace(/(<a href=")[^"]*("[^>]*data-language="(en|zh|th)")/g, (_, a, b, k) => a + own(k) + b);
   const robots = status !== 200 || process.env.VERCEL_ENV !== 'production' ? '<meta name="robots" content="noindex, nofollow">' : '';
-  return frame.replace('<!--POST_HEAD-->', () => `${head}\n${robots}`).replace('<!--POST_MAIN-->', () => `<main id="main-content" lang="${l.tag}">${main}</main>`);
+  // Same condition as scripts/inject-analytics.cjs, which writes this file and asks the visitor for consent.
+  const ga = process.env.VERCEL_ENV === 'production' && /^G-(?!X+$)[A-Z0-9]+$/.test((process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '').trim()) ? '\n<script id="ga4-loader" src="/assets/js/ga4.js" defer></script>' : '';
+  return frame.replace('<!--POST_HEAD-->', () => `${head}\n${robots}${ga}`).replace('<!--POST_MAIN-->', () => `<main id="main-content" lang="${l.tag}">${main}</main>`);
 }
 
 function postPage(lang, post) {

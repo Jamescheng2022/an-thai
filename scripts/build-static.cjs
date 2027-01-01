@@ -607,6 +607,9 @@ if (srInquiry.enabled === true) {
   if (!pages) throw new Error('srChatInquiry enabled but no page received the button');
   console.log(`PASS: SR Chat inquiry button added to ${pages} pages`);
 }
+// Company posts written in SR Chat, and the public text the AI reception answers from. Each has its own switch in config/features.json.
+require('./build-company-posts.cjs')(root, output, features.companyPosts);
+require('node:child_process').execFileSync('python3', [path.join(root, 'scripts/build-assistant-knowledge.py')], {stdio:'inherit', env: {...process.env, PYTHONUTF8: '1'}});
 fs.writeFileSync(path.join(output, 'ads.txt'), 'google.com, pub-4813203643604350, DIRECT, f08c47fec0942fa0\n');
 
 // Enforce strict noindex + Disallow on Vercel Preview builds (V1.1 isolated staging)

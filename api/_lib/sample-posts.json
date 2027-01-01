@@ -1,0 +1,102 @@
+{
+ "note": "Invented posts, shown only on preview builds and marked as samples.",
+ "posts": [
+  {
+   "id": "0d3e0000-0000-4000-8000-000000000001",
+   "title": "桩基检测班组本周进场，准备工作这样分工",
+   "text": "这是一条示例动态，用来看版面，内容是编的。\n\n现场先清理桩头，再核对桩号和图纸，最后布置传感器。三张照片按顺序对应这三步。\n\n需要进场前检查清单，可以在聊天里说一声。",
+   "link": null,
+   "publishedAt": "2026-12-30T03:20:00Z",
+   "editedAt": "2026-12-30T08:05:00Z",
+   "media": [
+    {
+     "id": "0d3e0000-0000-4000-8000-000000000a01",
+     "kind": "image",
+     "name": "photo.webp",
+     "width": 1200,
+     "height": 800,
+     "src": "/assets/images/low-strain.webp"
+    },
+    {
+     "id": "0d3e0000-0000-4000-8000-000000000a02",
+     "kind": "image",
+     "name": "photo.webp",
+     "width": 1200,
+     "height": 800,
+     "src": "/assets/images/high-strain.webp"
+    },
+    {
+     "id": "0d3e0000-0000-4000-8000-000000000a03",
+     "kind": "image",
+     "name": "photo.webp",
+     "width": 1200,
+     "height": 800,
+     "src": "/assets/images/csl.webp"
+    }
+   ]
+  },
+  {
+   "id": "0d3e0000-0000-4000-8000-000000000002",
+   "title": "Sample update: steel deliveries now come with a one-page packing map",
+   "text": "This is sample text for checking the layout.\n\nEach crate number on the map matches the mark on the steel, so the site team can find a member without opening every crate.",
+   "link": null,
+   "publishedAt": "2026-12-28T06:00:00Z",
+   "editedAt": null,
+   "media": [
+    {
+     "id": "0d3e0000-0000-4000-8000-000000000a04",
+     "kind": "image",
+     "name": "photo.webp",
+     "width": 1200,
+     "height": 800,
+     "src": "/assets/images/capabilities.webp"
+    }
+   ]
+  },
+  {
+   "id": "0d3e0000-0000-4000-8000-000000000003",
+   "title": "ตัวอย่างข่าว: เปิดรับนัดดูเครื่องมือทดสอบที่สำนักงานกรุงเทพฯ",
+   "text": "ข้อความนี้เป็นตัวอย่างสำหรับดูหน้าตาเท่านั้น\n\nนัดล่วงหน้าผ่านแชตได้ ทีมงานจะเตรียมเครื่องมือที่ต้องการดูไว้ให้",
+   "link": null,
+   "publishedAt": "2026-12-26T02:30:00Z",
+   "editedAt": null,
+   "media": [
+    {
+     "id": "0d3e0000-0000-4000-8000-000000000a05",
+     "kind": "image",
+     "name": "photo.webp",
+     "width": 1200,
+     "height": 800,
+     "src": "/assets/images/lab-equipment.webp"
+    },
+    {
+     "id": "0d3e0000-0000-4000-8000-000000000a06",
+     "kind": "image",
+     "name": "photo.webp",
+     "width": 1200,
+     "height": 800,
+     "src": "/assets/images/office.webp"
+    }
+   ]
+  },
+  {
+   "id": "0d3e0000-0000-4000-8000-000000000004",
+   "title": "春节期间的值班安排（示例）",
+   "text": "这是一条没有图片的示例动态，用来看纯文字的卡片。",
+   "link": null,
+   "publishedAt": "2026-12-22T04:00:00Z",
+   "editedAt": null,
+   "media": []
+  },
+  {
+   "id": "0d3e0000-0000-4000-8000-000000000005",
+   "title": "已撤回的示例",
+   "text": "",
+   "link": null,
+   "publishedAt": "2026-12-20T04:00:00Z",
+   "editedAt": null,
+   "withdrawn": true,
+   "media": []
+  }
+ ]
+}

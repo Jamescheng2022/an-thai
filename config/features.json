@@ -12,5 +12,14 @@
     "src": "https://sr-chat-preview.sourcerating.com/sr-widget.js",
     "baseUrl": "https://sr-chat-preview.sourcerating.com",
     "workspace": "co-1673fe39-abdd89"
+  },
+  "companyPosts": {
+    "enabled": true,
+    "baseUrl": "https://sr-chat-preview.sourcerating.com",
+    "workspace": "co-1673fe39-abdd89"
+  },
+  "aiReception": {
+    "enabled": true,
+    "staffLanguage": "zh"
   }
 }

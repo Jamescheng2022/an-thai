@@ -81,6 +81,24 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/updates/p/:id",
+      "destination": "/api/updates?post=:id&lang=en"
+    },
+    {
+      "source": "/zh/updates/p/:id",
+      "destination": "/api/updates?post=:id&lang=zh"
+    },
+    {
+      "source": "/th/updates/p/:id",
+      "destination": "/api/updates?post=:id&lang=th"
+    },
+    {
+      "source": "/updates/posts.xml",
+      "destination": "/api/updates?sitemap=1"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/vendor/pdfjs/(.*)",

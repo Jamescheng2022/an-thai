@@ -1,0 +1,157 @@
+{
+  "slug": "anchor-bolt-base-plate-handover-before-steel-erection-thailand",
+  "title": "Anchor Bolt and Base Plate Handover Before Steel Erection in Thailand",
+  "description": "An as-built checklist and five hold points for anchor bolts, column bases and grouting, so steel erection does not start on an unverified foundation.",
+  "author": "AN-THAI Engineering",
+  "date": "2026-12-23",
+  "units": [
+    "steel"
+  ],
+  "cta_route": "steel",
+  "cta_label": "Send a Steelwork Enquiry",
+  "cta_note": "Send the foundation and anchor bolt drawings, base plate details, any as-built survey, the specification named in your contract, site location and planned erection date.",
+  "image": "assets/images/research/anchor-bolts-cast-in-foundation.webp",
+  "image_alt": "Large threaded anchor bolts with nuts projecting from a newly cast concrete foundation",
+  "image_caption": "Cast-in bolts on a wind turbine foundation, a different structure from a building column base · Photo: Walter Baxter, CC BY-SA 2.0",
+  "image_width": 640,
+  "image_height": 414,
+  "sections": [
+    {
+      "heading": "Short answer",
+      "paragraphs": [
+        "Do not release steel erection on the statement that the foundations are finished. Ask for four written items: an as-built survey of every anchor bolt group and bearing level, evidence that the concrete has the strength the erection loads need, closure of every erection-critical deviation and bolt repair to the structural engineer’s approval, and the temporary support and bracing that the erection plan requires for each column. Take numerical tolerances from the standard and edition named in your contract, for example EN 1090-2 or AISC 303, not from site habit.",
+        "This checklist is for owners, main contractors and purchasing teams building factories, warehouses and plant structures in Thailand, including projects where the steel is fabricated abroad. It is not a design check and it does not replace Thai legal requirements or the engineer’s instructions."
+      ]
+    },
+    {
+      "heading": "1. Agree the rules before the concrete is poured",
+      "paragraphs": [
+        "Name in the contract who sets the anchor bolts, who surveys them, which control points and level datum both the civil and steel drawings use, and which tolerance standard applies. A fabricator drilling base plates from one grid and a civil contractor setting bolts from another is a predictable source of rework.",
+        "Send the anchor bolts, templates and leveling hardware as an early delivery, ahead of the main steelwork. Check bolt grade, diameter, thread length, coating and embedment against the drawing, and fix templates so bolts cannot drift or rotate during concreting. Protect the threads."
+      ]
+    },
+    {
+      "heading": "2. Survey every base, not a sample",
+      "paragraphs": [
+        "After the pour, record each base against the grid: rod positions within the group, the group position, projection above concrete, thread condition, lean and bearing level. Mark deviations on a plan the fabricator and erector can read, with the date, instrument and control points used.",
+        "Choose the instrument and method to suit the tolerance being checked, and keep its calibration or field-check record with the survey. A total station, level and tape check answer different questions."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/research/total-station-and-prism-on-tripods.webp",
+          "image_alt": "Total station and survey prism set up on two tripods beside traffic cones",
+          "caption": "A total station is one way to record bolt positions from shared control points.",
+          "declaration": "Industry photograph · Syced, CC0 · not an AN-THAI site or equipment",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "image": "assets/images/insights/anchor-bolt-asbuilt-checks.webp",
+          "image_alt": "Table of as-built checks for anchor bolt position, projection, verticality, bearing level and concrete, with what each is compared against",
+          "caption": "What to record at each column base and what to compare it with.",
+          "declaration": "Original engineering reference graphic · Non-photo",
+          "width": 1200,
+          "height": 655,
+          "mobile_image": "assets/images/insights/anchor-bolt-asbuilt-checks-mobile.webp",
+          "mobile_width": 720,
+          "mobile_height": 1178
+        }
+      ]
+    },
+    {
+      "heading": "3. Treat a misplaced bolt as an engineering question",
+      "paragraphs": [
+        "Do not let the crew bend a bolt, enlarge or slot a base plate hole, or weld an extension to make a column fit. Raise a non-conformance with the survey figures and photos, and wait for a written remedy from the structural engineer of record. Then survey the repaired base again.",
+        "The United States rule for steel erection is a useful benchmark even where it does not apply. OSHA 29 CFR 1926.755 requires at least four anchor rods for each column, requires the engineer of record’s approval before rods are repaired, replaced or field-modified, and, if rods were repaired, replaced or modified, requires the controlling contractor to notify the erector in writing before that column is erected. Under OSHA 1926.752, before authorizing erection the controlling contractor must ensure the erector has written notice that concrete in the footings, piers and walls has reached, based on appropriate ASTM testing of field-cured samples, either 75% of the intended minimum compressive design strength or sufficient strength to support the erection loads."
+      ]
+    },
+    {
+      "heading": "4. Release, align, then grout",
+      "paragraphs": [
+        "Hand over in writing, base by base or area by area. The erector should be able to see which bases are released, which are held and why. State how columns will sit before grouting, on leveling nuts or shim packs as the design requires, what temporary guys or bracing keep them stable, and how long the structure may stand in that condition. Do not release a base while an erection-critical deviation is open or the temporary support is not confirmed.",
+        "Grout only after line, level and plumb are accepted and the project’s approval to grout is given. Record the grout product, batch, mixing and curing, and follow the manufacturer’s data sheet for surface preparation and temperature, which matters in hot or rainy site conditions."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/anchor-bolt-handover-hold-points.webp",
+          "image_alt": "Table of five hold points from before the concrete pour to grouting, with release condition and signer for each",
+          "caption": "Five hold points. Adjust the signing roles to the contract.",
+          "declaration": "Original engineering reference graphic · Non-photo",
+          "width": 1200,
+          "height": 719,
+          "mobile_image": "assets/images/insights/anchor-bolt-handover-hold-points-mobile.webp",
+          "mobile_width": 720,
+          "mobile_height": 1252
+        }
+      ],
+      "links": [
+        {
+          "label": "AN-THAI steel procurement",
+          "url": "https://an-thai.com/steel-procurement.html"
+        },
+        {
+          "label": "Structural steel RFQ and mill certificate checklist",
+          "url": "https://an-thai.com/insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html"
+        },
+        {
+          "label": "Contact AN-THAI (English)",
+          "url": "https://an-thai.com/contact.html"
+        },
+        {
+          "label": "Contact AN-THAI (Thai)",
+          "url": "https://an-thai.com/th/contact.html"
+        }
+      ]
+    },
+    {
+      "heading": "Limits of this guide",
+      "paragraphs": [
+        "This is a coordination checklist. It states no tolerance values, anchor capacity or grout strength; those belong to the project design and the adopted standard. AN-THAI Engineering Co., Ltd. (Bangkok, Thailand) discusses steelwork supply and coordination enquiries. The photographs show general industry subjects, not AN-THAI projects."
+      ],
+      "links": [
+        {
+          "label": "OSHA 29 CFR 1926.755, column anchorage",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.755"
+        },
+        {
+          "label": "OSHA 29 CFR 1926.752, site layout and construction sequence",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.752"
+        },
+        {
+          "label": "Photo: Walter Baxter, CC BY-SA 2.0 (converted to WebP)",
+          "url": "https://commons.wikimedia.org/wiki/File:Fixing_bolts_on_a_wind_turbine_foundation_-_geograph.org.uk_-_1240451.jpg"
+        },
+        {
+          "label": "Photo: Syced, CC0 (resized)",
+          "url": "https://commons.wikimedia.org/wiki/File:Surveying_prism_and_total_station,_for_land_surveying,_in_Shibuya-ku.jpg"
+        },
+        {
+          "label": "License: CC BY-SA 2.0",
+          "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Who should survey the anchor bolts before steel erection?",
+      "answer": "The contract should name one party. The survey should use the same control points and datum as the steel drawings, and the erector should receive it before mobilising."
+    },
+    {
+      "question": "Can the erector slot a base plate hole to fit a misplaced bolt?",
+      "answer": "Not without written approval from the structural engineer. The change can affect shear transfer, washer bearing and coating, so it needs a defined detail and a record."
+    },
+    {
+      "question": "Which tolerance applies to anchor bolts in Thailand?",
+      "answer": "Use the values required by applicable Thai requirements, the approved design and the standard named in the contract. This guide does not state a universal number."
+    },
+    {
+      "question": "When can base plates be grouted?",
+      "answer": "After line, level and plumb are accepted and the engineer or specification permits it. Keep the grout batch and curing record."
+    }
+  ],
+  "title_zh": "泰国钢结构吊装前的地脚螺栓与柱脚底板交接清单",
+  "title_th": "ส่งมอบสลักเกลียวยึดฐานรากและแผ่นฐานเสาก่อนติดตั้งโครงสร้างเหล็กในประเทศไทย",
+  "description_zh": "地脚螺栓复测、柱脚标高、混凝土强度、偏差处理与灌浆的五个停检点，避免在未核实的基础上开始钢结构吊装。",
+  "description_th": "เช็กลิสต์สำรวจหลังเทคอนกรีตและจุดหยุดตรวจก่อนปล่อยงาน 5 จุด สำหรับสลักเกลียวยึดฐานราก ฐานเสา และการเกราต์ ก่อนเริ่มติดตั้งโครงสร้างเหล็ก"
+}

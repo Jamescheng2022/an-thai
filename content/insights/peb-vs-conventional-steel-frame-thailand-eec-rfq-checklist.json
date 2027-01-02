@@ -1,0 +1,202 @@
+{
+  "slug": "peb-vs-conventional-steel-frame-thailand-eec-rfq-checklist",
+  "title": "PEB vs Conventional Hot-Rolled Steel Frames in Thailand & EEC: Design Basis, Crane Duty, Coating and RFQ Checklist",
+  "description": "Compare PEB and conventional hot-rolled steel frames for Thailand & EEC factories: permit basis, crane scope, ISO 12944, fire and five RFQ hold points.",
+  "author": "AN-THAI Engineering",
+  "date": "2026-12-26",
+  "units": [
+    "steel"
+  ],
+  "cta_route": "steel",
+  "cta_label": "Discuss Steel Structure Requirements",
+  "cta_note": "Share the project province or industrial estate, clear span and eave height, EOT crane or rooftop solar loads, coastal exposure class, preferred structural design code and material standards, and target schedule.",
+  "image": "assets/images/steel/steel-hero-photo.webp",
+  "image_alt": "Industrial steel hall interior showing structural framing and overhead crane girders",
+  "image_caption": "Reference industrial steel frame with overhead crane runway · Unsplash photograph by Declan Sun (Unsplash License; illustrative reference, not a documented AN-THAI project)",
+  "image_width": 1440,
+  "image_height": 960,
+  "sections": [
+    {
+      "heading": "Short answer",
+      "paragraphs": [
+        "Choose a pre-engineered metal building (PEB) with welded tapered built-up portals when your Thailand or EEC facility has a simple rectangular footprint, wide column-free bays, light-to-moderate service loads and a frozen layout before tendering. Choose a conventional hot-rolled H-beam or truss steel frame (using sections such as TIS 1227-2558 designed under a governing code such as ANSI/AISC 360-22 or EN 1993-1-1:2022 with its applicable national annex) when the building carries irregular multi-level platforms, heavy pipe racks, complex roof geometry, or heavy, high-cycle overhead cranes—though either framing system can qualify if its supporting members satisfy fatigue, drift and serviceability criteria.",
+        "Regardless of framing system, do not compare quotations on price per square metre or steel tonnage (kg/m²) alone. Have the Thai-licensed Engineer of Record identify the applicable Thai structural and seismic regulations and DPT technical references for the site and building classification, and equalize base-restraint assumptions, foundation reactions, crane duty, rooftop solar PV collateral loads, deflection limits, fire rating, ISO 12944-2:2017 corrosivity class, coating compatibility and erection inclusions before award. AN-THAI Engineering Company Limited (Bangkok, Thailand; DBD 0105568029775, COE 3201/68) coordinates structural steel sourcing and engineering interfaces in Thailand; it is unrelated to any similarly named entity outside Thailand."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/peb-vs-conventional-steel-frame-matrix.webp",
+          "mobile_image": "assets/images/insights/peb-vs-conventional-steel-frame-matrix-mobile.webp",
+          "image_alt": "Comparison matrix contrasting PEB welded tapered steel portals and conventional hot-rolled H-beam or truss frames across eight engineering and procurement factors",
+          "caption": "PEB vs conventional hot-rolled steel frame RFQ comparison matrix across structural form, crane scope, solar PV, coastal exposure, code separation and pricing traps.",
+          "declaration": "Original AN-THAI engineering reference graphic (non-photo, illustrative; Thai-licensed EoR confirms applicable regulations, design codes and reserve capacity)",
+          "width": 1200,
+          "height": 820,
+          "mobile_width": 720,
+          "mobile_height": 1728
+        }
+      ],
+      "links": [
+        {
+          "label": "AN-THAI Steel Structures & Procurement",
+          "url": "https://an-thai.com/steel-procurement.html"
+        },
+        {
+          "label": "AN-THAI Engineering Services (Thai)",
+          "url": "https://an-thai.com/th/services/"
+        },
+        {
+          "label": "AN-THAI Contact (English)",
+          "url": "https://an-thai.com/contact.html"
+        },
+        {
+          "label": "AN-THAI Contact (Thai)",
+          "url": "https://an-thai.com/th/contact.html"
+        }
+      ]
+    },
+    {
+      "heading": "1. Separate Thai permit regulations, DPT references, design codes and product standards",
+      "paragraphs": [
+        "Most industrial steel quote disputes in Rayong, Chonburi, Chachoengsao and the Bangkok perimeter start when one bidder prices an optimized supplier template while another prices a fully loaded project specification. A PEB supplier typically frames its scope around the MBMA Metal Building Systems Manual (2024 Edition, aligned with the 2024 IBC and ASCE 7-22), paired with ANSI/AISC 360-22 for primary built-up members and a cold-formed steel specification—noting that ANSI/SDI AISI S100-24 is the latest published edition, whereas the 2024 IBC still references AISI S100-16 (Reaffirmed 2020) with Supplement S2-20. On European-code projects using EN 1993-1-1:2022 or EN 1993-6:2026, always name the applicable national adoption and national annexes; under the European Commission transition timeline, the national implementation deadline is 30 September 2027 and the latest withdrawal date for conflicting national standards is 30 March 2028.",
+        "For Thai building-control permits, do not treat a single pair of DPT documents as a universal permit mandate. Separate the binding Ministerial Regulations from technical guidance: Thailand's B.E. 2566 (2023) Ministerial Regulation on structural design and materials (including structural loading and resistance provisions such as §§22–23) and the B.E. 2564 (2021) seismic Ministerial Regulation together with its implementing notice govern which buildings must apply specific requirements, distinct from the B.E. 2564 DPT technical revision of DPT 1301/1302-61. The Thai-licensed Engineer of Record must identify the applicable provisions based on site location and building classification. Likewise, under DPT 1311-50 (Standard for Wind Load Calculation and Building Response, B.E. 2550), Appendix A assigns reference wind-speed groups mainly by province with district exceptions, while terrain exposure is determined separately from actual site conditions. Never accept a quotation stating 'standard wind' or 'local practice' without naming the legal/technical basis, exposure category, deflection limits and PE-stamping scope.",
+        "Keep material product standards distinct from structural design codes. TIS 1227-2558 covers listed hot-rolled structural steel sections (SS400, SS490, SS540 and weldable SM grades). TIS 1228-2561 covers listed cold-formed shapes formed from hot-rolled steel without metallic coating, with nominal base-metal thickness up to 6.0 mm (SSCS330 to SSCS540); specify metallic-coated (such as galvanized or pre-painted) purlin and girt products separately where used. Cross-code substitutions with ASTM, EN or JIS grades require written Engineer of Record approval and heat-traceable mill test certificates rather than assumed strength equivalence."
+      ],
+      "figures": [],
+      "links": [
+        {
+          "label": "MBMA 2024 Metal Building Systems Manual announcement",
+          "url": "https://mbma.com/news/2024-mbma-metal-building-systems-manual-now-available"
+        },
+        {
+          "label": "Thailand B.E. 2566 Structural Ministerial Regulation (Royal Gazette PDF)",
+          "url": "https://ratchakitcha.soc.go.th/documents/140A054N0000000000400.pdf"
+        },
+        {
+          "label": "Thailand B.E. 2564 Seismic Ministerial Regulation (Royal Gazette PDF)",
+          "url": "https://www.ratchakitcha.soc.go.th/DATA/PDF/2564/A/016/T_0013.PDF"
+        },
+        {
+          "label": "Thailand Seismic Implementing Notice (Royal Gazette PDF)",
+          "url": "https://ratchakitcha.soc.go.th/documents/17186605.pdf"
+        },
+        {
+          "label": "European Commission Eurocodes transition dates (FAQ)",
+          "url": "https://eurocodes.jrc.ec.europa.eu/faq"
+        },
+        {
+          "label": "Structural Steel Export Procurement Checklist: RFQ, BOQ, EN 10204 3.1 & AWS D1.1",
+          "url": "https://an-thai.com/insights/structural-steel-rfq-boq-mill-certificate-buyer-checklist.html"
+        }
+      ]
+    },
+    {
+      "heading": "2. Overhead EOT cranes, rooftop solar PV and verified reserve capacity",
+      "paragraphs": [
+        "On paper, a clean warehouse with no crane and no suspended services often favours a tapered PEB frame because steel weight follows the bending-moment envelope closely. Once industrial loads enter the picture, frame selection depends on verified engineering criteria rather than labels alone. Either a PEB or a conventional hot-rolled frame can qualify for crane duty if its runway girders, columns, bracing and connections satisfy fatigue, lateral drift and serviceability criteria—though conventional prismatic columns with dedicated step-columns and surge girders are commonly selected for heavy, high-cycle cranes for detailing and maintenance simplicity.",
+        "Keep crane-equipment standards separate from building-runway design standards. CMAA Specification No. 70-2025 (succeeding No. 70-2020) governs top-running multiple-girder bridge and gantry EOT crane equipment—not the building's supporting runway beams or columns. Runway and supporting-structure design references include AISC Design Guide 7 (3rd Edition, 2019; aligned with AISC 360-16 and the 15th Edition Manual) and EN 1993-6:2026 (with its applicable national adoption and national annex). Before pricing steel, require the crane supplier's wheel loads and spacing, lateral side-thrust and longitudinal braking forces, expected load cycles and runway rail elevation/straightness tolerances.",
+        "Apply the same discipline to rooftop solar PV, suspended MEP and future mezzanines. Do not assume either conventional steel or PEB carries free, undocumented 'spare capacity.' Require explicit design verification of reserve capacity for whichever system you procure. For cold-formed secondary members, document purlin laps and bridging stability under wind uplift, ponding and panel point loads, and include an explicit collateral-load allowance (kN/m² or kg/m²) in the initial RFQ if future solar PV or suspended equipment is possible."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/steel/steel-warehouse.webp",
+          "image_alt": "Large empty industrial warehouse interior showing elevated steel girders, walkways, roof framing and a prominent concrete column",
+          "caption": "Industrial bay interior showing elevated steel girders, walkways and a prominent concrete column—illustrating why crane, mezzanine and future-load envelopes must be verified in the RFQ.",
+          "declaration": "Reference photograph · Unsplash by Declan Sun (Unsplash License, documented in docs/STEEL_PAGE_PHOTO_SOURCES.md; not a documented AN-THAI project)",
+          "width": 900,
+          "height": 1219
+        }
+      ],
+      "links": [
+        {
+          "label": "CMAA Specification No. 70-2025 release notice",
+          "url": "https://www.overheadlifting.org/updates-to-cmaa-specification-70-for-multiple-girder-top-running-bridge-and-gantry-cranes-released/"
+        },
+        {
+          "label": "AN-THAI Testing & Engineering Services",
+          "url": "https://an-thai.com/testing.html"
+        }
+      ]
+    },
+    {
+      "heading": "3. Coastal EEC durability: evaluate exposure, detailing, protection and maintenance per bid",
+      "paragraphs": [
+        "Factories in Rayong, Map Ta Phut, Laem Chabang and coastal Chonburi can face elevated humidity, airborne chlorides and industrial pollutants compared with drier inland environments, depending on micro-climate and indoor vs outdoor exposure. Under ISO 12944-2:2017 Table 1, atmospheric corrosivity categories are benchmarked by first-year thickness loss of unprotected low-carbon steel: >25 to 50 µm/year in C3 (medium), >50 to 80 µm/year in C4 (high), >80 to 200 µm/year in C5 (very high), and >200 to 700 µm/year in CX (extreme). These first-year values are classification benchmarks rather than linear multi-year corrosion rates.",
+        "Do not assume C4 or C5 automatically rules out PEB or guarantees durability on conventional steel. Compare actual exposure, detailing, corrosion protection and lifecycle maintenance on each bid. At equal thickness loss, a thinner built-up web or light-gauge cold-formed purlin loses a larger fraction of its cross-section than a thicker hot-rolled section, so edge sealing, water-trap detailing, fastener alloy/coating, surface-preparation grade and dry film thickness (DFT) control matter acutely on slender elements.",
+        "Be exact when citing ISO 12944 paint-system parts: ISO 12944-5:2019 specifies protective paint systems for categories C2 to C5 and Im1 to Im3, and excludes CX and Im4. ISO 12944-9 covers offshore CX and Im4 structures within its scope; other (non-offshore) CX industrial or extreme environments require project-specific protective systems confirmed with the coating manufacturer and Engineer of Record. Also settle whether structural members use painted systems or hot-dip galvanizing (HDG) with pre-fabrication vent/drain holes, and confirm fire-protection compatibility if intumescent or cementitious fireproofing is required over the chosen primer or galvanized surface."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/steel/steel-truss.webp",
+          "image_alt": "Long-span tubular steel roof truss structure supporting translucent membrane panels",
+          "caption": "Long-span steel roof truss geometry highlighting joints, cut edges and overhead member access where coating continuity and inspection must be planned before erection.",
+          "declaration": "Reference photograph · Unsplash by Neon Wang (Unsplash License, not a documented AN-THAI project)",
+          "width": 850,
+          "height": 637
+        }
+      ],
+      "links": [
+        {
+          "label": "Hot-Dip Galvanized Steelwork: What to Settle Before Fabrication",
+          "url": "https://an-thai.com/insights/hot-dip-galvanized-steelwork-design-review-before-fabrication.html"
+        }
+      ]
+    },
+    {
+      "heading": "4. Run five hold points to equalize competing steel bids",
+      "paragraphs": [
+        "Price-per-kilogramme or price-per-square-metre spreadsheets routinely fail because suppliers hide different engineering assumptions and exclusions: pinned versus fixed column bases, missing reaction envelopes for foundations, unstated roof deflection and frame drift limits, absent purlin uplift bridging, omitted fire rating or primer compatibility, excluded anchor bolts, crane rails, high-strength structural bolts, freight, erection craneage, or weld NDT and coating DFT inspection.",
+        "Apply five pre-award and pre-fabrication hold points to put PEB and conventional proposals on the same basis. At HP-1, have the Engineer of Record identify the applicable Thai B.E. 2566 structural and B.E. 2564 seismic regulations and DPT technical references by site and building class, separate the structural design code (+ national annex where Eurocode applies) from material product standards, and confirm PE-stamping ownership. At HP-2, freeze building geometry, crane wheel loads/spacing/cycles and runway tolerances, rooftop solar PV and MEP collateral loads, the assumed column base restraint (pinned, fixed or partially restrained) with corresponding uplift, shear and moment reaction envelopes, common roof deflection and frame drift limits tied to specific load cases, plus bidder documentation for tapered web/flange buckling, lateral-torsional restraint, and purlin laps/bridging under uplift.",
+        "At HP-3, assign the ISO 12944-2 category, paint system (Part 5; Part 9 for offshore CX/Im4, or project-specific for other CX exposures) or HDG spec, secondary/fastener protection, applicable fire-resistance rating and compatibility of fire protection with the primer or galvanizing. At HP-4, issue a split BOQ separating primary, secondary (with laps and bridging), bracing, cladding, anchor bolts, structural fasteners, coating, freight, erection and explicit exclusions. At HP-5, lock heat-traceable mill test certificates, the governing welding code and inspection acceptance criteria by joint and material (for example, AWS D1.1/D1.1M:2025-AMD1 for structural steel and AWS D1.3/D1.3M:2025 separately for sheet steel), coating DFT logs, trial fit-up records and stamped as-built handover documents."
+      ],
+      "figures": [
+        {
+          "image": "assets/images/insights/thailand-steel-rfq-holdpoints.webp",
+          "mobile_image": "assets/images/insights/thailand-steel-rfq-holdpoints-mobile.webp",
+          "image_alt": "Five-gate workflow diagram showing HP-1 Permit and Code Basis through HP-5 Weld QA and Handover for Thailand industrial steel building RFQs",
+          "caption": "Five pre-award and pre-fabrication hold points (HP-1 to HP-5) covering permit basis, base restraint, drift, fire protection, corrosion, scope splits and weld QA.",
+          "declaration": "Original AN-THAI engineering workflow graphic (non-photo, non-scale coordination reference)",
+          "width": 1200,
+          "height": 560,
+          "mobile_width": 720,
+          "mobile_height": 1010
+        }
+      ],
+      "links": []
+    },
+    {
+      "heading": "Scope limits and capability boundary",
+      "paragraphs": [
+        "This guide is a procurement and coordination reference for factory owners, industrial developers, purchasing teams and EPC engineers evaluating steel framing options in Thailand and Southeast Asia. Standards and Thai regulatory citations were checked against public Royal Gazette PDFs, standards-body announcements and catalogue records on 2026-12-26; full commercial code texts were not purchased, and exact applicable provisions, wind/seismic parameters, structural sizing, fire ratings, connection design and regulatory submissions must always be verified and stamped by the project's Thai-licensed Engineer of Record.",
+        "AN-THAI Engineering Company Limited (Bangkok, Thailand; DBD 0105568029775, COE 3201/68) supports structural steel sourcing coordination, technical enquiry framing and inspection-interface handover with qualified fabricating mills, coating applicators and executing testing bodies. It does not claim in-house ownership of third-party fabrication plants, coating lines or ISO/IEC 17025 accredited laboratories. Reference photographs illustrate general industrial framing and are not claims of documented AN-THAI project completion."
+      ],
+      "figures": [],
+      "links": []
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is a PEB frame always cheaper than a conventional hot-rolled steel frame in Thailand?",
+      "answer": "Not always. PEB frames often reduce primary steel tonnage on simple rectangular clear-span warehouses with light loads, but total installed cost depends on equalizing crane runway requirements, base fixity and foundation reactions, deflection and drift limits, fire protection, corrosion detailing, solar PV collateral loads and post-award modification risk. Compare equalized scope rather than kg/m² alone."
+    },
+    {
+      "question": "Are DPT 1311-50 and DPT 1301/1302-61 mandatory for every Thailand steel building permit?",
+      "answer": "Not as a blanket rule without checking legal applicability. Separate the governing Ministerial Regulations—such as the B.E. 2566 structural regulation and the B.E. 2564 seismic regulation plus its implementing notice—from the B.E. 2564 DPT technical revision of DPT 1301/1302-61. The Thai-licensed Engineer of Record must confirm which provisions apply for the site and building classification. Under DPT 1311-50 Appendix A, wind-speed groups are assigned mainly by province with district exceptions, and terrain exposure is evaluated separately from site conditions."
+    },
+    {
+      "question": "Can we install rooftop solar PV or suspended MEP on an existing or newly tendered steel factory roof later?",
+      "answer": "Never assume un-designed reserve capacity on either PEB or conventional hot-rolled frames. Require verified reserve capacity in calculations. For cold-formed secondary purlins (noting uncoated TIS 1228-2561 ≤6.0 mm covers listed shapes only, with metallic-coated purlins specified separately), verify laps, bridging and wind-uplift interaction alongside solar dead load and point loads inside the original RFQ (HP-2)."
+    },
+    {
+      "question": "What ISO 12944 corrosivity class and paint-system part should we specify in Rayong or Chonburi?",
+      "answer": "There is no single default class for inland or coastal EEC sites. Under ISO 12944-2:2017 Table 1, assign C3 (>25–50 µm/yr), C4 (>50–80 µm/yr), C5 (>80–200 µm/yr) or CX (>200–700 µm/yr) from actual micro-climate, indoor vs outdoor exposure, salinity and pollutants. ISO 12944-5:2019 covers C2–C5 and Im1–Im3 (excluding CX and Im4). ISO 12944-9 addresses offshore CX and Im4 within its scope; other CX environments need project-specific systems confirmed with the coating supplier and Engineer of Record."
+    },
+    {
+      "question": "What should we send AN-THAI to scope a structural steel building enquiry in Thailand?",
+      "answer": "Send the province or industrial estate, building classification and footprint, clear eave height, bay spacing, assumed column base restraint (pinned/fixed/partial), crane supplier wheel loads/spacing/cycles and runway tolerances (if any), rooftop solar PV or MEP collateral loads, exposure class, fire rating, governing structural design code (e.g., AISC 360-22 or EN 1993-1-1:2022 + national annex) separately from product standards (e.g., TIS 1227-2558, TIS 1228-2561), welding code by joint/material and target schedule."
+    }
+  ],
+  "title_zh": "泰国与 EEC 工业厂房钢结构选型：PEB 焊接变截面门式刚架与常规热轧 H 型钢对比、吊车与防腐规范及 RFQ 五大控制点",
+  "title_th": "เปรียบเทียบโครงสร้างเหล็ก PEB กับเหล็กรีดร้อนสำหรับโรงงานในไทยและ EEC: เกณฑ์ออกแบบ เครน เคลือบกันสนิม และ 5 จุดตรวจ RFQ",
+  "description_zh": "面向泰国及 EEC 建厂与采购方：对比 PEB 焊接变截面门式刚架与常规热轧钢结构，梳理 B.E. 2566/2564 法规、DPT 1311-50 与 1301/1302-61 参考、吊车范围、防火与 ISO 12944 防腐及五大 RFQ 控制点。",
+  "description_th": "คู่มือเทียบโครงสร้างเหล็ก PEB กับเหล็กรีดร้อนในไทยและ EEC ครอบคลุมกฎกระทรวง พ.ศ. 2566/2564 DPT 1311-50 และ 1301/1302-61 เครนโรงงาน ISO 12944 และ 5 จุดตรวจ RFQ"
+}

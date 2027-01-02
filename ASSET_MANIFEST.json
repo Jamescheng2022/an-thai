@@ -1669,6 +1669,54 @@
       "description": "Existing industrial steel building and pipework",
       "provenance": "Owner-supplied site photography for service-page illustration; not a claim of project completion or asset ownership. Optimized WebP, metadata removed.",
       "kind": "owner-provided site photograph"
+    },
+    {
+      "path": "assets/images/insights/weld-rt-ut-paut-standards-matrix.webp",
+      "dimensions": [
+        1200,
+        982
+      ],
+      "bytes": 152202,
+      "sha256": "b492850dcd04b78a45893be723231e3f3af638c8e57ab5d0c451349081bf5553",
+      "description": "Original comparison matrix contrasting RT, conventional UT and encoded PAUT across ASME, AWS, ISO standards, Chinese GB/NB references and dual Thailand OAP licensing routes (desktop)",
+      "provenance": "AN-THAI original engineering reference graphic rendered cleanly from verified public catalogue metadata and official OAP documents (2026-12-25). Non-photo.",
+      "kind": "original engineering reference graphic"
+    },
+    {
+      "path": "assets/images/insights/weld-rt-ut-paut-standards-matrix-mobile.webp",
+      "dimensions": [
+        720,
+        936
+      ],
+      "bytes": 95754,
+      "sha256": "f1c2359ee0ecc56902dd1354434f88ae6512db2dc99252e7e1e411482417a400",
+      "description": "Original comparison matrix contrasting RT, conventional UT and encoded PAUT across ASME, AWS, ISO standards, Chinese GB/NB references and dual Thailand OAP licensing routes (mobile)",
+      "provenance": "AN-THAI original engineering reference graphic rendered cleanly from verified public catalogue metadata and official OAP documents (2026-12-25). Non-photo.",
+      "kind": "original engineering reference graphic"
+    },
+    {
+      "path": "assets/images/insights/weld-ndt-thailand-holdpoints.webp",
+      "dimensions": [
+        1200,
+        570
+      ],
+      "bytes": 97676,
+      "sha256": "25eaf252faceb959574b1ef16c2a1e9bbbfd9ab8a8f4b6b3e5bdbb61c3c45fd8",
+      "description": "Original five-gate workflow diagram for Thailand EPC weld NDT handover hold points including sampling lock, dual OAP routes and conventional/encoded UT records (desktop)",
+      "provenance": "AN-THAI original engineering reference graphic (2026-12-25). Non-photo.",
+      "kind": "original engineering reference graphic"
+    },
+    {
+      "path": "assets/images/insights/weld-ndt-thailand-holdpoints-mobile.webp",
+      "dimensions": [
+        720,
+        1075
+      ],
+      "bytes": 85222,
+      "sha256": "b5a080d139e9b7f9aaa8120797c78ce5444acc7e08c9db111d25c2e0248c9570",
+      "description": "Original five-gate workflow diagram for Thailand EPC weld NDT handover hold points including sampling lock, dual OAP routes and conventional/encoded UT records (mobile)",
+      "provenance": "AN-THAI original engineering reference graphic (2026-12-25). Non-photo.",
+      "kind": "original engineering reference graphic"
     }
   ]
 }

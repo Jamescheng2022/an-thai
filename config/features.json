@@ -19,7 +19,7 @@
     "workspace": "co-1673fe39-abdd89"
   },
   "aiReception": {
-    "enabled": false,
+    "enabled": true,
     "staffLanguage": "zh"
   }
 }

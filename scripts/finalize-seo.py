@@ -1,5 +1,6 @@
 """Reconcile dist/sitemap.xml, verify dist/llms.txt, and sync published CTA allowlists in dist/assets/js/site.js."""
 from pathlib import Path
+from html.parser import HTMLParser
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -7,6 +8,50 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
 BASE = 'https://an-thai.com/'
+
+SERVICE_PAGES = (
+    'testing.html', 'steel-procurement.html', 'cement-mining-equipment.html',
+    'testing-instruments.html',
+)
+
+
+class FirstHeading(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.in_heading = False
+        self.heading = ''
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'h1' and not self.heading:
+            self.in_heading = True
+
+    def handle_endtag(self, tag):
+        if tag == 'h1':
+            self.in_heading = False
+
+    def handle_data(self, data):
+        if self.in_heading:
+            self.heading += data
+
+
+def add_service_schemas():
+    for prefix, lang in (('', 'en'), ('zh/', 'zh-CN'), ('th/', 'th')):
+        for page in SERVICE_PAGES:
+            path = DIST / prefix / page
+            html = path.read_text(encoding='utf-8')
+            heading = FirstHeading()
+            heading.feed(html)
+            name = ' '.join(heading.heading.split())
+            if not name:
+                raise ValueError(f'Missing visible service heading: {path}')
+            schema = {
+                '@context': 'https://schema.org', '@type': 'Service', 'name': name,
+                'url': BASE + prefix + page, 'inLanguage': lang,
+                'provider': {'@type': 'Organization', 'name': 'AN-THAI Engineering Company Limited', 'url': BASE},
+            }
+            data = json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c')
+            html = html.replace('</head>', f'<script type="application/ld+json">{data}</script>\n</head>', 1)
+            path.write_text(html, encoding='utf-8')
 
 
 def is_valid_slug(val):
@@ -50,21 +95,22 @@ def verify_and_update_llms(published_articles, published_updates, published_broc
     assert '/insights/' in text, 'dist/llms.txt must reference /insights/'
     assert '/updates/' in text, 'dist/llms.txt must reference /updates/'
 
-    additions = []
-    if '## Verified Updates' not in text:
-        additions.append('\n## Verified Updates\n')
-        additions.append(f'- {BASE}updates/')
-        for u in published_updates:
-            additions.append(f'- [{u["title"]}]({BASE}updates/{u["slug"]}.html)')
-
-    if '## Technical Brochures' not in text:
-        additions.append('\n## Technical Brochures\n')
-        for b in published_brochures:
-            additions.append(f'- [{b["title"]}]({BASE}brochures.html?doc={b["id"]})')
-
-    if additions:
-        text = text.rstrip() + '\n' + '\n'.join(additions) + '\n'
-        llms_path.write_text(text, encoding='utf-8')
+    sections = {
+        'Verified Updates': [f'- {BASE}updates/'] + [
+            f'- [{u["title"]}]({BASE}updates/{u["slug"]}.html)' for u in published_updates
+        ],
+        'Technical Brochures': [
+            f'- [{b["title"]}]({BASE}brochures.html?doc={b["id"]})' for b in published_brochures
+        ],
+    }
+    for heading, lines in sections.items():
+        replacement = f'## {heading}\n\n' + '\n'.join(lines) + '\n'
+        pattern = rf'(?ms)^## {re.escape(heading)}\s*\n.*?(?=^## |\Z)'
+        if re.search(pattern, text):
+            text = re.sub(pattern, lambda _: replacement + '\n', text, count=1)
+        else:
+            text = text.rstrip() + '\n\n' + replacement
+    llms_path.write_text(text, encoding='utf-8')
 
 
 def sync_site_js_allowlists(published_articles, published_updates, published_brochures):
@@ -124,6 +170,7 @@ def sync_discover_alias_canonicals():
 
 def main():
     assert DIST.is_dir(), 'dist/ directory missing; run build-static.cjs first'
+    add_service_schemas()
     sync_discover_alias_canonicals()
     urls = collect_sitemap_urls()
     urlset_body = ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)

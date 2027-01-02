@@ -87,6 +87,60 @@ def count_words(a):
 # Adding a slug here needs an independent review of that article.
 PHOTO_FIRST_SLUGS = {'geotechnical-investigation-data-handover', 'instrumented-spun-piles-load-transfer'}
 
+ARTICLE_LOCALES = {'en': 'en', 'zh': 'zh-CN', 'th': 'th'}
+ARTICLE_LABELS = {
+    'en': ('Home', 'Feed', 'By', 'Related articles', 'Browse all Insights', 'Engineering Discussion', 'Discuss your project', 'Frequently asked questions'),
+    'zh': ('首页', '资讯', '作者：', '相关文章', '浏览全部资讯', '工程咨询', '讨论您的项目', '常见问题'),
+    'th': ('หน้าแรก', 'บทความ', 'โดย', 'บทความที่เกี่ยวข้อง', 'ดูบทความทั้งหมด', 'ปรึกษาด้านวิศวกรรม', 'ปรึกษาโครงการของคุณ', 'คำถามที่พบบ่อย'),
+}
+
+def article_path(a, lang='en'):
+    prefix = f'/{lang}' if lang != 'en' and lang in a.get('translations', {}) else ''
+    return f'{prefix}/insights/{a["slug"]}.html'
+
+def localized_article(a, lang):
+    if lang == 'en':
+        return a
+    data = a['translations'][lang]
+    result = {**a, **{k:v for k,v in data.items() if k != 'sections'}}
+    result['sections'] = []
+    for base, translated in zip(a['sections'], data['sections']):
+        figures = ([base['figure']] if isinstance(base.get('figure'), dict) else []) + base.get('figures', [])
+        shared = {k:v for k,v in base.items() if k not in ('figure', 'figures', 'links')}
+        result['sections'].append({**shared, **{k:v for k,v in translated.items() if k != 'figures'},
+            'figures': [{**f, **caption} for f, caption in zip(figures, translated.get('figures', []))]})
+    return result
+
+def validate_translations(a, source):
+    translations = a.get('translations', {})
+    assert isinstance(translations, dict) and set(translations) <= {'zh', 'th'}, (source, 'unsupported translation locale')
+    def required(item, fields):
+        assert isinstance(item, dict), (source, 'invalid translation mapping')
+        for field in fields:
+            assert isinstance(item.get(field), str) and item[field].strip(), (source, 'missing translated text', field)
+    for lang, item in translations.items():
+        fields = ('title','description','image_alt','image_caption','cta_label','cta_note')
+        required(item, fields)
+        assert set(item) <= set(fields) | {'sections','faq'}, (source, 'translation overrides a shared field', lang)
+        assert len(item['description']) <= 160, (source, 'localized description too long', lang)
+        assert isinstance(item.get('sections'), list) and len(item['sections']) == len(a['sections']), (source, 'incomplete translated sections', lang)
+        for base, sect in zip(a['sections'], item['sections']):
+            required(sect, ('heading',))
+            assert set(sect) <= {'heading','paragraphs','figures','links'}, (source, 'invalid localized section field')
+            assert isinstance(sect.get('paragraphs'), list) and sect['paragraphs'] and all(isinstance(x, str) and x.strip() for x in sect['paragraphs']), (source, 'missing translated body', lang)
+            base_figures = ([base['figure']] if isinstance(base.get('figure'), dict) else []) + base.get('figures', [])
+            figures = sect.get('figures', [])
+            assert isinstance(figures, list) and len(figures) == len(base_figures), (source, 'missing translated figure text', lang)
+            for figure in figures:
+                required(figure, ('image_alt','caption','declaration'))
+                assert set(figure) == {'image_alt','caption','declaration'}, (source, 'localized figure cannot replace assets')
+            source_links = sect.get('links', [])
+            assert isinstance(source_links, list) and [v.get('url') for v in source_links] == [v.get('url') for v in base.get('links', [])], (source, 'localized article changed or omitted sources')
+            for link in source_links: required(link, ('label',))
+        faqs = item.get('faq', [])
+        assert isinstance(faqs, list) and len(faqs) == len(a.get('faq', [])), (source, 'incomplete localized FAQ')
+        for faq in faqs: required(faq, ('question','answer'))
+
 def load_articles(directory):
     articles = []
     for source in sorted(directory.glob('*.json')):
@@ -170,6 +224,7 @@ def load_articles(directory):
                 f'Visual contract failed: word count {word_count} requires >= {min_figures} distinct body visuals, got {len(body_figures)}'
             )
 
+        validate_translations(a, source)
         articles.append(a)
     return sorted(articles, key=lambda a: (a['date'], a['slug']), reverse=True)
 
@@ -178,18 +233,22 @@ CREDIT_FREE_STAND_IN = {}
 def share_visual(a):
     return CREDIT_FREE_STAND_IN.get(a['image'], (a['image'], a['image_alt'], a.get('image_width'), a.get('image_height')))
 
-def render(a, articles, shell):
-    url = BASE+'insights/'+a['slug']+'.html'
+def render(a, articles, shell, lang='en'):
+    url = BASE.rstrip('/')+article_path(a, lang)
+    prefix = '' if lang == 'en' else '/'+lang
+    locale = ARTICLE_LOCALES[lang]
+    ui = ARTICLE_LABELS[lang]
+    a = localized_article(a, lang)
     share_src, share_alt = share_visual(a)[:2]
     image = BASE+share_src
     graph = [
         {'@type':'Article', 'headline':a['title'], 'description':a['description'],
          'image':image, 'datePublished':a['date'], 'author':{'@type':'Organization', 'name':a['author']},
          'publisher':{'@type':'Organization', 'name':'AN-THAI Engineering Company Limited'},
-         'mainEntityOfPage':url, 'inLanguage':'en'},
+         'mainEntityOfPage':url, 'inLanguage':locale},
         {'@type':'BreadcrumbList', 'itemListElement':[
-            {'@type':'ListItem', 'position':1, 'name':'Home', 'item':BASE},
-            {'@type':'ListItem', 'position':2, 'name':'Feed', 'item':BASE+'insights/'},
+            {'@type':'ListItem', 'position':1, 'name':ui[0], 'item':BASE.rstrip('/')+prefix+'/'},
+            {'@type':'ListItem', 'position':2, 'name':ui[1], 'item':BASE.rstrip('/')+prefix+'/insights/'},
             {'@type':'ListItem', 'position':3, 'name':a['title'], 'item':url}]}]
     faq = a.get('faq', [])
     if faq:
@@ -232,12 +291,12 @@ def render(a, articles, shell):
         return f'<section class="insight-section">{h}{p}{figures_html}{links_html}</section>'
 
     sections = ''.join(render_section(s) for s in a['sections'])
-    faqs = '<section class="insight-faq"><h2>Frequently asked questions</h2><div class="faq-list">'+''.join('<details open><summary>'+e(f['question'])+'</summary><p>'+e(f['answer'])+'</p></details>' for f in faq)+'</div></section>' if faq else ''
+    faqs = '<section class="insight-faq"><h2>'+e(ui[7])+'</h2><div class="faq-list">'+''.join('<details open><summary>'+e(f['question'])+'</summary><p>'+e(f['answer'])+'</p></details>' for f in faq)+'</div></section>' if faq else ''
     unit_set = set(derive_units(a).split())
     candidates = [x for x in articles if x['slug'] != a['slug']]
     related = sorted(candidates, key=lambda x: len(unit_set.intersection(derive_units(x).split())), reverse=True)[:3]
-    related_html = ''.join('<li><a href="/insights/'+x['slug']+'.html"><span>'+e(x['title'])+'</span><span class="arrow" aria-hidden="true">→</span></a></li>' for x in related)
-    related_html = '<ul class="insight-related-list">'+related_html+'</ul>' if related else '<p><a class="arrow-link" href="/insights.html">Browse all Insights <span>→</span></a></p>'
+    related_html = ''.join('<li><a href="'+article_path(x,lang)+'"><span>'+e(x.get('translations',{}).get(lang,{}).get('title',x['title']))+'</span><span class="arrow" aria-hidden="true">→</span></a></li>' for x in related)
+    related_html = '<ul class="insight-related-list">'+related_html+'</ul>' if related else '<p><a class="arrow-link" href="'+prefix+'/insights/">'+e(ui[4])+' <span>→</span></a></p>'
     caption = e(a.get('image_caption') or a['image_alt'])
     route = a.get('cta_route')
     if route == 'data-center':
@@ -252,33 +311,48 @@ def render(a, articles, shell):
     cta_target_key = 'data-centers' if route == 'data-center' else (route or 'contact')
     values = {'title':e(a['title']), 'author':e(a['author']), 'date':e(a['date']),
         'slug':e(a["slug"], quote=True), 'unit':e(primary_unit, quote=True), 'cta_target_key':e(cta_target_key, quote=True),
-        'cta_href':e(cta_href, quote=True), 'cta_label':e(cta_label), 'cta_note':e(cta_note),
+        'cta_href':e(prefix+cta_href, quote=True), 'cta_label':e(cta_label), 'cta_note':e(cta_note),
         'image':e('/'+a['image']), 'image_alt':e(a['image_alt']), 'image_caption':caption,
         'width':str(a['image_width']), 'height':str(a['image_height']),
         'sections':sections, 'faq':faqs, 'related':related_html}
     body = (ROOT/'templates/article.html').read_text(encoding='utf-8')
     if '/editorial/' in a['image'] and not any(x in a['image'] for x in ('/pit-field-',)):
         body = body.replace('<figcaption class="insight-lead-caption">{{image_caption}}</figcaption>', '<figcaption class="insight-lead-caption">{{image_caption}} <a class="engineering-figure-expand" href="{{image}}" target="_blank" rel="noopener">View full-size diagram</a></figcaption>')
+    if lang != 'en':
+        body = (body.replace('aria-label="Breadcrumb"', 'aria-label="'+e(ui[1], quote=True)+'"')
+                    .replace('href="/index.html">Home', 'href="'+prefix+'/">'+e(ui[0]))
+                    .replace('href="/insights/">Feed', 'href="'+prefix+'/insights/">'+e(ui[1]))
+                    .replace('>By {{author}}', '>'+e(ui[2])+' {{author}}')
+                    .replace('>Related articles<', '>'+e(ui[3])+'<')
+                    .replace('>Engineering Discussion<', '>'+e(ui[5])+'<')
+                    .replace('>Discuss your project<', '>'+e(ui[6])+'<')
+                    .replace('href="/contact.html#direct-qr"', 'href="'+prefix+'/contact.html#direct-qr"'))
     for key, value in values.items(): body = body.replace('{{'+key+'}}', value)
     shell = re.sub(r'<main.*?</main>', lambda _:body, shell, flags=re.S)
     shell = re.sub(r'<title>.*?</title>', lambda _:'<title>'+e(a['title'])+' | AN-THAI Engineering</title>', shell)
     shell = re.sub(r'<link rel="alternate"[^>]*>', '', shell)
     shell = re.sub(r'<nav class="language-switch".*?</nav>', '', shell, flags=re.S)
-    article_lang_nav = (
-        '<nav class="lang-switch" aria-label="Language">'
-        f'<a href="/insights/{e(a["slug"], quote=True)}.html" class="lang-btn" data-language="en" data-lang="EN" lang="en" hreflang="en" aria-current="true" aria-pressed="true">EN</a>'
-        '<a href="/zh/insights/index.html" class="lang-btn" data-language="zh" data-lang="ZH" lang="zh-CN" hreflang="zh-CN" aria-pressed="false">中文</a>'
-        '<a href="/th/insights/index.html" class="lang-btn" data-language="th" data-lang="TH" lang="th" hreflang="th" aria-pressed="false">ไทย</a>'
-        '</nav>'
-    )
+    languages = {'en', *a.get('translations', {})}
+    nav=[] 
+    for key, label in (('en','EN'), ('zh','中文'), ('th','ไทย')):
+        href = article_path(a, key) if key in languages else f'/{key}/insights/index.html'
+        active = ' aria-current="true"' if key == lang else ''
+        nav.append(f'<a href="{href}" class="lang-btn" data-language="{key}" data-lang="{key.upper()}" lang="{ARTICLE_LOCALES[key]}" hreflang="{ARTICLE_LOCALES[key]}"{active} aria-pressed="{str(key==lang).lower()}">{label}</a>')
+    article_lang_nav = '<nav class="lang-switch" aria-label="Language">' + ''.join(nav) + '</nav>'
+    shell = re.sub(r'<html\s+lang="[^"]+"', f'<html lang="{locale}"', shell, count=1)
     shell = re.sub(r'<nav class="lang-switch"[^>]*>.*?</nav>', lambda _: article_lang_nav, shell, flags=re.S)
     shell = re.sub(r'<meta (?:name="(?:description|twitter:[^"]*)"|property="og:[^"]*")[^>]*>', '', shell)
     shell = re.sub(r'<link rel="canonical"[^>]*>', '', shell)
     shell = re.sub(r'<script type="application/ld\+json">.*?</script>', '', shell, flags=re.S)
     head = '<link rel="canonical" href="'+url+'"><meta name="description" content="'+e(a['description'], quote=True)+'">'
+    if len(languages) > 1:
+        for key in ARTICLE_LOCALES:
+            if key in languages:
+                head += f'<link rel="alternate" hreflang="{ARTICLE_LOCALES[key]}" href="{BASE.rstrip("/")}{article_path(a, key)}">'
+        head += f'<link rel="alternate" hreflang="x-default" href="{BASE.rstrip("/")}{article_path(a)}">'
     for attr, key, value in [
         ('property','og:site_name','AN-THAI Engineering'),
-        ('property','og:locale','en_TH'),
+        ('property','og:locale',{'en':'en_TH','zh':'zh_CN','th':'th_TH'}[lang]),
         ('property','og:type','article'),
         ('property','og:title',a['title']),
         ('property','og:description',a['description']),
@@ -469,8 +543,10 @@ def build_cards(articles, lang='en', updates=None, updates_mod=None):
         if kind == 1:
             cards.append(build_update_card(a, updates_mod, lang))
             continue
-        title = a.get('title' + copy_suffix, a['title'])
-        description = a.get('description' + copy_suffix, a['description'])
+        local = a.get('translations',{}).get(lang,{})
+        dest = article_path(a,lang)
+        title = local.get('title', a.get('title' + copy_suffix, a['title']))
+        description = local.get('description', a.get('description' + copy_suffix, a['description']))
         units = derive_units(a)
         primary = units.split()[0] if units else 'testing'
         kicker = type_lbl + (' · ' + labels[primary] if labels.get(primary) else '')
@@ -484,7 +560,7 @@ def build_cards(articles, lang='en', updates=None, updates_mod=None):
             img_src = '/' + thumb_src
         cards.append(
             f'<article class="insight-card" data-type="insight" data-sr-feed-item data-sr-feed-kind="insight" data-sr-feed-id="insight:{e(a["slug"], quote=True)}" data-article-units="{e(units, quote=True)}" data-search="{e(search_txt, quote=True)}">'
-            f'<a class="insight-card__media" href="/insights/{a["slug"]}.html" tabindex="-1" aria-hidden="true">'
+            f'<a class="insight-card__media" href="{dest}" tabindex="-1" aria-hidden="true">'
             f'<img src="{e(img_src, quote=True)}" alt="{e(img_alt)}" width="{img_w}" height="{img_h}" loading="lazy" decoding="async">'
             + illustration_badge(img_src, lang) +
             '</a>'
@@ -493,11 +569,11 @@ def build_cards(articles, lang='en', updates=None, updates_mod=None):
             f'<time datetime="{a["date"]}">{a["date"]}</time>'
             '<span class="insight-card__sep" aria-hidden="true">·</span>'
             f'<span class="insight-card__author">{e(a["author"])}</span>'
-            f'{lang_badge}'
+            + (lang_badge if not local else '') +
             '</div>'
-            f'<h2 class="insight-card__title"><a href="/insights/{a["slug"]}.html">{e(title)}</a></h2>'
+            f'<h2 class="insight-card__title"><a href="{dest}">{e(title)}</a></h2>'
             f'<p class="insight-card__desc">{e(description)}</p>'
-            f'<a class="insight-card__cta" href="/insights/{a["slug"]}.html">{cta}{cta_suffix} <span aria-hidden="true">→</span></a>'
+            f'<a class="insight-card__cta" href="{dest}">{cta}{cta_suffix if not local else str()} <span aria-hidden="true">→</span></a>'
             '</div>'
             '</article>'
         )
@@ -522,11 +598,15 @@ def build_latest_home_cards(articles, lang='en'):
         units = derive_units(a)
         primary_unit = units.split()[0] if units else 'testing'
         unit_label = unit_labels.get(primary_unit, '01 Testing & Engineering')
-        title = a.get('title' + copy_suffix, a['title'])
-        description = a.get('description' + copy_suffix, a['description'])
+        local = a.get('translations',{}).get(lang,{})
+        dest = article_path(a,lang)
+        title = local.get('title', a.get('title' + copy_suffix, a['title']))
+        description = local.get('description', a.get('description' + copy_suffix, a['description']))
         thumb_src, thumb_alt, thumb_w, thumb_h = share_visual(a) if a.get('image') else ('', '', 0, 0)
+        card_cta = (CTA_LABELS[lang]+' →') if local else cta
+        label_attr = '' if local else 'data-i18n="insReadOrig"'
         m_thumb = (
-            f'<a class="m-ins-thumb" href="/insights/{a["slug"]}.html" tabindex="-1" aria-hidden="true">'
+            f'<a class="m-ins-thumb" href="{dest}" tabindex="-1" aria-hidden="true">'
             f'<img src="/{e(thumb_src)}" alt="{e(thumb_alt)}" width="{thumb_w}" height="{thumb_h}" loading="lazy" decoding="async"></a>'
             if a.get('image') else ''
         )
@@ -538,7 +618,7 @@ def build_latest_home_cards(articles, lang='en'):
             f'<h3 class="h3" style="margin-top:6px;">{e(title)}</h3>'
             f'<p class="muted" style="margin-top:6px;font-size:12px;">{e(description)}</p>'
             '</div>'
-            f'<a href="/insights/{a["slug"]}.html" class="unit-link" data-i18n="insReadOrig">{cta}</a>'
+            f'<a href="{dest}" class="unit-link" {label_attr}>{card_cta}</a>'
             '</article>'
         )
     return '<div class="grid-3">' + ''.join(cards) + '</div>'
@@ -643,6 +723,16 @@ def generate():
             sitemap = sitemap.replace('</urlset>', '<url><loc>'+url+'</loc><lastmod>'+a['date']+'</lastmod></url>\n</urlset>')
         llms += '- ['+a['title']+']('+url+')\n'
 
+    for a in articles:
+        for lang in a.get('translations', {}):
+            local_shell = dist/lang/'insights.html'
+            assert local_shell.is_file(), f'Missing localized shell for {lang}'
+            target_page = dist/article_path(a,lang).lstrip('/')
+            target_page.parent.mkdir(parents=True, exist_ok=True)
+            target_page.write_text(render(a,articles,local_shell.read_text(encoding='utf-8'),lang),encoding='utf-8')
+            lang_url = BASE.rstrip('/')+article_path(a,lang)
+            if lang_url not in sitemap:
+                sitemap = sitemap.replace('</urlset>', f'<url><loc>{lang_url}</loc><lastmod>{a["date"]}</lastmod></url></urlset>')
     i18n = _load_i18n_dict()
     for l_sub, shell_page, p_sub in [
         ('en', dist/'insights.html', dist/'insights/index.html'),
@@ -682,7 +772,9 @@ def generate():
     if (dist/'sitemap.xml').is_file(): (dist/'sitemap.xml').write_text(sitemap, encoding='utf-8')
     if (dist/'llms.txt').is_file(): (dist/'llms.txt').write_text(llms, encoding='utf-8')
     locs = {x.text for x in ET.fromstring(sitemap).iter() if x.tag.endswith('}loc')}
-    for a in articles: assert BASE+'insights/'+a['slug']+'.html' in locs
+    for a in articles:
+        for key in ('en', *a.get('translations', {})):
+            assert BASE.rstrip('/')+article_path(a,key) in locs
     assert not (dist/'drafts').exists(), 'Drafts must never be packaged'
     print(f'PASS: {len(articles)} published articles: image, visual contract, description and sitemap checks; drafts excluded')
 

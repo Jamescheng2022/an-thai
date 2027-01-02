@@ -1690,3 +1690,131 @@ img[src*="/rocksea/"] {object-fit:contain!important;object-position:center!impor
     max-height: calc(100vh - 198px - env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+/* The opening window: same place and size as the chat panel, shown from the first press until the chat answers.
+   .sr-chat-wait is the moment before assets/js/sr-chat-inquiry.js has arrived. */
+.sr-chat-opening,
+.sr-chat-wait body::after {
+  position: fixed;
+  z-index: 2147483002;
+  right: 16px;
+  bottom: 84px;
+  box-sizing: border-box;
+  width: min(402px, calc(100vw - 32px));
+  height: min(642px, calc(100vh - 120px));
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  color: #1f2937;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  font: 400 15px/1.5 var(--font-sans);
+  overflow: hidden;
+}
+
+.sr-chat-wait body::after {
+  content: "Opening the chat\2026";
+  display: grid;
+  place-items: center;
+}
+
+.sr-chat-wait:lang(zh) body::after {
+  content: "正在打开对话…";
+}
+
+.sr-chat-wait:lang(th) body::after {
+  content: "กำลังเปิดแชท…";
+}
+
+.sr-chat-opening {
+  display: flex;
+  flex-direction: column;
+}
+
+.sr-chat-opening__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 6px 6px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 16px;
+}
+
+.sr-chat-opening__close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #4b5563;
+  font: 400 26px/1 var(--font-sans);
+  cursor: pointer;
+}
+
+.sr-chat-opening__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+}
+
+.sr-chat-opening__body p {
+  margin: 0;
+}
+
+.sr-chat-opening__spin {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #d1e7e4;
+  border-top-color: #0f766e;
+  border-radius: 50%;
+  animation: sr-chat-spin 0.9s linear infinite;
+}
+
+@keyframes sr-chat-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-chat-opening__spin { animation: none; }
+}
+
+.sr-chat-opening__form {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #0f766e;
+  border-radius: 8px;
+  color: #0f766e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sr-chat-opening__form[hidden] {
+  display: none;
+}
+
+@media (min-width: 481px) and (max-width: 1023px) and (min-height: 601px) {
+  .sr-chat-opening,
+  .sr-chat-wait body::after {
+    right: 12px;
+    bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+    height: min(642px, calc(100vh - 198px - env(safe-area-inset-bottom, 0px)));
+  }
+}
+
+/* Same limits as the widget's own full screen. */
+@media (max-width: 480px), (max-height: 600px) {
+  .sr-chat-opening,
+  .sr-chat-wait body::after {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+}

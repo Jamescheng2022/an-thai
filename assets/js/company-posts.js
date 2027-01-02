@@ -51,8 +51,4 @@
     }
     load(limit).then(add);
   });
-
-  // "Ask about this" opens the chat when it is there; otherwise the link goes to the contact form.
-  var ask = document.querySelector('[data-company-post-ask]');
-  if (ask) ask.addEventListener('click', function (e) { if (window.SRWidget && window.SRWidget.open) { e.preventDefault(); window.SRWidget.open(); } });
 })();

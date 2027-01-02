@@ -588,8 +588,12 @@ if (srInquiry.enabled === true) {
   const base = new URL(srInquiry.baseUrl);
   if (base.protocol !== 'https:' || new URL(srInquiry.src).origin !== base.origin) throw new Error('srChatInquiry must load over https from its own base origin');
   if (!/^co-[a-z0-9]+-[a-z0-9]+$/.test(String(srInquiry.workspace || ''))) throw new Error('Invalid srChatInquiry workspace');
+  // In the head, so the first press on a contact button already opens the chat (assets/js/sr-chat-entry.js).
+  const entryJs = fs.readFileSync(path.join(root, 'assets/js/sr-chat-entry.js'), 'utf8').replace(/^\/\*[\s\S]*?\*\/\s*/, '').trim();
+  if (/<\/script/i.test(entryJs)) throw new Error('sr-chat-entry.js can not be put inline');
+  const entryTag = `<script id="sr-chat-entry">${entryJs}</script>`;
   // Right after the contact button and async, so no other script on the page can hold it back.
-  const tag = `<script async src="/assets/js/sr-chat-inquiry.js" data-src="${escHtml(srInquiry.src)}" data-base-url="${escHtml(base.origin)}" data-workspace="${escHtml(srInquiry.workspace)}"></script>`;
+  const tag = `<script async onerror="__srChat.fail()" src="/assets/js/sr-chat-inquiry.js" data-src="${escHtml(srInquiry.src)}" data-base-url="${escHtml(base.origin)}" data-workspace="${escHtml(srInquiry.workspace)}"></script>`;
   let pages = 0;
   (function addInquiryButton(dir) {
     for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
@@ -598,8 +602,15 @@ if (srInquiry.enabled === true) {
       if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
       const html = fs.readFileSync(file, 'utf8');
       if (!html.includes('class="m-fab"')) continue; // redirect stubs carry no contact entry
-      const out = html.replace(/(<a class="m-fab"[\s\S]*?<\/a>)/, (fab) => `${fab}\n  ${tag}`);
-      if (out === html) throw new Error(`srChatInquiry: contact button not found in ${file}`);
+      const out = html.replace(/(<a class="m-fab"[\s\S]*?<\/a>)/, (fab) => `${fab}\n  ${tag}`)
+        .replace(/<a class="header-contact"/g, '<a class="header-contact" data-sr-chat-entry="header"')
+        .replace(/<\/head>/i, () => `${entryTag}\n</head>`);
+      if (!out.includes(tag) || !out.includes(entryTag)) throw new Error(`srChatInquiry: contact button not found in ${file}`);
+      // Every "Contact Our Team" button opens the chat. Buttons that carry a business line (?route=, ?type=) keep the form.
+      const entries = (out.match(/<a\b[^>]*\bdata-sr-chat-entry=/g) || []).length;
+      const name = path.relative(output, file).replace(/\\/g, '/').replace(/^(?:zh|th)\//, '');
+      const expected = { 'index.html': 4, 'about.html': 3, '404.html': 2 }[name] || 2;
+      if (entries !== expected) throw new Error(`srChatInquiry: ${entries} chat buttons instead of ${expected} in ${file}`);
       fs.writeFileSync(file, out);
       pages += 1;
     }

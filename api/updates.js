@@ -64,7 +64,7 @@ ${gallery(post)}
 ${post.text ? `<div class="cp-text" lang="${LANGS[own].tag}">${paragraphs(post.text)}</div>` : ''}
 ${post.link ? `<p class="cp-link"><a href="${esc(post.link)}" target="_blank" rel="noopener noreferrer nofollow ugc">${esc(post.link.replace(/^https:\/\//, '').slice(0, 80))} ↗</a></p>` : ''}
 ${post.files.length ? `<div class="cp-files"><strong>${w.files}</strong>${post.files.map((f) => `<span>${esc(f.name)}${f.pages ? ` · ${f.pages} ${w.pages}` : ''}</span>`).join('')}</div>` : ''}
-<div class="cp-cta"><a class="btn btn-accent" href="${l.prefix}/contact.html#enquiry-form" data-company-post-ask>${w.ask}</a></div>
+<div class="cp-cta"><a class="btn btn-accent" href="${l.prefix}/contact.html#enquiry-form" data-company-post-ask data-sr-chat-entry="post">${w.ask}</a></div>
 </article>
 <section class="section cp-more" data-company-posts="more" data-exclude="${post.id}" hidden><div class="container"><div class="cp-bar"><h2 class="h2">${w.more}</h2><a class="unit-link" href="${l.prefix}/updates/index.html">${w.back} →</a></div><div class="cp-grid"></div></div></section>`;
   return page(lang, post.id, { head, main: body, status: 200 });
